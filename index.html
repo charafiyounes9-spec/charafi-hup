@@ -76,36 +76,20 @@ transition:transform .15s,border-color .15s
 .app:hover{border-color:var(--gold)}
 .editing .app{border-style:dashed;border-color:rgba(229,196,119,.45)}
 
-/* خلفيات أيقونات التطبيقات */
+/* أيقونات مربعة مدوّرة بحال iPhone */
 .logo{
-position:relative;
-width:52px;height:52px;
-border-radius:16px;
+width:48px;height:48px;
+border-radius:14px;
 display:flex;align-items:center;justify-content:center;
-background:linear-gradient(145deg,#34353d,#17181e);
+background:#24252b;
 overflow:hidden;
-border:1px solid rgba(255,255,255,.17);
-box-shadow:0 5px 13px rgba(0,0,0,.32),inset 0 1px 2px rgba(255,255,255,.16);
-transition:transform .2s,box-shadow .2s
-}
-.app:active .logo{transform:scale(.94)}
-.logo::before{
-content:"";
-position:absolute;
-inset:0;
-background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 48%,rgba(0,0,0,.13));
-pointer-events:none;
-z-index:1
 }
 .logo img{
-position:relative;
-z-index:2;
 width:31px;height:31px;
 object-fit:contain;
 border-radius:6px;
-filter:drop-shadow(0 2px 2px rgba(0,0,0,.16))
 }
-.logo .fallback{position:relative;z-index:2;font-size:27px}
+.logo .fallback{font-size:27px}
 .app-name{font-size:12px;font-weight:650;line-height:1.3;word-break:break-word}
 
 .fav-btn{
@@ -284,39 +268,6 @@ const WORK_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
 <path d="M28 94l6 6 11-13" fill="none" stroke="#e5c477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`);
 
-/* ألوان خاصة لكل أيقونة */
-const LOGO_BACKGROUNDS = {
-"WhatsApp":"linear-gradient(145deg,#35ef83 0%,#13a957 55%,#075e36 100%)",
-"Messenger":"linear-gradient(145deg,#56d5ff 0%,#168aff 55%,#0752b5 100%)",
-
-"CHARAFI IPTV 1":"linear-gradient(145deg,#fff0b8 0%,#e5c477 45%,#98702c 100%)",
-"CHARAFI IPTV 2":"linear-gradient(145deg,#fff0b8 0%,#d9b45e 45%,#79551e 100%)",
-"CHARAFI TRABAJO":"linear-gradient(145deg,#f8e4ae 0%,#d8ad4c 52%,#168b50 100%)",
-"SIMO SMART BOX":"linear-gradient(145deg,#314a72 0%,#172b4d 55%,#080f20 100%)",
-"PANEL IPTV":"linear-gradient(145deg,#35312a 0%,#171717 55%,#080808 100%)",
-
-"Google بحث":"linear-gradient(145deg,#ffffff 0%,#e8f0fe 100%)",
-"Google ترجمة":"linear-gradient(145deg,#ffffff 0%,#dceaff 100%)",
-"Google Drive ويب":"linear-gradient(145deg,#ffffff 0%,#e3f3e7 100%)",
-"Google Photos ويب":"linear-gradient(145deg,#ffffff 0%,#e8edff 100%)",
-"Google Maps ويب":"linear-gradient(145deg,#ffffff 0%,#e1f3e6 100%)",
-"Gmail ويب":"linear-gradient(145deg,#ffffff 0%,#ffe8e5 100%)",
-"Google Keep":"linear-gradient(145deg,#fffef0 0%,#fff0a8 100%)",
-"Google Calendar":"linear-gradient(145deg,#ffffff 0%,#e1ebff 100%)",
-"Google Docs":"linear-gradient(145deg,#ffffff 0%,#dceaff 100%)",
-
-"YouTube ويب":"linear-gradient(145deg,#ff6868 0%,#ed1717 55%,#920000 100%)",
-"ChatGPT":"linear-gradient(145deg,#e8fff8 0%,#a7e7d3 55%,#317e6d 100%)",
-"Gemini":"linear-gradient(145deg,#e9e3ff 0%,#9b83ff 55%,#5140b8 100%)",
-"Instagram ويب":"linear-gradient(135deg,#833ab4 0%,#e1306c 48%,#fd8d32 100%)",
-"TikTok ويب":"linear-gradient(145deg,#30343b 0%,#111318 55%,#050506 100%)",
-"Facebook ويب":"linear-gradient(145deg,#58a2ff 0%,#1877f2 55%,#073d91 100%)",
-"X / Twitter ويب":"linear-gradient(145deg,#45464b 0%,#17181c 55%,#050506 100%)",
-"GitHub":"linear-gradient(145deg,#55565d 0%,#24252b 55%,#111216 100%)",
-"Amazon":"linear-gradient(145deg,#ffe0a0 0%,#ffad32 55%,#c66a00 100%)",
-"AliExpress":"linear-gradient(145deg,#ff8b8b 0%,#f04444 55%,#a91414 100%)"
-};
-
 const DEFAULT_APPS = [
 {name:"WhatsApp",url:"https://wa.me/",sameTab:true,fav:true,icon:"whatsapp",color:"25D366",emoji:"💬"},
 {name:"Messenger",url:"fb-messenger://",sameTab:true,fav:false,icon:"messenger",color:"00B2FF",emoji:"💬"},
@@ -456,9 +407,6 @@ showToast(app.fav?"تزاد فالمفضلة ★":"تحيد من المفضلة"
 
 const logo=document.createElement("div");
 logo.className="logo";
-
-/* تطبيق لون الخلفية الخاص بكل تطبيق */
-logo.style.background=LOGO_BACKGROUNDS[app.name]||"linear-gradient(145deg,#34353d,#17181e)";
 
 if(app.icon){
 const img=document.createElement("img");
