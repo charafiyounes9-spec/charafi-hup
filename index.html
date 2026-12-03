@@ -137,7 +137,6 @@ footer{text-align:center;color:#666;font-size:10px;padding:14px 0 25px}
   box-shadow:0 8px 24px rgba(0,0,0,.6);
 }
 
-/* Modal لإضافة موقع أو تأكيد الحذف/الاسترجاع */
 .modal-backdrop{
   position:fixed;inset:0;background:rgba(0,0,0,.72);
   backdrop-filter:blur(4px);
@@ -215,7 +214,6 @@ footer{text-align:center;color:#666;font-size:10px;padding:14px 0 25px}
 <footer>CHARAFI HUB 👑 · ROYAL EDITION</footer>
 <div class="toast" id="toast"></div>
 
-<!-- نافذة إضافة موقع -->
 <div class="modal-backdrop" id="addModal">
   <div class="modal">
     <h2>＋ إضافة موقع جديد</h2>
@@ -234,7 +232,6 @@ footer{text-align:center;color:#666;font-size:10px;padding:14px 0 25px}
   </div>
 </div>
 
-<!-- نافذة تأكيد حذف أو استرجاع -->
 <div class="modal-backdrop" id="confirmModal">
   <div class="modal">
     <h2 id="confirmTitle">تأكيد</h2>
@@ -248,7 +245,7 @@ footer{text-align:center;color:#666;font-size:10px;padding:14px 0 25px}
 
 <script>
 const DEFAULT_APPS = [
-  {name:"WhatsApp",url:"whatsapp://send",icon:"whatsapp",color:"25D366",emoji:"💬"},
+  {name:"WhatsApp",url:"https://wa.me/",sameTab:true,icon:"whatsapp",color:"25D366",emoji:"💬"},
   {name:"WhatsApp Business",url:"https://business.whatsapp.com/",icon:"whatsapp",color:"25D366",emoji:"💼"},
   {name:"Messenger",url:"https://www.messenger.com/",icon:"messenger",color:"00B2FF",emoji:"💬"},
   {name:"Instagram",url:"https://www.instagram.com/",icon:"instagram",color:"E4405F",emoji:"📸"},
@@ -264,7 +261,7 @@ const DEFAULT_APPS = [
   {name:"CHARAFI IPTV",url:"https://charafiiptv-beep.github.io/index.html",icon:null,color:"E5C477",emoji:"📺"}
 ];
 
-const STORAGE_KEY = "charafi_hub_royal_v4";
+const STORAGE_KEY = "charafi_hub_royal_v5";
 let apps = loadApps();
 let editing = false;
 let pendingConfirmAction = null;
@@ -287,7 +284,7 @@ function save(){
 function normalizeUrl(value){
   let raw = value.trim();
   if(!raw) return null;
-  if(/^(https?:\/\/|whatsapp:\/\/|tg:\/\/|mailto:)/i.test(raw)){
+  if(/^(https?:\/\/|shortcuts:\/\/|whatsapp:\/\/|tg:\/\/|mailto:)/i.test(raw)){
     return raw;
   }
   raw = "https://" + raw;
@@ -337,7 +334,7 @@ function render(){
     const card = document.createElement("a");
     card.className = "app";
     card.href = app.url;
-    if(!app.url.startsWith("whatsapp://")){
+    if(!app.sameTab && !app.url.startsWith("whatsapp://") && !app.url.startsWith("shortcuts://")){
       card.target = "_blank";
       card.rel = "noopener noreferrer";
     }
