@@ -277,6 +277,19 @@ background:#090a0d;border:1px solid var(--border);display:block;margin-bottom:10
 font-size:11.5px;color:var(--muted);text-align:center;margin-bottom:10px;
 word-break:break-all
 }
+
+/* CHARAFI VAULT (مجلد الصور المجمعة) */
+#vaultModal .modal{max-width:460px}
+.vault-badge-bar{
+display:flex;align-items:center;justify-content:space-between;
+background:#0d0e13;border:1px solid var(--border);border-radius:12px;
+padding:10px 12px;margin-bottom:12px;font-size:12px;color:var(--gold2)
+}
+.vault-card-remove{
+position:absolute;top:6px;left:6px;width:24px;height:24px;border:0;
+border-radius:50%;background:var(--danger);color:#fff;font-size:15px;
+line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center
+}
 </style>
 </head>
 <body>
@@ -312,7 +325,7 @@ word-break:break-all
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v19</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v20</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="appModal">
@@ -442,13 +455,52 @@ word-break:break-all
 </div>
 </div>
 
+<!-- CHARAFI VAULT MODAL (مجلد الصور المجمعة) -->
+<div class="modal-backdrop" id="vaultModal">
+<div class="modal">
+<div class="cleaner-head">
+<div class="cleaner-symbol">📁</div>
+<h2>CHARAFI VAULT</h2>
+<p>مجلد كيخزن الصور اللي كتحط فيه وكيخليها مجموعة ديما</p>
+</div>
+
+<div class="cleaner-pick-box">
+<button class="cleaner-pick-btn" type="button" onclick="document.getElementById('vaultGalleryInput').click()">
+<span>➕</span> إضافة صور للمجلد
+</button>
+<button class="cleaner-pick-btn" type="button" onclick="document.getElementById('vaultCameraInput').click()">
+<span>📷</span> تصوير وحفظ فالمجلد
+</button>
+</div>
+<input id="vaultGalleryInput" type="file" accept="image/*" multiple hidden>
+<input id="vaultCameraInput" type="file" accept="image/*" capture="environment" hidden>
+
+<div class="vault-badge-bar">
+<span>📂 عدد الصور فالمجلد: <strong id="vaultCountText">0</strong></span>
+<span id="vaultSizeText">0 MB</span>
+</div>
+
+<div id="vaultGrid" class="cleaner-grid"></div>
+<div id="vaultEmpty" class="cleaner-empty">
+المجلد خاوي دابا.<br>زيد الصور اللي بغيتي تجمعها وكتبقى محفوظة داخل المجلد ديما.
+</div>
+
+<div class="cleaner-bundle-actions" style="margin-top:12px">
+<button class="btn-secondary" type="button" onclick="shareVaultPhotos()">📤 مشاركة المجموعة</button>
+<button class="btn-primary" type="button" onclick="downloadVaultPhotos()">⬇️ تحميل المجموعة</button>
+</div>
+
+<button class="btn-secondary" type="button" style="width:100%;margin-top:10px" onclick="closeVaultModal()">إغلاق المجلد</button>
+</div>
+</div>
+
 <!-- PHOTO PREVIEW MODAL -->
 <div class="modal-backdrop" id="photoPreviewModal">
 <div class="modal preview-box">
 <h2 id="previewTitle">معاينة الصورة</h2>
 <img id="previewImg" src="" alt="معاينة">
 <div class="preview-meta" id="previewMeta"></div>
-<div class="modal-btns">
+<div class="modal-btns" id="previewBtns">
 <button class="btn-secondary" type="button" id="previewToggleSelectBtn">تحديد الصورة</button>
 <button class="btn-secondary" type="button" onclick="closePhotoPreview()">إغلاق</button>
 </div>
@@ -516,6 +568,18 @@ const PHOTO_CLEANER_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURICompon
 <path d="M82 88h16M90 80v16" stroke="#f8e4ae" stroke-width="4" stroke-linecap="round"/>
 </svg>`);
 
+const VAULT_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs><linearGradient id="vg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff0bd"/><stop offset="1" stop-color="#c59a43"/>
+</linearGradient></defs>
+<rect width="128" height="128" rx="25" fill="#171820"/>
+<path d="M20 34c0-5 4-9 9-9h24l9 10h37c5 0 9 4 9 9v50c0 5-4 9-9 9H29c-5 0-9-4-9-9V34z" fill="#24252c" stroke="url(#vg)" stroke-width="4"/>
+<rect x="36" y="54" width="56" height="32" rx="6" fill="#14151a" stroke="#e5c477" stroke-width="3"/>
+<circle cx="52" cy="65" r="4" fill="#f8e4ae"/>
+<path d="M40 80l13-11 10 8 12-9 13 12" fill="none" stroke="#f8e4ae" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`);
+
 const SCANNER_APP = {
 name:"CHARAFI SCANNER",url:"charafi-scanner://",sameTab:true,
 fav:true,icon:null,color:"E5C477",emoji:"📄",scanner:true
@@ -524,6 +588,11 @@ fav:true,icon:null,color:"E5C477",emoji:"📄",scanner:true
 const PHOTO_CLEANER_APP = {
 name:"CHARAFI PHOTO CLEANER",url:"charafi-photo-cleaner://",sameTab:true,
 fav:true,icon:null,customFavicon:PHOTO_CLEANER_ICON,color:"E5C477",emoji:"🧹",photoCleaner:true
+};
+
+const VAULT_APP = {
+name:"CHARAFI VAULT",url:"charafi-vault://",sameTab:true,
+fav:true,icon:null,customFavicon:VAULT_ICON,color:"E5C477",emoji:"📁",vault:true
 };
 
 const DEFAULT_APPS = [
@@ -536,6 +605,7 @@ const DEFAULT_APPS = [
 {name:"PANEL IPTV",url:"https://newpanel.cx/login",sameTab:true,fav:true,icon:null,color:"E5C477",emoji:"🎛️"},
 SCANNER_APP,
 PHOTO_CLEANER_APP,
+VAULT_APP,
 {name:"Google بحث",url:"https://www.google.com/",sameTab:true,fav:false,icon:"google",color:"4285F4",emoji:"🔎"},
 {name:"Google ترجمة",url:"https://translate.google.com/",sameTab:true,fav:false,icon:"googletranslate",color:"4285F4",emoji:"🌐"},
 {name:"Google Drive ويب",url:"https://drive.google.com/",sameTab:true,fav:false,icon:"googledrive",color:"4285F4",emoji:"📁"},
@@ -560,6 +630,8 @@ PHOTO_CLEANER_APP,
 const STORAGE_KEY = "charafi_hub_royal_v12";
 const CLEANER_DB_NAME = "CharafiPhotoCleanerDB";
 const CLEANER_STORE_NAME = "photos";
+const VAULT_DB_NAME = "CharafiVaultDB";
+const VAULT_STORE_NAME = "vault_photos";
 
 let apps = loadApps();
 let editing = false;
@@ -567,8 +639,11 @@ let editingIndex = null;
 let pendingConfirmAction = null;
 let scanFiles = [];
 let cleanerItems = [];
+let vaultItems = [];
 let previewIndex = null;
+let previewSource = "cleaner";
 let cleanerDbPromise = null;
+let vaultDbPromise = null;
 
 function openCleanerDB(){
 if(cleanerDbPromise)return cleanerDbPromise;
@@ -651,6 +726,89 @@ console.error("Failed to load photos from IndexedDB:",e);
 }
 }
 
+/* قاعدة بيانات مجلد CHARAFI VAULT */
+function openVaultDB(){
+if(vaultDbPromise)return vaultDbPromise;
+vaultDbPromise=new Promise((resolve,reject)=>{
+if(!("indexedDB" in window)){reject(new Error("IndexedDB unavailable"));return;}
+const req=indexedDB.open(VAULT_DB_NAME,1);
+req.onupgradeneeded=function(e){
+const db=e.target.result;
+if(!db.objectStoreNames.contains(VAULT_STORE_NAME)){
+db.createObjectStore(VAULT_STORE_NAME,{keyPath:"id"});
+}
+};
+req.onsuccess=()=>resolve(req.result);
+req.onerror=()=>reject(req.error);
+});
+return vaultDbPromise;
+}
+
+async function persistVaultItem(record){
+try{
+const db=await openVaultDB();
+await new Promise((resolve,reject)=>{
+const tx=db.transaction(VAULT_STORE_NAME,"readwrite");
+tx.objectStore(VAULT_STORE_NAME).put({
+id:record.id,
+name:record.name,
+size:record.size,
+type:record.type,
+addedAt:record.addedAt||Date.now(),
+blob:record.blob
+});
+tx.oncomplete=resolve;
+tx.onerror=()=>reject(tx.error);
+});
+}catch(e){
+console.error("Failed to save vault item:",e);
+}
+}
+
+async function deleteVaultItemFromDB(id){
+try{
+const db=await openVaultDB();
+await new Promise((resolve,reject)=>{
+const tx=db.transaction(VAULT_STORE_NAME,"readwrite");
+tx.objectStore(VAULT_STORE_NAME).delete(id);
+tx.oncomplete=resolve;
+tx.onerror=()=>reject(tx.error);
+});
+}catch(e){
+console.error("Failed to delete vault item:",e);
+}
+}
+
+async function loadVaultItemsFromDB(){
+try{
+const db=await openVaultDB();
+const rows=await new Promise((resolve,reject)=>{
+const tx=db.transaction(VAULT_STORE_NAME,"readonly");
+const req=tx.objectStore(VAULT_STORE_NAME).getAll();
+req.onsuccess=()=>resolve(req.result||[]);
+req.onerror=()=>reject(req.error);
+});
+rows.sort((a,b)=>(a.addedAt||0)-(b.addedAt||0));
+vaultItems.forEach(item=>{if(item.url)URL.revokeObjectURL(item.url);});
+vaultItems=rows.map(row=>{
+const blob=row.blob;
+return {
+id:row.id,
+blob:blob,
+file:blob,
+url:blob?URL.createObjectURL(blob):"",
+name:row.name||"vault-photo.jpg",
+size:row.size||(blob?blob.size:0),
+type:row.type||(blob?blob.type:"image/jpeg"),
+addedAt:row.addedAt||Date.now()
+};
+});
+renderVaultModal();
+}catch(e){
+console.error("Failed to load vault items:",e);
+}
+}
+
 async function forceRefreshPage(){
 const btn=document.getElementById("refreshBtn");
 btn.classList.add("spinning");
@@ -672,7 +830,7 @@ const parsed=JSON.parse(saved);
 if(Array.isArray(parsed)&&parsed.length){
 const additions=DEFAULT_APPS.filter(d=>[
 "CHARAFI IPTV 1","CHARAFI IPTV 2","CHARAFI TRABAJO",
-"SIMO SMART BOX","PANEL IPTV","CHARAFI SCANNER","CHARAFI PHOTO CLEANER"
+"SIMO SMART BOX","PANEL IPTV","CHARAFI SCANNER","CHARAFI PHOTO CLEANER","CHARAFI VAULT"
 ].includes(d.name));
 additions.forEach(d=>{
 const existing=parsed.find(a=>a.name===d.name);
@@ -684,6 +842,10 @@ existing.icon=null;existing.customFavicon=WORK_ICON;existing.emoji="🕒";
 existing.url=PHOTO_CLEANER_APP.url;
 existing.icon=null;existing.customFavicon=PHOTO_CLEANER_ICON;
 existing.emoji="🧹";existing.photoCleaner=true;
+}else if(d.name==="CHARAFI VAULT"){
+existing.url=VAULT_APP.url;
+existing.icon=null;existing.customFavicon=VAULT_ICON;
+existing.emoji="📁";existing.vault=true;
 }
 });
 return parsed;
@@ -721,7 +883,7 @@ function buildCard(app){
 const index=apps.indexOf(app);
 const card=document.createElement("a");
 card.className="app";
-card.href=app.scanner?"#scanner":(app.photoCleaner?"#photo-cleaner":app.url);
+card.href=app.scanner?"#scanner":(app.photoCleaner?"#photo-cleaner":(app.vault?"#vault":app.url));
 
 const isDirectScheme=!/^https?:\/\//i.test(app.url);
 if(!app.sameTab&&!isDirectScheme){card.target="_blank";card.rel="noopener noreferrer";}
@@ -759,7 +921,7 @@ editItemBtn.className="edit-item-btn";editItemBtn.type="button";
 editItemBtn.textContent="✎";editItemBtn.title="تعديل الاسم أو الرابط";
 editItemBtn.onclick=function(e){
 e.preventDefault();e.stopPropagation();
-if(app.scanner||app.photoCleaner){showToast("هاد الأداة مدمجة داخل HUB");return;}
+if(app.scanner||app.photoCleaner||app.vault){showToast("هاد الأداة مدمجة داخل HUB");return;}
 openEditItemModal(index);
 };
 
@@ -769,6 +931,7 @@ remove.onclick=function(e){
 e.preventDefault();e.stopPropagation();
 if(app.scanner){showToast("تقدر ترجع Scanner من التطبيقات الأصلية");}
 if(app.photoCleaner){showToast("تقدر ترجع Photo Cleaner من التطبيقات الأصلية");}
+if(app.vault){showToast("تقدر ترجع Vault من التطبيقات الأصلية");}
 openConfirm("حذف التطبيق","واش متأكد بغيتي تحيد «"+app.name+"»؟",function(){
 apps.splice(index,1);save();render();showToast("تحيد التطبيق");
 });
@@ -790,6 +953,7 @@ card.addEventListener("click",function(e){
 if(editing){e.preventDefault();return;}
 if(app.scanner){e.preventDefault();openScanner();}
 if(app.photoCleaner){e.preventDefault();openPhotoCleaner();}
+if(app.vault){e.preventDefault();openVaultModal();}
 });
 return card;
 }
@@ -889,6 +1053,7 @@ if(!valid.length){showToast("ما كاينش عناصر صالحة");return;}
 apps=valid.map(item=>({...item,url:normalizeUrl(item.url)}));
 if(!apps.some(a=>a.name==="CHARAFI SCANNER"))apps.push({...SCANNER_APP});
 if(!apps.some(a=>a.name==="CHARAFI PHOTO CLEANER"))apps.push({...PHOTO_CLEANER_APP});
+if(!apps.some(a=>a.name==="CHARAFI VAULT"))apps.push({...VAULT_APP});
 save();render();closeModals();showToast("ترجعات القائمة بنجاح");
 }catch(e){showToast("تأكد من صحة الكود");}
 };
@@ -1105,7 +1270,7 @@ card.className="cleaner-card"+(item.selected?" selected":"");
 const img=document.createElement("img");
 img.src=item.url;
 img.alt=item.name;
-img.onclick=function(){openPhotoPreview(idx);};
+img.onclick=function(){openPhotoPreview(idx,"cleaner");};
 
 const checkBtn=document.createElement("button");
 checkBtn.type="button";
@@ -1125,7 +1290,7 @@ viewBtn.className="cleaner-view-btn";
 viewBtn.textContent="🔍 معاينة";
 viewBtn.onclick=function(e){
 e.stopPropagation();
-openPhotoPreview(idx);
+openPhotoPreview(idx,"cleaner");
 };
 
 const sizeTag=document.createElement("span");
@@ -1205,21 +1370,156 @@ a.remove();
 });
 showToast("تم بدء تحميل "+selectedList.length+" صورة مجمعة");
 }
-function openPhotoPreview(index){
-const item=cleanerItems[index];
+
+/* وظائف مجلد CHARAFI VAULT */
+function openVaultModal(){
+if(editing)return;
+document.getElementById("vaultModal").classList.add("open");
+loadVaultItemsFromDB();
+renderVaultModal();
+}
+function closeVaultModal(){
+document.getElementById("vaultModal").classList.remove("open");
+}
+async function addVaultFiles(fileList){
+const files=Array.from(fileList||[]).filter(f=>f.type.startsWith("image/"));
+if(!files.length){showToast("اختار صورة صحيحة");return;}
+for(let i=0;i<files.length;i++){
+const file=files[i];
+const blob=file.slice(0,file.size,file.type||"image/jpeg");
+const record={
+id:"vault_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),
+blob:blob,
+file:blob,
+url:URL.createObjectURL(blob),
+name:file.name||("vault-"+(vaultItems.length+1)+".jpg"),
+size:file.size||blob.size||0,
+type:file.type||blob.type||"image/jpeg",
+addedAt:Date.now()+i
+};
+vaultItems.push(record);
+await persistVaultItem(record);
+}
+renderVaultModal();
+showToast("تزادو "+files.length+" صور فالمجلد وبقاو مجموعين");
+}
+document.getElementById("vaultGalleryInput").addEventListener("change",function(){
+addVaultFiles(this.files);this.value="";
+});
+document.getElementById("vaultCameraInput").addEventListener("change",function(){
+addVaultFiles(this.files);this.value="";
+});
+function renderVaultModal(){
+const grid=document.getElementById("vaultGrid");
+const empty=document.getElementById("vaultEmpty");
+const countEl=document.getElementById("vaultCountText");
+const sizeEl=document.getElementById("vaultSizeText");
+const totalBytes=vaultItems.reduce((sum,i)=>sum+(i.size||0),0);
+
+countEl.textContent=String(vaultItems.length);
+sizeEl.textContent=formatBytes(totalBytes);
+
+grid.innerHTML="";
+empty.style.display=vaultItems.length?"none":"block";
+
+vaultItems.forEach((item,idx)=>{
+const card=document.createElement("div");
+card.className="cleaner-card selected";
+
+const img=document.createElement("img");
+img.src=item.url;
+img.alt=item.name;
+img.onclick=function(){openPhotoPreview(idx,"vault");};
+
+const delBtn=document.createElement("button");
+delBtn.type="button";
+delBtn.className="vault-card-remove";
+delBtn.textContent="×";
+delBtn.title="إزالة من المجلد";
+delBtn.onclick=function(e){
+e.stopPropagation();
+openConfirm(
+"إزالة صورة من المجلد",
+"واش متأكد بغيتي تحيد «"+item.name+"» من مجلد CHARAFI VAULT؟",
+async function(){
+if(item.url)URL.revokeObjectURL(item.url);
+await deleteVaultItemFromDB(item.id);
+vaultItems.splice(idx,1);
+renderVaultModal();
+showToast("تحيدات الصورة من المجلد");
+}
+);
+};
+
+const viewBtn=document.createElement("button");
+viewBtn.type="button";
+viewBtn.className="cleaner-view-btn";
+viewBtn.textContent="🔍 معاينة";
+viewBtn.onclick=function(e){
+e.stopPropagation();
+openPhotoPreview(idx,"vault");
+};
+
+const sizeTag=document.createElement("span");
+sizeTag.className="cleaner-size-tag";
+sizeTag.textContent=formatBytes(item.size);
+
+card.append(img,delBtn,viewBtn,sizeTag);
+grid.appendChild(card);
+});
+}
+async function shareVaultPhotos(){
+if(!vaultItems.length){showToast("المجلد خاوي");return;}
+const files=vaultItems.map((item,i)=>new File([item.file||item.blob],item.name||("charafi-vault-"+(i+1)+".jpg"),{type:item.type||"image/jpeg"}));
+if(navigator.canShare&&navigator.canShare({files:files})){
+try{
+await navigator.share({files:files,title:"CHARAFI-VAULT-PHOTOS"});
+showToast("تم تجهيز صور المجلد للمشاركة أو الحفظ");
+}catch(err){
+if(err.name!=="AbortError")downloadVaultPhotos();
+}
+}else{
+downloadVaultPhotos();
+}
+}
+function downloadVaultPhotos(){
+if(!vaultItems.length){showToast("المجلد خاوي");return;}
+vaultItems.forEach((item,idx)=>{
+const ext=(item.name.split(".").pop()||"jpg").toLowerCase();
+const a=document.createElement("a");
+a.href=item.url;
+a.download="CHARAFI-VAULT-"+(idx+1)+"."+ext;
+document.body.appendChild(a);
+a.click();
+a.remove();
+});
+showToast("تم بدء تحميل "+vaultItems.length+" صورة من المجلد");
+}
+
+function openPhotoPreview(index,source){
+previewSource=source||"cleaner";
+const list=previewSource==="vault"?vaultItems:cleanerItems;
+const item=list[index];
 if(!item)return;
 previewIndex=index;
 document.getElementById("previewTitle").textContent=item.name;
 document.getElementById("previewImg").src=item.url;
+
+const toggleBtn=document.getElementById("previewToggleSelectBtn");
+if(previewSource==="vault"){
+document.getElementById("previewMeta").textContent="الحجم: "+formatBytes(item.size)+" · داخل مجلد CHARAFI VAULT";
+toggleBtn.style.display="none";
+}else{
+toggleBtn.style.display="block";
 document.getElementById("previewMeta").textContent="الحجم: "+formatBytes(item.size)+" · الحالة: "+(item.selected?"محددة":"غير محددة");
-const btn=document.getElementById("previewToggleSelectBtn");
-btn.textContent=item.selected?"إلغاء التحديد":"تحديد الصورة";
-btn.onclick=async function(){
+toggleBtn.textContent=item.selected?"إلغاء التحديد":"تحديد الصورة";
+toggleBtn.onclick=async function(){
 cleanerItems[previewIndex].selected=!cleanerItems[previewIndex].selected;
 await persistCleanerItem(cleanerItems[previewIndex]);
 renderPhotoCleaner();
-openPhotoPreview(previewIndex);
+openPhotoPreview(previewIndex,"cleaner");
 };
+}
 document.getElementById("photoPreviewModal").classList.add("open");
 }
 function closePhotoPreview(){
@@ -1229,6 +1529,7 @@ document.getElementById("photoPreviewModal").classList.remove("open");
 
 render();
 loadCleanerItemsFromDB();
+loadVaultItemsFromDB();
 </script>
   
 <style>
@@ -1354,7 +1655,8 @@ loadCleanerItemsFromDB();
    {keys:["شارافي اي بي تي في 2","شارافي iptv 2","iptv 2"],names:["CHARAFI IPTV 2"]},
    {keys:["بانيل اي بي تي في","panel iptv","بانل"],names:["PANEL IPTV"]},
    {keys:["سكانير","scanner","سكانر"],names:["CHARAFI SCANNER"]},
-   {keys:["منظف الصور","photo cleaner","كلينر","تنظيف الصور"],names:["CHARAFI PHOTO CLEANER"]}
+   {keys:["منظف الصور","photo cleaner","كلينر","تنظيف الصور"],names:["CHARAFI PHOTO CLEANER"]},
+   {keys:["مجلد الصور","vault","المجلد","فولت"],names:["CHARAFI VAULT"]}
   ];
 
   for(const item of aliases){
@@ -1393,6 +1695,12 @@ loadCleanerItemsFromDB();
   if(app.photoCleaner){
    charafiCloseVoice();
    openPhotoCleaner();
+   return;
+  }
+
+  if(app.vault){
+   charafiCloseVoice();
+   openVaultModal();
    return;
   }
 
