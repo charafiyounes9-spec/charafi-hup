@@ -3,34 +3,34 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#08090d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <title>CHARAFI HUB</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#08090d;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding:20px 16px 40px}
-header{text-align:center;padding:25px 0 20px}
-.logo{width:75px;height:75px;margin:auto auto 12px;border:2px solid #d9b45f;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:38px;color:#f3d58c;box-shadow:0 0 25px #c59b3b33}
+body{margin:0;padding:20px 16px 40px;background:#08090d;color:white;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{text-align:center;padding:24px 0}
+.logo{width:75px;height:75px;margin:auto auto 12px;border:2px solid #d9b45f;border-radius:24px;display:grid;place-items:center;font-size:38px;color:#f3d58c;box-shadow:0 0 25px #c59b3b33}
 h1{margin:0;color:#f0d18a;font-size:27px;letter-spacing:2px}
 .subtitle{color:#999;font-size:12px;margin-top:8px}
-.search{width:100%;padding:15px 18px;border:1px solid #333;border-radius:15px;background:#14151b;color:white;font-size:15px;outline:none;margin:12px 0 20px}
-.search:focus{border-color:#d5b15e}
+.search,.field{width:100%;padding:14px 16px;border:1px solid #333;border-radius:14px;background:#14151b;color:white;font-size:15px;outline:none}
+.search{margin:12px 0 20px}
 .section-title{color:#e4c477;font-size:14px;margin:18px 3px 13px;font-weight:bold}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.app{min-width:0;position:relative;text-decoration:none;color:white;background:linear-gradient(145deg,#191a21,#101116);border:1px solid #292a30;border-radius:18px;padding:16px 5px 13px;text-align:center;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
-.app:active{transform:scale(.95)}
-.app-icon{font-size:32px;line-height:1.2}
-.app-name{font-size:12px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.remove{position:absolute;top:5px;left:7px;border:0;background:#34343b;color:#ff8b8b;width:21px;height:21px;border-radius:50%;font-size:14px;display:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.app{position:relative;text-decoration:none;color:white;background:linear-gradient(145deg,#191a21,#101116);border:1px solid #292a30;border-radius:18px;padding:15px 5px 13px;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px}
+.app:active{transform:scale(.96)}
+.app-icon{width:48px;height:48px;border-radius:13px;object-fit:contain}
+.app-name{font-size:11px;font-weight:600;text-align:center;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.remove{position:absolute;top:5px;left:6px;border:0;background:#34343b;color:#ff8b8b;width:21px;height:21px;border-radius:50%;display:none}
 .app.custom .remove{display:block}
-.add-box{margin-top:23px;padding:18px;background:#14151b;border:1px solid #34302a;border-radius:18px}
+.add-box{margin-top:24px;padding:18px;background:#14151b;border:1px solid #34302a;border-radius:18px}
 .add-title{color:#e7c77c;font-weight:bold;margin-bottom:12px}
-.field{width:100%;padding:13px;margin:6px 0;border-radius:11px;border:1px solid #333;background:#090a0f;color:white;font-size:14px;outline:none}
+.field{margin:6px 0}
 .gold-btn{width:100%;padding:14px;margin-top:9px;border:0;border-radius:12px;background:linear-gradient(100deg,#b78c3e,#f2d891);color:#17120a;font-weight:bold;font-size:15px}
+.empty{text-align:center;color:#888;padding:20px;display:none}
 footer{text-align:center;color:#777;font-size:11px;margin-top:28px}
-.empty{color:#888;text-align:center;font-size:13px;padding:20px;display:none}
 </style>
 </head>
 <body>
@@ -41,7 +41,7 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:28px}
 <div class="subtitle">YOUR DIGITAL WORLD • ONE PLACE</div>
 </header>
 
-<input class="search" id="search" type="search" placeholder="🔎 قلب على التطبيق..." oninput="render()">
+<input class="search" id="search" placeholder="🔎 قلب على التطبيق..." oninput="render()">
 
 <div class="section-title">✦ التطبيقات ديالك</div>
 <div class="grid" id="apps"></div>
@@ -51,7 +51,7 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:28px}
 <div class="add-title">＋ زيد تطبيق جديد</div>
 <input class="field" id="appName" placeholder="اسم التطبيق">
 <input class="field" id="appUrl" placeholder="رابط التطبيق">
-<input class="field" id="appIcon" placeholder="الإيموجي ديالو (مثال: 📱)">
+<input class="field" id="appIcon" placeholder="رابط اللوغو (اختياري)">
 <button class="gold-btn" onclick="addApp()">＋ إضافة التطبيق</button>
 </div>
 
@@ -59,67 +59,88 @@ footer{text-align:center;color:#777;font-size:11px;margin-top:28px}
 
 <script>
 const defaults=[
-{name:"WhatsApp ديالي",icon:"💚",url:"whatsapp://"},
-{name:"YouTube",icon:"▶️",url:"https://www.youtube.com/"},
-{name:"Google",icon:"🌐",url:"https://www.google.com/"},
-{name:"Chrome",icon:"🌈",url:"https://www.google.com/chrome/"},
-{name:"Amazon",icon:"📦",url:"https://www.amazon.es/"},
-{name:"Gmail",icon:"✉️",url:"https://mail.google.com/"},
-{name:"Google Maps",icon:"🗺️",url:"https://maps.google.com/"},
-{name:"TikTok",icon:"🎵",url:"https://www.tiktok.com/"},
-{name:"Instagram",icon:"📸",url:"https://www.instagram.com/"},
-{name:"Facebook",icon:"🔵",url:"https://www.facebook.com/"},
-{name:"ChatGPT",icon:"🤖",url:"https://chatgpt.com/"},
-{name:"CHARAFI IPTV",icon:"📺",url:"https://charafiiptv-beep.github.io/index.html/"}
+{name:"WhatsApp العادي",url:"whatsapp://",logo:"https://cdn.simpleicons.org/whatsapp/25D366"},
+{name:"WhatsApp Business",url:"whatsapp-business://",logo:"https://cdn.simpleicons.org/whatsapp/25D366"},
+{name:"Messenger",url:"https://www.messenger.com/",logo:"https://cdn.simpleicons.org/messenger/00B2FF"},
+{name:"ING",url:"https://www.ing.es/",logo:"https://cdn.simpleicons.org/ing/FF6200"},
+{name:"imagin",url:"https://www.imagin.com/",logo:"https://cdn.simpleicons.org/caixabank/007EAE"},
+{name:"Telegram",url:"https://web.telegram.org/",logo:"https://cdn.simpleicons.org/telegram/26A5E4"},
+{name:"Gmail",url:"https://mail.google.com/",logo:"https://cdn.simpleicons.org/gmail/EA4335"},
+{name:"Google Drive",url:"https://drive.google.com/",logo:"https://cdn.simpleicons.org/googledrive/4285F4"},
+{name:"Google Photos",url:"https://photos.google.com/",logo:"https://cdn.simpleicons.org/googlephotos/4285F4"},
+{name:"Google Maps",url:"https://maps.google.com/",logo:"https://cdn.simpleicons.org/googlemaps/4285F4"},
+{name:"Google",url:"https://www.google.com/",logo:"https://cdn.simpleicons.org/google/4285F4"},
+{name:"Chrome",url:"https://www.google.com/chrome/",logo:"https://cdn.simpleicons.org/googlechrome/4285F4"},
+{name:"YouTube",url:"https://www.youtube.com/",logo:"https://cdn.simpleicons.org/youtube/FF0000"},
+{name:"Amazon",url:"https://www.amazon.es/",logo:"https://cdn.simpleicons.org/amazon/FF9900"},
+{name:"TikTok",url:"https://www.tiktok.com/",logo:"https://cdn.simpleicons.org/tiktok/FFFFFF"},
+{name:"Instagram",url:"https://www.instagram.com/",logo:"https://cdn.simpleicons.org/instagram/E4405F"},
+{name:"Facebook",url:"https://www.facebook.com/",logo:"https://cdn.simpleicons.org/facebook/0866FF"},
+{name:"ChatGPT",url:"https://chatgpt.com/",logo:"https://cdn.simpleicons.org/openai/FFFFFF"},
+{name:"Mi Carpeta Ciudadana",url:"https://carpetaciudadana.gob.es/",logo:""},
+{name:"Cl@ve",url:"https://clave.gob.es/",logo:""},
+{name:"CHARAFI IPTV",url:"https://charafiiptv-beep.github.io/index.html/",logo:""}
 ];
 
-let apps;
+let apps=[];
 try{
-apps=JSON.parse(localStorage.getItem("charafiHubApps"))||defaults;
-if(!Array.isArray(apps))apps=defaults;
-}catch(e){apps=defaults}
-
-const oldWhatsApp=apps.find(a=>a.name==="WhatsApp"||a.name==="WhatsApp ديالي");
-if(oldWhatsApp){
-oldWhatsApp.name="WhatsApp ديالي";
-oldWhatsApp.icon="💚";
-oldWhatsApp.url="whatsapp://";
-}else{
-apps.unshift(defaults[0]);
-}
-save();
+apps=JSON.parse(localStorage.getItem("charafiHubApps"))||[];
+if(!Array.isArray(apps))apps=[];
+}catch(e){apps=[]}
 
 function save(){
 localStorage.setItem("charafiHubApps",JSON.stringify(apps));
 }
 
+// تحديث التطبيقات القديمة مع الحفاظ على التطبيقات المخصصة
+defaults.forEach(d=>{
+let old=apps.find(a=>a.name===d.name||
+(d.name==="WhatsApp العادي"&&a.name==="WhatsApp ديالي")||
+(d.name==="WhatsApp Business"&&a.name==="WhatsApp Business"));
+if(old){
+old.name=d.name;
+old.url=d.url;
+old.logo=d.logo;
+}else{
+apps.push({...d});
+}
+});
+
+// إضافة التطبيقات الجديدة الناقصة
+defaults.forEach(d=>{
+if(!apps.some(a=>a.name===d.name))apps.push({...d});
+});
+save();
+
 function render(){
 const grid=document.getElementById("apps");
 grid.innerHTML="";
-const query=document.getElementById("search").value.toLowerCase();
-let shown=0;
+const q=document.getElementById("search").value.toLowerCase();
+let count=0;
 
 apps.forEach((app,index)=>{
-if(!app.name.toLowerCase().includes(query))return;
-shown++;
+if(!app.name.toLowerCase().includes(q))return;
+count++;
 
 const card=document.createElement("a");
 card.className="app"+(app.custom?" custom":"");
 card.href=app.url;
 card.rel="noopener noreferrer";
 
-if(app.url==="whatsapp://"){
-card.addEventListener("click",function(e){
+if(app.url.startsWith("whatsapp://")||app.url.startsWith("whatsapp-business://")){
+card.addEventListener("click",e=>{
 e.preventDefault();
-window.location.href="whatsapp://";
+window.location.href=app.url;
 });
 }else{
 card.target="_blank";
 }
 
-const icon=document.createElement("div");
-icon.className="app-icon";
-icon.textContent=app.icon||"📱";
+const img=document.createElement("img");
+img.className="app-icon";
+img.alt=app.name;
+img.src=app.logo||"";
+img.onerror=()=>{img.style.display="none"};
 
 const name=document.createElement("div");
 name.className="app-name";
@@ -129,46 +150,32 @@ const remove=document.createElement("button");
 remove.className="remove";
 remove.type="button";
 remove.textContent="×";
-remove.onclick=(event)=>{
-event.preventDefault();
-event.stopPropagation();
-if(confirm("واش بغيتي تحذف "+app.name+"؟")){
+remove.onclick=e=>{
+e.preventDefault();
+e.stopPropagation();
+if(confirm("حذف "+app.name+"؟")){
 apps.splice(index,1);
 save();
 render();
 }
 };
 
-card.append(icon,name,remove);
+card.append(img,name,remove);
 grid.appendChild(card);
 });
-
-document.getElementById("empty").style.display=shown?"none":"block";
+document.getElementById("empty").style.display=count?"none":"block";
 }
 
 function addApp(){
 const name=document.getElementById("appName").value.trim();
 let url=document.getElementById("appUrl").value.trim();
-const icon=document.getElementById("appIcon").value.trim()||"📱";
+const logo=document.getElementById("appIcon").value.trim();
 
-if(!name||!url){
-alert("دخل اسم التطبيق والرابط ديالو");
-return;
-}
+if(!name||!url){alert("دخل الاسم والرابط");return}
+if(!/^https?:\/\//i.test(url)&&!/^whatsapp:\/\//i.test(url))url="https://"+url;
+if(!/^https?:\/\//i.test(url)&&!/^whatsapp:\/\//i.test(url)){alert("الرابط غير صحيح");return}
 
-if(!/^https?:\/\//i.test(url)&&!/^whatsapp:\/\//i.test(url)){
-url="https://"+url;
-}
-
-try{
-const parsed=new URL(url);
-if(!["http:","https:","whatsapp:"].includes(parsed.protocol))throw new Error();
-}catch(e){
-alert("الرابط غير صحيح");
-return;
-}
-
-apps.push({name,icon,url,custom:true});
+apps.push({name,url,logo,custom:true});
 save();
 render();
 document.getElementById("appName").value="";
@@ -178,6 +185,20 @@ alert("تزاد التطبيق بنجاح 👑");
 }
 
 render();
+
+// محاولة جلب أيقونة imagin الرسمية من App Store
+fetch("https://itunes.apple.com/lookup?id=1069665204&country=es")
+.then(r=>r.json())
+.then(data=>{
+if(data.results&&data.results[0]&&data.results[0].artworkUrl512){
+const app=apps.find(a=>a.name==="imagin");
+if(app){
+app.logo=data.results[0].artworkUrl512;
+save();
+render();
+}
+}
+}).catch(()=>{});
 </script>
 </body>
 </html>
