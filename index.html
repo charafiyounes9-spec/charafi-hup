@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#08090d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>CHARAFI HUB</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#08090d;
+  color:#fff;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  min-height:100vh;
+  padding:20px 16px 40px;
+}
+header{text-align:center;padding:25px 0 20px}
+.logo{
+  width:75px;height:75px;margin:auto auto 12px;
+  border:2px solid #d9b45f;border-radius:24px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:38px;color:#f3d58c;
+  box-shadow:0 0 25px #c59b3b33;
+}
+h1{
+  margin:0;color:#f0d18a;
+  font-size:27px;letter-spacing:2px;
+}
+.subtitle{color:#999;font-size:12px;margin-top:8px}
+.search{
+  width:100%;padding:15px 18px;
+  border:1px solid #333;border-radius:15px;
+  background:#14151b;color:white;font-size:15px;
+  outline:none;margin:12px 0 20px;
+}
+.search:focus{border-color:#d5b15e}
+.section-title{
+  color:#e4c477;font-size:14px;
+  margin:18px 3px 13px;font-weight:bold;
+}
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.app{
+  min-width:0;position:relative;
+  text-decoration:none;color:white;
+  background:linear-gradient(145deg,#191a21,#101116);
+  border:1px solid #292a30;border-radius:18px;
+  padding:16px 5px 13px;text-align:center;
+  min-height:112px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:9px;
+  transition:.2s;
+}
+.app:active{transform:scale(.95)}
+.app-icon{font-size:32px;line-height:1.2}
+.app-name{
+  font-size:12px;font-weight:600;
+  max-width:100%;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;
+}
+.remove{
+  position:absolute;top:5px;left:7px;
+  border:0;background:#34343b;color:#ff8b8b;
+  width:21px;height:21px;border-radius:50%;
+  font-size:14px;display:none;
+}
+.app.custom .remove{display:block}
+.add-box{
+  margin-top:23px;padding:18px;
+  background:#14151b;border:1px solid #34302a;
+  border-radius:18px;
+}
+.add-title{color:#e7c77c;font-weight:bold;margin-bottom:12px}
+.field{
+  width:100%;padding:13px;margin:6px 0;
+  border-radius:11px;border:1px solid #333;
+  background:#090a0f;color:white;font-size:14px;
+  outline:none;
+}
+.gold-btn{
+  width:100%;padding:14px;margin-top:9px;
+  border:0;border-radius:12px;
+  background:linear-gradient(100deg,#b78c3e,#f2d891);
+  color:#17120a;font-weight:bold;font-size:15px;
+}
+footer{text-align:center;color:#777;font-size:11px;margin-top:28px}
+.empty{color:#888;text-align:center;font-size:13px;padding:20px;display:none}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">👑</div>
+  <h1>CHARAFI HUB</h1>
+  <div class="subtitle">YOUR DIGITAL WORLD • ONE PLACE</div>
+</header>
+
+<input class="search" id="search" type="search" placeholder="🔎 قلب على التطبيق..." oninput="filterApps()">
+
+<div class="section-title">✦ التطبيقات ديالك</div>
+<div class="grid" id="apps"></div>
+<div class="empty" id="empty">ما لقيتش هاد التطبيق</div>
+
+<div class="add-box">
+  <div class="add-title">＋ زيد تطبيق جديد</div>
+  <input class="field" id="appName" placeholder="اسم التطبيق">
+  <input class="field" id="appUrl" placeholder="رابط التطبيق (مثال: https://...)">
+  <input class="field" id="appIcon" placeholder="الإيموجي ديالو (مثال: 📱)">
+  <button class="gold-btn" onclick="addApp()">＋ إضافة التطبيق</button>
+</div>
+
+<footer>
+  CHARAFI HUB 👑<br>
+  كل تطبيقاتك في مكان واحد
+</footer>
+
+<script>
+const defaults = [
+  {name:"WhatsApp",icon:"🟢",url:"https://web.whatsapp.com/"},
+  {name:"YouTube",icon:"▶️",url:"https://www.youtube.com/"},
+  {name:"Google",icon:"🌐",url:"https://www.google.com/"},
+  {name:"Chrome",icon:"🌈",url:"https://www.google.com/chrome/"},
+  {name:"Amazon",icon:"📦",url:"https://www.amazon.es/"},
+  {name:"Gmail",icon:"✉️",url:"https://mail.google.com/"},
+  {name:"Google Maps",icon:"🗺️",url:"https://maps.google.com/"},
+  {name:"TikTok",icon:"🎵",url:"https://www.tiktok.com/"},
+  {name:"Instagram",icon:"📸",url:"https://www.instagram.com/"},
+  {name:"Facebook",icon:"🔵",url:"https://www.facebook.com/"},
+  {name:"ChatGPT",icon:"🤖",url:"https://chatgpt.com/"},
+  {name:"CHARAFI IPTV",icon:"📺",url:"https://charafiiptv-beep.github.io/index.html/"}
+];
+
+let apps;
+try{
+  apps=JSON.parse(localStorage.getItem("charafiHubApps")) || defaults;
+}catch(e){apps=defaults}
+
+function save(){
+  localStorage.setItem("charafiHubApps",JSON.stringify(apps));
+}
+
+function render(){
+  const grid=document.getElementById("apps");
+  grid.innerHTML="";
+  const query=document.getElementById("search").value.toLowerCase();
+  let shown=0;
+
+  apps.forEach((app,index)=>{
+    if(!app.name.toLowerCase().includes(query))return;
+    shown++;
+
+    const card=document.createElement("a");
+    card.className="app"+(app.custom?" custom":"");
+    card.href=app.url;
+    card.target="_blank";
+    card.rel="noopener noreferrer";
+
+    const icon=document.createElement("div");
+    icon.className="app-icon";
+    icon.textContent=app.icon || "📱";
+
+    const name=document.createElement("div");
+    name.className="app-name";
+    name.textContent=app.name;
+
+    const remove=document.createElement("button");
+    remove.className="remove";
+    remove.type="button";
+    remove.textContent="×";
+    remove.title="حذف التطبيق";
+    remove.onclick=(event)=>{
+      event.preventDefault();
+      event.stopPropagation();
+      if(confirm("واش بغيتي تحذف "+app.name+"؟")){
+        apps.splice(index,1);
+        save();
+        render();
+      }
+    };
+
+    card.append(icon,name,remove);
+    grid.appendChild(card);
+  });
+
+  document.getElementById("empty").style.display=shown?"none":"block";
+}
+
+function filterApps(){render()}
+
+function addApp(){
+  const name=document.getElementById("appName").value.trim();
+  let url=document.getElementById("appUrl").value.trim();
+  const icon=document.getElementById("appIcon").value.trim() || "📱";
+
+  if(!name || !url){
+    alert("دخل اسم التطبيق والرابط ديالو");
+    return;
+  }
+
+  if(!/^https?:\/\//i.test(url))url="https://"+url;
+
+  try{
+    const parsed=new URL(url);
+    if(!["http:","https:"].includes(parsed.protocol))throw new Error();
+  }catch(e){
+    alert("الرابط غير صحيح");
+    return;
+  }
+
+  apps.push({name,icon,url,custom:true});
+  save();
+  render();
+
+  document.getElementById("appName").value="";
+  document.getElementById("appUrl").value="";
+  document.getElementById("appIcon").value="";
+  alert("تزاد التطبيق بنجاح 👑");
+}
+
+render();
+</script>
+</body>
+</html>
