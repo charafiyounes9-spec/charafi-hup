@@ -222,8 +222,8 @@ footer{text-align:center;color:#666;font-size:10px;padding:14px 0 25px}
       <input id="appNameInput" type="text" placeholder="مثال: Netflix أو موقعي">
     </div>
     <div class="field">
-      <label for="appUrlInput">رابط الموقع (https://)</label>
-      <input id="appUrlInput" type="url" placeholder="https://example.com">
+      <label for="appUrlInput">رابط الموقع أو التطبيق</label>
+      <input id="appUrlInput" type="text" placeholder="https://example.com أو app://">
     </div>
     <div class="modal-btns">
       <button class="btn-secondary" type="button" onclick="closeModals()">إلغاء</button>
@@ -245,23 +245,23 @@ footer{text-align:center;color:#666;font-size:10px;padding:14px 0 25px}
 
 <script>
 const DEFAULT_APPS = [
-  {name:"WhatsApp",url:"https://wa.me/",sameTab:true,icon:"whatsapp",color:"25D366",emoji:"💬"},
-  {name:"WhatsApp Business",url:"https://business.whatsapp.com/",icon:"whatsapp",color:"25D366",emoji:"💼"},
-  {name:"Messenger",url:"https://www.messenger.com/",icon:"messenger",color:"00B2FF",emoji:"💬"},
-  {name:"Instagram",url:"https://www.instagram.com/",icon:"instagram",color:"E4405F",emoji:"📸"},
-  {name:"Facebook",url:"https://www.facebook.com/",icon:"facebook",color:"0866FF",emoji:"📘"},
-  {name:"Telegram",url:"https://web.telegram.org/",icon:"telegram",color:"26A5E4",emoji:"✈️"},
-  {name:"TikTok",url:"https://www.tiktok.com/",icon:"tiktok",color:"FFFFFF",emoji:"🎵"},
-  {name:"YouTube",url:"https://www.youtube.com/",icon:"youtube",color:"FF0033",emoji:"▶️"},
-  {name:"Gmail",url:"https://mail.google.com/",icon:"gmail",color:"EA4335",emoji:"✉️"},
-  {name:"ChatGPT",url:"https://chatgpt.com/",icon:"openai",color:"FFFFFF",emoji:"🤖"},
-  {name:"Google",url:"https://www.google.com/",icon:"google",color:"4285F4",emoji:"🌐"},
-  {name:"Chrome",url:"https://www.google.com/chrome/",icon:"googlechrome",color:"FFFFFF",emoji:"🌍"},
-  {name:"Google Maps",url:"https://maps.google.com/",icon:"googlemaps",color:"34A853",emoji:"📍"},
-  {name:"CHARAFI IPTV",url:"https://charafiiptv-beep.github.io/index.html",icon:null,color:"E5C477",emoji:"📺"}
+  {name:"WhatsApp",url:"whatsapp://send",sameTab:true,icon:"whatsapp",color:"25D366",emoji:"💬"},
+  {name:"WhatsApp Business",url:"whatsapp://send",sameTab:true,icon:"whatsapp",color:"25D366",emoji:"💼"},
+  {name:"Messenger",url:"fb-messenger://",sameTab:true,icon:"messenger",color:"00B2FF",emoji:"💬"},
+  {name:"Instagram",url:"instagram://app",sameTab:true,icon:"instagram",color:"E4405F",emoji:"📸"},
+  {name:"Facebook",url:"fb://",sameTab:true,icon:"facebook",color:"0866FF",emoji:"📘"},
+  {name:"Telegram",url:"tg://",sameTab:true,icon:"telegram",color:"26A5E4",emoji:"✈️"},
+  {name:"TikTok",url:"snssdk1233://",sameTab:true,icon:"tiktok",color:"FFFFFF",emoji:"🎵"},
+  {name:"YouTube",url:"youtube://",sameTab:true,icon:"youtube",color:"FF0033",emoji:"▶️"},
+  {name:"Gmail",url:"googlegmail://",sameTab:true,icon:"gmail",color:"EA4335",emoji:"✉️"},
+  {name:"ChatGPT",url:"https://chatgpt.com/",sameTab:true,icon:"openai",color:"FFFFFF",emoji:"🤖"},
+  {name:"Google",url:"https://www.google.com/",sameTab:true,icon:"google",color:"4285F4",emoji:"🌐"},
+  {name:"Chrome",url:"googlechrome://",sameTab:true,icon:"googlechrome",color:"FFFFFF",emoji:"🌍"},
+  {name:"Google Maps",url:"comgooglemaps://",sameTab:true,icon:"googlemaps",color:"34A853",emoji:"📍"},
+  {name:"CHARAFI IPTV",url:"https://charafiiptv-beep.github.io/index.html",sameTab:true,icon:null,color:"E5C477",emoji:"📺"}
 ];
 
-const STORAGE_KEY = "charafi_hub_royal_v5";
+const STORAGE_KEY = "charafi_hub_royal_v6";
 let apps = loadApps();
 let editing = false;
 let pendingConfirmAction = null;
@@ -284,7 +284,7 @@ function save(){
 function normalizeUrl(value){
   let raw = value.trim();
   if(!raw) return null;
-  if(/^(https?:\/\/|shortcuts:\/\/|whatsapp:\/\/|tg:\/\/|mailto:)/i.test(raw)){
+  if(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(raw) || /^mailto:/i.test(raw)){
     return raw;
   }
   raw = "https://" + raw;
@@ -334,7 +334,9 @@ function render(){
     const card = document.createElement("a");
     card.className = "app";
     card.href = app.url;
-    if(!app.sameTab && !app.url.startsWith("whatsapp://") && !app.url.startsWith("shortcuts://")){
+
+    const isDirectScheme = !/^https?:\/\//i.test(app.url);
+    if(!app.sameTab && !isDirectScheme){
       card.target = "_blank";
       card.rel = "noopener noreferrer";
     }
@@ -469,6 +471,7 @@ function confirmAddApp(){
   apps.push({
     name: nameVal,
     url: urlVal,
+    sameTab: true,
     icon: null,
     customFavicon: getFaviconUrl(urlVal),
     color: "E5C477",
