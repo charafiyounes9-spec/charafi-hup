@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -25,7 +24,7 @@ background:var(--wallpaper);
 background-attachment:fixed;
 background-size:cover;
 color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-min-height:100vh;padding:env(safe-area-inset-top) 15px env(safe-area-inset-bottom);
+min-height:100vh;padding:env(safe-area-inset-top) 15px calc(env(safe-area-inset-bottom) + 95px);
 transition:background  .7s ease;
 }
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px}
@@ -110,9 +109,9 @@ text-decoration:underline;cursor:pointer;padding:6px 10px
 }
 footer{text-align:center;color:#aaa;font-size:10px;padding:14px 0 25px}
 .toast{
-position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
+position:fixed;bottom:102px;left:50%;transform:translateX(-50%);
 background:#25251f;color:var(--gold2);padding:12px 18px;border-radius:12px;
-font-size:13px;display:none;border:1px solid var(--border);z-index:90;
+font-size:13px;display:none;border:1px solid var(--border);z-index:120;
 white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.6)
 }
 .modal-backdrop{
@@ -183,6 +182,101 @@ background:#0c0d11;color:white;font-size:14px;margin-top:8px
 .scan-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
 .scan-actions button{min-height:44px}
 .scan-note{font-size:10px;color:#9697a0;text-align:center;line-height:1.5;margin-top:12px}
+
+/* CHARAFI PHOTO CLEANER */
+#photoCleanerModal .modal{max-width:460px}
+.cleaner-head{text-align:center;margin-bottom:14px}
+.cleaner-symbol{font-size:40px}
+.cleaner-head h2{font-size:20px;margin:4px 0;color:var(--gold2)}
+.cleaner-head p{color:var(--muted);font-size:12px;margin:0;line-height:1.5}
+.cleaner-pick-box{
+display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0
+}
+.cleaner-pick-btn{
+border:1px solid var(--border);border-radius:14px;background:#1f2027;
+color:var(--gold2);padding:14px 8px;font-weight:700;font-size:12.5px;
+cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px
+}
+.cleaner-pick-btn span{font-size:24px}
+.cleaner-stats{
+display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px
+}
+.cleaner-stat{
+background:#0d0e13;border:1px solid var(--border);border-radius:12px;
+padding:9px 6px;text-align:center
+}
+.cleaner-stat strong{display:block;color:var(--gold2);font-size:15px}
+.cleaner-stat span{color:var(--muted);font-size:10.5px}
+.cleaner-toolbar{
+display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px
+}
+.cleaner-chip{
+flex:1 1 auto;border:1px solid var(--border);background:#1b1c23;
+color:var(--gold2);border-radius:10px;padding:8px 9px;font-size:11.5px;
+font-weight:700;cursor:pointer;text-align:center
+}
+.cleaner-chip.danger{
+border-color:rgba(184,67,56,.55);background:rgba(184,67,56,.18);color:#ffb0a8
+}
+.cleaner-grid{
+display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:10px 0
+}
+.cleaner-card{
+position:relative;background:#1a1b22;border:1.5px solid var(--border);
+border-radius:12px;overflow:hidden;aspect-ratio:1/1;transition:border-color .15s,transform .15s
+}
+.cleaner-card.selected{
+border-color:var(--gold);box-shadow:0 0 0 1px rgba(229,196,119,.45)
+}
+.cleaner-card img{
+width:100%;height:100%;object-fit:cover;display:block;cursor:pointer
+}
+.cleaner-check{
+position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;
+border:1.5px solid #fff;background:rgba(9,10,13,.72);color:#fff;
+font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center
+}
+.cleaner-card.selected .cleaner-check{
+background:var(--gold);border-color:var(--gold2);color:#090a0d
+}
+.cleaner-view-btn{
+position:absolute;bottom:6px;left:6px;border:1px solid var(--border);
+background:rgba(12,13,17,.85);color:var(--gold2);border-radius:8px;
+padding:3px 7px;font-size:10.5px;font-weight:700;cursor:pointer
+}
+.cleaner-size-tag{
+position:absolute;bottom:6px;right:6px;background:rgba(9,10,13,.78);
+color:#e5e6ec;border-radius:7px;padding:2px 6px;font-size:9.5px
+}
+.cleaner-empty{
+border:1px dashed var(--border);border-radius:13px;padding:22px 12px;
+text-align:center;color:var(--muted);font-size:12px;line-height:1.6
+}
+.cleaner-bundle-box{
+background:#0d0e13;border:1px solid var(--border);border-radius:14px;
+padding:12px;margin-top:12px
+}
+.cleaner-bundle-title{
+font-size:12px;color:var(--gold2);font-weight:700;margin-bottom:8px;
+display:flex;align-items:center;justify-content:space-between
+}
+.cleaner-bundle-actions{
+display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px
+}
+.cleaner-guide{
+background:rgba(229,196,119,.07);border:1px solid var(--border);
+border-radius:12px;padding:10px 12px;margin-top:11px;
+font-size:11px;color:#d5d6dc;line-height:1.6
+}
+.cleaner-guide strong{color:var(--gold2)}
+.preview-box img{
+width:100%;max-height:52vh;object-fit:contain;border-radius:12px;
+background:#090a0d;border:1px solid var(--border);display:block;margin-bottom:10px
+}
+.preview-meta{
+font-size:11.5px;color:var(--muted);text-align:center;margin-bottom:10px;
+word-break:break-all
+}
 </style>
 </head>
 <body>
@@ -218,7 +312,7 @@ background:#0c0d11;color:white;font-size:14px;margin-top:8px
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v17</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v18</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="appModal">
@@ -291,6 +385,76 @@ background:#0c0d11;color:white;font-size:14px;margin-top:8px
 </div>
 </div>
 
+<!-- CHARAFI PHOTO CLEANER MODAL -->
+<div class="modal-backdrop" id="photoCleanerModal">
+<div class="modal">
+<div class="cleaner-head">
+<div class="cleaner-symbol">🧹</div>
+<h2>CHARAFI PHOTO CLEANER</h2>
+<p>اختار الصور، عاينها، جمع المحددة، وحيدها بأمان تام بموافقتك</p>
+</div>
+
+<div class="cleaner-pick-box">
+<button class="cleaner-pick-btn" type="button" onclick="document.getElementById('cleanerGalleryInput').click()">
+<span>🖼️</span> اختيار صور للمراجعة
+</button>
+<button class="cleaner-pick-btn" type="button" onclick="document.getElementById('cleanerCameraInput').click()">
+<span>📸</span> التقاط صورة للفحص
+</button>
+</div>
+<input id="cleanerGalleryInput" type="file" accept="image/*" multiple hidden>
+<input id="cleanerCameraInput" type="file" accept="image/*" capture="environment" hidden>
+
+<div class="cleaner-stats">
+<div class="cleaner-stat"><strong id="cleanerTotalCount">0</strong><span>صور مضافة</span></div>
+<div class="cleaner-stat"><strong id="cleanerSelectedCount">0</strong><span>محددة</span></div>
+<div class="cleaner-stat"><strong id="cleanerFreedSize">0 MB</strong><span>حجم المحدد</span></div>
+</div>
+
+<div class="cleaner-toolbar">
+<button class="cleaner-chip" type="button" onclick="toggleSelectAllCleaner()">☑️ تحديد/إلغاء الكل</button>
+<button class="cleaner-chip" type="button" onclick="removeUnselectedFromQueue()">✨ إبقاء المحدد فقط</button>
+<button class="cleaner-chip danger" type="button" onclick="requestRemoveSelectedFromCleaner()">🗑️ إزالة المحدد</button>
+</div>
+
+<div id="cleanerGrid" class="cleaner-grid"></div>
+<div id="cleanerEmpty" class="cleaner-empty">
+مازال ما اخترتي حتى صورة.<br>برك على <strong>اختيار صور للمراجعة</strong> باش تعاين وتجمع الصور اللي بغيتي ترتبها أو تحذفها من iPhone.
+</div>
+
+<div class="cleaner-bundle-box">
+<div class="cleaner-bundle-title">
+<span>📦 تجميع الصور المحددة</span>
+<span id="cleanerBundleBadge" style="color:var(--muted);font-size:11px">0 صورة</span>
+</div>
+<input id="cleanerBundleName" class="scan-name" style="margin-top:0" type="text" value="CHARAFI-SELECTED-PHOTOS" placeholder="اسم الحزمة أو التجميع">
+<div class="cleaner-bundle-actions">
+<button class="btn-secondary" type="button" onclick="shareSelectedCleanerPhotos()">📤 مشاركة/حفظ المحدد</button>
+<button class="btn-primary" type="button" onclick="downloadSelectedCleanerPhotos()">⬇️ تحميل المحدد</button>
+</div>
+</div>
+
+<div class="cleaner-guide">
+<strong>🔒 حماية كاملة على iPhone:</strong> الأداة لا تمسح أي صورة من ألبوم iPhone تلقائياً. عند الضغط على <strong>إزالة المحدد</strong> يخرج لك تأكيد واضح لإزالتها من قائمة المراجعة، ويمكنك بعد ذلك فتح تطبيق <strong>Photos</strong> في iPhone وتحديد نفس الصور لحذفها نهائياً بموافقتك.
+</div>
+
+<button class="btn-secondary" type="button" style="width:100%;margin-top:11px" onclick="closePhotoCleaner()">إغلاق Photo Cleaner</button>
+</div>
+</div>
+
+<!-- PHOTO PREVIEW MODAL -->
+<div class="modal-backdrop" id="photoPreviewModal">
+<div class="modal preview-box">
+<h2 id="previewTitle">معاينة الصورة</h2>
+<img id="previewImg" src="" alt="معاينة">
+<div class="preview-meta" id="previewMeta"></div>
+<div class="modal-btns">
+<button class="btn-secondary" type="button" id="previewToggleSelectBtn">تحديد الصورة</button>
+<button class="btn-secondary" type="button" onclick="closePhotoPreview()">إغلاق</button>
+</div>
+</div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <script>
@@ -339,9 +503,27 @@ const WORK_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
 <path d="M28 94l6 6 11-13" fill="none" stroke="#e5c477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>`);
 
+const PHOTO_CLEANER_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff0bd"/><stop offset="1" stop-color="#c59a43"/>
+</linearGradient></defs>
+<rect width="128" height="128" rx="25" fill="#171820"/>
+<rect x="18" y="20" width="74" height="64" rx="12" fill="#24252c" stroke="url(#cg)" stroke-width="4"/>
+<circle cx="40" cy="42" r="8" fill="#f8e4ae"/>
+<path d="M25 74l20-20 15 14 13-11 12 17" fill="none" stroke="url(#cg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="90" cy="88" r="22" fill="#14151a" stroke="url(#cg)" stroke-width="4"/>
+<path d="M82 88h16M90 80v16" stroke="#f8e4ae" stroke-width="4" stroke-linecap="round"/>
+</svg>`);
+
 const SCANNER_APP = {
 name:"CHARAFI SCANNER",url:"charafi-scanner://",sameTab:true,
 fav:true,icon:null,color:"E5C477",emoji:"📄",scanner:true
+};
+
+const PHOTO_CLEANER_APP = {
+name:"CHARAFI PHOTO CLEANER",url:"charafi-photo-cleaner://",sameTab:true,
+fav:true,icon:null,customFavicon:PHOTO_CLEANER_ICON,color:"E5C477",emoji:"🧹",photoCleaner:true
 };
 
 const DEFAULT_APPS = [
@@ -353,6 +535,7 @@ const DEFAULT_APPS = [
 {name:"SIMO SMART BOX",url:"https://example.com/",sameTab:true,fav:false,icon:null,color:"E5C477",emoji:"📦"},
 {name:"PANEL IPTV",url:"https://newpanel.cx/login",sameTab:true,fav:true,icon:null,color:"E5C477",emoji:"🎛️"},
 SCANNER_APP,
+PHOTO_CLEANER_APP,
 {name:"Google بحث",url:"https://www.google.com/",sameTab:true,fav:false,icon:"google",color:"4285F4",emoji:"🔎"},
 {name:"Google ترجمة",url:"https://translate.google.com/",sameTab:true,fav:false,icon:"googletranslate",color:"4285F4",emoji:"🌐"},
 {name:"Google Drive ويب",url:"https://drive.google.com/",sameTab:true,fav:false,icon:"googledrive",color:"4285F4",emoji:"📁"},
@@ -380,6 +563,8 @@ let editing = false;
 let editingIndex = null;
 let pendingConfirmAction = null;
 let scanFiles = [];
+let cleanerItems = [];
+let previewIndex = null;
 
 async function forceRefreshPage(){
 const btn=document.getElementById("refreshBtn");
@@ -402,7 +587,7 @@ const parsed=JSON.parse(saved);
 if(Array.isArray(parsed)&&parsed.length){
 const additions=DEFAULT_APPS.filter(d=>[
 "CHARAFI IPTV 1","CHARAFI IPTV 2","CHARAFI TRABAJO",
-"SIMO SMART BOX","PANEL IPTV","CHARAFI SCANNER"
+"SIMO SMART BOX","PANEL IPTV","CHARAFI SCANNER","CHARAFI PHOTO CLEANER"
 ].includes(d.name));
 additions.forEach(d=>{
 const existing=parsed.find(a=>a.name===d.name);
@@ -410,6 +595,10 @@ if(!existing)parsed.push({...d});
 else if(d.name==="CHARAFI TRABAJO"){
 existing.url=CHARAFI_TRABAJO_URL;
 existing.icon=null;existing.customFavicon=WORK_ICON;existing.emoji="🕒";
+}else if(d.name==="CHARAFI PHOTO CLEANER"){
+existing.url=PHOTO_CLEANER_APP.url;
+existing.icon=null;existing.customFavicon=PHOTO_CLEANER_ICON;
+existing.emoji="🧹";existing.photoCleaner=true;
 }
 });
 return parsed;
@@ -447,7 +636,7 @@ function buildCard(app){
 const index=apps.indexOf(app);
 const card=document.createElement("a");
 card.className="app";
-card.href=app.scanner?"#scanner":app.url;
+card.href=app.scanner?"#scanner":(app.photoCleaner?"#photo-cleaner":app.url);
 
 const isDirectScheme=!/^https?:\/\//i.test(app.url);
 if(!app.sameTab&&!isDirectScheme){card.target="_blank";card.rel="noopener noreferrer";}
@@ -485,7 +674,7 @@ editItemBtn.className="edit-item-btn";editItemBtn.type="button";
 editItemBtn.textContent="✎";editItemBtn.title="تعديل الاسم أو الرابط";
 editItemBtn.onclick=function(e){
 e.preventDefault();e.stopPropagation();
-if(app.scanner){showToast("هاد التطبيق مدمج داخل HUB");return;}
+if(app.scanner||app.photoCleaner){showToast("هاد الأداة مدمجة داخل HUB");return;}
 openEditItemModal(index);
 };
 
@@ -494,6 +683,7 @@ remove.className="remove";remove.type="button";remove.textContent="×";
 remove.onclick=function(e){
 e.preventDefault();e.stopPropagation();
 if(app.scanner){showToast("تقدر ترجع Scanner من التطبيقات الأصلية");}
+if(app.photoCleaner){showToast("تقدر ترجع Photo Cleaner من التطبيقات الأصلية");}
 openConfirm("حذف التطبيق","واش متأكد بغيتي تحيد «"+app.name+"»؟",function(){
 apps.splice(index,1);save();render();showToast("تحيد التطبيق");
 });
@@ -514,6 +704,7 @@ card.append(favBtn,logo,name,editItemBtn,remove,moveControls);
 card.addEventListener("click",function(e){
 if(editing){e.preventDefault();return;}
 if(app.scanner){e.preventDefault();openScanner();}
+if(app.photoCleaner){e.preventDefault();openPhotoCleaner();}
 });
 return card;
 }
@@ -612,6 +803,7 @@ const valid=parsed.filter(item=>item&&typeof item.name==="string"&&normalizeUrl(
 if(!valid.length){showToast("ما كاينش عناصر صالحة");return;}
 apps=valid.map(item=>({...item,url:normalizeUrl(item.url)}));
 if(!apps.some(a=>a.name==="CHARAFI SCANNER"))apps.push({...SCANNER_APP});
+if(!apps.some(a=>a.name==="CHARAFI PHOTO CLEANER"))apps.push({...PHOTO_CLEANER_APP});
 save();render();closeModals();showToast("ترجعات القائمة بنجاح");
 }catch(e){showToast("تأكد من صحة الكود");}
 };
@@ -758,6 +950,178 @@ setTimeout(()=>URL.revokeObjectURL(url),30000);
 showToast("وجد PDF، شوف الملفات ديالك");
 }
 
+/* وظائف CHARAFI PHOTO CLEANER */
+function openPhotoCleaner(){
+if(editing)return;
+document.getElementById("photoCleanerModal").classList.add("open");
+renderPhotoCleaner();
+}
+function closePhotoCleaner(){
+document.getElementById("photoCleanerModal").classList.remove("open");
+}
+function formatBytes(bytes){
+if(!bytes)return "0 MB";
+const mb=bytes/(1024*1024);
+if(mb>=0.1)return mb.toFixed(1)+" MB";
+return Math.max(1,Math.round(bytes/1024))+" KB";
+}
+function addCleanerFiles(fileList){
+const files=Array.from(fileList||[]).filter(f=>f.type.startsWith("image/"));
+if(!files.length){showToast("اختار صورة صحيحة");return;}
+files.forEach(file=>{
+cleanerItems.push({
+file:file,
+url:URL.createObjectURL(file),
+name:file.name||("photo-"+(cleanerItems.length+1)+".jpg"),
+size:file.size||0,
+selected:true
+});
+});
+renderPhotoCleaner();
+showToast("تزادت "+files.length+" صورة للمراجعة");
+}
+document.getElementById("cleanerGalleryInput").addEventListener("change",function(){
+addCleanerFiles(this.files);this.value="";
+});
+document.getElementById("cleanerCameraInput").addEventListener("change",function(){
+addCleanerFiles(this.files);this.value="";
+});
+function renderPhotoCleaner(){
+const grid=document.getElementById("cleanerGrid");
+const empty=document.getElementById("cleanerEmpty");
+const totalEl=document.getElementById("cleanerTotalCount");
+const selEl=document.getElementById("cleanerSelectedCount");
+const sizeEl=document.getElementById("cleanerFreedSize");
+const badgeEl=document.getElementById("cleanerBundleBadge");
+
+const selectedList=cleanerItems.filter(i=>i.selected);
+const selectedBytes=selectedList.reduce((sum,i)=>sum+(i.size||0),0);
+
+totalEl.textContent=String(cleanerItems.length);
+selEl.textContent=String(selectedList.length);
+sizeEl.textContent=formatBytes(selectedBytes);
+badgeEl.textContent=selectedList.length+" صورة مجمعة";
+
+grid.innerHTML="";
+empty.style.display=cleanerItems.length?"none":"block";
+
+cleanerItems.forEach((item,idx)=>{
+const card=document.createElement("div");
+card.className="cleaner-card"+(item.selected?" selected":"");
+
+const img=document.createElement("img");
+img.src=item.url;
+img.alt=item.name;
+img.onclick=function(){openPhotoPreview(idx);};
+
+const checkBtn=document.createElement("button");
+checkBtn.type="button";
+checkBtn.className="cleaner-check";
+checkBtn.textContent=item.selected?"✓":"";
+checkBtn.title="تحديد أو إلغاء التحديد";
+checkBtn.onclick=function(e){
+e.stopPropagation();
+cleanerItems[idx].selected=!cleanerItems[idx].selected;
+renderPhotoCleaner();
+};
+
+const viewBtn=document.createElement("button");
+viewBtn.type="button";
+viewBtn.className="cleaner-view-btn";
+viewBtn.textContent="🔍 معاينة";
+viewBtn.onclick=function(e){
+e.stopPropagation();
+openPhotoPreview(idx);
+};
+
+const sizeTag=document.createElement("span");
+sizeTag.className="cleaner-size-tag";
+sizeTag.textContent=formatBytes(item.size);
+
+card.append(img,checkBtn,viewBtn,sizeTag);
+grid.appendChild(card);
+});
+}
+function toggleSelectAllCleaner(){
+if(!cleanerItems.length){showToast("ما كاينش صور");return;}
+const allSelected=cleanerItems.every(i=>i.selected);
+cleanerItems.forEach(i=>{i.selected=!allSelected;});
+renderPhotoCleaner();
+showToast(allSelected?"تم إلغاء تحديد الكل":"تم تحديد جميع الصور");
+}
+function removeUnselectedFromQueue(){
+const unselected=cleanerItems.filter(i=>!i.selected);
+if(!unselected.length){showToast("ما كاينش صور غير محددة");return;}
+unselected.forEach(i=>URL.revokeObjectURL(i.url));
+cleanerItems=cleanerItems.filter(i=>i.selected);
+renderPhotoCleaner();
+showToast("تم الإبقاء على الصور المحددة فقط");
+}
+function requestRemoveSelectedFromCleaner(){
+const selectedCount=cleanerItems.filter(i=>i.selected).length;
+if(!selectedCount){showToast("اختار صورة واحدة على الأقل أولاً");return;}
+openConfirm(
+"تأكيد إزالة الصور المحددة",
+"غادي نزولو "+selectedCount+" صورة من قائمة المراجعة داخل الأداة فقط بلا ما نمسحو أي حاجة من ألبوم iPhone بدون موافقتك. واش موافق؟",
+function(){
+cleanerItems.forEach(i=>{if(i.selected)URL.revokeObjectURL(i.url);});
+cleanerItems=cleanerItems.filter(i=>!i.selected);
+renderPhotoCleaner();
+showToast("تمت إزالة "+selectedCount+" صورة من القائمة");
+}
+);
+}
+async function shareSelectedCleanerPhotos(){
+const selectedList=cleanerItems.filter(i=>i.selected);
+if(!selectedList.length){showToast("اختار صور لتجميعها ومشاركتها");return;}
+const files=selectedList.map((item,i)=>new File([item.file],item.name||("charafi-photo-"+(i+1)+".jpg"),{type:item.file.type||"image/jpeg"}));
+if(navigator.canShare&&navigator.canShare({files:files})){
+try{
+await navigator.share({files:files,title:document.getElementById("cleanerBundleName").value.trim()||"CHARAFI-SELECTED-PHOTOS"});
+showToast("تم تجهيز الصور للمشاركة أو الحفظ");
+}catch(err){
+if(err.name!=="AbortError")downloadSelectedCleanerPhotos();
+}
+}else{
+downloadSelectedCleanerPhotos();
+}
+}
+function downloadSelectedCleanerPhotos(){
+const selectedList=cleanerItems.filter(i=>i.selected);
+if(!selectedList.length){showToast("اختار صور لتحميلها");return;}
+const prefix=(document.getElementById("cleanerBundleName").value.trim()||"CHARAFI-PHOTO").replace(/[\\/:*?"<>|]/g,"-");
+selectedList.forEach((item,idx)=>{
+const ext=(item.name.split(".").pop()||"jpg").toLowerCase();
+const a=document.createElement("a");
+a.href=item.url;
+a.download=prefix+"-"+(idx+1)+"."+ext;
+document.body.appendChild(a);
+a.click();
+a.remove();
+});
+showToast("تم بدء تحميل "+selectedList.length+" صورة مجمعة");
+}
+function openPhotoPreview(index){
+const item=cleanerItems[index];
+if(!item)return;
+previewIndex=index;
+document.getElementById("previewTitle").textContent=item.name;
+document.getElementById("previewImg").src=item.url;
+document.getElementById("previewMeta").textContent="الحجم: "+formatBytes(item.size)+" · الحالة: "+(item.selected?"محددة":"غير محددة");
+const btn=document.getElementById("previewToggleSelectBtn");
+btn.textContent=item.selected?"إلغاء التحديد":"تحديد الصورة";
+btn.onclick=function(){
+cleanerItems[previewIndex].selected=!cleanerItems[previewIndex].selected;
+renderPhotoCleaner();
+openPhotoPreview(previewIndex);
+};
+document.getElementById("photoPreviewModal").classList.add("open");
+}
+function closePhotoPreview(){
+previewIndex=null;
+document.getElementById("photoPreviewModal").classList.remove("open");
+}
+
 render();
 </script>
   
@@ -883,7 +1247,8 @@ render();
    {keys:["شارافي اي بي تي في 1","شارافي iptv 1","iptv 1"],names:["CHARAFI IPTV 1"]},
    {keys:["شارافي اي بي تي في 2","شارافي iptv 2","iptv 2"],names:["CHARAFI IPTV 2"]},
    {keys:["بانيل اي بي تي في","panel iptv","بانل"],names:["PANEL IPTV"]},
-   {keys:["سكانير","scanner","سكانر"],names:["CHARAFI SCANNER"]}
+   {keys:["سكانير","scanner","سكانر"],names:["CHARAFI SCANNER"]},
+   {keys:["منظف الصور","photo cleaner","كلينر","تنظيف الصور"],names:["CHARAFI PHOTO CLEANER"]}
   ];
 
   for(const item of aliases){
@@ -916,6 +1281,12 @@ render();
   if(app.scanner){
    charafiCloseVoice();
    openScanner();
+   return;
+  }
+
+  if(app.photoCleaner){
+   charafiCloseVoice();
+   openPhotoCleaner();
    return;
   }
 
@@ -980,8 +1351,5 @@ render();
  };
 })();
 </script>
-</body>
-</html>
-
 </body>
 </html>
