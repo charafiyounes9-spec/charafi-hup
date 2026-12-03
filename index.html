@@ -760,5 +760,228 @@ showToast("وجد PDF، شوف الملفات ديالك");
 
 render();
 </script>
+  
+<style>
+#charafiVoiceBtn{
+ position:fixed;bottom:25px;left:50%;
+ transform:translateX(-50%);
+ z-index:999;
+ width:66px;height:66px;border-radius:50%;
+ border:2px solid #f8e4ae;
+ background:linear-gradient(145deg,#f8e4ae,#b88b38);
+ color:#111;font-size:29px;
+ box-shadow:0 0 25px rgba(229,196,119,.45);
+ cursor:pointer;
+}
+#charafiVoiceBtn.listening{
+ animation:voicePulse 1s infinite;
+ background:linear-gradient(145deg,#ff7777,#b82020);
+ color:white;
+}
+@keyframes voicePulse{
+ 0%{box-shadow:0 0 0 0 rgba(255,80,80,.6)}
+ 70%{box-shadow:0 0 0 18px rgba(255,80,80,0)}
+ 100%{box-shadow:0 0 0 0 rgba(255,80,80,0)}
+}
+#charafiVoicePanel{
+ position:fixed;bottom:105px;left:15px;right:15px;
+ z-index:998;background:#171820;
+ border:1px solid #e5c477;border-radius:19px;
+ padding:17px;display:none;text-align:center;
+ box-shadow:0 10px 35px #000;
+}
+#charafiVoicePanel h3{color:#f8e4ae;margin:4px 0 10px}
+#charafiVoicePanel p{color:#ccc;font-size:13px}
+#charafiVoiceInput{
+ width:100%;padding:13px;border-radius:12px;
+ background:#090a0d;color:white;
+ border:1px solid #8e713d;font-size:15px;
+ margin:8px 0;
+}
+#charafiVoicePanel button{
+ padding:11px 15px;border-radius:11px;
+ border:1px solid #e5c477;background:#292a30;
+ color:#f8e4ae;font-weight:bold;margin:4px;
+}
+</style>
+
+<div id="charafiVoicePanel">
+ <h3>👑 CHARAFI VOICE COMMAND</h3>
+ <p id="charafiVoiceStatus">قول مثلاً: حل واتساب</p>
+ <input id="charafiVoiceInput"
+ type="text" placeholder="كتب الأمر أو استعمل ميكروفون لوحة المفاتيح">
+ <div>
+  <button type="button" onclick="charafiRunTypedCommand()">⚡ تنفيذ الأمر</button>
+  <button type="button" onclick="charafiStartVoice()">🎙️ تكلم</button>
+  <button type="button" onclick="charafiCloseVoice()">إغلاق</button>
+ </div>
+</div>
+
+<button id="charafiVoiceBtn" type="button"
+ onclick="charafiToggleVoice()" title="CHARAFI Voice">
+ 🎙️
+</button>
+
+<script>
+(function(){
+ let recognition=null;
+ let listening=false;
+
+ const panel=document.getElementById("charafiVoicePanel");
+ const mic=document.getElementById("charafiVoiceBtn");
+ const status=document.getElementById("charafiVoiceStatus");
+ const input=document.getElementById("charafiVoiceInput");
+
+ function normalize(s){
+  return (s||"").toLowerCase()
+   .normalize("NFD")
+   .replace(/[\u0300-\u036f]/g,"")
+   .replace(/[أإآ]/g,"ا")
+   .replace(/[ة]/g,"ه")
+   .replace(/[ى]/g,"ي")
+   .trim();
+ }
+
+ window.charafiToggleVoice=function(){
+  panel.style.display=panel.style.display==="block"?"none":"block";
+  if(panel.style.display==="block"){
+   status.textContent="قول: حل واتساب، حل يوتيوب...";
+  }
+ };
+
+ window.charafiCloseVoice=function(){
+  if(recognition&&listening){
+   try{recognition.stop()}catch(e){}
+  }
+  listening=false;
+  mic.classList.remove("listening");
+  panel.style.display="none";
+ };
+
+ function findApp(command){
+  const q=normalize(command);
+
+  const aliases=[
+   {keys:["واتساب","whatsapp","واتس"],names:["WhatsApp"]},
+   {keys:["ماسنجر","messenger"],names:["Messenger"]},
+   {keys:["يوتيوب","youtube"],names:["YouTube ويب"]},
+   {keys:["شات جي بي تي","شات جيبتي","chatgpt","تشات جي بي تي"],names:["ChatGPT"]},
+   {keys:["انستغرام","انستجرام","instagram"],names:["Instagram ويب"]},
+   {keys:["تيك توك","tiktok"],names:["TikTok ويب"]},
+   {keys:["فيسبوك","facebook"],names:["Facebook ويب"]},
+   {keys:["غوغل","جوجل","google"],names:["Google بحث"]},
+   {keys:["ترجمة","ترجم","translate"],names:["Google ترجمة"]},
+   {keys:["خرائط","الخريطة","maps"],names:["Google Maps ويب"]},
+   {keys:["جيميل","gmail"],names:["Gmail ويب"]},
+   {keys:["درايف","drive"],names:["Google Drive ويب"]},
+   {keys:["صور غوغل","google photos"],names:["Google Photos ويب"]},
+   {keys:["جيت هاب","github"],names:["GitHub"]},
+   {keys:["أمازون","amazon"],names:["Amazon"]},
+   {keys:["علي اكسبريس","aliexpress"],names:["AliExpress"]},
+   {keys:["جيميني","gemini"],names:["Gemini"]},
+   {keys:["شارافي عمل","تطبيق العمل","العمل","charafi trabajo"],names:["CHARAFI TRABAJO"]},
+   {keys:["شارافي اي بي تي في 1","شارافي iptv 1","iptv 1"],names:["CHARAFI IPTV 1"]},
+   {keys:["شارافي اي بي تي في 2","شارافي iptv 2","iptv 2"],names:["CHARAFI IPTV 2"]},
+   {keys:["بانيل اي بي تي في","panel iptv","بانل"],names:["PANEL IPTV"]},
+   {keys:["سكانير","scanner","سكانر"],names:["CHARAFI SCANNER"]}
+  ];
+
+  for(const item of aliases){
+   if(item.keys.some(k=>q.includes(normalize(k)))){
+    const app=apps.find(a=>item.names.includes(a.name));
+    if(app)return app;
+   }
+  }
+
+  return apps.find(a=>q.includes(normalize(a.name)));
+ }
+
+ window.charafiRunTypedCommand=function(command){
+  const phrase=command||input.value;
+  if(!phrase.trim()){
+   status.textContent="كتب الأمر أو تكلم أولاً";
+   return;
+  }
+
+  const app=findApp(phrase);
+  if(!app){
+   status.textContent="ما فهمتش الأمر. جرب: حل واتساب";
+   if(typeof showToast==="function")showToast("ما لقيتش التطبيق");
+   return;
+  }
+
+  status.textContent="كنفتح "+app.name+"...";
+  if(typeof showToast==="function")showToast("كنفتح "+app.name);
+
+  if(app.scanner){
+   charafiCloseVoice();
+   openScanner();
+   return;
+  }
+
+  charafiCloseVoice();
+  if(app.url){
+   window.location.href=app.url;
+  }
+ };
+
+ window.charafiStartVoice=function(){
+  const SpeechRecognition=
+   window.SpeechRecognition||window.webkitSpeechRecognition;
+
+  if(!SpeechRecognition){
+   status.textContent="التعرف الصوتي غير مدعوم هنا. استعمل ميكروفون لوحة المفاتيح.";
+   input.focus();
+   return;
+  }
+
+  try{
+   if(recognition&&listening){
+    recognition.stop();
+    return;
+   }
+
+   recognition=new SpeechRecognition();
+   recognition.lang="ar-MA";
+   recognition.continuous=false;
+   recognition.interimResults=false;
+   recognition.maxAlternatives=3;
+
+   recognition.onstart=function(){
+    listening=true;
+    mic.classList.add("listening");
+    status.textContent="🎙️ كنسمع ليك... قول الأمر دابا";
+   };
+
+   recognition.onresult=function(event){
+    const phrase=event.results[0][0].transcript;
+    input.value=phrase;
+    status.textContent="سمعت: "+phrase;
+    window.charafiRunTypedCommand(phrase);
+   };
+
+   recognition.onerror=function(event){
+    status.textContent=event.error==="not-allowed"
+     ?"خاصك تسمح باستعمال الميكروفون."
+     :"ما قدرتش نسمعك. جرب مرة أخرى أو استعمل ميكروفون لوحة المفاتيح.";
+   };
+
+   recognition.onend=function(){
+    listening=false;
+    mic.classList.remove("listening");
+   };
+
+   recognition.start();
+  }catch(e){
+   listening=false;
+   mic.classList.remove("listening");
+   status.textContent="ما قدرش يبدا الميكروفون. جرب مرة أخرى.";
+  }
+ };
+})();
+</script>
+</body>
+</html>
+
 </body>
 </html>
