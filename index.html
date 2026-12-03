@@ -104,7 +104,7 @@ footer{text-align:center;color:#666;font-size:10px;padding:14px 0 25px}
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v13</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v14</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="appModal">
@@ -140,12 +140,33 @@ footer{text-align:center;color:#666;font-size:10px;padding:14px 0 25px}
 
 <script>
 const CHARAFI_ONE = "https://charafi-iptv-new.charafi.workers.dev/";
+const CHARAFI_TRABAJO_URL = "https://charafiiptv-beep.github.io/index.html/";
+
+/* أيقونة خاصة لتسجيل ساعات العمل */
+const WORK_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+<defs>
+<linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#fff0bd"/>
+<stop offset="1" stop-color="#c59a43"/>
+</linearGradient>
+</defs>
+<rect width="128" height="128" rx="25" fill="#171820"/>
+<rect x="17" y="13" width="72" height="96" rx="10" fill="#24252c" stroke="url(#g)" stroke-width="4"/>
+<path d="M32 31h42M32 42h27" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
+<circle cx="79" cy="82" r="31" fill="#171820" stroke="url(#g)" stroke-width="5"/>
+<path d="M79 63v20l13 8" fill="none" stroke="#f8e4ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M32 61h17M32 75h13" stroke="#e5c477" stroke-width="4" stroke-linecap="round"/>
+<path d="M28 94l6 6 11-13" fill="none" stroke="#e5c477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`);
+
 const DEFAULT_APPS = [
 {name:"WhatsApp",url:"https://wa.me/",sameTab:true,fav:true,icon:"whatsapp",color:"25D366",emoji:"💬"},
 {name:"Messenger",url:"fb-messenger://",sameTab:true,fav:false,icon:"messenger",color:"00B2FF",emoji:"💬"},
 
 {name:"CHARAFI IPTV 1",url:CHARAFI_ONE,sameTab:true,fav:true,icon:null,color:"E5C477",emoji:"📺"},
 {name:"CHARAFI IPTV 2",url:CHARAFI_ONE,sameTab:true,fav:true,icon:null,color:"E5C477",emoji:"📺"},
+{name:"CHARAFI TRABAJO",url:CHARAFI_TRABAJO_URL,sameTab:true,fav:true,icon:null,customFavicon:WORK_ICON,color:"E5C477",emoji:"🕒"},
 {name:"SIMO SMART BOX",url:"https://example.com/",sameTab:true,fav:false,icon:null,color:"E5C477",emoji:"📦"},
 {name:"PANEL IPTV",url:"https://newpanel.cx/login",sameTab:true,fav:true,icon:null,color:"E5C477",emoji:"🎛️"},
 
@@ -188,16 +209,28 @@ const saved=localStorage.getItem(STORAGE_KEY);
 if(saved){
 const parsed=JSON.parse(saved);
 if(Array.isArray(parsed)&&parsed.length){
-/* نزيد التطبيقات الجديدة حتى للقائمة المحفوظة القديمة */
-const additions=DEFAULT_APPS.filter(d=>["CHARAFI IPTV 1","CHARAFI IPTV 2","SIMO SMART BOX","PANEL IPTV"].includes(d.name));
-additions.forEach(d=>{if(!parsed.some(a=>a.name===d.name))parsed.splice(2,0,{...d});});
+/* نضيف التطبيق الجديد للقائمة القديمة ونحدّث أيقونته ورابطه */
+const additions=DEFAULT_APPS.filter(d=>["CHARAFI IPTV 1","CHARAFI IPTV 2","CHARAFI TRABAJO","SIMO SMART BOX","PANEL IPTV"].includes(d.name));
+additions.forEach(d=>{
+const existing=parsed.find(a=>a.name===d.name);
+if(!existing){
+parsed.splice(2,0,{...d});
+}else if(d.name==="CHARAFI TRABAJO"){
+existing.url=CHARAFI_TRABAJO_URL;
+existing.icon=null;
+existing.customFavicon=WORK_ICON;
+existing.emoji="🕒";
+}
+});
 return parsed;
 }
 }
 }catch(e){}
 return DEFAULT_APPS.map(a=>({...a}));
 }
+
 function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));}
+
 function normalizeUrl(value){
 let raw=value.trim();if(!raw)return null;
 if(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(raw)||/^mailto:/i.test(raw)||/^App-Prefs:/i.test(raw))return raw;
@@ -205,40 +238,54 @@ raw="https://"+raw;
 try{const u=new URL(raw);if(u.protocol==="https:"||u.protocol==="http:")return u.href;}catch(e){}
 return null;
 }
+
 function getFaviconUrl(url){
 try{const u=new URL(url);if(!u.hostname)return null;return "https://www.google.com/s2/favicons?domain="+encodeURIComponent(u.hostname)+"&sz=128";}catch(e){return null;}
 }
+
 function showToast(message){
 const t=document.getElementById("toast");t.textContent=message;t.style.display="block";clearTimeout(showToast._timer);showToast._timer=setTimeout(()=>{t.style.display="none";},2200);
 }
+
 function buildCard(app){
 const index=apps.indexOf(app);const card=document.createElement("a");card.className="app";card.href=app.url;
 const isDirectScheme=!/^https?:\/\//i.test(app.url);
 if(!app.sameTab&&!isDirectScheme){card.target="_blank";card.rel="noopener noreferrer";}
+
 const favBtn=document.createElement("button");favBtn.className="fav-btn"+(app.fav?" active":"");favBtn.type="button";favBtn.textContent=app.fav?"★":"☆";favBtn.title="مفضلة";
 favBtn.onclick=function(e){e.preventDefault();e.stopPropagation();app.fav=!app.fav;save();render();showToast(app.fav?"تزاد فالمفضلة ★":"تحيد من المفضلة");};
+
 const logo=document.createElement("div");logo.className="logo";
+
 if(app.icon){
 const img=document.createElement("img");img.alt="";img.src="https://cdn.simpleicons.org/"+encodeURIComponent(app.icon)+"/"+(app.color||"FFFFFF");
 img.onerror=function(){const fav=getFaviconUrl(app.url);if(fav){const f=document.createElement("img");f.alt="";f.src=fav;f.onerror=()=>{logo.innerHTML='<span class="fallback">'+(app.emoji||"🌐")+'</span>';};logo.innerHTML="";logo.appendChild(f);}else logo.innerHTML='<span class="fallback">'+(app.emoji||"🌐")+'</span>';};logo.appendChild(img);
 }else if(app.customFavicon){
 const img=document.createElement("img");img.alt="";img.src=app.customFavicon;img.onerror=()=>{logo.innerHTML='<span class="fallback">'+(app.emoji||"🌐")+'</span>';};logo.appendChild(img);
-}else{logo.innerHTML='<span class="fallback">'+(app.emoji||"🌐")+'</span>';}
+}else{
+logo.innerHTML='<span class="fallback">'+(app.emoji||"🌐")+'</span>';
+}
+
 const name=document.createElement("div");name.className="app-name";name.textContent=app.name;
+
 const editItemBtn=document.createElement("button");editItemBtn.className="edit-item-btn";editItemBtn.type="button";editItemBtn.textContent="✎";editItemBtn.title="تعديل الاسم أو الرابط";
 editItemBtn.onclick=function(e){e.preventDefault();e.stopPropagation();openEditItemModal(index);};
+
 const remove=document.createElement("button");remove.className="remove";remove.type="button";remove.textContent="×";
 remove.onclick=function(e){e.preventDefault();e.stopPropagation();openConfirm("حذف التطبيق","واش متأكد بغيتي تحيد «"+app.name+"»؟",function(){apps.splice(index,1);save();render();showToast("تحيد التطبيق");});};
+
 const moveControls=document.createElement("div");moveControls.className="move-controls";
 const upBtn=document.createElement("button");upBtn.className="move-btn";upBtn.type="button";upBtn.textContent="▲";
 upBtn.onclick=function(e){e.preventDefault();e.stopPropagation();if(index>0){[apps[index-1],apps[index]]=[apps[index],apps[index-1]];save();render();}};
 const downBtn=document.createElement("button");downBtn.className="move-btn";downBtn.type="button";downBtn.textContent="▼";
 downBtn.onclick=function(e){e.preventDefault();e.stopPropagation();if(index<apps.length-1){[apps[index],apps[index+1]]=[apps[index+1],apps[index]];save();render();}};
 moveControls.append(upBtn,downBtn);
+
 card.append(favBtn,logo,name,editItemBtn,remove,moveControls);
 card.addEventListener("click",function(e){if(editing)e.preventDefault();});
 return card;
 }
+
 function render(){
 const grid=document.getElementById("apps"),favSection=document.getElementById("favSection"),favGrid=document.getElementById("favApps"),title=document.getElementById("sectionTitle"),query=document.getElementById("search").value.trim().toLowerCase();
 grid.innerHTML="";favGrid.innerHTML="";grid.classList.toggle("editing",editing);favGrid.classList.toggle("editing",editing);title.classList.toggle("editing-mode",editing);
@@ -247,12 +294,15 @@ if(favorites.length&&!editing){favSection.style.display="block";favorites.forEac
 if(!filtered.length){grid.innerHTML='<div class="empty">ما لقيتش هاد التطبيق</div>';return;}
 filtered.forEach(app=>grid.appendChild(buildCard(app)));
 }
+
 function openAddModal(){
 editingIndex=null;document.getElementById("appModalTitle").textContent="＋ إضافة موقع جديد";document.getElementById("appNameInput").value="";document.getElementById("appUrlInput").value="";document.getElementById("appModal").classList.add("open");setTimeout(()=>document.getElementById("appNameInput").focus(),80);
 }
+
 function openEditItemModal(index){
 const target=apps[index];if(!target)return;editingIndex=index;document.getElementById("appModalTitle").textContent="✎ تعديل العنصر";document.getElementById("appNameInput").value=target.name||"";document.getElementById("appUrlInput").value=target.url||"";document.getElementById("appModal").classList.add("open");setTimeout(()=>document.getElementById("appNameInput").focus(),80);
 }
+
 function saveAppModal(){
 const nameVal=document.getElementById("appNameInput").value.trim(),urlVal=normalizeUrl(document.getElementById("appUrlInput").value);
 if(!nameVal){showToast("كتب الاسم أولاً");return;}if(!urlVal){showToast("دخل رابط صحيح");return;}
@@ -264,6 +314,7 @@ apps.push({name:nameVal,url:urlVal,sameTab:true,fav:false,icon:null,customFavico
 }
 save();render();closeModals();
 }
+
 function openBackupModal(){
 document.getElementById("ioModalTitle").textContent="💾 حفظ نسخة احتياطية";document.getElementById("ioModalDesc").textContent="نسخ هاد الكود واحتفظ بيه فالملاحظات باش ترجعو فوقاش ما بغيتي.";
 const ta=document.getElementById("ioTextarea");ta.readOnly=true;ta.value=JSON.stringify(apps,null,2);const btns=document.getElementById("ioModalBtns");btns.innerHTML="";
@@ -272,6 +323,7 @@ const copyBtn=document.createElement("button");copyBtn.className="btn-primary";c
 copyBtn.onclick=function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(ta.value).then(()=>showToast("تنسخ الكود")).catch(()=>{ta.select();document.execCommand("copy");showToast("تنسخ الكود");});}else{ta.select();document.execCommand("copy");showToast("تنسخ الكود");}};
 btns.append(closeBtn,copyBtn);document.getElementById("ioModal").classList.add("open");
 }
+
 function openRestoreModal(){
 document.getElementById("ioModalTitle").textContent="📥 استرجاع نسخة احتياطية";document.getElementById("ioModalDesc").textContent="لصق الكود اللي حفظتي من قبل وبرك على استرجاع.";
 const ta=document.getElementById("ioTextarea");ta.readOnly=false;ta.value="";const btns=document.getElementById("ioModalBtns");btns.innerHTML="";
@@ -280,12 +332,15 @@ const restoreBtn=document.createElement("button");restoreBtn.className="btn-prim
 restoreBtn.onclick=function(){try{const parsed=JSON.parse(ta.value.trim());if(!Array.isArray(parsed)||!parsed.length){showToast("الكود غير صالح");return;}const valid=parsed.filter(item=>item&&typeof item.name==="string"&&normalizeUrl(item.url||""));if(!valid.length){showToast("ما كاينش عناصر صالحة");return;}apps=valid.map(item=>({...item,url:normalizeUrl(item.url)}));save();render();closeModals();showToast("ترجعات القائمة بنجاح");}catch(e){showToast("تأكد من صحة الكود");}};
 btns.append(closeBtn,restoreBtn);document.getElementById("ioModal").classList.add("open");setTimeout(()=>ta.focus(),80);
 }
+
 function openConfirm(title,text,onConfirm){
 document.getElementById("confirmTitle").textContent=title;document.getElementById("confirmText").textContent=text;pendingConfirmAction=onConfirm;document.getElementById("confirmModal").classList.add("open");
 }
+
 function openResetModal(){
 openConfirm("إرجاع القائمة الأصلية","غادي يرجع ترتيب وتطبيقات CHARAFI HUB اللولة. واش موافق؟",function(){apps=DEFAULT_APPS.map(a=>({...a}));save();render();showToast("رجعات التطبيقات الأصلية");});
 }
+
 document.getElementById("confirmActionBtn").addEventListener("click",function(){if(typeof pendingConfirmAction==="function")pendingConfirmAction();closeModals();});
 function closeModals(){pendingConfirmAction=null;editingIndex=null;document.querySelectorAll(".modal-backdrop").forEach(m=>m.classList.remove("open"));}
 document.querySelectorAll(".modal-backdrop").forEach(backdrop=>{backdrop.addEventListener("click",function(e){if(e.target===backdrop)closeModals();});});
