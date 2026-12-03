@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -16,7 +15,8 @@
   --gold:#e5c477;
   --gold2:#f8e4ae;
   --muted:#92939b;
-  --border:rgba(229,196,119,.19);
+  --border:rgba(229,196,119,.20);
+  --danger:#b84338;
 }
 *{box-sizing:border-box}
 body{
@@ -39,13 +39,19 @@ h1{
 .search{
   width:100%;padding:15px 17px;border-radius:15px;
   border:1px solid var(--border);background:#15161b;
-  color:white;font-size:15px;outline:none;margin:8px 0 17px;
+  color:#fff;font-size:15px;outline:none;margin:8px 0 17px;
 }
 .search:focus{border-color:var(--gold)}
 .section-title{
   color:var(--gold);font-size:14px;
   margin:12px 3px 13px;font-weight:700;
+  display:flex;align-items:center;justify-content:space-between;
 }
+.edit-hint{
+  font-size:11px;color:var(--gold2);font-weight:400;
+  display:none;
+}
+.editing-mode .edit-hint{display:inline}
 .grid{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
   gap:12px;
@@ -55,47 +61,129 @@ h1{
   background:linear-gradient(145deg,#1b1c21,#111216);
   border:1px solid var(--border);
   border-radius:19px;padding:17px 7px 13px;
-  text-align:center;text-decoration:none;color:white;
-  min-height:119px;display:flex;flex-direction:column;
+  text-align:center;text-decoration:none;color:#fff;
+  min-height:122px;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:9px;
   transition:transform .15s,border-color .15s;
 }
 .app:active{transform:scale(.96)}
 .app:hover{border-color:var(--gold)}
+.editing .app{border-style:dashed;border-color:rgba(229,196,119,.45)}
 .logo{
   width:48px;height:48px;border-radius:14px;
   display:flex;align-items:center;justify-content:center;
   background:#24252b;overflow:hidden;
 }
-.logo img{width:31px;height:31px;object-fit:contain}
+.logo img{width:31px;height:31px;object-fit:contain;border-radius:6px}
 .logo .fallback{font-size:27px}
-.app-name{font-size:12px;font-weight:650;line-height:1.3}
+.app-name{font-size:12px;font-weight:650;line-height:1.3;word-break:break-word}
+
 .remove{
   position:absolute;top:5px;left:6px;
   width:22px;height:22px;border:0;border-radius:50%;
-  background:#713b35;color:white;font-size:15px;
+  background:var(--danger);color:#fff;font-size:15px;line-height:1;
   display:none;cursor:pointer;
 }
 .editing .remove{display:block}
+
+.move-controls{
+  display:none;
+  gap:6px;
+  margin-top:2px;
+}
+.editing .move-controls{display:flex}
+.move-btn{
+  border:1px solid var(--border);
+  background:#22232a;
+  color:var(--gold2);
+  border-radius:8px;
+  padding:2px 8px;
+  font-size:11px;
+  cursor:pointer;
+}
+.move-btn:active{background:var(--gold);color:#090a0d}
+
 .empty{
   color:var(--muted);text-align:center;padding:25px;
   grid-column:1/-1;font-size:13px;
 }
 .actions{
   display:grid;grid-template-columns:1fr 1fr;gap:10px;
-  margin:20px 0 12px;
+  margin:20px 0 10px;
 }
 .action{
   border:1px solid var(--border);background:#191a20;
   color:var(--gold2);padding:14px 8px;border-radius:14px;
-  font-size:13px;font-weight:700;
+  font-size:13px;font-weight:700;cursor:pointer;
 }
-footer{text-align:center;color:#666;font-size:10px;padding:18px 0 25px}
+.action:active{transform:scale(.98)}
+.reset-wrap{
+  text-align:center;margin:4px 0 8px;
+}
+.reset-btn{
+  background:none;border:none;color:var(--muted);
+  font-size:12px;text-decoration:underline;cursor:pointer;
+  padding:6px 10px;
+}
+.reset-btn:hover{color:var(--gold2)}
+
+footer{text-align:center;color:#666;font-size:10px;padding:14px 0 25px}
+
 .toast{
   position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
   background:#25251f;color:var(--gold2);padding:12px 18px;
   border-radius:12px;font-size:13px;display:none;
-  border:1px solid var(--border);z-index:5;white-space:nowrap;
+  border:1px solid var(--border);z-index:30;white-space:nowrap;
+  box-shadow:0 8px 24px rgba(0,0,0,.6);
+}
+
+/* Modal لإضافة موقع أو تأكيد الحذف/الاسترجاع */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.72);
+  backdrop-filter:blur(4px);
+  display:none;align-items:center;justify-content:center;
+  padding:18px;z-index:20;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  width:100%;max-width:380px;
+  background:#14151a;border:1px solid var(--border);
+  border-radius:20px;padding:20px;
+  box-shadow:0 16px 40px rgba(0,0,0,.75);
+}
+.modal h2{
+  margin:0 0 14px;font-size:17px;color:var(--gold2);text-align:center;
+}
+.modal p{
+  margin:0 0 16px;font-size:13px;color:#d5d6dc;line-height:1.5;text-align:center;
+}
+.field{margin-bottom:12px}
+.field label{
+  display:block;font-size:12px;color:var(--gold);margin-bottom:5px;
+}
+.field input{
+  width:100%;padding:12px 13px;border-radius:12px;
+  border:1px solid var(--border);background:#0c0d11;
+  color:#fff;font-size:14px;outline:none;
+}
+.field input:focus{border-color:var(--gold)}
+.modal-btns{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;
+}
+.btn-primary{
+  border:none;background:linear-gradient(135deg,#e5c477,#c8a352);
+  color:#090a0d;font-weight:700;padding:12px;border-radius:12px;
+  font-size:13px;cursor:pointer;
+}
+.btn-secondary{
+  border:1px solid var(--border);background:#1d1e25;
+  color:#e5e6ec;font-weight:600;padding:12px;border-radius:12px;
+  font-size:13px;cursor:pointer;
+}
+.btn-danger{
+  border:none;background:var(--danger);
+  color:#fff;font-weight:700;padding:12px;border-radius:12px;
+  font-size:13px;cursor:pointer;
 }
 </style>
 </head>
@@ -109,16 +197,54 @@ footer{text-align:center;color:#666;font-size:10px;padding:18px 0 25px}
 
 <input class="search" id="search" type="search" placeholder="🔎 قلب على التطبيق..." autocomplete="off">
 
-<div class="section-title">✦ التطبيقات ديالك</div>
+<div class="section-title" id="sectionTitle">
+  <span>✦ التطبيقات ديالك</span>
+  <span class="edit-hint">وضع التعديل مفعّل</span>
+</div>
 <div class="grid" id="apps"></div>
 
 <div class="actions">
-  <button class="action" onclick="addApp()">＋ زيد موقع</button>
-  <button class="action" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
+  <button class="action" type="button" onclick="openAddModal()">＋ زيد موقع</button>
+  <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
+</div>
+
+<div class="reset-wrap">
+  <button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button>
 </div>
 
 <footer>CHARAFI HUB 👑 · ROYAL EDITION</footer>
 <div class="toast" id="toast"></div>
+
+<!-- نافذة إضافة موقع -->
+<div class="modal-backdrop" id="addModal">
+  <div class="modal">
+    <h2>＋ إضافة موقع جديد</h2>
+    <div class="field">
+      <label for="appNameInput">اسم التطبيق أو الموقع</label>
+      <input id="appNameInput" type="text" placeholder="مثال: Netflix أو موقعي">
+    </div>
+    <div class="field">
+      <label for="appUrlInput">رابط الموقع (https://)</label>
+      <input id="appUrlInput" type="url" placeholder="https://example.com">
+    </div>
+    <div class="modal-btns">
+      <button class="btn-secondary" type="button" onclick="closeModals()">إلغاء</button>
+      <button class="btn-primary" type="button" onclick="confirmAddApp()">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة تأكيد حذف أو استرجاع -->
+<div class="modal-backdrop" id="confirmModal">
+  <div class="modal">
+    <h2 id="confirmTitle">تأكيد</h2>
+    <p id="confirmText"></p>
+    <div class="modal-btns">
+      <button class="btn-secondary" type="button" onclick="closeModals()">إلغاء</button>
+      <button class="btn-danger" id="confirmActionBtn" type="button">تأكيد</button>
+    </div>
+  </div>
+</div>
 
 <script>
 const DEFAULT_APPS = [
@@ -135,125 +261,271 @@ const DEFAULT_APPS = [
   {name:"Google",url:"https://www.google.com/",icon:"google",color:"4285F4",emoji:"🌐"},
   {name:"Chrome",url:"https://www.google.com/chrome/",icon:"googlechrome",color:"FFFFFF",emoji:"🌍"},
   {name:"Google Maps",url:"https://maps.google.com/",icon:"googlemaps",color:"34A853",emoji:"📍"},
-  {name:"CHARAFI IPTV",url:"https://charafiiptv-beep.github.io/index.html/",icon:null,color:"E5C477",emoji:"📺"}
+  {name:"CHARAFI IPTV",url:"https://charafiiptv-beep.github.io/index.html",icon:null,color:"E5C477",emoji:"📺"}
 ];
 
 const STORAGE_KEY = "charafi_hub_royal_v3";
 let apps = loadApps();
 let editing = false;
+let pendingConfirmAction = null;
 
 function loadApps(){
   try{
     const saved = localStorage.getItem(STORAGE_KEY);
     if(saved){
       const parsed = JSON.parse(saved);
-      if(Array.isArray(parsed)) return parsed;
+      if(Array.isArray(parsed) && parsed.length) return parsed;
     }
   }catch(e){}
   return DEFAULT_APPS.map(a=>({...a}));
 }
+
 function save(){
   localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));
 }
-function safeUrl(value){
-  try{
-    const u = new URL(value);
-    return u.protocol === "https:" || u.protocol === "http:";
-  }catch(e){return false;}
-}
-function showToast(message){
-  const t=document.getElementById("toast");
-  t.textContent=message;
-  t.style.display="block";
-  setTimeout(()=>t.style.display="none",2200);
-}
-function render(){
-  const grid=document.getElementById("apps");
-  const query=document.getElementById("search").value.trim().toLowerCase();
-  grid.innerHTML="";
-  grid.classList.toggle("editing",editing);
 
-  const filtered=apps.filter(a=>a.name.toLowerCase().includes(query));
+function normalizeUrl(value){
+  let raw = value.trim();
+  if(!raw) return null;
+  if(!/^https?:\/\//i.test(raw)){
+    raw = "https://" + raw;
+  }
+  try{
+    const u = new URL(raw);
+    if(u.protocol === "https:" || u.protocol === "http:"){
+      return u.href;
+    }
+  }catch(e){}
+  return null;
+}
+
+function getFaviconUrl(url){
+  try{
+    const u = new URL(url);
+    return "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(u.hostname) + "&sz=128";
+  }catch(e){
+    return null;
+  }
+}
+
+function showToast(message){
+  const t = document.getElementById("toast");
+  t.textContent = message;
+  t.style.display = "block";
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(()=>{ t.style.display = "none"; }, 2200);
+}
+
+function render(){
+  const grid = document.getElementById("apps");
+  const title = document.getElementById("sectionTitle");
+  const query = document.getElementById("search").value.trim().toLowerCase();
+  grid.innerHTML = "";
+  grid.classList.toggle("editing", editing);
+  title.classList.toggle("editing-mode", editing);
+
+  const filtered = apps.filter(a => a.name.toLowerCase().includes(query));
   if(!filtered.length){
-    grid.innerHTML='<div class="empty">ما لقيتش هاد التطبيق</div>';
+    grid.innerHTML = '<div class="empty">ما لقيتش هاد التطبيق</div>';
     return;
   }
 
   filtered.forEach(app=>{
-    const index=apps.indexOf(app);
-    const card=document.createElement("a");
-    card.className="app";
-    card.href=app.url;
-    card.target="_blank";
-    card.rel="noopener noreferrer";
+    const index = apps.indexOf(app);
+    const card = document.createElement("a");
+    card.className = "app";
+    card.href = app.url;
+    card.target = "_blank";
+    card.rel = "noopener noreferrer";
 
-    const logo=document.createElement("div");
-    logo.className="logo";
+    const logo = document.createElement("div");
+    logo.className = "logo";
 
     if(app.icon){
-      const img=document.createElement("img");
-      img.alt="";
-      img.src="https://cdn.simpleicons.org/"+encodeURIComponent(app.icon)+"/"+(app.color||"FFFFFF");
-      img.onerror=function(){
-        logo.innerHTML='<span class="fallback">'+(app.emoji||"📱")+'</span>';
+      const img = document.createElement("img");
+      img.alt = "";
+      img.src = "https://cdn.simpleicons.org/" + encodeURIComponent(app.icon) + "/" + (app.color || "FFFFFF");
+      img.onerror = function(){
+        const fav = getFaviconUrl(app.url);
+        if(fav){
+          const favImg = document.createElement("img");
+          favImg.alt = "";
+          favImg.src = fav;
+          favImg.onerror = function(){
+            logo.innerHTML = '<span class="fallback">' + (app.emoji || "🌐") + '</span>';
+          };
+          logo.innerHTML = "";
+          logo.appendChild(favImg);
+        }else{
+          logo.innerHTML = '<span class="fallback">' + (app.emoji || "🌐") + '</span>';
+        }
+      };
+      logo.appendChild(img);
+    }else if(app.customFavicon){
+      const img = document.createElement("img");
+      img.alt = "";
+      img.src = app.customFavicon;
+      img.onerror = function(){
+        logo.innerHTML = '<span class="fallback">' + (app.emoji || "🌐") + '</span>';
       };
       logo.appendChild(img);
     }else{
-      logo.innerHTML='<span class="fallback">'+(app.emoji||"📱")+'</span>';
+      logo.innerHTML = '<span class="fallback">' + (app.emoji || "📺") + '</span>';
     }
 
-    const name=document.createElement("div");
-    name.className="app-name";
-    name.textContent=app.name;
+    const name = document.createElement("div");
+    name.className = "app-name";
+    name.textContent = app.name;
 
-    const remove=document.createElement("button");
-    remove.className="remove";
-    remove.type="button";
-    remove.textContent="×";
-    remove.onclick=function(e){
+    const remove = document.createElement("button");
+    remove.className = "remove";
+    remove.type = "button";
+    remove.textContent = "×";
+    remove.onclick = function(e){
       e.preventDefault();
       e.stopPropagation();
-      if(confirm("واش بغيتي تحيد "+app.name+"؟")){
-        apps.splice(index,1);
-        save();render();
-        showToast("تحيد التطبيق");
+      openConfirm(
+        "حذف التطبيق",
+        "واش متأكد بغيتي تحيد «" + app.name + "»؟",
+        function(){
+          apps.splice(index, 1);
+          save();
+          render();
+          showToast("تحيد التطبيق");
+        }
+      );
+    };
+
+    const moveControls = document.createElement("div");
+    moveControls.className = "move-controls";
+
+    const upBtn = document.createElement("button");
+    upBtn.className = "move-btn";
+    upBtn.type = "button";
+    upBtn.textContent = "▲";
+    upBtn.title = "طلع لفوق";
+    upBtn.onclick = function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      if(index > 0){
+        [apps[index - 1], apps[index]] = [apps[index], apps[index - 1]];
+        save();
+        render();
       }
     };
+
+    const downBtn = document.createElement("button");
+    downBtn.className = "move-btn";
+    downBtn.type = "button";
+    downBtn.textContent = "▼";
+    downBtn.title = "هبط لتحت";
+    downBtn.onclick = function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      if(index < apps.length - 1){
+        [apps[index], apps[index + 1]] = [apps[index + 1], apps[index]];
+        save();
+        render();
+      }
+    };
+
+    moveControls.appendChild(upBtn);
+    moveControls.appendChild(downBtn);
 
     card.appendChild(logo);
     card.appendChild(name);
     card.appendChild(remove);
-    card.addEventListener("click",function(e){
-      if(editing)e.preventDefault();
+    card.appendChild(moveControls);
+
+    card.addEventListener("click", function(e){
+      if(editing) e.preventDefault();
     });
+
     grid.appendChild(card);
   });
 }
-function addApp(){
-  const name=prompt("كتب اسم الموقع أو التطبيق:");
-  if(!name || !name.trim())return;
-  const url=prompt("لسق رابط الموقع (خاصو يبدأ بـ https://):");
-  if(!url || !safeUrl(url.trim())){
-    alert("الرابط غير صحيح. خاصو يبدأ بـ https://");
+
+function openAddModal(){
+  document.getElementById("appNameInput").value = "";
+  document.getElementById("appUrlInput").value = "";
+  document.getElementById("addModal").classList.add("open");
+  setTimeout(()=>document.getElementById("appNameInput").focus(), 80);
+}
+
+function confirmAddApp(){
+  const nameVal = document.getElementById("appNameInput").value.trim();
+  const urlVal = normalizeUrl(document.getElementById("appUrlInput").value);
+
+  if(!nameVal){
+    showToast("كتب اسم الموقع أولاً");
     return;
   }
+  if(!urlVal){
+    showToast("دخل رابط صحيح للموقع");
+    return;
+  }
+
   apps.push({
-    name:name.trim(),
-    url:url.trim(),
-    icon:null,
-    color:"E5C477",
-    emoji:"🌐"
+    name: nameVal,
+    url: urlVal,
+    icon: null,
+    customFavicon: getFaviconUrl(urlVal),
+    color: "E5C477",
+    emoji: "🌐"
   });
-  save();render();
-  showToast("تزّاد التطبيق بنجاح");
+
+  save();
+  render();
+  closeModals();
+  showToast("تزّاد الموقع بنجاح");
 }
+
+function openConfirm(title, text, onConfirm){
+  document.getElementById("confirmTitle").textContent = title;
+  document.getElementById("confirmText").textContent = text;
+  pendingConfirmAction = onConfirm;
+  document.getElementById("confirmModal").classList.add("open");
+}
+
+function openResetModal(){
+  openConfirm(
+    "إرجاع القائمة الأصلية",
+    "غادي يرجع ترتيب وتطبيقات CHARAFI HUB اللولة. واش موافق؟",
+    function(){
+      apps = DEFAULT_APPS.map(a=>({...a}));
+      save();
+      render();
+      showToast("رجعات التطبيقات الأصلية");
+    }
+  );
+}
+
+document.getElementById("confirmActionBtn").addEventListener("click", function(){
+  if(typeof pendingConfirmAction === "function"){
+    pendingConfirmAction();
+  }
+  closeModals();
+});
+
+function closeModals(){
+  pendingConfirmAction = null;
+  document.querySelectorAll(".modal-backdrop").forEach(m=>m.classList.remove("open"));
+}
+
+document.querySelectorAll(".modal-backdrop").forEach(backdrop=>{
+  backdrop.addEventListener("click", function(e){
+    if(e.target === backdrop) closeModals();
+  });
+});
+
 function toggleEdit(){
-  editing=!editing;
-  document.getElementById("editBtn").textContent=
-    editing?"✓ ساليت التعديل":"✎ تعديل التطبيقات";
+  editing = !editing;
+  document.getElementById("editBtn").textContent =
+    editing ? "✓ ساليت التعديل" : "✎ تعديل التطبيقات";
   render();
 }
-document.getElementById("search").addEventListener("input",render);
+
+document.getElementById("search").addEventListener("input", render);
 render();
 </script>
 </body>
