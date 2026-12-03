@@ -312,7 +312,7 @@ word-break:break-all
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v18</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v19</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="appModal">
@@ -391,7 +391,7 @@ word-break:break-all
 <div class="cleaner-head">
 <div class="cleaner-symbol">🧹</div>
 <h2>CHARAFI PHOTO CLEANER</h2>
-<p>اختار الصور، عاينها، جمع المحددة، وحيدها بأمان تام بموافقتك</p>
+<p>اختار الصور، عاينها، جمع المحددة، وكتبقى محفوظة وخا تعاود تحمل الصفحة</p>
 </div>
 
 <div class="cleaner-pick-box">
@@ -406,7 +406,7 @@ word-break:break-all
 <input id="cleanerCameraInput" type="file" accept="image/*" capture="environment" hidden>
 
 <div class="cleaner-stats">
-<div class="cleaner-stat"><strong id="cleanerTotalCount">0</strong><span>صور مضافة</span></div>
+<div class="cleaner-stat"><strong id="cleanerTotalCount">0</strong><span>صور محفوظة</span></div>
 <div class="cleaner-stat"><strong id="cleanerSelectedCount">0</strong><span>محددة</span></div>
 <div class="cleaner-stat"><strong id="cleanerFreedSize">0 MB</strong><span>حجم المحدد</span></div>
 </div>
@@ -419,13 +419,13 @@ word-break:break-all
 
 <div id="cleanerGrid" class="cleaner-grid"></div>
 <div id="cleanerEmpty" class="cleaner-empty">
-مازال ما اخترتي حتى صورة.<br>برك على <strong>اختيار صور للمراجعة</strong> باش تعاين وتجمع الصور اللي بغيتي ترتبها أو تحذفها من iPhone.
+مازال ما اخترتي حتى صورة.<br>برك على <strong>اختيار صور للمراجعة</strong> وكتبقى محفوظة تلقائياً حتى وخا دير تحديث للصفحة.
 </div>
 
 <div class="cleaner-bundle-box">
 <div class="cleaner-bundle-title">
 <span>📦 تجميع الصور المحددة</span>
-<span id="cleanerBundleBadge" style="color:var(--muted);font-size:11px">0 صورة</span>
+<span id="cleanerBundleBadge" style="color:var(--muted);font-size:11px">0 صورة مجمعة</span>
 </div>
 <input id="cleanerBundleName" class="scan-name" style="margin-top:0" type="text" value="CHARAFI-SELECTED-PHOTOS" placeholder="اسم الحزمة أو التجميع">
 <div class="cleaner-bundle-actions">
@@ -435,7 +435,7 @@ word-break:break-all
 </div>
 
 <div class="cleaner-guide">
-<strong>🔒 حماية كاملة على iPhone:</strong> الأداة لا تمسح أي صورة من ألبوم iPhone تلقائياً. عند الضغط على <strong>إزالة المحدد</strong> يخرج لك تأكيد واضح لإزالتها من قائمة المراجعة، ويمكنك بعد ذلك فتح تطبيق <strong>Photos</strong> في iPhone وتحديد نفس الصور لحذفها نهائياً بموافقتك.
+<strong>🔒 حفظ دائم وحماية كاملة على iPhone:</strong> الصور كتتحفظ تلقائياً داخل المتصفح ديالك وكتبقى موجودة وخا تعاود تحمل الصفحة. الأداة لا تمسح أي صورة من ألبوم iPhone تلقائياً؛ فقط عند الضغط على <strong>إزالة المحدد</strong> وتأكيدك كتتحيد من الأداة، ويمكنك بعدها حذفها من تطبيق <strong>Photos</strong> في iPhone بموافقتك.
 </div>
 
 <button class="btn-secondary" type="button" style="width:100%;margin-top:11px" onclick="closePhotoCleaner()">إغلاق Photo Cleaner</button>
@@ -558,6 +558,9 @@ PHOTO_CLEANER_APP,
 ];
 
 const STORAGE_KEY = "charafi_hub_royal_v12";
+const CLEANER_DB_NAME = "CharafiPhotoCleanerDB";
+const CLEANER_STORE_NAME = "photos";
+
 let apps = loadApps();
 let editing = false;
 let editingIndex = null;
@@ -565,6 +568,88 @@ let pendingConfirmAction = null;
 let scanFiles = [];
 let cleanerItems = [];
 let previewIndex = null;
+let cleanerDbPromise = null;
+
+function openCleanerDB(){
+if(cleanerDbPromise)return cleanerDbPromise;
+cleanerDbPromise=new Promise((resolve,reject)=>{
+if(!("indexedDB" in window)){reject(new Error("IndexedDB unavailable"));return;}
+const req=indexedDB.open(CLEANER_DB_NAME,1);
+req.onupgradeneeded=function(e){
+const db=e.target.result;
+if(!db.objectStoreNames.contains(CLEANER_STORE_NAME)){
+db.createObjectStore(CLEANER_STORE_NAME,{keyPath:"id"});
+}
+};
+req.onsuccess=()=>resolve(req.result);
+req.onerror=()=>reject(req.error);
+});
+return cleanerDbPromise;
+}
+
+async function persistCleanerItem(record){
+try{
+const db=await openCleanerDB();
+await new Promise((resolve,reject)=>{
+const tx=db.transaction(CLEANER_STORE_NAME,"readwrite");
+tx.objectStore(CLEANER_STORE_NAME).put({
+id:record.id,
+name:record.name,
+size:record.size,
+type:record.type,
+selected:!!record.selected,
+blob:record.blob
+});
+tx.oncomplete=resolve;
+tx.onerror=()=>reject(tx.error);
+});
+}catch(e){
+console.error("Failed to save photo in IndexedDB:",e);
+}
+}
+
+async function deleteCleanerItemFromDB(id){
+try{
+const db=await openCleanerDB();
+await new Promise((resolve,reject)=>{
+const tx=db.transaction(CLEANER_STORE_NAME,"readwrite");
+tx.objectStore(CLEANER_STORE_NAME).delete(id);
+tx.oncomplete=resolve;
+tx.onerror=()=>reject(tx.error);
+});
+}catch(e){
+console.error("Failed to delete photo from IndexedDB:",e);
+}
+}
+
+async function loadCleanerItemsFromDB(){
+try{
+const db=await openCleanerDB();
+const rows=await new Promise((resolve,reject)=>{
+const tx=db.transaction(CLEANER_STORE_NAME,"readonly");
+const req=tx.objectStore(CLEANER_STORE_NAME).getAll();
+req.onsuccess=()=>resolve(req.result||[]);
+req.onerror=()=>reject(req.error);
+});
+cleanerItems.forEach(item=>{if(item.url)URL.revokeObjectURL(item.url);});
+cleanerItems=rows.map(row=>{
+const blob=row.blob;
+return {
+id:row.id,
+blob:blob,
+file:blob,
+url:blob?URL.createObjectURL(blob):"",
+name:row.name||"photo.jpg",
+size:row.size||(blob?blob.size:0),
+type:row.type||(blob?blob.type:"image/jpeg"),
+selected:row.selected!==false
+};
+});
+renderPhotoCleaner();
+}catch(e){
+console.error("Failed to load photos from IndexedDB:",e);
+}
+}
 
 async function forceRefreshPage(){
 const btn=document.getElementById("refreshBtn");
@@ -954,6 +1039,7 @@ showToast("وجد PDF، شوف الملفات ديالك");
 function openPhotoCleaner(){
 if(editing)return;
 document.getElementById("photoCleanerModal").classList.add("open");
+loadCleanerItemsFromDB();
 renderPhotoCleaner();
 }
 function closePhotoCleaner(){
@@ -965,20 +1051,27 @@ const mb=bytes/(1024*1024);
 if(mb>=0.1)return mb.toFixed(1)+" MB";
 return Math.max(1,Math.round(bytes/1024))+" KB";
 }
-function addCleanerFiles(fileList){
+async function addCleanerFiles(fileList){
 const files=Array.from(fileList||[]).filter(f=>f.type.startsWith("image/"));
 if(!files.length){showToast("اختار صورة صحيحة");return;}
-files.forEach(file=>{
-cleanerItems.push({
-file:file,
-url:URL.createObjectURL(file),
+for(let i=0;i<files.length;i++){
+const file=files[i];
+const blob=file.slice(0,file.size,file.type||"image/jpeg");
+const record={
+id:"photo_"+Date.now()+"_"+Math.random().toString(36).slice(2,8),
+blob:blob,
+file:blob,
+url:URL.createObjectURL(blob),
 name:file.name||("photo-"+(cleanerItems.length+1)+".jpg"),
-size:file.size||0,
+size:file.size||blob.size||0,
+type:file.type||blob.type||"image/jpeg",
 selected:true
-});
-});
+};
+cleanerItems.push(record);
+await persistCleanerItem(record);
+}
 renderPhotoCleaner();
-showToast("تزادت "+files.length+" صورة للمراجعة");
+showToast("تحفظات "+files.length+" صورة وبقاو ديما");
 }
 document.getElementById("cleanerGalleryInput").addEventListener("change",function(){
 addCleanerFiles(this.files);this.value="";
@@ -1019,9 +1112,10 @@ checkBtn.type="button";
 checkBtn.className="cleaner-check";
 checkBtn.textContent=item.selected?"✓":"";
 checkBtn.title="تحديد أو إلغاء التحديد";
-checkBtn.onclick=function(e){
+checkBtn.onclick=async function(e){
 e.stopPropagation();
 cleanerItems[idx].selected=!cleanerItems[idx].selected;
+await persistCleanerItem(cleanerItems[idx]);
 renderPhotoCleaner();
 };
 
@@ -1042,17 +1136,23 @@ card.append(img,checkBtn,viewBtn,sizeTag);
 grid.appendChild(card);
 });
 }
-function toggleSelectAllCleaner(){
+async function toggleSelectAllCleaner(){
 if(!cleanerItems.length){showToast("ما كاينش صور");return;}
 const allSelected=cleanerItems.every(i=>i.selected);
-cleanerItems.forEach(i=>{i.selected=!allSelected;});
+for(const item of cleanerItems){
+item.selected=!allSelected;
+await persistCleanerItem(item);
+}
 renderPhotoCleaner();
 showToast(allSelected?"تم إلغاء تحديد الكل":"تم تحديد جميع الصور");
 }
-function removeUnselectedFromQueue(){
+async function removeUnselectedFromQueue(){
 const unselected=cleanerItems.filter(i=>!i.selected);
 if(!unselected.length){showToast("ما كاينش صور غير محددة");return;}
-unselected.forEach(i=>URL.revokeObjectURL(i.url));
+for(const item of unselected){
+if(item.url)URL.revokeObjectURL(item.url);
+await deleteCleanerItemFromDB(item.id);
+}
 cleanerItems=cleanerItems.filter(i=>i.selected);
 renderPhotoCleaner();
 showToast("تم الإبقاء على الصور المحددة فقط");
@@ -1063,8 +1163,12 @@ if(!selectedCount){showToast("اختار صورة واحدة على الأقل �
 openConfirm(
 "تأكيد إزالة الصور المحددة",
 "غادي نزولو "+selectedCount+" صورة من قائمة المراجعة داخل الأداة فقط بلا ما نمسحو أي حاجة من ألبوم iPhone بدون موافقتك. واش موافق؟",
-function(){
-cleanerItems.forEach(i=>{if(i.selected)URL.revokeObjectURL(i.url);});
+async function(){
+const toDelete=cleanerItems.filter(i=>i.selected);
+for(const item of toDelete){
+if(item.url)URL.revokeObjectURL(item.url);
+await deleteCleanerItemFromDB(item.id);
+}
 cleanerItems=cleanerItems.filter(i=>!i.selected);
 renderPhotoCleaner();
 showToast("تمت إزالة "+selectedCount+" صورة من القائمة");
@@ -1074,7 +1178,7 @@ showToast("تمت إزالة "+selectedCount+" صورة من القائمة");
 async function shareSelectedCleanerPhotos(){
 const selectedList=cleanerItems.filter(i=>i.selected);
 if(!selectedList.length){showToast("اختار صور لتجميعها ومشاركتها");return;}
-const files=selectedList.map((item,i)=>new File([item.file],item.name||("charafi-photo-"+(i+1)+".jpg"),{type:item.file.type||"image/jpeg"}));
+const files=selectedList.map((item,i)=>new File([item.file||item.blob],item.name||("charafi-photo-"+(i+1)+".jpg"),{type:item.type||"image/jpeg"}));
 if(navigator.canShare&&navigator.canShare({files:files})){
 try{
 await navigator.share({files:files,title:document.getElementById("cleanerBundleName").value.trim()||"CHARAFI-SELECTED-PHOTOS"});
@@ -1110,8 +1214,9 @@ document.getElementById("previewImg").src=item.url;
 document.getElementById("previewMeta").textContent="الحجم: "+formatBytes(item.size)+" · الحالة: "+(item.selected?"محددة":"غير محددة");
 const btn=document.getElementById("previewToggleSelectBtn");
 btn.textContent=item.selected?"إلغاء التحديد":"تحديد الصورة";
-btn.onclick=function(){
+btn.onclick=async function(){
 cleanerItems[previewIndex].selected=!cleanerItems[previewIndex].selected;
+await persistCleanerItem(cleanerItems[previewIndex]);
 renderPhotoCleaner();
 openPhotoPreview(previewIndex);
 };
@@ -1123,6 +1228,7 @@ document.getElementById("photoPreviewModal").classList.remove("open");
 }
 
 render();
+loadCleanerItemsFromDB();
 </script>
   
 <style>
