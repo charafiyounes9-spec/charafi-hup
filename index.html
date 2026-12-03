@@ -27,7 +27,36 @@ body{
   min-height:100vh;
   padding:env(safe-area-inset-top) 15px env(safe-area-inset-bottom);
 }
-header{text-align:center;padding:27px 0 20px}
+.topbar{
+  display:flex;
+  justify-content:flex-start;
+  padding-top:10px;
+}
+.refresh-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  border:1px solid var(--border);
+  background:rgba(25,26,32,.92);
+  color:var(--gold2);
+  border-radius:12px;
+  padding:8px 12px;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+.refresh-btn:active{
+  transform:scale(.96);
+  border-color:var(--gold);
+}
+.refresh-btn.spinning .spin-icon{
+  display:inline-block;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{
+  to{transform:rotate(360deg)}
+}
+header{text-align:center;padding:12px 0 20px}
 .crown{font-size:35px}
 h1{
   margin:7px 0;
@@ -188,6 +217,13 @@ footer{text-align:center;color:#666;font-size:10px;padding:14px 0 25px}
 </head>
 
 <body>
+<div class="topbar">
+  <button class="refresh-btn" id="refreshBtn" type="button" onclick="forceRefreshPage()">
+    <span class="spin-icon">↻</span>
+    <span>تحديث الصفحة</span>
+  </button>
+</div>
+
 <header>
   <div class="crown">👑</div>
   <h1>CHARAFI HUB</h1>
@@ -260,10 +296,19 @@ const DEFAULT_APPS = [
   {name:"CHARAFI IPTV",url:"https://charafiiptv-beep.github.io/index.html",sameTab:true,icon:null,color:"E5C477",emoji:"📺"}
 ];
 
-const STORAGE_KEY = "charafi_hub_royal_v7";
+const STORAGE_KEY = "charafi_hub_royal_v8";
 let apps = loadApps();
 let editing = false;
 let pendingConfirmAction = null;
+
+function forceRefreshPage(){
+  const btn = document.getElementById("refreshBtn");
+  btn.classList.add("spinning");
+  showToast("جاري تحديث الصفحة...");
+  const url = new URL(window.location.href);
+  url.searchParams.set("_v", Date.now());
+  window.location.replace(url.toString());
+}
 
 function loadApps(){
   try{
