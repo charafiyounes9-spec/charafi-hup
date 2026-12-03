@@ -248,7 +248,7 @@ footer{text-align:center;color:#666;font-size:10px;padding:14px 0 25px}
 
 <script>
 const DEFAULT_APPS = [
-  {name:"WhatsApp",url:"https://wa.me/",icon:"whatsapp",color:"25D366",emoji:"💬"},
+  {name:"WhatsApp",url:"whatsapp://send",icon:"whatsapp",color:"25D366",emoji:"💬"},
   {name:"WhatsApp Business",url:"https://business.whatsapp.com/",icon:"whatsapp",color:"25D366",emoji:"💼"},
   {name:"Messenger",url:"https://www.messenger.com/",icon:"messenger",color:"00B2FF",emoji:"💬"},
   {name:"Instagram",url:"https://www.instagram.com/",icon:"instagram",color:"E4405F",emoji:"📸"},
@@ -264,7 +264,7 @@ const DEFAULT_APPS = [
   {name:"CHARAFI IPTV",url:"https://charafiiptv-beep.github.io/index.html",icon:null,color:"E5C477",emoji:"📺"}
 ];
 
-const STORAGE_KEY = "charafi_hub_royal_v3";
+const STORAGE_KEY = "charafi_hub_royal_v4";
 let apps = loadApps();
 let editing = false;
 let pendingConfirmAction = null;
@@ -287,9 +287,10 @@ function save(){
 function normalizeUrl(value){
   let raw = value.trim();
   if(!raw) return null;
-  if(!/^https?:\/\//i.test(raw)){
-    raw = "https://" + raw;
+  if(/^(https?:\/\/|whatsapp:\/\/|tg:\/\/|mailto:)/i.test(raw)){
+    return raw;
   }
+  raw = "https://" + raw;
   try{
     const u = new URL(raw);
     if(u.protocol === "https:" || u.protocol === "http:"){
@@ -302,6 +303,7 @@ function normalizeUrl(value){
 function getFaviconUrl(url){
   try{
     const u = new URL(url);
+    if(!u.hostname) return null;
     return "https://www.google.com/s2/favicons?domain=" + encodeURIComponent(u.hostname) + "&sz=128";
   }catch(e){
     return null;
@@ -335,8 +337,10 @@ function render(){
     const card = document.createElement("a");
     card.className = "app";
     card.href = app.url;
-    card.target = "_blank";
-    card.rel = "noopener noreferrer";
+    if(!app.url.startsWith("whatsapp://")){
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+    }
 
     const logo = document.createElement("div");
     logo.className = "logo";
