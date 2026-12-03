@@ -337,7 +337,6 @@ footer{text-align:center;color:#666;font-size:10px;padding:14px 0 25px}
 
 <script>
 const DEFAULT_APPS = [
-  {name:"WhatsApp",url:"whatsapp://send",sameTab:true,fav:true,icon:"whatsapp",color:"25D366",emoji:"💬"},
   {name:"CHARAFI IPTV",url:"https://charafiiptv-beep.github.io/index.html",sameTab:true,fav:true,icon:null,color:"E5C477",emoji:"📺"},
   {name:"Messenger",url:"fb-messenger://",sameTab:true,fav:false,icon:"messenger",color:"00B2FF",emoji:"💬"},
   {name:"Instagram",url:"instagram://app",sameTab:true,fav:false,icon:"instagram",color:"E4405F",emoji:"📸"},
@@ -668,7 +667,7 @@ function saveAppModal(){
 
 function openBackupModal(){
   document.getElementById("ioModalTitle").textContent = "💾 حفظ نسخة احتياطية";
-  document.getElementById("ioModalDesc").textContent = "نسخ هاد الكود واحتفظ بيه فالملاحظات أو واتساب باش ترجعو فوقاش ما بغيتي.";
+  document.getElementById("ioModalDesc").textContent = "نسخ هاد الكود واحتفظ بيه فالملاحظات باش ترجعو فوقاش ما بغيتي.";
   const ta = document.getElementById("ioTextarea");
   ta.readOnly = true;
   ta.value = JSON.stringify(apps, null, 2);
