@@ -9,6 +9,8 @@
 <meta name="theme-color" content="#090a0d">
 <link rel="apple-touch-icon" href="./f423d5ec-0e47-f299-e186-449b0c802214.jpeg">
 <link rel="icon" type="image/jpeg" href="./f423d5ec-0e47-f299-e186-449b0c802214.jpeg">
+<link rel="preconnect" href="https://cdn.simpleicons.org" crossorigin>
+<link rel="preconnect" href="https://www.google.com" crossorigin>
 <title>CHARAFI HUB</title>
 
 <style>
@@ -183,7 +185,7 @@ background:#0c0d11;color:white;font-size:14px;margin-top:8px
 .scan-actions button{min-height:44px}
 .scan-note{font-size:10px;color:#9697a0;text-align:center;line-height:1.5;margin-top:12px}
 
-/* CHARAFI PHOTOS - ألبوم صور بأسلوب iPhone */
+/* CHARAFI PHOTOS */
 #iphonePhotosModal .modal{
 max-width:470px;background:#0b0c10;border-color:rgba(229,196,119,.28);
 padding:18px;border-radius:26px
@@ -242,7 +244,7 @@ background:rgba(18,19,25,.75);font-size:13px;line-height:1.7
 display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px
 }
 
-/* معاينة الصورة بملء الإطار بحال iPhone */
+/* معاينة الصورة */
 #photoPreviewModal .modal{
 max-width:460px;background:#090a0d;border-radius:26px;padding:16px
 }
@@ -347,7 +349,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v22</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v23 FAST</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="appModal">
@@ -416,11 +418,11 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <button class="btn-primary" id="makePdfBtn" type="button" onclick="makePDF()">📄 إنشاء PDF</button>
 </div>
 <button class="btn-secondary" type="button" style="width:100%;margin-top:9px" onclick="closeScanner()">إغلاق السكانير</button>
-<div class="scan-note">الصور كتجهز داخل المتصفح ديالك. خاص الإنترنت يكون متوفر أول مرة لتحميل أداة إنشاء PDF.</div>
+<div class="scan-note">الصور كتجهز داخل المتصفح ديالك. أداة إنشاء PDF كتتحمل غير ملي كتحل السكانير.</div>
 </div>
 </div>
 
-<!-- CHARAFI PHOTOS - ألبوم صور بأسلوب iPhone -->
+<!-- CHARAFI PHOTOS -->
 <div class="modal-backdrop" id="iphonePhotosModal">
 <div class="modal">
 <div class="iph-header">
@@ -460,7 +462,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 </div>
 </div>
 
-<!-- معاينة الصورة بملء الإطار -->
+<!-- معاينة الصورة -->
 <div class="modal-backdrop" id="photoPreviewModal">
 <div class="modal">
 <div class="iph-viewer-top">
@@ -496,8 +498,6 @@ onclick="charafiToggleVoice()" title="CHARAFI Voice">
 🎙️
 </button>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
 <script>
 /* خلفية جديدة مع كل دخول */
 (function changeWallpaperOnEntry(){
@@ -529,6 +529,7 @@ localStorage.setItem("charafi_hub_wallpaper_index",String(next));
 
 const CHARAFI_ONE = "https://charafi-iptv-new.charafi.workers.dev/";
 const CHARAFI_TRABAJO_URL = "https://charafiiptv-beep.github.io/index.html/";
+const JSPDF_CDN = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
 
 const WORK_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
@@ -611,6 +612,22 @@ let scanFiles = [];
 let iphonePhotos = [];
 let previewIndex = null;
 let photosDbPromise = null;
+let photosLoadedOnce = false;
+let jspdfLoadPromise = null;
+
+function ensureJsPDF(){
+if(window.jspdf&&window.jspdf.jsPDF)return Promise.resolve(window.jspdf.jsPDF);
+if(jspdfLoadPromise)return jspdfLoadPromise;
+jspdfLoadPromise=new Promise((resolve,reject)=>{
+const s=document.createElement("script");
+s.src=JSPDF_CDN;
+s.async=true;
+s.onload=()=>window.jspdf&&window.jspdf.jsPDF?resolve(window.jspdf.jsPDF):reject(new Error("jsPDF unavailable"));
+s.onerror=()=>{jspdfLoadPromise=null;reject(new Error("jsPDF load failed"));};
+document.head.appendChild(s);
+});
+return jspdfLoadPromise;
+}
 
 function openPhotosDB(){
 if(photosDbPromise)return photosDbPromise;
@@ -664,7 +681,11 @@ console.error("Failed to delete photo:",e);
 }
 }
 
-async function loadIphonePhotosFromDB(){
+async function loadIphonePhotosFromDB(forceReload){
+if(photosLoadedOnce&&!forceReload){
+renderIphonePhotos();
+return;
+}
 try{
 const db=await openPhotosDB();
 const rows=await new Promise((resolve,reject)=>{
@@ -688,6 +709,7 @@ type:row.type||(blob?blob.type:"image/jpeg"),
 addedAt:row.addedAt||Date.now()
 };
 });
+photosLoadedOnce=true;
 renderIphonePhotos();
 }catch(e){
 console.error("Failed to load photos:",e);
@@ -737,7 +759,9 @@ return cleaned;
 return DEFAULT_APPS.map(a=>({...a}));
 }
 
-function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));}
+function save(){
+try{localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));}catch(e){}
+}
 
 function normalizeUrl(value){
 let raw=value.trim();
@@ -780,18 +804,18 @@ showToast(app.fav?"تزاد فالمفضلة ★":"تحيد من المفضلة"
 
 const logo=document.createElement("div");logo.className="logo";
 if(app.icon){
-const img=document.createElement("img");img.alt="";
+const img=document.createElement("img");img.alt="";img.loading="lazy";img.decoding="async";
 img.src="https://cdn.simpleicons.org/"+encodeURIComponent(app.icon)+"/"+(app.color||"FFFFFF");
 img.onerror=function(){
 const fav=getFaviconUrl(app.url);
-if(fav){const f=document.createElement("img");f.alt="";f.src=fav;
+if(fav){const f=document.createElement("img");f.alt="";f.loading="lazy";f.decoding="async";f.src=fav;
 f.onerror=()=>{logo.innerHTML='<span class="fallback">'+(app.emoji||"🌐")+'</span>';};
 logo.innerHTML="";logo.appendChild(f);
 }else logo.innerHTML='<span class="fallback">'+(app.emoji||"🌐")+'</span>';
 };
 logo.appendChild(img);
 }else if(app.customFavicon){
-const img=document.createElement("img");img.alt="";img.src=app.customFavicon;
+const img=document.createElement("img");img.alt="";img.decoding="async";img.src=app.customFavicon;
 img.onerror=()=>{logo.innerHTML='<span class="fallback">'+(app.emoji||"🌐")+'</span>';};
 logo.appendChild(img);
 }else logo.innerHTML='<span class="fallback">'+(app.emoji||"🌐")+'</span>';
@@ -844,16 +868,26 @@ const favSection=document.getElementById("favSection");
 const favGrid=document.getElementById("favApps");
 const title=document.getElementById("sectionTitle");
 const query=document.getElementById("search").value.trim().toLowerCase();
-grid.innerHTML="";favGrid.innerHTML="";
+const gridFrag=document.createDocumentFragment();
+const favFrag=document.createDocumentFragment();
 grid.classList.toggle("editing",editing);
 favGrid.classList.toggle("editing",editing);
 title.classList.toggle("editing-mode",editing);
 const filtered=apps.filter(a=>a.name.toLowerCase().includes(query));
 const favorites=filtered.filter(a=>a.fav);
-if(favorites.length&&!editing){favSection.style.display="block";favorites.forEach(app=>favGrid.appendChild(buildCard(app)));}
-else favSection.style.display="none";
-if(!filtered.length){grid.innerHTML='<div class="empty">ما لقيتش هاد التطبيق</div>';return;}
-filtered.forEach(app=>grid.appendChild(buildCard(app)));
+if(favorites.length&&!editing){
+favSection.style.display="block";
+favorites.forEach(app=>favFrag.appendChild(buildCard(app)));
+}else{
+favSection.style.display="none";
+}
+favGrid.replaceChildren(favFrag);
+if(!filtered.length){
+grid.innerHTML='<div class="empty">ما لقيتش هاد التطبيق</div>';
+return;
+}
+filtered.forEach(app=>gridFrag.appendChild(buildCard(app)));
+grid.replaceChildren(gridFrag);
 }
 
 function openAddModal(){
@@ -973,6 +1007,7 @@ function openScanner(){
 if(editing)return;
 document.getElementById("scannerModal").classList.add("open");
 renderScanPages();
+ensureJsPDF().catch(()=>{});
 }
 function closeScanner(){
 document.getElementById("scannerModal").classList.remove("open");
@@ -1027,14 +1062,11 @@ const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=dat
 }
 async function makePDF(){
 if(!scanFiles.length){showToast("صور أو اختار وثيقة أولاً");return;}
-if(!window.jspdf||!window.jspdf.jsPDF){
-showToast("خاص الإنترنت لتحميل أداة PDF");return;
-}
 const progress=document.getElementById("scanProgress");
 const btn=document.getElementById("makePdfBtn");
 progress.style.display="block";btn.disabled=true;btn.textContent="جاري التحضير...";
 try{
-const {jsPDF}=window.jspdf;
+const jsPDF=await ensureJsPDF();
 let pdf=null;
 for(let i=0;i<scanFiles.length;i++){
 progress.textContent="جاري تجهيز الصفحة "+(i+1)+" من "+scanFiles.length;
@@ -1066,7 +1098,7 @@ if(err.name!=="AbortError")downloadPDF(blob,filename);
 }
 }else downloadPDF(blob,filename);
 }catch(error){
-console.error(error);showToast("وقع مشكل فصناعة PDF");
+console.error(error);showToast("خاص الإنترنت لتحميل أداة PDF");
 }finally{
 progress.style.display="none";btn.disabled=false;btn.textContent="📄 إنشاء PDF";
 }
@@ -1079,12 +1111,11 @@ setTimeout(()=>URL.revokeObjectURL(url),30000);
 showToast("وجد PDF، شوف الملفات ديالك");
 }
 
-/* وظائف CHARAFI PHOTOS - ألبوم صور بأسلوب iPhone */
+/* وظائف CHARAFI PHOTOS */
 function openIphonePhotos(){
 if(editing)return;
 document.getElementById("iphonePhotosModal").classList.add("open");
-loadIphonePhotosFromDB();
-renderIphonePhotos();
+loadIphonePhotosFromDB(false);
 }
 function closeIphonePhotos(){
 document.getElementById("iphonePhotosModal").classList.remove("open");
@@ -1115,6 +1146,7 @@ iphonePhotos.unshift(record);
 await persistIphonePhoto(record);
 }
 iphonePhotos.sort((a,b)=>(b.addedAt||0)-(a.addedAt||0));
+photosLoadedOnce=true;
 renderIphonePhotos();
 showToast("تزادت "+files.length+" صورة فالألبوم");
 }
@@ -1481,7 +1513,11 @@ status.textContent="ما قدرش يبدا الميكروفون. جرب مرة �
 })();
 
 render();
-loadIphonePhotosFromDB();
+if("requestIdleCallback" in window){
+requestIdleCallback(()=>loadIphonePhotosFromDB(false),{timeout:1500});
+}else{
+setTimeout(()=>loadIphonePhotosFromDB(false),600);
+}
 </script>
 </body>
 </html>
