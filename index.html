@@ -349,14 +349,15 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v23 FAST</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v24 NATIVE</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="appModal">
 <div class="modal">
 <h2 id="appModalTitle">＋ إضافة موقع جديد</h2>
-<div class="field"><label for="appNameInput">اسم التطبيق أو الموقع</label><input id="appNameInput" type="text" placeholder="مثال: Netflix أو موقعي"></div>
-<div class="field"><label for="appUrlInput">رابط الموقع أو التطبيق</label><input id="appUrlInput" type="text" placeholder="https://example.com"></div>
+<div class="field"><label for="appNameInput">اسم التطبيق أو الموقع</label><input id="appNameInput" type="text" placeholder="مثال: البنك ديالي أو Netflix"></div>
+<div class="field"><label for="appUrlInput">رابط الموقع أو التطبيق (URL)</label><input id="appUrlInput" type="text" placeholder="https://example.com"></div>
+<div class="field"><label for="appSchemeInput">رابط فتح التطبيق مباشرة (اختياري - مثال: bankapp://)</label><input id="appSchemeInput" type="text" placeholder="مثال: whatsapp:// أو bankapp://"></div>
 <div class="modal-btns">
 <button class="btn-secondary" type="button" onclick="closeModals()">إلغاء</button>
 <button class="btn-primary" type="button" onclick="saveAppModal()">حفظ</button>
@@ -569,9 +570,54 @@ name:"CHARAFI PHOTOS",url:"charafi-photos://",sameTab:true,
 fav:true,icon:null,customFavicon:IPHONE_PHOTOS_ICON,color:"E5C477",emoji:"🖼️",iphonePhotos:true
 };
 
+/* فتح التطبيقات والأبناك مباشرة عبر Scheme أو Universal Link وتفادي الرجوع لـ Google */
+function openNativeOrDirectApp(app){
+if(!app)return;
+const scheme=(app.appScheme||"").trim();
+const fallbackUrl=(app.url||"").trim();
+
+if(scheme){
+let opened=false;
+const markOpened=()=>{
+opened=true;
+cleanup();
+};
+const onVis=()=>{if(document.hidden)markOpened();};
+const onHide=()=>markOpened();
+const onBlur=()=>markOpened();
+
+const timer=setTimeout(()=>{
+cleanup();
+if(!opened&&fallbackUrl&&/^https?:\/\//i.test(fallbackUrl)){
+window.location.assign(fallbackUrl);
+}
+},1500);
+
+function cleanup(){
+clearTimeout(timer);
+document.removeEventListener("visibilitychange",onVis);
+window.removeEventListener("pagehide",onHide);
+window.removeEventListener("blur",onBlur);
+}
+
+document.addEventListener("visibilitychange",onVis);
+window.addEventListener("pagehide",onHide);
+window.addEventListener("blur",onBlur);
+
+window.location.href=scheme;
+return;
+}
+
+if(fallbackUrl){
+window.location.assign(fallbackUrl);
+}
+}
+
 const DEFAULT_APPS = [
-{name:"WhatsApp",url:"https://wa.me/",sameTab:true,fav:true,icon:"whatsapp",color:"25D366",emoji:"💬"},
-{name:"Messenger",url:"fb-messenger://",sameTab:true,fav:false,icon:"messenger",color:"00B2FF",emoji:"💬"},
+{name:"WhatsApp",appScheme:"whatsapp://",url:"https://wa.me/",sameTab:true,fav:true,icon:"whatsapp",color:"25D366",emoji:"💬"},
+{name:"Messenger",appScheme:"fb-messenger://",url:"https://www.messenger.com/",sameTab:true,fav:false,icon:"messenger",color:"00B2FF",emoji:"💬"},
+{name:"البنك ديالي 1",appScheme:"",url:"https://example.com/bank1",sameTab:true,fav:true,icon:null,color:"E5C477",emoji:"🏦"},
+{name:"البنك ديالي 2",appScheme:"",url:"https://example.com/bank2",sameTab:true,fav:false,icon:null,color:"E5C477",emoji:"💳"},
 {name:"CHARAFI IPTV 1",url:CHARAFI_ONE,sameTab:true,fav:true,icon:null,color:"E5C477",emoji:"📺"},
 {name:"CHARAFI IPTV 2",url:CHARAFI_ONE,sameTab:true,fav:true,icon:null,color:"E5C477",emoji:"📺"},
 {name:"CHARAFI TRABAJO",url:CHARAFI_TRABAJO_URL,sameTab:true,fav:true,icon:null,customFavicon:WORK_ICON,color:"E5C477",emoji:"🕒"},
@@ -580,24 +626,24 @@ const DEFAULT_APPS = [
 SCANNER_APP,
 IPHONE_PHOTOS_APP,
 {name:"Google بحث",url:"https://www.google.com/",sameTab:true,fav:false,icon:"google",color:"4285F4",emoji:"🔎"},
-{name:"Google ترجمة",url:"https://translate.google.com/",sameTab:true,fav:false,icon:"googletranslate",color:"4285F4",emoji:"🌐"},
-{name:"Google Drive ويب",url:"https://drive.google.com/",sameTab:true,fav:false,icon:"googledrive",color:"4285F4",emoji:"📁"},
-{name:"Google Photos ويب",url:"https://photos.google.com/",sameTab:true,fav:false,icon:"googlephotos",color:"4285F4",emoji:"🖼️"},
-{name:"Google Maps ويب",url:"https://maps.google.com/",sameTab:true,fav:false,icon:"googlemaps",color:"34A853",emoji:"🗺️"},
-{name:"Gmail ويب",url:"https://mail.google.com/",sameTab:true,fav:false,icon:"gmail",color:"EA4335",emoji:"✉️"},
+{name:"Google ترجمة",appScheme:"googletranslate://",url:"https://translate.google.com/",sameTab:true,fav:false,icon:"googletranslate",color:"4285F4",emoji:"🌐"},
+{name:"Google Drive ويب",appScheme:"googledrive://",url:"https://drive.google.com/",sameTab:true,fav:false,icon:"googledrive",color:"4285F4",emoji:"📁"},
+{name:"Google Photos ويب",appScheme:"googlephotos://",url:"https://photos.google.com/",sameTab:true,fav:false,icon:"googlephotos",color:"4285F4",emoji:"🖼️"},
+{name:"Google Maps ويب",appScheme:"comgooglemaps://",url:"https://maps.google.com/",sameTab:true,fav:false,icon:"googlemaps",color:"34A853",emoji:"🗺️"},
+{name:"Gmail ويب",appScheme:"googlegmail://",url:"https://mail.google.com/",sameTab:true,fav:false,icon:"gmail",color:"EA4335",emoji:"✉️"},
 {name:"Google Keep",url:"https://keep.google.com/",sameTab:true,fav:false,icon:"googlekeep",color:"FBBC05",emoji:"📝"},
 {name:"Google Calendar",url:"https://calendar.google.com/",sameTab:true,fav:false,icon:"googlecalendar",color:"4285F4",emoji:"📅"},
 {name:"Google Docs",url:"https://docs.google.com/",sameTab:true,fav:false,icon:"googledocs",color:"4285F4",emoji:"📄"},
-{name:"YouTube ويب",url:"https://www.youtube.com/",sameTab:true,fav:false,icon:"youtube",color:"FF0033",emoji:"▶️"},
+{name:"YouTube ويب",appScheme:"youtube://",url:"https://www.youtube.com/",sameTab:true,fav:false,icon:"youtube",color:"FF0033",emoji:"▶️"},
 {name:"ChatGPT",url:"https://chatgpt.com/",sameTab:true,fav:false,icon:"openai",color:"FFFFFF",emoji:"🤖"},
 {name:"Gemini",url:"https://gemini.google.com/",sameTab:true,fav:false,icon:"googlegemini",color:"8E75FF",emoji:"✨"},
-{name:"Instagram ويب",url:"https://www.instagram.com/",sameTab:true,fav:false,icon:"instagram",color:"E4405F",emoji:"📸"},
-{name:"TikTok ويب",url:"https://www.tiktok.com/",sameTab:true,fav:false,icon:"tiktok",color:"FFFFFF",emoji:"🎵"},
-{name:"Facebook ويب",url:"https://www.facebook.com/",sameTab:true,fav:false,icon:"facebook",color:"0866FF",emoji:"📘"},
-{name:"X / Twitter ويب",url:"https://x.com/",sameTab:true,fav:false,icon:"x",color:"FFFFFF",emoji:"𝕏"},
+{name:"Instagram ويب",appScheme:"instagram://",url:"https://www.instagram.com/",sameTab:true,fav:false,icon:"instagram",color:"E4405F",emoji:"📸"},
+{name:"TikTok ويب",appScheme:"tiktok://",url:"https://www.tiktok.com/",sameTab:true,fav:false,icon:"tiktok",color:"FFFFFF",emoji:"🎵"},
+{name:"Facebook ويب",appScheme:"fb://",url:"https://www.facebook.com/",sameTab:true,fav:false,icon:"facebook",color:"0866FF",emoji:"📘"},
+{name:"X / Twitter ويب",appScheme:"twitter://",url:"https://x.com/",sameTab:true,fav:false,icon:"x",color:"FFFFFF",emoji:"𝕏"},
 {name:"GitHub",url:"https://github.com/",sameTab:true,fav:false,icon:"github",color:"FFFFFF",emoji:"🐙"},
 {name:"Amazon",url:"https://www.amazon.com/",sameTab:true,fav:false,icon:"amazon",color:"FF9900",emoji:"🛒"},
-{name:"AliExpress",url:"https://www.aliexpress.com/",sameTab:true,fav:false,icon:"aliexpress",color:"FF4747",emoji:"🛍️"}
+{name:"AliExpress",appScheme:"aliexpress://",url:"https://www.aliexpress.com/",sameTab:true,fav:false,icon:"aliexpress",color:"FF4747",emoji:"🛍️"}
 ];
 
 const STORAGE_KEY = "charafi_hub_royal_v13";
@@ -772,6 +818,13 @@ try{const u=new URL(raw);if(u.protocol==="https:"||u.protocol==="http:")return u
 return null;
 }
 
+function normalizeScheme(value){
+const raw=(value||"").trim();
+if(!raw)return "";
+if(/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw))return raw;
+return raw+"://";
+}
+
 function getFaviconUrl(url){
 try{const u=new URL(url);if(!u.hostname)return null;
 return "https://www.google.com/s2/favicons?domain="+encodeURIComponent(u.hostname)+"&sz=128";
@@ -789,9 +842,9 @@ function buildCard(app){
 const index=apps.indexOf(app);
 const card=document.createElement("a");
 card.className="app";
-card.href=app.scanner?"#scanner":(app.iphonePhotos?"#photos":app.url);
+card.href=app.scanner?"#scanner":(app.iphonePhotos?"#photos":((app.appScheme&&app.appScheme.trim())||app.url));
 
-const isDirectScheme=!/^https?:\/\//i.test(app.url);
+const isDirectScheme=!/^https?:\/\//i.test(card.href);
 if(!app.sameTab&&!isDirectScheme){card.target="_blank";card.rel="noopener noreferrer";}
 
 const favBtn=document.createElement("button");
@@ -856,8 +909,12 @@ card.append(favBtn,logo,name,editItemBtn,remove,moveControls);
 
 card.addEventListener("click",function(e){
 if(editing){e.preventDefault();return;}
-if(app.scanner){e.preventDefault();openScanner();}
-if(app.iphonePhotos){e.preventDefault();openIphonePhotos();}
+if(app.scanner){e.preventDefault();openScanner();return;}
+if(app.iphonePhotos){e.preventDefault();openIphonePhotos();return;}
+if(app.appScheme&&app.appScheme.trim()){
+e.preventDefault();
+openNativeOrDirectApp(app);
+}
 });
 return card;
 }
@@ -895,6 +952,7 @@ editingIndex=null;
 document.getElementById("appModalTitle").textContent="＋ إضافة موقع جديد";
 document.getElementById("appNameInput").value="";
 document.getElementById("appUrlInput").value="";
+document.getElementById("appSchemeInput").value="";
 document.getElementById("appModal").classList.add("open");
 setTimeout(()=>document.getElementById("appNameInput").focus(),80);
 }
@@ -905,6 +963,7 @@ editingIndex=index;
 document.getElementById("appModalTitle").textContent="✎ تعديل العنصر";
 document.getElementById("appNameInput").value=target.name||"";
 document.getElementById("appUrlInput").value=target.url||"";
+document.getElementById("appSchemeInput").value=target.appScheme||"";
 document.getElementById("appModal").classList.add("open");
 setTimeout(()=>document.getElementById("appNameInput").focus(),80);
 }
@@ -912,17 +971,19 @@ setTimeout(()=>document.getElementById("appNameInput").focus(),80);
 function saveAppModal(){
 const nameVal=document.getElementById("appNameInput").value.trim();
 const urlVal=normalizeUrl(document.getElementById("appUrlInput").value);
+const schemeVal=normalizeScheme(document.getElementById("appSchemeInput").value);
 if(!nameVal){showToast("كتب الاسم أولاً");return;}
-if(!urlVal){showToast("دخل رابط صحيح");return;}
+if(!urlVal&&!schemeVal){showToast("دخل رابط صحيح أو رابط تطبيق");return;}
+const finalUrl=urlVal||schemeVal;
 if(editingIndex!==null&&apps[editingIndex]){
-const oldItem=apps[editingIndex];const urlChanged=oldItem.url!==urlVal;
-apps[editingIndex]={...oldItem,name:nameVal,url:urlVal,
+const oldItem=apps[editingIndex];const urlChanged=oldItem.url!==finalUrl;
+apps[editingIndex]={...oldItem,name:nameVal,url:finalUrl,appScheme:schemeVal,
 icon:urlChanged?null:oldItem.icon,
-customFavicon:urlChanged?getFaviconUrl(urlVal):oldItem.customFavicon};
+customFavicon:urlChanged?getFaviconUrl(finalUrl):oldItem.customFavicon};
 showToast("تحدّث بنجاح");
 }else{
-apps.push({name:nameVal,url:urlVal,sameTab:true,fav:false,icon:null,
-customFavicon:getFaviconUrl(urlVal),color:"E5C477",emoji:"🌐"});
+apps.push({name:nameVal,url:finalUrl,appScheme:schemeVal,sameTab:true,fav:false,icon:null,
+customFavicon:getFaviconUrl(finalUrl),color:"E5C477",emoji:schemeVal?"🏦":"🌐"});
 showToast("تزّاد بنجاح");
 }
 save();render();closeModals();
@@ -962,9 +1023,9 @@ restoreBtn.onclick=function(){
 try{
 const parsed=JSON.parse(ta.value.trim());
 if(!Array.isArray(parsed)||!parsed.length){showToast("الكود غير صالح");return;}
-const valid=parsed.filter(item=>item&&typeof item.name==="string"&&normalizeUrl(item.url||""));
+const valid=parsed.filter(item=>item&&typeof item.name==="string"&&(normalizeUrl(item.url||"")||normalizeScheme(item.appScheme||"")));
 if(!valid.length){showToast("ما كاينش عناصر صالحة");return;}
-apps=valid.map(item=>({...item,url:normalizeUrl(item.url)}));
+apps=valid.map(item=>({...item,url:normalizeUrl(item.url||"")||normalizeScheme(item.appScheme||""),appScheme:normalizeScheme(item.appScheme||"")}));
 if(!apps.some(a=>a.name==="CHARAFI SCANNER"))apps.push({...SCANNER_APP});
 if(!apps.some(a=>a.name==="CHARAFI PHOTOS"))apps.push({...IPHONE_PHOTOS_APP});
 save();render();closeModals();showToast("ترجعات القائمة بنجاح");
@@ -1332,6 +1393,7 @@ const q=cleanCommand(command);
 const aliases=[
 {keys:["واتساب","whatsapp","واتس","وتساب","watsap","whats app"],names:["WhatsApp"]},
 {keys:["ماسنجر","messenger","مسنجر"],names:["Messenger"]},
+{keys:["البنك","البنك ديالي","بنك","bank"],names:["البنك ديالي 1","البنك ديالي 2"]},
 {keys:["يوتيوب","youtube","يوتوب","yt"],names:["YouTube ويب"]},
 {keys:["شات جي بي تي","شات جيبتي","chatgpt","تشات جي بي تي","شات"],names:["ChatGPT"]},
 {keys:["انستغرام","انستجرام","instagram","انستا"],names:["Instagram ويب"]},
@@ -1394,8 +1456,8 @@ if(typeof openIphonePhotos==="function")openIphonePhotos();
 return true;
 }
 
-if(app.url){
-window.location.assign(app.url);
+if(app.appScheme||app.url){
+openNativeOrDirectApp(app);
 return true;
 }
 return false;
