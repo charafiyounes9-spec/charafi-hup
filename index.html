@@ -19,22 +19,20 @@
 --muted:#92939b;--border:rgba(229,196,119,.20);--danger:#b84338;
 --wallpaper:radial-gradient(ellipse at top,#252016 0%,#090a0d 65%);
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{
 margin:0;
 background:var(--wallpaper);
-background-attachment:fixed;
 background-size:cover;
 color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
 min-height:100vh;padding:env(safe-area-inset-top) 15px calc(env(safe-area-inset-bottom) + 95px);
-transition:background .7s ease;
 }
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px}
 .topbar-group{display:flex;align-items:center;gap:6px}
 .mini-btn{
 display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);
-background:rgba(25,26,32,.92);color:var(--gold2);border-radius:12px;
-padding:8px 11px;font-size:11.5px;font-weight:700;cursor:pointer
+background:rgba(25,26,32,.95);color:var(--gold2);border-radius:12px;
+padding:8px 11px;font-size:11.5px;font-weight:700;cursor:pointer;touch-action:manipulation
 }
 .mini-btn:active{transform:scale(.96);border-color:var(--gold)}
 .mini-btn.spinning .spin-icon{display:inline-block;animation:spin .7s linear infinite}
@@ -45,11 +43,10 @@ h1{margin:7px 0;font-size:27px;letter-spacing:2px;color:var(--gold2)}
 .subtitle{font-size:12px;color:var(--muted)}
 .search{
 width:100%;padding:14px 17px;border-radius:15px;border:1px solid var(--border);
-background:rgba(21,22,27,.92);color:#fff;font-size:15px;outline:none;margin:6px 0 12px
+background:rgba(21,22,27,.95);color:#fff;font-size:15px;outline:none;margin:6px 0 12px
 }
 .search:focus{border-color:var(--gold)}
 
-/* أشرطة التنقل بالجنب بين الأقسام */
 .cat-tabs{
 display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;
 scrollbar-width:none;-ms-overflow-style:none
@@ -57,9 +54,9 @@ scrollbar-width:none;-ms-overflow-style:none
 .cat-tabs::-webkit-scrollbar{display:none}
 .cat-tab{
 flex:0 0 auto;border:1px solid var(--border);
-background:rgba(22,23,29,.9);color:#d5d6dc;
+background:rgba(22,23,29,.92);color:#d5d6dc;
 border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:700;
-cursor:pointer;transition:all .16s ease
+cursor:pointer;touch-action:manipulation
 }
 .cat-tab.active{
 background:linear-gradient(135deg,#e5c477,#c8a352);
@@ -78,14 +75,13 @@ display:flex;align-items:center;justify-content:space-between
 .editing-mode .edit-hint{display:inline}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;touch-action:pan-y}
 .app{
-position:relative;min-width:0;background:linear-gradient(145deg,rgba(27,28,33,.96),rgba(17,18,22,.96));
+position:relative;min-width:0;background:linear-gradient(145deg,rgba(27,28,33,.98),rgba(17,18,22,.98));
 border:1px solid var(--border);border-radius:19px;padding:18px 7px 13px;
 text-align:center;text-decoration:none;color:#fff;min-height:124px;
 display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
-transition:transform .15s,border-color .15s
+touch-action:manipulation;will-change:transform
 }
-.app:active{transform:scale(.96)}
-.app:hover{border-color:var(--gold)}
+.app:active{transform:scale(.96);border-color:var(--gold)}
 .editing .app{border-style:dashed;border-color:rgba(229,196,119,.45)}
 .logo{
 width:54px;height:54px;border-radius:15px;display:flex;align-items:center;
@@ -123,8 +119,8 @@ border-radius:8px;padding:2px 8px;font-size:11px;cursor:pointer
 .empty{color:var(--muted);text-align:center;padding:25px;grid-column:1/-1;font-size:13px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 10px}
 .action{
-border:1px solid var(--border);background:rgba(25,26,32,.94);color:var(--gold2);
-padding:14px 8px;border-radius:14px;font-size:13px;font-weight:700;cursor:pointer
+border:1px solid var(--border);background:rgba(25,26,32,.95);color:var(--gold2);
+padding:14px 8px;border-radius:14px;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation
 }
 .reset-wrap{text-align:center;margin:4px 0 8px}
 .reset-btn{
@@ -136,10 +132,10 @@ footer{text-align:center;color:#aaa;font-size:10px;padding:14px 0 25px}
 position:fixed;bottom:102px;left:50%;transform:translateX(-50%);
 background:#25251f;color:var(--gold2);padding:12px 18px;border-radius:12px;
 font-size:13px;display:none;border:1px solid var(--border);z-index:120;
-white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.6)
+white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.6);pointer-events:none
 }
 .modal-backdrop{
-position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);
+position:fixed;inset:0;background:rgba(0,0,0,.85);
 display:none;align-items:center;justify-content:center;padding:16px;z-index:50
 }
 .modal-backdrop.open{display:flex}
@@ -207,93 +203,6 @@ background:#0c0d11;color:white;font-size:14px;margin-top:8px
 .scan-actions button{min-height:44px}
 .scan-note{font-size:10px;color:#9697a0;text-align:center;line-height:1.5;margin-top:12px}
 
-/* CHARAFI PHOTOS */
-#iphonePhotosModal .modal{
-max-width:470px;background:#0b0c10;border-color:rgba(229,196,119,.28);
-padding:18px;border-radius:26px
-}
-.iph-header{
-display:flex;align-items:center;justify-content:space-between;
-margin-bottom:12px
-}
-.iph-title-wrap{text-align:right}
-.iph-title{margin:0;font-size:22px;font-weight:800;color:#fff;letter-spacing:.3px}
-.iph-sub{font-size:11.5px;color:var(--gold2);margin-top:2px}
-.iph-pill-btn{
-border:1px solid var(--border);background:rgba(28,29,36,.95);
-color:var(--gold2);border-radius:999px;padding:7px 13px;
-font-size:12px;font-weight:700;cursor:pointer
-}
-.iph-pill-btn:active{transform:scale(.96)}
-.iph-add-bar{
-display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px
-}
-.iph-add-btn{
-display:flex;align-items:center;justify-content:center;gap:7px;
-border:1px solid var(--border);
-background:linear-gradient(145deg,#1b1c23,#121318);
-color:var(--gold2);border-radius:15px;padding:11px 10px;
-font-size:12.5px;font-weight:700;cursor:pointer
-}
-.iph-add-btn:active{transform:scale(.97);border-color:var(--gold)}
-.iph-album-label{
-display:flex;align-items:center;justify-content:space-between;
-font-size:12.5px;font-weight:700;color:var(--muted);
-margin:2px 2px 10px
-}
-.iph-album-label strong{color:#fff;font-size:13.5px}
-.iph-grid{
-display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-gap:3px;border-radius:16px;overflow:hidden;
-background:#121318;border:1px solid rgba(229,196,119,.16)
-}
-.iph-tile{
-position:relative;aspect-ratio:1/1;background:#171820;
-overflow:hidden;cursor:pointer
-}
-.iph-tile img{
-width:100%;height:100%;object-fit:cover;display:block;
-transition:transform .22s ease
-}
-.iph-tile:active img{transform:scale(1.04)}
-.iph-empty{
-border:1px dashed rgba(229,196,119,.25);border-radius:18px;
-padding:34px 16px;text-align:center;color:var(--muted);
-background:rgba(18,19,25,.75);font-size:13px;line-height:1.7
-}
-.iph-empty .iph-empty-icon{font-size:34px;display:block;margin-bottom:6px}
-.iph-footer-actions{
-display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px
-}
-
-/* معاينة الصورة */
-#photoPreviewModal .modal{
-max-width:460px;background:#090a0d;border-radius:26px;padding:16px
-}
-.iph-viewer-top{
-display:flex;align-items:center;justify-content:space-between;
-gap:8px;margin-bottom:10px
-}
-.iph-viewer-name{
-font-size:13px;font-weight:700;color:var(--gold2);
-white-space:nowrap;overflow:hidden;text-overflow:ellipsis
-}
-.iph-viewer-stage{
-background:#050608;border:1px solid rgba(229,196,119,.18);
-border-radius:18px;overflow:hidden;
-display:flex;align-items:center;justify-content:center;
-min-height:280px;max-height:60vh
-}
-.iph-viewer-stage img{
-width:100%;max-height:58vh;object-fit:contain;display:block
-}
-.iph-viewer-meta{
-font-size:11.5px;color:var(--muted);text-align:center;margin:10px 0 4px
-}
-.iph-viewer-bar{
-display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px
-}
-
 /* CHARAFI VOICE */
 #charafiVoiceBtn{
 position:fixed;bottom:25px;left:50%;
@@ -304,7 +213,7 @@ border:2px solid #f8e4ae;
 background:linear-gradient(145deg,#f8e4ae,#b88b38);
 color:#111;font-size:29px;
 box-shadow:0 0 25px rgba(229,196,119,.45);
-cursor:pointer;
+cursor:pointer;touch-action:manipulation
 }
 #charafiVoiceBtn.listening{
 animation:voicePulse 1s infinite;
@@ -358,6 +267,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 
 <div class="cat-tabs" id="catTabs">
 <button class="cat-tab active" type="button" data-cat="social" onclick="selectCategory('social')">💬 مواقع التواصل</button>
+<button class="cat-tab" type="button" data-cat="banks" onclick="selectCategory('banks')">🏦 البنكات</button>
 <button class="cat-tab" type="button" data-cat="google" onclick="selectCategory('google')">🔍 Google</button>
 <button class="cat-tab" type="button" data-cat="tools" onclick="selectCategory('tools')">🛠️ أدوات وخدمات</button>
 <button class="cat-tab" type="button" data-cat="all" onclick="selectCategory('all')">✦ الكل</button>
@@ -379,7 +289,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v32 DIRECT & BANKING</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v34 BANKS</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="appModal">
@@ -390,6 +300,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <label for="appCatInput">القسم</label>
 <select id="appCatInput">
 <option value="social">مواقع التواصل</option>
+<option value="banks">البنكات</option>
 <option value="google">Google</option>
 <option value="tools">أدوات وخدمات</option>
 </select>
@@ -461,68 +372,9 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 </div>
 </div>
 
-<!-- CHARAFI PHOTOS -->
-<div class="modal-backdrop" id="iphonePhotosModal">
-<div class="modal">
-<div class="iph-header">
-<div class="iph-title-wrap">
-<h2 class="iph-title">الصور</h2>
-<div class="iph-sub" id="iphStatsText">0 صورة · 0 MB</div>
-</div>
-<button class="iph-pill-btn" type="button" onclick="closeIphonePhotos()">تم</button>
-</div>
-
-<div class="iph-add-bar">
-<button class="iph-add-btn" type="button" onclick="document.getElementById('iphGalleryInput').click()">
-<span>🖼️</span> إضافة من الألبوم
-</button>
-<button class="iph-add-btn" type="button" onclick="document.getElementById('iphCameraInput').click()">
-<span>📸</span> التقاط صورة
-</button>
-</div>
-<input id="iphGalleryInput" type="file" accept="image/*" multiple hidden>
-<input id="iphCameraInput" type="file" accept="image/*" capture="environment" hidden>
-
-<div class="iph-album-label">
-<strong>الألبوم المحفوظ</strong>
-<span id="iphCountBadge">0 عنصر</span>
-</div>
-
-<div id="iphGrid" class="iph-grid"></div>
-<div id="iphEmpty" class="iph-empty">
-<span class="iph-empty-icon">🖼️</span>
-ما كايناش حتى صورة مخزنة هنا دابا.<br>برك على <strong>إضافة من الألبوم</strong> أو <strong>التقاط صورة</strong> وكتبقى محفوظة واخا دير تحديث.
-</div>
-
-<div class="iph-footer-actions">
-<button class="btn-secondary" type="button" onclick="shareIphonePhotos()">📤 مشاركة الكل</button>
-<button class="btn-primary" type="button" onclick="downloadIphonePhotos()">⬇️ حفظ الكل</button>
-</div>
-</div>
-</div>
-
-<!-- معاينة الصورة -->
-<div class="modal-backdrop" id="photoPreviewModal">
-<div class="modal">
-<div class="iph-viewer-top">
-<span class="iph-viewer-name" id="previewTitle">صورة</span>
-<button class="iph-pill-btn" type="button" onclick="closePhotoPreview()">إغلاق</button>
-</div>
-<div class="iph-viewer-stage">
-<img id="previewImg" src="" alt="معاينة الصورة">
-</div>
-<div class="iph-viewer-meta" id="previewMeta"></div>
-<div class="iph-viewer-bar">
-<button class="btn-secondary" type="button" id="previewShareBtn">📤 مشاركة</button>
-<button class="btn-secondary" type="button" id="previewDownloadBtn">⬇️ حفظ</button>
-<button class="btn-danger" type="button" id="previewDeleteBtn">🗑️ حذف</button>
-</div>
-</div>
-</div>
-
 <div id="charafiVoicePanel">
 <h3>👑 CHARAFI VOICE COMMAND</h3>
-<p id="charafiVoiceStatus">قول مثلاً: حل واتساب أو حل ING</p>
+<p id="charafiVoiceStatus">قول مثلاً: حل ING أو حل Imagin</p>
 <input id="charafiVoiceInput"
 type="text" placeholder="كتب الأمر أو استعمل ميكروفون لوحة المفاتيح">
 <div>
@@ -538,7 +390,6 @@ onclick="charafiToggleVoice()" title="CHARAFI Voice">
 </button>
 
 <script>
-/* خلفية جديدة مع كل دخول */
 (function changeWallpaperOnEntry(){
 const wallpapers=[
 "radial-gradient(ellipse at 15% 5%,#57401b 0%,#17120c 35%,#08090d 75%)",
@@ -548,22 +399,12 @@ const wallpapers=[
 "radial-gradient(ellipse at 20% 5%,#07503d 0%,#102b24 38%,#08090d 78%)",
 "radial-gradient(ellipse at 80% 5%,#63302b 0%,#29171c 38%,#08090d 78%)"
 ];
-
 let previous=-1;
-try{
-previous=parseInt(localStorage.getItem("charafi_hub_wallpaper_index"),10);
-}catch(e){}
-
+try{previous=parseInt(localStorage.getItem("charafi_hub_wallpaper_index"),10);}catch(e){}
 let next=Math.floor(Math.random()*wallpapers.length);
-if(wallpapers.length>1){
-while(next===previous){
-next=Math.floor(Math.random()*wallpapers.length);
-}
-}
+if(wallpapers.length>1&&next===previous)next=(next+1)%wallpapers.length;
 document.documentElement.style.setProperty("--wallpaper",wallpapers[next]);
-try{
-localStorage.setItem("charafi_hub_wallpaper_index",String(next));
-}catch(e){}
+try{localStorage.setItem("charafi_hub_wallpaper_index",String(next));}catch(e){}
 })();
 
 const CHARAFI_ONE = "https://charafi-iptv-new.charafi.workers.dev/";
@@ -572,109 +413,36 @@ const JSPDF_CDN = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.
 
 const CATEGORIES = [
 {id:"social",label:"💬 مواقع التواصل"},
+{id:"banks",label:"🏦 البنكات"},
 {id:"google",label:"🔍 Google"},
 {id:"tools",label:"🛠️ أدوات وخدمات"},
 {id:"all",label:"✦ الكل"}
 ];
 
-const WORK_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#fff0bd"/><stop offset="1" stop-color="#c59a43"/>
-</linearGradient></defs>
-<rect width="128" height="128" rx="25" fill="#171820"/>
-<rect x="17" y="13" width="72" height="96" rx="10" fill="#24252c" stroke="url(#g)" stroke-width="4"/>
-<path d="M32 31h42M32 42h27" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/>
-<circle cx="79" cy="82" r="31" fill="#171820" stroke="url(#g)" stroke-width="5"/>
-<path d="M79 63v20l13 8" fill="none" stroke="#f8e4ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M32 61h17M32 75h13" stroke="#e5c477" stroke-width="4" stroke-linecap="round"/>
-<path d="M28 94l6 6 11-13" fill="none" stroke="#e5c477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>`);
+const WORK_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset="1" stop-color="#c59a43"/></linearGradient></defs><rect width="128" height="128" rx="25" fill="#171820"/><rect x="17" y="13" width="72" height="96" rx="10" fill="#24252c" stroke="url(#g)" stroke-width="4"/><path d="M32 31h42M32 42h27" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/><circle cx="79" cy="82" r="31" fill="#171820" stroke="url(#g)" stroke-width="5"/><path d="M79 63v20l13 8" fill="none" stroke="#f8e4ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61h17M32 75h13" stroke="#e5c477" stroke-width="4" stroke-linecap="round"/><path d="M28 94l6 6 11-13" fill="none" stroke="#e5c477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
 
-const IPHONE_PHOTOS_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<defs><linearGradient id="pg" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#fff0bd"/><stop offset="1" stop-color="#c59a43"/>
-</linearGradient></defs>
-<rect width="128" height="128" rx="28" fill="#14151b" stroke="url(#pg)" stroke-width="3"/>
-<circle cx="64" cy="41" r="15" fill="#ff5f56" opacity=".9"/>
-<circle cx="85" cy="54" r="15" fill="#ffbd2e" opacity=".9"/>
-<circle cx="78" cy="79" r="15" fill="#27c93f" opacity=".9"/>
-<circle cx="50" cy="79" r="15" fill="#3b82f6" opacity=".9"/>
-<circle cx="43" cy="54" r="15" fill="#a855f7" opacity=".9"/>
-<circle cx="64" cy="64" r="12" fill="#14151b" stroke="url(#pg)" stroke-width="3.5"/>
-</svg>`);
+const ING_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#FF6200"/><circle cx="64" cy="50" r="22" fill="#FFF" opacity=".95"/><path d="M47 47c4-8 30-8 34 0" fill="none" stroke="#FF6200" stroke-width="4.5" stroke-linecap="round"/><circle cx="56" cy="48" r="3" fill="#FF6200"/><circle cx="72" cy="48" r="3" fill="#FF6200"/><path d="M58 56q6 6 12 0" fill="none" stroke="#FF6200" stroke-width="3.5" stroke-linecap="round"/><text x="64" y="102" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="28" fill="#FFFFFF" letter-spacing="2">ING</text></svg>`);
 
-const ING_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<rect width="128" height="128" rx="28" fill="#FF6200"/>
-<circle cx="64" cy="50" r="22" fill="#FFF" opacity=".95"/>
-<path d="M47 47c4-8 30-8 34 0" fill="none" stroke="#FF6200" stroke-width="4.5" stroke-linecap="round"/>
-<circle cx="56" cy="48" r="3" fill="#FF6200"/>
-<circle cx="72" cy="48" r="3" fill="#FF6200"/>
-<path d="M58 56q6 6 12 0" fill="none" stroke="#FF6200" stroke-width="3.5" stroke-linecap="round"/>
-<text x="64" y="102" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="28" fill="#FFFFFF" letter-spacing="2">ING</text>
-</svg>`);
-
-const IMAGIN_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-<defs><linearGradient id="imgGrad" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#00D4AA"/><stop offset="1" stop-color="#008299"/>
-</linearGradient></defs>
-<rect width="128" height="128" rx="28" fill="#0B192C"/>
-<rect x="8" y="8" width="112" height="112" rx="22" fill="none" stroke="url(#imgGrad)" stroke-width="3"/>
-<circle cx="64" cy="36" r="8" fill="#00E5B8"/>
-<rect x="57" y="50" width="14" height="34" rx="7" fill="#FFFFFF"/>
-<text x="64" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="20" fill="#00E5B8" letter-spacing="1">imagin</text>
-</svg>`);
+const IMAGIN_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="imgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00D4AA"/><stop offset="1" stop-color="#008299"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="#0B192C"/><rect x="8" y="8" width="112" height="112" rx="22" fill="none" stroke="url(#imgGrad)" stroke-width="3"/><circle cx="64" cy="36" r="8" fill="#00E5B8"/><rect x="57" y="50" width="14" height="34" rx="7" fill="#FFFFFF"/><text x="64" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="20" fill="#00E5B8" letter-spacing="1">imagin</text></svg>`);
 
 const SCANNER_APP = {
 name:"CHARAFI SCANNER",cat:"tools",url:"charafi-scanner://",sameTab:true,
 fav:true,icon:null,color:"E5C477",emoji:"📄",scanner:true
 };
 
-const IPHONE_PHOTOS_APP = {
-name:"CHARAFI PHOTOS",cat:"tools",url:"charafi-photos://",sameTab:true,
-fav:true,icon:null,customFavicon:IPHONE_PHOTOS_ICON,color:"E5C477",emoji:"🖼️",iphonePhotos:true
-};
-
-/* فتح التطبيقات مباشرة عبر Scheme أو الرابط المباشر دون الرجوع لـ Google */
+/* فتح التطبيق مباشرة عبر رابط scheme بدون تأخير كيقطع الفتح */
 function openNativeOrDirectApp(app){
 if(!app)return;
 const scheme=(app.appScheme||"").trim();
 const fallbackUrl=(app.url||"").trim();
 
 if(scheme){
-let opened=false;
-const markOpened=()=>{
-if(document.hidden||opened){
-opened=true;
-cleanup();
-}
-};
-const onVis=()=>{if(document.hidden)markOpened();};
-const onHide=()=>{opened=true;cleanup();};
-const onBlur=()=>{opened=true;cleanup();};
-
-const timer=setTimeout(()=>{
-cleanup();
-if(!opened&&!document.hidden&&fallbackUrl&&/^(https?:\/\/|tg:\/\/|snapchat:\/\/)/i.test(fallbackUrl)){
-window.location.assign(fallbackUrl);
-}
-},1800);
-
-function cleanup(){
-clearTimeout(timer);
-document.removeEventListener("visibilitychange",onVis);
-window.removeEventListener("pagehide",onHide);
-window.removeEventListener("blur",onBlur);
-}
-
-document.addEventListener("visibilitychange",onVis);
-window.addEventListener("pagehide",onHide);
-window.addEventListener("blur",onBlur);
-
-window.location.href=scheme;
+const link=document.createElement("a");
+link.href=scheme;
+link.style.display="none";
+document.body.appendChild(link);
+link.click();
+setTimeout(()=>link.remove(),100);
 return;
 }
 
@@ -694,6 +462,11 @@ const DEFAULT_APPS = [
 {name:"Telegram",cat:"social",appScheme:"tg://",url:"https://t.me/",sameTab:true,fav:false,icon:"telegram",color:"26A5E4",emoji:"✈️"},
 {name:"Snapchat",cat:"social",appScheme:"snapchat://",url:"https://www.snapchat.com/",sameTab:true,fav:false,icon:"snapchat",color:"FFFC00",emoji:"👻"},
 
+/* البنكات */
+{name:"ING",cat:"banks",appScheme:"ingdirect://",url:"https://www.ing.es/",sameTab:true,fav:true,icon:null,customFavicon:ING_ICON,color:"FF6200",emoji:"🦁"},
+{name:"Imagin",cat:"banks",appScheme:"imaginbank://",url:"https://www.imagin.com/",sameTab:true,fav:true,icon:null,customFavicon:IMAGIN_ICON,color:"00D4AA",emoji:"💳"},
+{name:"PayPal",cat:"banks",appScheme:"paypal://",url:"https://www.paypal.com/",sameTab:true,fav:false,icon:"paypal",color:"0079C1",emoji:"💳"},
+
 /* Google */
 {name:"Google بحث",cat:"google",appScheme:"googleapp://",url:"https://www.google.com/",sameTab:true,fav:false,icon:"google",color:"4285F4",emoji:"🔎"},
 {name:"Google ترجمة",cat:"google",appScheme:"googletranslate://",url:"https://translate.google.com/",sameTab:true,fav:false,icon:"googletranslate",color:"4285F4",emoji:"🌐"},
@@ -708,27 +481,21 @@ const DEFAULT_APPS = [
 {name:"Gemini",cat:"google",appScheme:"googleapp://",url:"https://gemini.google.com/",sameTab:true,fav:false,icon:"googlegemini",color:"8E75FF",emoji:"✨"},
 
 /* أدوات وخدمات */
-{name:"ING",cat:"tools",appScheme:"ingdirect://",url:"https://www.ing.es/",sameTab:true,fav:true,icon:null,customFavicon:ING_ICON,color:"FF6200",emoji:"🦁"},
-{name:"Imagin",cat:"tools",appScheme:"imaginbank://",url:"https://www.imagin.com/",sameTab:true,fav:true,icon:null,customFavicon:IMAGIN_ICON,color:"00D4AA",emoji:"💳"},
 {name:"CHARAFI IPTV 1",cat:"tools",url:CHARAFI_ONE,sameTab:true,fav:true,icon:null,color:"E5C477",emoji:"📺"},
 {name:"CHARAFI IPTV 2",cat:"tools",url:CHARAFI_ONE,sameTab:true,fav:true,icon:null,color:"E5C477",emoji:"📺"},
 {name:"CHARAFI TRABAJO",cat:"tools",url:CHARAFI_TRABAJO_URL,sameTab:true,fav:true,icon:null,customFavicon:WORK_ICON,color:"E5C477",emoji:"🕒"},
 {name:"SIMO SMART BOX",cat:"tools",url:"https://example.com/",sameTab:true,fav:false,icon:null,color:"E5C477",emoji:"📦"},
 {name:"PANEL IPTV",cat:"tools",url:"https://newpanel.cx/login",sameTab:true,fav:true,icon:null,color:"E5C477",emoji:"🎛️"},
 SCANNER_APP,
-IPHONE_PHOTOS_APP,
 {name:"ChatGPT",cat:"tools",url:"https://chatgpt.com/",sameTab:true,fav:false,icon:"openai",color:"FFFFFF",emoji:"🤖"},
 {name:"GitHub",cat:"tools",url:"https://github.com/",sameTab:true,fav:false,icon:"github",color:"FFFFFF",emoji:"🐙"},
 {name:"Amazon",cat:"tools",appScheme:"com.amazon.mobile.shopping://",url:"https://www.amazon.com/",sameTab:true,fav:false,icon:"amazon",color:"FF9900",emoji:"🛒"},
 {name:"AliExpress",cat:"tools",appScheme:"aliexpress://",url:"https://www.aliexpress.com/",sameTab:true,fav:false,icon:"aliexpress",color:"FF4747",emoji:"🛍️"},
 {name:"Netflix",cat:"tools",appScheme:"nflx://",url:"https://www.netflix.com/",sameTab:true,fav:false,icon:"netflix",color:"E50914",emoji:"🎬"},
-{name:"Spotify",cat:"tools",appScheme:"spotify://",url:"https://open.spotify.com/",sameTab:true,fav:false,icon:"spotify",color:"1DB954",emoji:"🎧"},
-{name:"PayPal",cat:"tools",appScheme:"paypal://",url:"https://www.paypal.com/",sameTab:true,fav:false,icon:"paypal",color:"0079C1",emoji:"💳"}
+{name:"Spotify",cat:"tools",appScheme:"spotify://",url:"https://open.spotify.com/",sameTab:true,fav:false,icon:"spotify",color:"1DB954",emoji:"🎧"}
 ];
 
-const STORAGE_KEY = "charafi_hub_royal_v16";
-const PHOTOS_DB_NAME = "CharafiIphonePhotosDB";
-const PHOTOS_STORE_NAME = "photos_gallery";
+const STORAGE_KEY = "charafi_hub_royal_v17";
 
 let currentCategory = "social";
 let apps = loadApps();
@@ -736,15 +503,12 @@ let editing = false;
 let editingIndex = null;
 let pendingConfirmAction = null;
 let scanFiles = [];
-let iphonePhotos = [];
-let previewIndex = null;
-let photosDbPromise = null;
-let photosLoadedOnce = false;
 let jspdfLoadPromise = null;
 
 function isFilteredApp(app){
 if(!app||typeof app.name!=="string")return false;
 const n=app.name.trim().toLowerCase();
+if(n==="charafi photos")return true;
 const s=(app.appScheme||"").trim().toLowerCase();
 const u=(app.url||"").trim().toLowerCase();
 if(/whatsapp|واتساب|وتساب|واتس/.test(n)&&u!=="https://wa.me/")return true;
@@ -752,8 +516,9 @@ return /business/.test(n)||s.includes("business")||s.includes("wab");
 }
 
 function inferCategory(app){
-if(app&&["social","google","tools"].includes(app.cat))return app.cat;
+if(app&&["social","banks","google","tools"].includes(app.cat))return app.cat;
 const n=(app&&app.name||"").toLowerCase();
+if(/ing|imagin|paypal|بنك|bank/.test(n))return "banks";
 if(/wa\.me|messenger|instagram|tiktok|facebook|twitter|telegram|snapchat|تواصل/.test(n))return "social";
 if(/google|gmail|youtube|gemini|maps|drive|photos|translate|keep|calendar|docs/.test(n))return "google";
 return "tools";
@@ -784,93 +549,6 @@ document.head.appendChild(s);
 return jspdfLoadPromise;
 }
 
-function openPhotosDB(){
-if(photosDbPromise)return photosDbPromise;
-photosDbPromise=new Promise((resolve,reject)=>{
-if(!("indexedDB" in window)){reject(new Error("IndexedDB unavailable"));return;}
-const req=indexedDB.open(PHOTOS_DB_NAME,1);
-req.onupgradeneeded=function(e){
-const db=e.target.result;
-if(!db.objectStoreNames.contains(PHOTOS_STORE_NAME)){
-db.createObjectStore(PHOTOS_STORE_NAME,{keyPath:"id"});
-}
-};
-req.onsuccess=()=>resolve(req.result);
-req.onerror=()=>reject(req.error);
-});
-return photosDbPromise;
-}
-
-async function persistIphonePhoto(record){
-try{
-const db=await openPhotosDB();
-await new Promise((resolve,reject)=>{
-const tx=db.transaction(PHOTOS_STORE_NAME,"readwrite");
-tx.objectStore(PHOTOS_STORE_NAME).put({
-id:record.id,
-name:record.name,
-size:record.size,
-type:record.type,
-addedAt:record.addedAt||Date.now(),
-blob:record.blob
-});
-tx.oncomplete=resolve;
-tx.onerror=()=>reject(tx.error);
-});
-}catch(e){
-console.error("Failed to persist photo:",e);
-}
-}
-
-async function deleteIphonePhotoFromDB(id){
-try{
-const db=await openPhotosDB();
-await new Promise((resolve,reject)=>{
-const tx=db.transaction(PHOTOS_STORE_NAME,"readwrite");
-tx.objectStore(PHOTOS_STORE_NAME).delete(id);
-tx.oncomplete=resolve;
-tx.onerror=()=>reject(tx.error);
-});
-}catch(e){
-console.error("Failed to delete photo:",e);
-}
-}
-
-async function loadIphonePhotosFromDB(forceReload){
-if(photosLoadedOnce&&!forceReload){
-renderIphonePhotos();
-return;
-}
-try{
-const db=await openPhotosDB();
-const rows=await new Promise((resolve,reject)=>{
-const tx=db.transaction(PHOTOS_STORE_NAME,"readonly");
-const req=tx.objectStore(PHOTOS_STORE_NAME).getAll();
-req.onsuccess=()=>resolve(req.result||[]);
-req.onerror=()=>reject(req.error);
-});
-rows.sort((a,b)=>(b.addedAt||0)-(a.addedAt||0));
-iphonePhotos.forEach(item=>{if(item.url)URL.revokeObjectURL(item.url);});
-iphonePhotos=rows.map(row=>{
-const blob=row.blob;
-return {
-id:row.id,
-blob:blob,
-file:blob,
-url:blob?URL.createObjectURL(blob):"",
-name:row.name||"photo.jpg",
-size:row.size||(blob?blob.size:0),
-type:row.type||(blob?blob.type:"image/jpeg"),
-addedAt:row.addedAt||Date.now()
-};
-});
-photosLoadedOnce=true;
-renderIphonePhotos();
-}catch(e){
-console.error("Failed to load photos:",e);
-}
-}
-
 async function forceRefreshPage(){
 const btn=document.getElementById("refreshBtn");
 btn.classList.add("spinning");
@@ -881,25 +559,22 @@ const keys=await caches.keys();
 await Promise.all(keys.map(k=>caches.delete(k)));
 }
 }catch(e){}
-setTimeout(()=>{window.location.href=window.location.pathname+"?reload="+Date.now();},180);
+setTimeout(()=>{window.location.href=window.location.pathname+"?reload="+Date.now();},150);
 }
 
 function loadApps(){
 try{
-const saved=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("charafi_hub_royal_v15")||localStorage.getItem("charafi_hub_royal_v14")||localStorage.getItem("charafi_hub_royal_v13");
+const saved=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("charafi_hub_royal_v16")||localStorage.getItem("charafi_hub_royal_v15");
 if(saved){
 const parsed=JSON.parse(saved);
 if(Array.isArray(parsed)&&parsed.length){
 const cleaned=parsed
-.filter(a=>a&&a.name!=="CHARAFI PHOTO CLEANER"&&a.name!=="CHARAFI VAULT"&&!isFilteredApp(a))
+.filter(a=>a&&a.name!=="CHARAFI PHOTO CLEANER"&&a.name!=="CHARAFI VAULT"&&a.name!=="CHARAFI PHOTOS"&&!isFilteredApp(a))
 .map(a=>{
-if(a.name==="البنك ديالي 1"){
-return {...DEFAULT_APPS.find(d=>d.name==="ING")};
-}
-if(a.name==="البنك ديالي 2"){
-return {...DEFAULT_APPS.find(d=>d.name==="Imagin")};
-}
-return {...a,cat:inferCategory(a)};
+if(a.name==="البنك ديالي 1")return {...DEFAULT_APPS.find(d=>d.name==="ING")};
+if(a.name==="البنك ديالي 2")return {...DEFAULT_APPS.find(d=>d.name==="Imagin")};
+const cat=inferCategory(a);
+return {...a,cat};
 });
 
 DEFAULT_APPS.forEach(d=>{
@@ -908,27 +583,21 @@ if(!existing){
 cleaned.push({...d});
 }else{
 if(!existing.appScheme&&d.appScheme)existing.appScheme=d.appScheme;
-if(d.name==="wa.me"){
-existing.name="wa.me";
-existing.appScheme="";
-existing.url="https://wa.me/";
-existing.icon="whatsapp";
-existing.color="25D366";
-existing.emoji="💬";
-}else if(d.name==="ING"){
+if(d.name==="ING"){
+existing.cat="banks";
 existing.appScheme="ingdirect://";
 existing.url="https://www.ing.es/";
 existing.icon=null;existing.customFavicon=ING_ICON;existing.emoji="🦁";
 }else if(d.name==="Imagin"){
+existing.cat="banks";
 existing.appScheme="imaginbank://";
 existing.url="https://www.imagin.com/";
 existing.icon=null;existing.customFavicon=IMAGIN_ICON;existing.emoji="💳";
+}else if(d.name==="PayPal"){
+existing.cat="banks";
 }else if(d.name==="CHARAFI TRABAJO"){
 existing.url=CHARAFI_TRABAJO_URL;
 existing.icon=null;existing.customFavicon=WORK_ICON;existing.emoji="🕒";
-}else if(d.name==="CHARAFI PHOTOS"){
-existing.url=IPHONE_PHOTOS_APP.url;
-existing.icon=null;existing.customFavicon=IPHONE_PHOTOS_ICON;existing.emoji="🖼️";existing.iphonePhotos=true;
 }
 }
 });
@@ -969,14 +638,13 @@ function showToast(message){
 const t=document.getElementById("toast");
 t.textContent=message;t.style.display="block";
 clearTimeout(showToast._timer);
-showToast._timer=setTimeout(()=>{t.style.display="none";},2400);
+showToast._timer=setTimeout(()=>{t.style.display="none";},1600);
 }
 
-function buildCard(app){
-const index=apps.indexOf(app);
+function buildCard(app,index){
 const card=document.createElement("a");
 card.className="app";
-card.href=app.scanner?"#scanner":(app.iphonePhotos?"#photos":((app.appScheme&&app.appScheme.trim())||app.url));
+card.href=app.scanner?"#scanner":((app.appScheme&&app.appScheme.trim())||app.url);
 
 const isDirectScheme=!/^https?:\/\//i.test(card.href);
 if(!app.sameTab&&!isDirectScheme){card.target="_blank";card.rel="noopener noreferrer";}
@@ -991,11 +659,11 @@ showToast(app.fav?"تزاد فالمفضلة ★":"تحيد من المفضلة"
 
 const logo=document.createElement("div");logo.className="logo";
 if(app.icon){
-const img=document.createElement("img");img.alt="";img.loading="lazy";img.decoding="async";
+const img=document.createElement("img");img.alt="";img.loading="eager";img.decoding="async";
 img.src="https://cdn.simpleicons.org/"+encodeURIComponent(app.icon)+"/"+(app.color||"FFFFFF");
 img.onerror=function(){
 const fav=getFaviconUrl(app.url);
-if(fav){const f=document.createElement("img");f.alt="";f.loading="lazy";f.decoding="async";f.src=fav;
+if(fav){const f=document.createElement("img");f.alt="";f.decoding="async";f.src=fav;
 f.onerror=()=>{logo.innerHTML='<span class="fallback">'+(app.emoji||"🌐")+'</span>';};
 logo.innerHTML="";logo.appendChild(f);
 }else logo.innerHTML='<span class="fallback">'+(app.emoji||"🌐")+'</span>';
@@ -1014,7 +682,7 @@ editItemBtn.className="edit-item-btn";editItemBtn.type="button";
 editItemBtn.textContent="✎";editItemBtn.title="تعديل الاسم أو الرابط";
 editItemBtn.onclick=function(e){
 e.preventDefault();e.stopPropagation();
-if(app.scanner||app.iphonePhotos){showToast("هاد الأداة مدمجة داخل HUB");return;}
+if(app.scanner){showToast("هاد الأداة مدمجة داخل HUB");return;}
 openEditItemModal(index);
 };
 
@@ -1022,8 +690,6 @@ const remove=document.createElement("button");
 remove.className="remove";remove.type="button";remove.textContent="×";
 remove.onclick=function(e){
 e.preventDefault();e.stopPropagation();
-if(app.scanner){showToast("تقدر ترجع Scanner من التطبيقات الأصلية");}
-if(app.iphonePhotos){showToast("تقدر ترجع CHARAFI PHOTOS من التطبيقات الأصلية");}
 openConfirm("حذف التطبيق","واش متأكد بغيتي تحيد «"+app.name+"»؟",function(){
 apps.splice(index,1);save();render();showToast("تحيد التطبيق");
 });
@@ -1044,7 +710,6 @@ card.append(favBtn,logo,name,editItemBtn,remove,moveControls);
 card.addEventListener("click",function(e){
 if(editing){e.preventDefault();return;}
 if(app.scanner){e.preventDefault();openScanner();return;}
-if(app.iphonePhotos){e.preventDefault();openIphonePhotos();return;}
 if(app.appScheme&&app.appScheme.trim()){
 e.preventDefault();
 openNativeOrDirectApp(app);
@@ -1065,6 +730,9 @@ grid.classList.toggle("editing",editing);
 favGrid.classList.toggle("editing",editing);
 title.classList.toggle("editing-mode",editing);
 
+const indexMap=new Map();
+apps.forEach((a,i)=>indexMap.set(a,i));
+
 const filtered=apps.filter(a=>{
 if(isFilteredApp(a))return false;
 const matchesQuery=!query||a.name.toLowerCase().includes(query);
@@ -1075,7 +743,7 @@ return matchesQuery&&matchesCat;
 const favorites=filtered.filter(a=>a.fav);
 if(favorites.length&&!editing){
 favSection.style.display="block";
-favorites.forEach(app=>favFrag.appendChild(buildCard(app)));
+favorites.forEach(app=>favFrag.appendChild(buildCard(app,indexMap.get(app))));
 }else{
 favSection.style.display="none";
 }
@@ -1085,19 +753,16 @@ if(!filtered.length){
 grid.innerHTML='<div class="empty">ما لقيتش هاد التطبيق فهاد القسم</div>';
 return;
 }
-filtered.forEach(app=>gridFrag.appendChild(buildCard(app)));
+filtered.forEach(app=>gridFrag.appendChild(buildCard(app,indexMap.get(app))));
 grid.replaceChildren(gridFrag);
 }
 
-/* السحب بالجنب بين الأقسام */
 (function initSwipeCategories(){
 let startX=0,startY=0,tracking=false;
 const area=document.getElementById("apps");
 area.addEventListener("touchstart",function(e){
 if(editing||!e.touches||!e.touches.length)return;
-startX=e.touches[0].clientX;
-startY=e.touches[0].clientY;
-tracking=true;
+startX=e.touches[0].clientX;startY=e.touches[0].clientY;tracking=true;
 },{passive:true});
 
 area.addEventListener("touchend",function(e){
@@ -1108,11 +773,9 @@ const dy=e.changedTouches[0].clientY-startY;
 if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.3)return;
 const idx=CATEGORIES.findIndex(c=>c.id===currentCategory);
 if(dx<0&&idx<CATEGORIES.length-1){
-selectCategory(CATEGORIES[idx+1].id);
-showToast(CATEGORIES[idx+1].label);
+selectCategory(CATEGORIES[idx+1].id);showToast(CATEGORIES[idx+1].label);
 }else if(dx>0&&idx>0){
-selectCategory(CATEGORIES[idx-1].id);
-showToast(CATEGORIES[idx-1].label);
+selectCategory(CATEGORIES[idx-1].id);showToast(CATEGORIES[idx-1].label);
 }
 },{passive:true});
 })();
@@ -1125,7 +788,6 @@ document.getElementById("appCatInput").value=currentCategory==="all"?"tools":cur
 document.getElementById("appUrlInput").value="";
 document.getElementById("appSchemeInput").value="";
 document.getElementById("appModal").classList.add("open");
-setTimeout(()=>document.getElementById("appNameInput").focus(),80);
 }
 
 function openEditItemModal(index){
@@ -1137,7 +799,6 @@ document.getElementById("appCatInput").value=inferCategory(target);
 document.getElementById("appUrlInput").value=target.url||"";
 document.getElementById("appSchemeInput").value=target.appScheme||"";
 document.getElementById("appModal").classList.add("open");
-setTimeout(()=>document.getElementById("appNameInput").focus(),80);
 }
 
 function saveAppModal(){
@@ -1156,7 +817,7 @@ customFavicon:urlChanged?getFaviconUrl(finalUrl):oldItem.customFavicon};
 showToast("تحدّث بنجاح");
 }else{
 apps.push({name:nameVal,cat:catVal,url:finalUrl,appScheme:schemeVal,sameTab:true,fav:false,icon:null,
-customFavicon:getFaviconUrl(finalUrl),color:"E5C477",emoji:schemeVal?"🏦":"🌐"});
+customFavicon:getFaviconUrl(finalUrl),color:"E5C477",emoji:catVal==="banks"||schemeVal?"🏦":"🌐"});
 showToast("تزّاد بنجاح");
 }
 save();render();closeModals();
@@ -1202,12 +863,10 @@ const valid=parsed.filter(item=>item&&!isFilteredApp(item)&&typeof item.name==="
 if(!valid.length){showToast("ما كاينش عناصر صالحة");return;}
 apps=valid.map(item=>({...item,cat:inferCategory(item),url:normalizeUrl(item.url||"")||normalizeScheme(item.appScheme||""),appScheme:normalizeScheme(item.appScheme||"")}));
 if(!apps.some(a=>a.name==="CHARAFI SCANNER"))apps.push({...SCANNER_APP});
-if(!apps.some(a=>a.name==="CHARAFI PHOTOS"))apps.push({...IPHONE_PHOTOS_APP});
 save();render();closeModals();showToast("ترجعات القائمة بنجاح");
 }catch(e){showToast("تأكد من صحة الكود");}
 };
 btns.append(closeBtn,restoreBtn);document.getElementById("ioModal").classList.add("open");
-setTimeout(()=>ta.focus(),80);
 }
 
 function openConfirm(title,text,onConfirm){
@@ -1243,36 +902,23 @@ function openScanner(){
 if(editing)return;
 document.getElementById("scannerModal").classList.add("open");
 renderScanPages();
-ensureJsPDF().catch(()=>{});
 }
-function closeScanner(){
-document.getElementById("scannerModal").classList.remove("open");
-}
+function closeScanner(){document.getElementById("scannerModal").classList.remove("open");}
 function addScanImages(fileList){
 const files=Array.from(fileList||[]).filter(f=>f.type.startsWith("image/"));
 if(!files.length){showToast("اختار صورة صحيحة");return;}
-files.forEach(file=>{
-scanFiles.push({file:file,url:URL.createObjectURL(file),name:file.name});
-});
-renderScanPages();
-showToast("تزادت "+files.length+" صورة");
+files.forEach(file=>{scanFiles.push({file:file,url:URL.createObjectURL(file),name:file.name});});
+renderScanPages();showToast("تزادت "+files.length+" صورة");
 }
-document.getElementById("cameraInput").addEventListener("change",function(){
-addScanImages(this.files);this.value="";
-});
-document.getElementById("galleryInput").addEventListener("change",function(){
-addScanImages(this.files);this.value="";
-});
+document.getElementById("cameraInput").addEventListener("change",function(){addScanImages(this.files);this.value="";});
+document.getElementById("galleryInput").addEventListener("change",function(){addScanImages(this.files);this.value="";});
 function renderScanPages(){
-const area=document.getElementById("scanPages");
-const empty=document.getElementById("scanEmpty");
-area.innerHTML="";
-empty.style.display=scanFiles.length?"none":"block";
+const area=document.getElementById("scanPages");const empty=document.getElementById("scanEmpty");
+area.innerHTML="";empty.style.display=scanFiles.length?"none":"block";
 scanFiles.forEach((item,index)=>{
 const card=document.createElement("div");card.className="scan-page";
 const img=document.createElement("img");img.src=item.url;img.alt="صفحة "+(index+1);
-const del=document.createElement("button");del.type="button";del.textContent="×";
-del.title="حذف الصفحة";
+const del=document.createElement("button");del.type="button";del.textContent="×";del.title="حذف الصفحة";
 del.onclick=function(){URL.revokeObjectURL(item.url);scanFiles.splice(index,1);renderScanPages();};
 card.append(img,del);area.appendChild(card);
 });
@@ -1285,10 +931,7 @@ scanFiles=[];renderScanPages();showToast("تم مسح جميع الصفحات");
 }
 function readImageAsDataURL(file){
 return new Promise((resolve,reject)=>{
-const reader=new FileReader();
-reader.onload=()=>resolve(reader.result);
-reader.onerror=reject;
-reader.readAsDataURL(file);
+const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);
 });
 }
 function loadImage(data){
@@ -1298,273 +941,67 @@ const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=dat
 }
 async function makePDF(){
 if(!scanFiles.length){showToast("صور أو اختار وثيقة أولاً");return;}
-const progress=document.getElementById("scanProgress");
-const btn=document.getElementById("makePdfBtn");
+const progress=document.getElementById("scanProgress");const btn=document.getElementById("makePdfBtn");
 progress.style.display="block";btn.disabled=true;btn.textContent="جاري التحضير...";
 try{
-const jsPDF=await ensureJsPDF();
-let pdf=null;
+const jsPDF=await ensureJsPDF();let pdf=null;
 for(let i=0;i<scanFiles.length;i++){
 progress.textContent="جاري تجهيز الصفحة "+(i+1)+" من "+scanFiles.length;
-const data=await readImageAsDataURL(scanFiles[i].file);
-const img=await loadImage(data);
+const data=await readImageAsDataURL(scanFiles[i].file);const img=await loadImage(data);
 const orientation=img.width>img.height?"landscape":"portrait";
 if(!pdf)pdf=new jsPDF({orientation:orientation,unit:"mm",format:"a4",compress:true});
 else pdf.addPage("a4",orientation);
-const pageW=pdf.internal.pageSize.getWidth();
-const pageH=pdf.internal.pageSize.getHeight();
-const margin=5;
-const ratio=Math.min((pageW-margin*2)/img.width,(pageH-margin*2)/img.height);
-const w=img.width*ratio;const h=img.height*ratio;
-const x=(pageW-w)/2;const y=(pageH-h)/2;
+const pageW=pdf.internal.pageSize.getWidth();const pageH=pdf.internal.pageSize.getHeight();
+const margin=5;const ratio=Math.min((pageW-margin*2)/img.width,(pageH-margin*2)/img.height);
+const w=img.width*ratio;const h=img.height*ratio;const x=(pageW-w)/2;const y=(pageH-h)/2;
 const type=data.startsWith("data:image/png")?"PNG":"JPEG";
 pdf.addImage(data,type,x,y,w,h,undefined,"FAST");
 }
 let filename=document.getElementById("pdfName").value.trim()||"CHARAFI-DOCUMENT";
 filename=filename.replace(/[\\/:*?"<>|]/g,"-");
 if(!filename.toLowerCase().endsWith(".pdf"))filename+=".pdf";
-const blob=pdf.output("blob");
-const file=new File([blob],filename,{type:"application/pdf"});
+const blob=pdf.output("blob");const file=new File([blob],filename,{type:"application/pdf"});
 if(navigator.canShare&&navigator.canShare({files:[file]})){
-try{
-await navigator.share({files:[file],title:filename});
-showToast("توجد ملف PDF للمشاركة");
-}catch(err){
-if(err.name!=="AbortError")downloadPDF(blob,filename);
-}
+try{await navigator.share({files:[file],title:filename});showToast("توجد ملف PDF للمشاركة");}
+catch(err){if(err.name!=="AbortError")downloadPDF(blob,filename);}
 }else downloadPDF(blob,filename);
-}catch(error){
-console.error(error);showToast("خاص الإنترنت لتحميل أداة PDF");
-}finally{
-progress.style.display="none";btn.disabled=false;btn.textContent="📄 إنشاء PDF";
-}
+}catch(error){showToast("خاص الإنترنت لتحميل أداة PDF");}
+finally{progress.style.display="none";btn.disabled=false;btn.textContent="📄 إنشاء PDF";}
 }
 function downloadPDF(blob,filename){
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");a.href=url;a.download=filename;
+const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;
 document.body.appendChild(a);a.click();a.remove();
-setTimeout(()=>URL.revokeObjectURL(url),30000);
-showToast("وجد PDF، شوف الملفات ديالك");
-}
-
-/* وظائف CHARAFI PHOTOS */
-function openIphonePhotos(){
-if(editing)return;
-document.getElementById("iphonePhotosModal").classList.add("open");
-loadIphonePhotosFromDB(false);
-}
-function closeIphonePhotos(){
-document.getElementById("iphonePhotosModal").classList.remove("open");
-}
-function formatBytes(bytes){
-if(!bytes)return "0 MB";
-const mb=bytes/(1024*1024);
-if(mb>=0.1)return mb.toFixed(1)+" MB";
-return Math.max(1,Math.round(bytes/1024))+" KB";
-}
-async function addIphonePhotos(fileList){
-const files=Array.from(fileList||[]).filter(f=>f.type.startsWith("image/"));
-if(!files.length){showToast("اختار صورة صحيحة");return;}
-for(let i=0;i<files.length;i++){
-const file=files[i];
-const blob=file.slice(0,file.size,file.type||"image/jpeg");
-const record={
-id:"iph_"+Date.now()+"_"+i+"_"+Math.random().toString(36).slice(2,7),
-blob:blob,
-file:blob,
-url:URL.createObjectURL(blob),
-name:file.name||("IMG_"+(iphonePhotos.length+1)+".jpg"),
-size:file.size||blob.size||0,
-type:file.type||blob.type||"image/jpeg",
-addedAt:Date.now()+files.length-i
-};
-iphonePhotos.unshift(record);
-await persistIphonePhoto(record);
-}
-iphonePhotos.sort((a,b)=>(b.addedAt||0)-(a.addedAt||0));
-photosLoadedOnce=true;
-renderIphonePhotos();
-showToast("تزادت "+files.length+" صورة فالألبوم");
-}
-document.getElementById("iphGalleryInput").addEventListener("change",function(){
-addIphonePhotos(this.files);this.value="";
-});
-document.getElementById("iphCameraInput").addEventListener("change",function(){
-addIphonePhotos(this.files);this.value="";
-});
-function renderIphonePhotos(){
-const grid=document.getElementById("iphGrid");
-const empty=document.getElementById("iphEmpty");
-const statsEl=document.getElementById("iphStatsText");
-const badgeEl=document.getElementById("iphCountBadge");
-
-const totalBytes=iphonePhotos.reduce((sum,i)=>sum+(i.size||0),0);
-statsEl.textContent=iphonePhotos.length+" صورة · "+formatBytes(totalBytes);
-badgeEl.textContent=iphonePhotos.length+" صورة";
-
-grid.style.display=iphonePhotos.length?"grid":"none";
-empty.style.display=iphonePhotos.length?"none":"block";
-grid.innerHTML="";
-
-iphonePhotos.forEach((item,idx)=>{
-const tile=document.createElement("div");
-tile.className="iph-tile";
-tile.onclick=function(){openPhotoPreview(idx);};
-
-const img=document.createElement("img");
-img.src=item.url;
-img.alt=item.name;
-img.loading="lazy";
-
-tile.appendChild(img);
-grid.appendChild(tile);
-});
-}
-function openPhotoPreview(index){
-const item=iphonePhotos[index];
-if(!item)return;
-previewIndex=index;
-
-document.getElementById("previewTitle").textContent=item.name;
-document.getElementById("previewImg").src=item.url;
-document.getElementById("previewMeta").textContent="الحجم: "+formatBytes(item.size);
-
-document.getElementById("previewShareBtn").onclick=async function(){
-const current=iphonePhotos[previewIndex];
-if(!current)return;
-const file=new File([current.file||current.blob],current.name||"photo.jpg",{type:current.type||"image/jpeg"});
-if(navigator.canShare&&navigator.canShare({files:[file]})){
-try{
-await navigator.share({files:[file],title:current.name});
-showToast("تم تجهيز الصورة للمشاركة");
-}catch(err){
-if(err.name!=="AbortError")downloadSinglePhoto(current);
-}
-}else{
-downloadSinglePhoto(current);
-}
-};
-
-document.getElementById("previewDownloadBtn").onclick=function(){
-const current=iphonePhotos[previewIndex];
-if(current)downloadSinglePhoto(current);
-};
-
-document.getElementById("previewDeleteBtn").onclick=function(){
-const current=iphonePhotos[previewIndex];
-if(!current)return;
-openConfirm(
-"حذف الصورة",
-"واش متأكد بغيتي تحذف «"+current.name+"» من الألبوم؟",
-async function(){
-if(current.url)URL.revokeObjectURL(current.url);
-await deleteIphonePhotoFromDB(current.id);
-iphonePhotos.splice(previewIndex,1);
-closePhotoPreview();
-renderIphonePhotos();
-showToast("تحذفات الصورة");
-}
-);
-};
-
-document.getElementById("photoPreviewModal").classList.add("open");
-}
-function closePhotoPreview(){
-previewIndex=null;
-document.getElementById("photoPreviewModal").classList.remove("open");
-}
-function downloadSinglePhoto(item){
-const ext=(item.name.split(".").pop()||"jpg").toLowerCase();
-const a=document.createElement("a");
-a.href=item.url;
-a.download=(item.name.replace(/\.[^.]+$/,"")||"CHARAFI-PHOTO")+"."+ext;
-document.body.appendChild(a);
-a.click();
-a.remove();
-showToast("بدأ تحميل الصورة");
-}
-async function shareIphonePhotos(){
-if(!iphonePhotos.length){showToast("الألبوم خاوي");return;}
-const files=iphonePhotos.map((item,i)=>new File([item.file||item.blob],item.name||("IMG_"+(i+1)+".jpg"),{type:item.type||"image/jpeg"}));
-if(navigator.canShare&&navigator.canShare({files:files})){
-try{
-await navigator.share({files:files,title:"CHARAFI-PHOTOS"});
-showToast("تم تجهيز الصور للمشاركة");
-}catch(err){
-if(err.name!=="AbortError")downloadIphonePhotos();
-}
-}else{
-downloadIphonePhotos();
-}
-}
-function downloadIphonePhotos(){
-if(!iphonePhotos.length){showToast("الألبوم خاوي");return;}
-iphonePhotos.forEach((item,idx)=>{
-const ext=(item.name.split(".").pop()||"jpg").toLowerCase();
-const a=document.createElement("a");
-a.href=item.url;
-a.download="CHARAFI-PHOTO-"+(idx+1)+"."+ext;
-document.body.appendChild(a);
-a.click();
-a.remove();
-});
-showToast("بدأ تحميل "+iphonePhotos.length+" صورة");
+setTimeout(()=>URL.revokeObjectURL(url),30000);showToast("وجد PDF، شوف الملفات ديالك");
 }
 
 /* وظائف CHARAFI VOICE COMMAND */
 (function(){
-let recognition=null;
-let listening=false;
-let launched=false;
-let fallbackTried=false;
-
+let recognition=null,listening=false,launched=false,fallbackTried=false;
 const panel=document.getElementById("charafiVoicePanel");
 const mic=document.getElementById("charafiVoiceBtn");
 const status=document.getElementById("charafiVoiceStatus");
 const input=document.getElementById("charafiVoiceInput");
 
 function normalize(s){
-return (s||"").toLowerCase()
-.normalize("NFD")
-.replace(/[\u0300-\u036f]/g,"")
-.replace(/[أإآ]/g,"ا")
-.replace(/[ة]/g,"ه")
-.replace(/[ى]/g,"ي")
-.replace(/[^\p{L}\p{N}\s]+/gu," ")
-.replace(/\s+/g," ")
-.trim();
+return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+.replace(/[أإآ]/g,"ا").replace(/[ة]/g,"ه").replace(/[ى]/g,"ي")
+.replace(/[^\p{L}\p{N}\s]+/gu," ").replace(/\s+/g," ").trim();
 }
-
 function cleanCommand(command){
-return normalize(command)
-.replace(/^(حل|حيد|افتح|فتح|شغل|دخل|سير|اوبن|open|hyd|7el|7l)\s+/,"")
-.trim();
+return normalize(command).replace(/^(حل|حيد|افتح|فتح|شغل|دخل|سير|اوبن|open|hyd|7el|7l)\s+/,"").trim();
 }
-
 window.charafiToggleVoice=function(){
 const isOpen=panel.style.display==="block";
 panel.style.display=isOpen?"none":"block";
-if(!isOpen){
-status.textContent="قول: حل wa.me، حل ING، حل Imagin...";
-setTimeout(()=>charafiStartVoice(),120);
-}else{
-charafiCloseVoice();
-}
+if(!isOpen){status.textContent="قول: حل ING أو حل Imagin...";setTimeout(()=>charafiStartVoice(),120);}
+else charafiCloseVoice();
 };
-
 window.charafiCloseVoice=function(){
-if(recognition&&listening){
-try{recognition.stop();}catch(e){}
-}
-listening=false;
-mic.classList.remove("listening");
-panel.style.display="none";
+if(recognition&&listening){try{recognition.stop();}catch(e){}}
+listening=false;mic.classList.remove("listening");panel.style.display="none";
 };
-
 function findApp(command){
-const rawQ=normalize(command);
-const q=cleanCommand(command);
-
+const rawQ=normalize(command);const q=cleanCommand(command);
 const aliases=[
 {keys:["wa me","wa","واتساب","whatsapp","واتس","وتساب","watsap","whats app","whatssap"],names:["wa.me"]},
 {keys:["ماسنجر","messenger","مسنجر"],names:["Messenger"]},
@@ -1594,174 +1031,78 @@ const aliases=[
 {keys:["شارافي اي بي تي في 1","شارافي iptv 1","iptv 1","اي بي تي في 1"],names:["CHARAFI IPTV 1"]},
 {keys:["شارافي اي بي تي في 2","شارافي iptv 2","iptv 2","اي بي تي في 2"],names:["CHARAFI IPTV 2"]},
 {keys:["بانيل اي بي تي في","panel iptv","بانل","بانيل"],names:["PANEL IPTV"]},
-{keys:["سكانير","scanner","سكانر","سكان"],names:["CHARAFI SCANNER"]},
-{keys:["الصور","صور","البوم","photos","charafi photos","فوطو"],names:["CHARAFI PHOTOS"]}
+{keys:["سكانير","scanner","سكانر","سكان"],names:["CHARAFI SCANNER"]}
 ];
-
 for(const item of aliases){
-if(item.keys.some(k=>{
-const nk=normalize(k);
-return q===nk||rawQ.includes(nk)||(nk.includes(q)&&q.length>=2);
-})){
+if(item.keys.some(k=>{const nk=normalize(k);return q===nk||rawQ.includes(nk)||(nk.includes(q)&&q.length>=2);})){
 const app=apps.find(a=>item.names.includes(a.name)&&!isFilteredApp(a));
 if(app)return app;
 }
 }
-
 return apps.find(a=>{
 if(isFilteredApp(a))return false;
-const nn=normalize(a.name);
-return nn.includes(q)||q.includes(nn);
+const nn=normalize(a.name);return nn.includes(q)||q.includes(nn);
 });
 }
-
 function launchApp(app){
-if(launched)return false;
-launched=true;
-
-if(recognition&&listening){
-try{recognition.abort();}catch(e){}
-}
-listening=false;
-mic.classList.remove("listening");
-panel.style.display="none";
-
+if(launched)return false;launched=true;
+if(recognition&&listening){try{recognition.abort();}catch(e){}}
+listening=false;mic.classList.remove("listening");panel.style.display="none";
 if(typeof showToast==="function")showToast("كنفتح "+app.name);
-
-if(app.scanner){
-if(typeof openScanner==="function")openScanner();
-return true;
-}
-
-if(app.iphonePhotos){
-if(typeof openIphonePhotos==="function")openIphonePhotos();
-return true;
-}
-
-if(app.appScheme||app.url){
-openNativeOrDirectApp(app);
-return true;
-}
+if(app.scanner){if(typeof openScanner==="function")openScanner();return true;}
+if(app.appScheme||app.url){openNativeOrDirectApp(app);return true;}
 return false;
 }
-
 window.charafiRunTypedCommand=function(command,isInterim){
 const phrase=(command!==undefined?command:input.value)||"";
-if(!phrase.trim()){
-if(!isInterim)status.textContent="كتب الأمر أو تكلم أولاً";
-return false;
-}
-
+if(!phrase.trim()){if(!isInterim)status.textContent="كتب الأمر أو تكلم أولاً";return false;}
 const app=findApp(phrase);
 if(!app){
-if(!isInterim){
-status.textContent="ما فهمتش الأمر. جرب: حل ING أو حل Imagin";
-if(typeof showToast==="function")showToast("ما لقيتش التطبيق");
-}
+if(!isInterim){status.textContent="ما فهمتش الأمر. جرب: حل ING أو حل Imagin";if(typeof showToast==="function")showToast("ما لقيتش التطبيق");}
 return false;
 }
-
-status.textContent="كنفتح "+app.name+"...";
-return launchApp(app);
+status.textContent="كنفتح "+app.name+"...";return launchApp(app);
 };
-
 function createRecognizer(lang){
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SpeechRecognition)return null;
-
 const rec=new SpeechRecognition();
-rec.lang=lang;
-rec.continuous=false;
-rec.interimResults=true;
-rec.maxAlternatives=5;
-
-rec.onstart=function(){
-listening=true;
-mic.classList.add("listening");
-status.textContent="🎙️ كنسمع ليك... قول الأمر دابا";
-};
-
+rec.lang=lang;rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=5;
+rec.onstart=function(){listening=true;mic.classList.add("listening");status.textContent="🎙️ كنسمع ليك... قول الأمر دابا";};
 rec.onresult=function(event){
-let bestTranscript="";
-let isFinal=false;
-
+let bestTranscript="",isFinal=false;
 for(let i=event.resultIndex;i<event.results.length;i++){
-const res=event.results[i];
-if(res.isFinal)isFinal=true;
-for(let j=0;j<res.length;j++){
-const candidate=res[j].transcript||"";
-if(!bestTranscript)bestTranscript=candidate;
-if(findApp(candidate)){
-bestTranscript=candidate;
-break;
+const res=event.results[i];if(res.isFinal)isFinal=true;
+for(let j=0;j<res.length;j++){const candidate=res[j].transcript||"";if(!bestTranscript)bestTranscript=candidate;if(findApp(candidate)){bestTranscript=candidate;break;}}
 }
-}
-}
-
 if(!bestTranscript)return;
-input.value=bestTranscript;
-status.textContent="سمعت: "+bestTranscript;
-
+input.value=bestTranscript;status.textContent="سمعت: "+bestTranscript;
 const opened=window.charafiRunTypedCommand(bestTranscript,!isFinal);
-if(opened){
-try{rec.stop();}catch(e){}
-}
+if(opened){try{rec.stop();}catch(e){}}
 };
-
 rec.onerror=function(event){
 if(launched)return;
 if(!fallbackTried&&lang==="ar-MA"&&event.error!=="not-allowed"){
-fallbackTried=true;
-recognition=createRecognizer("ar-SA");
-if(recognition){
-try{recognition.start();return;}catch(e){}
+fallbackTried=true;recognition=createRecognizer("ar-SA");
+if(recognition){try{recognition.start();return;}catch(e){}}
 }
-}
-status.textContent=event.error==="not-allowed"
-?"خاصك تسمح باستعمال الميكروفون من إعدادات Safari."
-:"ما قدرتش نسمعك. جرب مرة أخرى أو استعمل ميكروفون لوحة المفاتيح.";
+status.textContent=event.error==="not-allowed"?"خاصك تسمح باستعمال الميكروفون من إعدادات Safari.":"ما قدرتش نسمعك. جرب مرة أخرى أو استعمل ميكروفون لوحة المفاتيح.";
 };
-
-rec.onend=function(){
-listening=false;
-mic.classList.remove("listening");
-};
-
+rec.onend=function(){listening=false;mic.classList.remove("listening");};
 return rec;
 }
-
 window.charafiStartVoice=function(){
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SpeechRecognition){
-status.textContent="التعرف الصوتي غير مدعوم هنا. استعمل ميكروفون لوحة المفاتيح.";
-input.focus();
-return;
-}
-
-launched=false;
-fallbackTried=false;
-
+if(!SpeechRecognition){status.textContent="التعرف الصوتي غير مدعوم هنا. استعمل ميكروفون لوحة المفاتيح.";input.focus();return;}
+launched=false;fallbackTried=false;
 try{
-if(recognition&&listening){
-recognition.stop();
-return;
-}
-recognition=createRecognizer("ar-MA");
-recognition.start();
-}catch(e){
-listening=false;
-mic.classList.remove("listening");
-status.textContent="ما قدرش يبدا الميكروفون. جرب مرة أخرى.";
-}
+if(recognition&&listening){recognition.stop();return;}
+recognition=createRecognizer("ar-MA");recognition.start();
+}catch(e){listening=false;mic.classList.remove("listening");status.textContent="ما قدرش يبدا الميكروفون. جرب مرة أخرى.";}
 };
 })();
 
 render();
-if("requestIdleCallback" in window){
-requestIdleCallback(()=>loadIphonePhotosFromDB(false),{timeout:1500});
-}else{
-setTimeout(()=>loadIphonePhotosFromDB(false),600);
-}
 </script>
 </body>
 </html>
