@@ -379,7 +379,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v26 DIRECT & BANKING</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v28 DIRECT & BANKING</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="appModal">
@@ -522,7 +522,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 
 <div id="charafiVoicePanel">
 <h3>👑 CHARAFI VOICE COMMAND</h3>
-<p id="charafiVoiceStatus">قول مثلاً: حل واتساب أو حل ING</p>
+<p id="charafiVoiceStatus">قول مثلاً: حل انستغرام أو حل ING</p>
 <input id="charafiVoiceInput"
 type="text" placeholder="كتب الأمر أو استعمل ميكروفون لوحة المفاتيح">
 <div>
@@ -647,19 +647,21 @@ const fallbackUrl=(app.url||"").trim();
 if(scheme){
 let opened=false;
 const markOpened=()=>{
+if(document.hidden||opened){
 opened=true;
 cleanup();
+}
 };
 const onVis=()=>{if(document.hidden)markOpened();};
-const onHide=()=>markOpened();
-const onBlur=()=>markOpened();
+const onHide=()=>{opened=true;cleanup();};
+const onBlur=()=>{opened=true;cleanup();};
 
 const timer=setTimeout(()=>{
 cleanup();
-if(!opened&&fallbackUrl&&/^(https?:\/\/|tg:\/\/|snapchat:\/\/)/i.test(fallbackUrl)){
+if(!opened&&!document.hidden&&fallbackUrl&&/^(https?:\/\/|tg:\/\/|snapchat:\/\/)/i.test(fallbackUrl)){
 window.location.assign(fallbackUrl);
 }
-},1300);
+},1800);
 
 function cleanup(){
 clearTimeout(timer);
@@ -683,7 +685,6 @@ window.location.assign(fallbackUrl);
 
 const DEFAULT_APPS = [
 /* مواقع التواصل */
-{name:"WhatsApp",cat:"social",appScheme:"whatsapp://",url:"https://wa.me/",sameTab:true,fav:true,icon:"whatsapp",color:"25D366",emoji:"💬"},
 {name:"Messenger",cat:"social",appScheme:"fb-messenger://",url:"https://m.me/",sameTab:true,fav:false,icon:"messenger",color:"00B2FF",emoji:"💬"},
 {name:"Instagram",cat:"social",appScheme:"instagram://app",url:"https://www.instagram.com/",sameTab:true,fav:false,icon:"instagram",color:"E4405F",emoji:"📸"},
 {name:"TikTok",cat:"social",appScheme:"tiktok://",url:"https://www.tiktok.com/",sameTab:true,fav:false,icon:"tiktok",color:"FFFFFF",emoji:"🎵"},
@@ -740,17 +741,19 @@ let photosDbPromise = null;
 let photosLoadedOnce = false;
 let jspdfLoadPromise = null;
 
-function isWhatsAppBusinessItem(app){
+function isWhatsAppItem(app){
 if(!app||typeof app.name!=="string")return false;
 const n=app.name.trim().toLowerCase();
 const s=(app.appScheme||"").trim().toLowerCase();
-return /business|بزنس|اعمال|أعمال/.test(n)||s.includes("whatsapp-business")||s.includes("wab");
+const u=(app.url||"").trim().toLowerCase();
+return /whatsapp|whatssap|watsap|واتساب|وتساب|واتس|business|بزنس|اعمال|أعمال/.test(n)||
+s.includes("whatsapp")||s.includes("wab")||u.includes("wa.me")||u.includes("whatsapp.com");
 }
 
 function inferCategory(app){
 if(app&&["social","google","tools"].includes(app.cat))return app.cat;
 const n=(app&&app.name||"").toLowerCase();
-if(/whatsapp|messenger|instagram|tiktok|facebook|twitter|telegram|snapchat|تواصل/.test(n))return "social";
+if(/messenger|instagram|tiktok|facebook|twitter|telegram|snapchat|تواصل/.test(n))return "social";
 if(/google|gmail|youtube|gemini|maps|drive|photos|translate|keep|calendar|docs/.test(n))return "google";
 return "tools";
 }
@@ -887,7 +890,7 @@ if(saved){
 const parsed=JSON.parse(saved);
 if(Array.isArray(parsed)&&parsed.length){
 const cleaned=parsed
-.filter(a=>a&&a.name!=="CHARAFI PHOTO CLEANER"&&a.name!=="CHARAFI VAULT"&&!isWhatsAppBusinessItem(a))
+.filter(a=>a&&a.name!=="CHARAFI PHOTO CLEANER"&&a.name!=="CHARAFI VAULT"&&!isWhatsAppItem(a))
 .map(a=>{
 if(a.name==="البنك ديالي 1"){
 return {...DEFAULT_APPS.find(d=>d.name==="ING")};
@@ -904,13 +907,7 @@ if(!existing){
 cleaned.push({...d});
 }else{
 if(!existing.appScheme&&d.appScheme)existing.appScheme=d.appScheme;
-if(d.name==="WhatsApp"){
-existing.appScheme="whatsapp://";
-existing.url="https://wa.me/";
-existing.icon="whatsapp";
-existing.color="25D366";
-existing.emoji="💬";
-}else if(d.name==="ING"){
+if(d.name==="ING"){
 existing.appScheme="ingdirect://";
 existing.url="https://www.ing.es/";
 existing.icon=null;existing.customFavicon=ING_ICON;existing.emoji="🦁";
@@ -923,8 +920,7 @@ existing.url=CHARAFI_TRABAJO_URL;
 existing.icon=null;existing.customFavicon=WORK_ICON;existing.emoji="🕒";
 }else if(d.name==="CHARAFI PHOTOS"){
 existing.url=IPHONE_PHOTOS_APP.url;
-existing.icon=null;existing.customFavicon=IPHONE_PHOTOS_ICON;
-existing.emoji="🖼️";existing.iphonePhotos=true;
+existing.icon=null;existing.customFavicon=IPHONE_PHOTOS_ICON;existing.emoji="🖼️";existing.iphonePhotos=true;
 }
 }
 });
@@ -936,7 +932,10 @@ return DEFAULT_APPS.map(a=>({...a}));
 }
 
 function save(){
-try{localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));}catch(e){}
+try{
+apps=apps.filter(a=>!isWhatsAppItem(a));
+localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));
+}catch(e){}
 }
 
 function normalizeUrl(value){
@@ -1062,7 +1061,7 @@ favGrid.classList.toggle("editing",editing);
 title.classList.toggle("editing-mode",editing);
 
 const filtered=apps.filter(a=>{
-if(isWhatsAppBusinessItem(a))return false;
+if(isWhatsAppItem(a))return false;
 const matchesQuery=!query||a.name.toLowerCase().includes(query);
 const matchesCat=query||currentCategory==="all"||inferCategory(a)===currentCategory;
 return matchesQuery&&matchesCat;
@@ -1194,7 +1193,7 @@ restoreBtn.onclick=function(){
 try{
 const parsed=JSON.parse(ta.value.trim());
 if(!Array.isArray(parsed)||!parsed.length){showToast("الكود غير صالح");return;}
-const valid=parsed.filter(item=>item&&!isWhatsAppBusinessItem(item)&&typeof item.name==="string"&&(normalizeUrl(item.url||"")||normalizeScheme(item.appScheme||"")));
+const valid=parsed.filter(item=>item&&!isWhatsAppItem(item)&&typeof item.name==="string"&&(normalizeUrl(item.url||"")||normalizeScheme(item.appScheme||"")));
 if(!valid.length){showToast("ما كاينش عناصر صالحة");return;}
 apps=valid.map(item=>({...item,cat:inferCategory(item),url:normalizeUrl(item.url||"")||normalizeScheme(item.appScheme||""),appScheme:normalizeScheme(item.appScheme||"")}));
 if(!apps.some(a=>a.name==="CHARAFI SCANNER"))apps.push({...SCANNER_APP});
@@ -1533,7 +1532,7 @@ return (s||"").toLowerCase()
 
 function cleanCommand(command){
 return normalize(command)
-.replace(/^(حل|افتح|فتح|شغل|دخل|سير|اوبن|open)\s+/,"")
+.replace(/^(حل|حيد|افتح|فتح|شغل|دخل|سير|اوبن|open|hyd|7el|7l)\s+/,"")
 .trim();
 }
 
@@ -1541,7 +1540,7 @@ window.charafiToggleVoice=function(){
 const isOpen=panel.style.display==="block";
 panel.style.display=isOpen?"none":"block";
 if(!isOpen){
-status.textContent="قول: حل واتساب، حل ING، حل Imagin...";
+status.textContent="قول: حل انستغرام، حل ING، حل Imagin...";
 setTimeout(()=>charafiStartVoice(),120);
 }else{
 charafiCloseVoice();
@@ -1561,8 +1560,11 @@ function findApp(command){
 const rawQ=normalize(command);
 const q=cleanCommand(command);
 
+if(/whatsapp|whatssap|watsap|واتساب|وتساب|واتس/.test(rawQ)||/whatsapp|whatssap|watsap|واتساب|وتساب|واتس/.test(q)){
+return null;
+}
+
 const aliases=[
-{keys:["واتساب","whatsapp","واتس","وتساب","watsap","whats app"],names:["WhatsApp"]},
 {keys:["ماسنجر","messenger","مسنجر"],names:["Messenger"]},
 {keys:["تيليجرام","telegram","تلغرام","تيليغرام"],names:["Telegram"]},
 {keys:["سناب شات","snapchat","سناب"],names:["Snapchat"]},
@@ -1599,13 +1601,13 @@ if(item.keys.some(k=>{
 const nk=normalize(k);
 return q===nk||rawQ.includes(nk)||(nk.includes(q)&&q.length>=2);
 })){
-const app=apps.find(a=>item.names.includes(a.name)&&!isWhatsAppBusinessItem(a));
+const app=apps.find(a=>item.names.includes(a.name)&&!isWhatsAppItem(a));
 if(app)return app;
 }
 }
 
 return apps.find(a=>{
-if(isWhatsAppBusinessItem(a))return false;
+if(isWhatsAppItem(a))return false;
 const nn=normalize(a.name);
 return nn.includes(q)||q.includes(nn);
 });
