@@ -724,7 +724,7 @@ IPHONE_PHOTOS_APP,
 {name:"PayPal",cat:"tools",appScheme:"paypal://",url:"https://www.paypal.com/",sameTab:true,fav:false,icon:"paypal",color:"0079C1",emoji:"💳"}
 ];
 
-const STORAGE_KEY = "charafi_hub_royal_v14";
+const STORAGE_KEY = "charafi_hub_royal_v15";
 const PHOTOS_DB_NAME = "CharafiIphonePhotosDB";
 const PHOTOS_STORE_NAME = "photos_gallery";
 
@@ -739,6 +739,13 @@ let previewIndex = null;
 let photosDbPromise = null;
 let photosLoadedOnce = false;
 let jspdfLoadPromise = null;
+
+function isWhatsAppBusinessItem(app){
+if(!app||typeof app.name!=="string")return false;
+const n=app.name.trim().toLowerCase();
+const s=(app.appScheme||"").trim().toLowerCase();
+return /business|بزنس|اعمال|أعمال/.test(n)||s.includes("whatsapp-business")||s.includes("wab");
+}
 
 function inferCategory(app){
 if(app&&["social","google","tools"].includes(app.cat))return app.cat;
@@ -875,12 +882,12 @@ setTimeout(()=>{window.location.href=window.location.pathname+"?reload="+Date.no
 
 function loadApps(){
 try{
-const saved=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("charafi_hub_royal_v13");
+const saved=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("charafi_hub_royal_v14")||localStorage.getItem("charafi_hub_royal_v13");
 if(saved){
 const parsed=JSON.parse(saved);
 if(Array.isArray(parsed)&&parsed.length){
 const cleaned=parsed
-.filter(a=>a&&a.name!=="CHARAFI PHOTO CLEANER"&&a.name!=="CHARAFI VAULT")
+.filter(a=>a&&a.name!=="CHARAFI PHOTO CLEANER"&&a.name!=="CHARAFI VAULT"&&!isWhatsAppBusinessItem(a))
 .map(a=>{
 if(a.name==="البنك ديالي 1"){
 return {...DEFAULT_APPS.find(d=>d.name==="ING")};
@@ -897,7 +904,13 @@ if(!existing){
 cleaned.push({...d});
 }else{
 if(!existing.appScheme&&d.appScheme)existing.appScheme=d.appScheme;
-if(d.name==="ING"){
+if(d.name==="WhatsApp"){
+existing.appScheme="whatsapp://";
+existing.url="https://wa.me/";
+existing.icon="whatsapp";
+existing.color="25D366";
+existing.emoji="💬";
+}else if(d.name==="ING"){
 existing.appScheme="ingdirect://";
 existing.url="https://www.ing.es/";
 existing.icon=null;existing.customFavicon=ING_ICON;existing.emoji="🦁";
@@ -1049,6 +1062,7 @@ favGrid.classList.toggle("editing",editing);
 title.classList.toggle("editing-mode",editing);
 
 const filtered=apps.filter(a=>{
+if(isWhatsAppBusinessItem(a))return false;
 const matchesQuery=!query||a.name.toLowerCase().includes(query);
 const matchesCat=query||currentCategory==="all"||inferCategory(a)===currentCategory;
 return matchesQuery&&matchesCat;
@@ -1180,7 +1194,7 @@ restoreBtn.onclick=function(){
 try{
 const parsed=JSON.parse(ta.value.trim());
 if(!Array.isArray(parsed)||!parsed.length){showToast("الكود غير صالح");return;}
-const valid=parsed.filter(item=>item&&typeof item.name==="string"&&(normalizeUrl(item.url||"")||normalizeScheme(item.appScheme||"")));
+const valid=parsed.filter(item=>item&&!isWhatsAppBusinessItem(item)&&typeof item.name==="string"&&(normalizeUrl(item.url||"")||normalizeScheme(item.appScheme||"")));
 if(!valid.length){showToast("ما كاينش عناصر صالحة");return;}
 apps=valid.map(item=>({...item,cat:inferCategory(item),url:normalizeUrl(item.url||"")||normalizeScheme(item.appScheme||""),appScheme:normalizeScheme(item.appScheme||"")}));
 if(!apps.some(a=>a.name==="CHARAFI SCANNER"))apps.push({...SCANNER_APP});
@@ -1585,12 +1599,13 @@ if(item.keys.some(k=>{
 const nk=normalize(k);
 return q===nk||rawQ.includes(nk)||(nk.includes(q)&&q.length>=2);
 })){
-const app=apps.find(a=>item.names.includes(a.name));
+const app=apps.find(a=>item.names.includes(a.name)&&!isWhatsAppBusinessItem(a));
 if(app)return app;
 }
 }
 
 return apps.find(a=>{
+if(isWhatsAppBusinessItem(a))return false;
 const nn=normalize(a.name);
 return nn.includes(q)||q.includes(nn);
 });
