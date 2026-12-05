@@ -289,7 +289,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v34 BANKS</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v35 READY</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="appModal">
@@ -306,7 +306,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 </select>
 </div>
 <div class="field"><label for="appUrlInput">رابط الموقع أو التطبيق (URL)</label><input id="appUrlInput" type="text" placeholder="https://example.com"></div>
-<div class="field"><label for="appSchemeInput">رابط فتح التطبيق مباشرة (اختياري - مثال: ingdirect://)</label><input id="appSchemeInput" type="text" placeholder="مثال: ingdirect:// أو imaginbank://"></div>
+<div class="field"><label for="appSchemeInput">رابط فتح التطبيق مباشرة (اختياري - مثال: imaginbank://)</label><input id="appSchemeInput" type="text" placeholder="مثال: imaginbank://"></div>
 <div class="modal-btns">
 <button class="btn-secondary" type="button" onclick="closeModals()">إلغاء</button>
 <button class="btn-primary" type="button" onclick="saveAppModal()">حفظ</button>
@@ -430,7 +430,6 @@ name:"CHARAFI SCANNER",cat:"tools",url:"charafi-scanner://",sameTab:true,
 fav:true,icon:null,color:"E5C477",emoji:"📄",scanner:true
 };
 
-/* فتح التطبيق مباشرة عبر رابط scheme بدون تأخير كيقطع الفتح */
 function openNativeOrDirectApp(app){
 if(!app)return;
 const scheme=(app.appScheme||"").trim();
@@ -463,7 +462,7 @@ const DEFAULT_APPS = [
 {name:"Snapchat",cat:"social",appScheme:"snapchat://",url:"https://www.snapchat.com/",sameTab:true,fav:false,icon:"snapchat",color:"FFFC00",emoji:"👻"},
 
 /* البنكات */
-{name:"ING",cat:"banks",appScheme:"ingdirect://",url:"https://www.ing.es/",sameTab:true,fav:true,icon:null,customFavicon:ING_ICON,color:"FF6200",emoji:"🦁"},
+{name:"ING",cat:"banks",url:"https://www.ing.es/",sameTab:true,fav:true,icon:null,customFavicon:ING_ICON,color:"FF6200",emoji:"🦁"},
 {name:"Imagin",cat:"banks",appScheme:"imaginbank://",url:"https://www.imagin.com/",sameTab:true,fav:true,icon:null,customFavicon:IMAGIN_ICON,color:"00D4AA",emoji:"💳"},
 {name:"PayPal",cat:"banks",appScheme:"paypal://",url:"https://www.paypal.com/",sameTab:true,fav:false,icon:"paypal",color:"0079C1",emoji:"💳"},
 
@@ -495,7 +494,7 @@ SCANNER_APP,
 {name:"Spotify",cat:"tools",appScheme:"spotify://",url:"https://open.spotify.com/",sameTab:true,fav:false,icon:"spotify",color:"1DB954",emoji:"🎧"}
 ];
 
-const STORAGE_KEY = "charafi_hub_royal_v17";
+const STORAGE_KEY = "charafi_hub_royal_v18";
 
 let currentCategory = "social";
 let apps = loadApps();
@@ -564,7 +563,7 @@ setTimeout(()=>{window.location.href=window.location.pathname+"?reload="+Date.no
 
 function loadApps(){
 try{
-const saved=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("charafi_hub_royal_v16")||localStorage.getItem("charafi_hub_royal_v15");
+const saved=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("charafi_hub_royal_v17")||localStorage.getItem("charafi_hub_royal_v16");
 if(saved){
 const parsed=JSON.parse(saved);
 if(Array.isArray(parsed)&&parsed.length){
@@ -585,7 +584,7 @@ cleaned.push({...d});
 if(!existing.appScheme&&d.appScheme)existing.appScheme=d.appScheme;
 if(d.name==="ING"){
 existing.cat="banks";
-existing.appScheme="ingdirect://";
+existing.appScheme="";
 existing.url="https://www.ing.es/";
 existing.icon=null;existing.customFavicon=ING_ICON;existing.emoji="🦁";
 }else if(d.name==="Imagin"){
