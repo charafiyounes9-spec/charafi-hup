@@ -379,7 +379,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v29 DIRECT & BANKING</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v30 DIRECT & BANKING</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="appModal">
@@ -907,6 +907,7 @@ cleaned.push({...d});
 }else{
 if(!existing.appScheme&&d.appScheme)existing.appScheme=d.appScheme;
 if(d.name==="WhatsApp"){
+existing.name="WhatsApp";
 existing.appScheme="whatsapp://";
 existing.url="https://wa.me/";
 existing.icon="whatsapp";
