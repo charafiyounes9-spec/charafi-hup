@@ -238,7 +238,6 @@ border:none;background:var(--danger);color:#fff;font-weight:700;
 padding:12px;border-radius:12px;font-size:13px;cursor:pointer
 }
 
-/* CHARAFI LIVE TRANSLATOR */
 #liveTranslatorModal .modal{max-width:455px}
 .tr-top-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .tr-mic-btn{
@@ -482,7 +481,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v48 LIVE TRANSLATOR</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v49 LIVE TRANSLATOR</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="liveTranslatorModal">
@@ -501,14 +500,14 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <input id="trDocInput" type="file" accept="image/*" capture="environment" hidden>
 </div>
 
-<textarea id="trSourceInput" class="tr-input-area" placeholder="كتب ولا هضر بالدارجة ولا لصق رسالة بالإسبانية..."></textarea>
+<textarea id="trSourceInput" class="tr-input-area" placeholder="كتب بحال: salam achkhbark ولا بالعربية ولا لصق رسالة بالإسبانية..."></textarea>
 
 <button class="tr-go-btn" id="trTranslateGoBtn" type="button" onclick="translateNow()">⚡ ترجم ليا</button>
 
 <div class="tr-result-box">
 <div class="tr-result-label">🇪🇸 الترجمة بالإسبانية:</div>
-<div class="tr-result-es" id="trOutputEs">Hola, ¿cómo estás?</div>
-<div class="tr-result-explain" id="trOutputExplain">برك على «هضر بالدارجة» أو كتب الجملة ثم اضغط على «ترجم ليا».</div>
+<div class="tr-result-es" id="trOutputEs">¡Hola! ¿Cómo estás?</div>
+<div class="tr-result-explain" id="trOutputExplain">برك على «هضر بالدارجة» أو كتب بحال salam achkhbark ثم اضغط على «ترجم ليا».</div>
 
 <div class="tr-action-bar">
 <button class="tr-small-btn" type="button" onclick="speakSpanishText()">🔊 نطق</button>
@@ -891,19 +890,172 @@ lbl.textContent="هضر بالدارجة";
 }
 }
 
+/* تحويل دارجة لاتينية/عربية شائعة إلى عربية واضحة + ترجمة إسبانية مباشرة */
+function normalizeDarijaInput(text){
+const clean=(text||"").toLowerCase()
+.replace(/[أإآ]/g,"ا").replace(/[ة]/g,"ه").replace(/[ى]/g,"ي")
+.replace(/[^\p{L}\p{N}\s?؟!.,]+/gu," ").replace(/\s+/g," ").trim();
+
+const phraseMap=[
+["salam achkhbark","السلام عليكم كيف حالك"],
+["salam ach khbark","السلام عليكم كيف حالك"],
+["salam labas","السلام عليكم بخير"],
+["ach khbark","كيف حالك"],
+["achkhbark","كيف حالك"],
+["kidayr","كيف حالك"],
+["kidaira","كيف حالك"],
+["labas 3lik","هل أنت بخير"],
+["labas alik","هل أنت بخير"],
+["chhal hada","كم هذا"],
+["bchhal hada","بكم هذا"],
+["fin ghadi","إلى أين تذهب"],
+["fin nta","أين أنت"],
+["ma fhamtch","لم أفهم"],
+["3awd","أعد"],
+["3afak","من فضلك"],
+["chokran","شكراً"],
+["baraka llaho fik","شكراً جزيلاً"],
+["wakha mzyan","حسناً جيد"],
+["mzyan bzzaf","جيد جداً"],
+["3andi khdma","لدي عمل"],
+["kayn chi jadid","هل هناك جديد"]
+];
+
+for(const [k,v] of phraseMap){
+if(clean===k||clean.includes(k))return {normalizedAr:v,isDarija:true};
+}
+
+const wordMap={
+"salam":"السلام",
+"selam":"السلام",
+"achkhbark":"كيف حالك",
+"achkhbarak":"كيف حالك",
+"akhbark":"أخبارك",
+"labas":"بخير",
+"lbas":"بخير",
+"mzyan":"جيد",
+"meziane":"جيد",
+"wakha":"حسناً",
+"ok":"حسناً",
+"chokran":"شكراً",
+"shokran":"شكراً",
+"3afak":"من فضلك",
+"afak":"من فضلك",
+"3lach":"لماذا",
+"alach":"لماذا",
+"3lash":"لماذا",
+"3lachh":"لماذا",
+"3ndi":"لدي",
+"3andi":"لدي",
+"3ndna":"لدينا",
+"3andna":"لدينا",
+"3ndkom":"لديكم",
+"3andkom":"لديكم",
+"3ndo":"لديه",
+"3ando":"لديه",
+"3ndha":"لديها",
+"3andha":"لديها",
+"fin":"أين",
+"imta":"متى",
+"fuqach":"متى",
+"foqach":"متى",
+"chhal":"كم",
+"bchhal":"بكم",
+"kifach":"كيف",
+"kidayr":"كيف",
+"kidair":"كيف",
+"ghda":"غداً",
+"ghada":"غداً",
+"lyoum":"اليوم",
+"lyoma":"اليوم",
+"daba":"الآن",
+"db":"الآن",
+"bzzaf":"كثيراً",
+"bzaf":"كثيراً",
+"bezzaf":"كثيراً",
+"chwiya":"قليلاً",
+"chwia":"قليلاً",
+"chi":"شيء",
+"wahed":"واحد",
+"wahd":"واحد",
+"juj":"اثنان",
+"tlata":"ثلاثة",
+"rb3a":"أربعة",
+"khmsa":"خمسة",
+"sitta":"ستة",
+"sb3a":"سبعة",
+"tmnya":"ثمانية",
+"ts3od":"تسعة",
+"3chra":"عشرة",
+"khdma":"عمل",
+"khadma":"عمل",
+"dar":"منزل",
+"tomobil":"سيارة",
+"kamyo":"شاحنة",
+"blasa":"مكان",
+"triq":"طريق",
+"mzyana":"جيدة",
+"safi":"حسناً",
+"waxa":"حسناً",
+"wa5a":"حسناً",
+"7el":"افتح",
+"7l":"افتح",
+"hyd":"احذف"
+};
+
+const darijaTokens=Object.keys(wordMap);
+const words=clean.split(/\s+/);
+let hitCount=0;
+const mapped=words.map(w=>{
+if(wordMap[w]){hitCount++;return wordMap[w];}
+return w;
+}).join(" ");
+
+const isDarija=/[\u0600-\u06FF]/.test(clean)||hitCount>0||darijaTokens.some(t=>new RegExp("\\b"+t+"\\b").test(clean));
+return {normalizedAr:mapped,isDarija:isDarija};
+}
+
 function fallbackDarijaToEs(text){
 const t=text.toLowerCase();
-if(/سلام|مرحبا|صباح|مساء/.test(t)){
-if(/صباح/.test(t))return "Buenos días";
-if(/مساء/.test(t))return "Buenas tardes";
-return "Hola, ¿qué tal?";
+if(/salam|سلام|مرحبا|صباح|مساء/.test(t)){
+if(/achkhbark|كيف حالك|أخبارك|labas|بخير|qué tal|cómo estás/.test(t))return "¡Hola! ¿Cómo estás?";
+if(/صباح/.test(t))return "¡Buenos días!";
+if(/مساء/.test(t))return "¡Buenas tardes!";
+return "¡Hola!";
 }
-if(/شكرا|بارك الله|يعطيك الصحة/.test(t))return "Muchas gracias";
-if(/واخا|مزيان|صافي|متفق/.test(t))return "Vale, perfecto";
-if(/ما فهمتش|عاود|بشوية/.test(t))return "No he entendido, ¿puedes repetir más despacio, por favor?";
-if(/غدا|غداً/.test(t))return "¿Qué hay que hacer mañana?";
-if(/اليوم/.test(t))return "¿Qué toca hoy?";
+if(/achkhbark|كيف حالك|labas|بخير/.test(t))return "¿Cómo estás? ¿Todo bien?";
+if(/شكرا|chokran|بارك الله|يعطيك الصحة/.test(t))return "¡Muchas gracias!";
+if(/واخا|مزيان|صافي|wakha|mzyan|safi/.test(t))return "¡Vale, perfecto!";
+if(/ما فهمتش|ma fhamtch|عاود|بشوية/.test(t))return "No he entendido, ¿puedes repetir más despacio, por favor?";
+if(/غدا|غداً|ghda/.test(t))return "¿Qué hay que hacer mañana?";
+if(/اليوم|lyoum/.test(t))return "¿Qué toca hoy?";
 if(/مشكل|تأخير|معطل|عطل/.test(t))return "Hay un problema o retraso, te aviso enseguida.";
+return "";
+}
+
+async function fetchTranslationWithFallback(textToTranslate,sl,tl){
+const q=encodeURIComponent(textToTranslate);
+if(navigator.onLine!==false){
+try{
+const gUrl="https://translate.googleapis.com/translate_a/single?client=gtx&sl="+sl+"&tl="+tl+"&dt=t&q="+q;
+const res=await fetch(gUrl);
+if(res.ok){
+const data=await res.json();
+const out=data&&Array.isArray(data[0])?data[0].map(part=>part[0]||"").join("").trim():"";
+if(out)return out;
+}
+}catch(e){}
+
+try{
+const mUrl="https://api.mymemory.translated.net/get?q="+q+"&langpair="+sl+"|"+tl;
+const res2=await fetch(mUrl);
+if(res2.ok){
+const d2=await res2.json();
+const out2=d2&&d2.responseData&&d2.responseData.translatedText?d2.responseData.translatedText.trim():"";
+if(out2&&!/INVALID LANGUAGE PAIR/i.test(out2))return out2;
+}
+}catch(e){}
+}
 return "";
 }
 
@@ -917,44 +1069,38 @@ const expOut=document.getElementById("trOutputExplain");
 const btn=document.getElementById("trTranslateGoBtn");
 document.getElementById("trCompanyReplyBox").style.display="none";
 
+const info=normalizeDarijaInput(source);
 const hasArabic=/[\u0600-\u06FF]/.test(source);
-const targetLang=hasArabic?"es":"ar";
-const sourceLang=hasArabic?"ar":"es";
+const treatAsSpanishInput=!hasArabic && !info.isDarija && /\b(hola|buenos|buenas|gracias|por favor|mañana|hoy|qué|que|cómo|como|dónde|donde|cuándo|cuando|cuánto|cuanto|tengo|quiero|puedo|trabajo|empresa|turno|aviso|retraso|problema)\b/i.test(source);
 
 btn.disabled=true;
 btn.textContent="⏳ كيترجم...";
 
-if(navigator.onLine!==false){
-try{
-const url="https://translate.googleapis.com/translate_a/single?client=gtx&sl="+sourceLang+"&tl="+targetLang+"&dt=t&q="+encodeURIComponent(source);
-const res=await fetch(url);
-const data=await res.json();
-const translated=data&&Array.isArray(data[0])?data[0].map(part=>part[0]||"").join("").trim():"";
-if(translated){
-if(targetLang==="es"){
-esOut.textContent=translated;
-expOut.textContent="الترجمة من الدارجة/العربية إلى الإسبانية جاهزة.";
-}else{
+if(treatAsSpanishInput){
+const arMeaning=await fetchTranslationWithFallback(source,"es","ar");
 esOut.textContent=source;
-expOut.textContent="🇪🇸 المعنى بالدارجة/العربية: "+translated;
-}
+expOut.textContent=arMeaning?("🇪🇸 المعنى بالدارجة/العربية: "+arMeaning):"النص بالإسبانية جاهز للنطق أو الرد.";
 btn.disabled=false;
 btn.textContent="⚡ ترجم ليا";
 return;
 }
-}catch(e){}
+
+const translatedEs=await fetchTranslationWithFallback(info.normalizedAr,"ar","es");
+if(translatedEs){
+esOut.textContent=translatedEs;
+expOut.textContent=(info.normalizedAr!==source.toLowerCase()?("فهمت: «"+info.normalizedAr+"» — "):"")+"الترجمة بالإسبانية جاهزة.";
+btn.disabled=false;
+btn.textContent="⚡ ترجم ليا";
+return;
 }
 
-const localEs=fallbackDarijaToEs(source);
+const localEs=fallbackDarijaToEs(source+" "+info.normalizedAr);
 if(localEs){
 esOut.textContent=localEs;
-expOut.textContent="ترجمة سريعة محلية (أوفلاين).";
-}else if(!hasArabic){
-esOut.textContent=source;
-expOut.textContent="وضع أوفلاين: النص بالإسبانية جاهز للنطق أو الرد.";
+expOut.textContent="ترجمة فورية من القاموس (أوفلاين/احتياطي).";
 }else{
 esOut.textContent="Por favor, ayúdame con esto.";
-expOut.textContent="أنت أوفلاين دابا؛ شغّل الإنترنت باش تترجم أي جملة بدقة.";
+expOut.textContent="ما قدرش يتصل بخدمة الترجمة دابا؛ جرب مرة أخرى أو شغّل الإنترنت.";
 }
 btn.disabled=false;
 btn.textContent="⚡ ترجم ليا";
