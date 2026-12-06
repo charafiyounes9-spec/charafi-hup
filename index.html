@@ -4,28 +4,50 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CHARAFI HUB">
 <meta name="theme-color" content="#090a0d">
 <link rel="apple-touch-icon" href="./f423d5ec-0e47-f299-e186-449b0c802214.jpeg">
 <link rel="icon" type="image/jpeg" href="./f423d5ec-0e47-f299-e186-449b0c802214.jpeg">
 <title>CHARAFI HUB</title>
+<script>
+(function injectAppManifest(){
+try{
+const manifest={
+name:"CHARAFI HUB",
+short_name:"CHARAFI HUB",
+start_url:"./",
+display:"standalone",
+background_color:"#090a0d",
+theme_color:"#090a0d",
+icons:[{src:"./f423d5ec-0e47-f299-e186-449b0c802214.jpeg",sizes:"192x192",type:"image/jpeg"}]
+};
+const blob=new Blob([JSON.stringify(manifest)],{type:"application/json"});
+const link=document.createElement("link");
+link.rel="manifest";
+link.href=URL.createObjectURL(blob);
+document.head.appendChild(link);
+}catch(e){}
+})();
+</script>
 
 <style>
 :root{
 --bg:#090a0d;--panel:#14151a;--gold:#e5c477;--gold2:#f8e4ae;
---muted:#92939b;--border:rgba(229,196,119,.22);--danger:#b84338;
+--muted:#92939b;--border:rgba(229,196,119,.24);--danger:#b84338;
 --wallpaper:radial-gradient(ellipse at top,#252016 0%,#090a0d 65%);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior-y:none}
 body{
 margin:0;
 background:var(--wallpaper);
 background-size:cover;
 color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-min-height:100vh;padding:env(safe-area-inset-top) 15px calc(env(safe-area-inset-bottom) + 95px);
+min-height:100dvh;padding:calc(env(safe-area-inset-top) + 6px) 15px calc(env(safe-area-inset-bottom) + 95px);
 }
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
 .topbar-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .mini-btn{
 display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);
@@ -56,9 +78,9 @@ background:#ff5f56;box-shadow:0 0 8px #ff5f56
 }
 .net-pill:active{transform:scale(.96)}
 
-header{text-align:center;padding:10px 0 8px}
-.crown{font-size:35px}
-h1{margin:7px 0;font-size:27px;letter-spacing:2px;color:var(--gold2)}
+header{text-align:center;padding:8px 0 6px}
+.crown{font-size:34px}
+h1{margin:6px 0;font-size:26px;letter-spacing:2px;color:var(--gold2)}
 .subtitle{font-size:12px;color:var(--muted)}
 .search{
 width:100%;padding:14px 17px;border-radius:15px;border:1px solid var(--border);
@@ -66,31 +88,32 @@ background:rgba(21,22,27,.95);color:#fff;font-size:15px;outline:none;margin:6px 
 }
 .search:focus{border-color:var(--gold)}
 
-.quick-feature-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 12px}
+/* وحده فوق وحده: SECRET VAULT فوق LIVE TRANSLATOR */
+.quick-feature-row{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 12px}
 .tr-banner-btn,.vault-banner-btn{
-width:100%;margin:0;padding:12px 12px;border-radius:17px;
-border:1px solid rgba(248,228,174,.5);
+width:100%;margin:0;padding:13px 14px;border-radius:18px;
+border:1px solid rgba(248,228,174,.52);
 background:linear-gradient(135deg,rgba(44,36,18,.98),rgba(20,21,28,.98));
-color:var(--gold2);display:flex;align-items:center;justify-content:space-between;gap:8px;
+color:var(--gold2);display:flex;align-items:center;justify-content:space-between;gap:10px;
 cursor:pointer;touch-action:manipulation;box-shadow:0 8px 24px rgba(0,0,0,.45)
 }
 .vault-banner-btn{
 background:linear-gradient(135deg,rgba(62,45,14,.98),rgba(17,17,22,.99));
-border-color:rgba(248,228,174,.7)
+border-color:rgba(248,228,174,.72)
 }
 .tr-banner-btn:active,.vault-banner-btn:active{transform:scale(.98);border-color:var(--gold2)}
-.tr-banner-left{display:flex;align-items:center;gap:8px;text-align:right;min-width:0}
+.tr-banner-left{display:flex;align-items:center;gap:10px;text-align:right;min-width:0}
 .tr-banner-badge{
-width:36px;height:36px;border-radius:11px;
+width:38px;height:38px;border-radius:12px;
 background:linear-gradient(145deg,#f8e4ae,#b88b38);
 color:#090a0d;display:flex;align-items:center;justify-content:center;
-font-size:18px;font-weight:800;flex-shrink:0
+font-size:19px;font-weight:800;flex-shrink:0
 }
-.tr-banner-title{font-size:12.5px;font-weight:800;color:var(--gold2);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tr-banner-sub{font-size:10px;color:#c9c5b8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-banner-title{font-size:13.5px;font-weight:800;color:var(--gold2);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-banner-sub{font-size:11px;color:#c9c5b8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tr-banner-pill{
 background:rgba(229,196,119,.18);border:1px solid var(--border);
-color:var(--gold2);border-radius:999px;padding:5px 9px;font-size:10.5px;font-weight:800;flex-shrink:0
+color:var(--gold2);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;flex-shrink:0
 }
 
 .vip-dock{
@@ -252,7 +275,6 @@ border:none;background:var(--danger);color:#fff;font-weight:700;
 padding:12px;border-radius:12px;font-size:13px;cursor:pointer
 }
 
-/* CHARAFI SECRET VAULT STYLES */
 .vault-shell{
 width:100%;max-width:485px;min-height:78vh;max-height:93vh;overflow:auto;
 background:linear-gradient(180deg,#161410 0%,#0c0d11 32%,#08090c 100%);
@@ -612,11 +634,12 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <header>
 <div class="crown">👑</div>
 <h1>CHARAFI HUB</h1>
-<div class="subtitle">كل تطبيقاتك منظمة ومفتوحة مباشرة</div>
+<div class="subtitle">تطبيقك الذكي · كل أدواتك وملفاتك محفوظة</div>
 </header>
 
 <input class="search" id="search" type="search" placeholder="🔎 قلب على التطبيق..." autocomplete="off">
 
+<!-- وحده فوق وحده -->
 <div class="quick-feature-row">
 <button class="vault-banner-btn" type="button" onclick="openSecretVault()">
 <div class="tr-banner-left">
@@ -626,7 +649,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div class="tr-banner-sub" id="vaultBannerSub">🪪 جواز سفر · 📄 Depat · 🎓 Diploma/CV</div>
 </div>
 </div>
-<span class="tr-banner-pill">فتح</span>
+<span class="tr-banner-pill">فتح الخزنة</span>
 </button>
 
 <button class="tr-banner-btn" type="button" onclick="openLiveTranslator()">
@@ -667,7 +690,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v54 MULTI-PDF & CUSTOM TITLES VAULT</footer>
+<footer>CHARAFI HUB 👑 · APP MODE · AUTO-PERSIST VAULT</footer>
 <div class="toast" id="toast"></div>
 
 <!-- CHARAFI SECRET VAULT MODAL -->
@@ -703,7 +726,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 
 <div id="vaultUnlockedBody" style="display:none">
 <div class="vault-topbar-inner">
-<div class="vault-badge-title">👑 CHARAFI VAULT <span style="font-size:10.5px;color:#8ff0a4">● AES-GCM</span></div>
+<div class="vault-badge-title">👑 CHARAFI VAULT <span style="font-size:10.5px;color:#8ff0a4">● محفوظ</span></div>
 <div style="display:flex;gap:5px;flex-wrap:wrap">
 <button class="vault-pill-btn" type="button" onclick="openVaultTitlesModal()">✎ العناوين</button>
 <button class="vault-pill-btn gold" type="button" onclick="openVaultAddForm()">＋ هز وثيقة</button>
@@ -1167,7 +1190,7 @@ window.location.href=target;
 }
 
 /* =========================================================
-   👑 CHARAFI SECRET VAULT (CUSTOM TITLES + MULTI-PDF FIX)
+   👑 CHARAFI SECRET VAULT (AUTO-SAVE PERSISTENCE + MULTI-PDF)
    ========================================================= */
 let vaultUnlocked=false;
 let vaultSessionKey=null;
@@ -1647,6 +1670,35 @@ reader.readAsDataURL(file);
 });
 }
 
+/* حفظ فوري وتلقائي للملف باش واخا تخرج وتدخل تلقاه محفوظ */
+async function autoSavePickedFile(file,catKey){
+const cleanName=(file.name||"وثيقة").replace(/\.pdf$/i,"");
+const notesText=(file.type==="application/pdf"||/\.pdf$/i.test(file.name||""))?"ملف PDF محفوظ":"صورة محفوظة";
+if(!vaultSessionKey){
+vaultSessionKey=getVaultMasterKeyForSession();
+}
+let existingList=[];
+const rawBlob=localStorage.getItem(VAULT_BLOB_KEY);
+if(rawBlob){
+try{
+existingList=await decryptVaultPayload(JSON.parse(rawBlob),vaultSessionKey);
+}catch(e){existingList=[];}
+}
+existingList.unshift({
+id:"doc_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
+cat:catKey,
+title:cleanName,
+secret:"",
+notes:notesText,
+photo:vaultDraftPhoto,
+updatedAt:Date.now()
+});
+vaultItemsCache=existingList;
+await persistVaultItems();
+renderVaultItems();
+showToast("✅ تحفظ الملف؛ واخا تخرج وتدخل غادي تلقاه");
+}
+
 async function handleVaultFileSelected(file,autoOpenForm){
 if(!file)return;
 if(pdfBusyLock){
@@ -1654,17 +1706,18 @@ showToast("لحظة، كيعالج ملف دابا...");
 return;
 }
 pdfBusyLock=true;
+const targetCat=vaultCurrentCat==="all"?"passport":vaultCurrentCat;
 if(autoOpenForm){
 syncVaultTitlesUI();
 document.getElementById("vaultAddForm").style.display="block";
 if(!vaultEditingId){
-document.getElementById("vCatSelect").value=vaultCurrentCat==="all"?"passport":vaultCurrentCat;
+document.getElementById("vCatSelect").value=targetCat;
 }
 }
 const isPdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name||"");
 try{
 if(isPdf){
-showToast("📄 جاري تحويل ملف PDF...");
+showToast("📄 جاري تحويل وحفظ ملف PDF...");
 const pdfRes=await pdfFileToImageDataUrl(file);
 vaultDraftPhoto=pdfRes.dataUrl;
 const titleEl=document.getElementById("vTitleInput");
@@ -1682,7 +1735,9 @@ const prev=document.getElementById("vPhotoPreview");
 prev.src="";
 prev.src=vaultDraftPhoto;
 prev.style.display="block";
-showToast("📥 تهزات الوثيقة، برك على حفظ");
+if(!vaultEditingId){
+await autoSavePickedFile(file,targetCat);
+}
 }catch(e){
 showToast(isPdf?"تعذر قراءة ملف PDF، جرب مرة أخرى أو تأكد من الإنترنت":"تعذر تحميل الصورة");
 }finally{
@@ -1752,7 +1807,7 @@ updatedAt:Date.now()
 await persistVaultItems();
 closeVaultAddForm();
 renderVaultItems();
-showToast("🔐 تحفظات الوثيقة داخل الخزنة؛ تقدر تحيد نسختها من الهاتف");
+showToast("🔐 تحفظات الوثيقة؛ واخا تخرج وتدخل غادي تلقاها");
 }
 
 function openVaultPhotoView(title,photoSrc){
