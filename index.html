@@ -481,7 +481,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v49 LIVE TRANSLATOR</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v50 LIVE TRANSLATOR</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="liveTranslatorModal">
@@ -500,7 +500,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <input id="trDocInput" type="file" accept="image/*" capture="environment" hidden>
 </div>
 
-<textarea id="trSourceInput" class="tr-input-area" placeholder="كتب بحال: salam achkhbark ولا بالعربية ولا لصق رسالة بالإسبانية..."></textarea>
+<textarea id="trSourceInput" class="tr-input-area" placeholder="كتب بحال: salam achkhbark, bghit nmchi l khedma ولا بالعربية ولا لصق رسالة بالإسبانية..."></textarea>
 
 <button class="tr-go-btn" id="trTranslateGoBtn" type="button" onclick="translateNow()">⚡ ترجم ليا</button>
 
@@ -906,11 +906,18 @@ const phraseMap=[
 ["kidaira","كيف حالك"],
 ["labas 3lik","هل أنت بخير"],
 ["labas alik","هل أنت بخير"],
+["bghit nmchi","أريد الذهاب"],
+["bghit n3raf","أريد أن أعرف"],
+["bghit nchouf","أريد أن أرى"],
+["bghit nchri","أريد أن أشتري"],
+["bghit ntkalm","أريد أن أتحدث"],
+["bghit nswl","أريد أن أسأل"],
 ["chhal hada","كم هذا"],
 ["bchhal hada","بكم هذا"],
 ["fin ghadi","إلى أين تذهب"],
 ["fin nta","أين أنت"],
 ["ma fhamtch","لم أفهم"],
+["ma 3raftch","لا أعرف"],
 ["3awd","أعد"],
 ["3afak","من فضلك"],
 ["chokran","شكراً"],
@@ -918,6 +925,7 @@ const phraseMap=[
 ["wakha mzyan","حسناً جيد"],
 ["mzyan bzzaf","جيد جداً"],
 ["3andi khdma","لدي عمل"],
+["3ndi khdma","لدي عمل"],
 ["kayn chi jadid","هل هناك جديد"]
 ];
 
@@ -955,6 +963,17 @@ const wordMap={
 "3ando":"لديه",
 "3ndha":"لديها",
 "3andha":"لديها",
+"bghit":"أريد",
+"baghi":"أريد",
+"baghia":"أريد",
+"nmchi":"أذهب",
+"nemchi":"أذهب",
+"n3raf":"أعرف",
+"na3raf":"أعرف",
+"nchouf":"أرى",
+"nchuf":"أرى",
+"nswl":"أسأل",
+"nchri":"أشتري",
 "fin":"أين",
 "imta":"متى",
 "fuqach":"متى",
@@ -988,7 +1007,7 @@ const wordMap={
 "ts3od":"تسعة",
 "3chra":"عشرة",
 "khdma":"عمل",
-"khadma":"عمل",
+"khedma":"عمل",
 "dar":"منزل",
 "tomobil":"سيارة",
 "kamyo":"شاحنة",
