@@ -61,6 +61,28 @@ background:rgba(21,22,27,.95);color:#fff;font-size:15px;outline:none;margin:6px 
 }
 .search:focus{border-color:var(--gold)}
 
+.ai-banner-btn{
+width:100%;margin:0 0 12px;padding:13px 15px;border-radius:17px;
+border:1px solid rgba(248,228,174,.55);
+background:linear-gradient(135deg,rgba(44,36,18,.98),rgba(20,21,28,.98));
+color:var(--gold2);display:flex;align-items:center;justify-content:space-between;gap:10px;
+cursor:pointer;touch-action:manipulation;box-shadow:0 8px 24px rgba(0,0,0,.45)
+}
+.ai-banner-btn:active{transform:scale(.98);border-color:var(--gold2)}
+.ai-banner-left{display:flex;align-items:center;gap:10px;text-align:right}
+.ai-banner-badge{
+width:40px;height:40px;border-radius:12px;
+background:linear-gradient(145deg,#f8e4ae,#b88b38);
+color:#090a0d;display:flex;align-items:center;justify-content:center;
+font-size:20px;font-weight:800;flex-shrink:0
+}
+.ai-banner-title{font-size:14px;font-weight:800;color:var(--gold2);line-height:1.2}
+.ai-banner-sub{font-size:11px;color:#c9c5b8;margin-top:2px}
+.ai-banner-pill{
+background:rgba(229,196,119,.16);border:1px solid var(--border);
+color:var(--gold2);border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;flex-shrink:0
+}
+
 .vip-dock{
 display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;
 scrollbar-width:none;-ms-overflow-style:none
@@ -216,6 +238,72 @@ border:none;background:var(--danger);color:#fff;font-weight:700;
 padding:12px;border-radius:12px;font-size:13px;cursor:pointer
 }
 
+#aiAssistantModal .modal{max-width:450px}
+.ai-hero-btn{
+width:100%;padding:15px 14px;border-radius:16px;
+border:1.5px solid #f8e4ae;
+background:linear-gradient(135deg,#f8e4ae 0%,#d4ab53 55%,#a97b28 100%);
+color:#090a0d;font-size:15px;font-weight:900;
+display:flex;align-items:center;justify-content:center;gap:8px;
+cursor:pointer;touch-action:manipulation;box-shadow:0 8px 24px rgba(229,196,119,.32);
+margin-bottom:12px
+}
+.ai-hero-btn:active{transform:scale(.97)}
+.ai-hero-btn.listening{
+background:linear-gradient(135deg,#ff7777,#b82020);color:#fff;border-color:#ffb3b3
+}
+.ai-tools-row{
+display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px
+}
+.ai-tool-chip{
+border:1px solid var(--border);background:#1c1d25;color:var(--gold2);
+border-radius:12px;padding:10px 8px;font-size:12px;font-weight:700;
+cursor:pointer;text-align:center;touch-action:manipulation
+}
+.ai-tool-chip:active{transform:scale(.97);border-color:var(--gold2)}
+.ai-chat-box{
+background:#0b0c10;border:1px solid var(--border);border-radius:15px;
+padding:11px;min-height:130px;max-height:230px;overflow-y:auto;
+display:flex;flex-direction:column;gap:8px;margin-bottom:10px
+}
+.ai-msg{
+padding:9px 12px;border-radius:12px;font-size:12.5px;line-height:1.55;
+white-space:pre-line;word-break:break-word
+}
+.ai-msg.user{
+background:rgba(229,196,119,.16);border:1px solid rgba(229,196,119,.35);
+color:var(--gold2);align-self:flex-start;max-width:90%
+}
+.ai-msg.bot{
+background:#181921;border:1px solid rgba(255,255,255,.08);
+color:#f1f2f6;align-self:stretch
+}
+.ai-composer{
+display:flex;gap:8px;align-items:center
+}
+.ai-composer input{
+flex:1;padding:12px 13px;border-radius:12px;border:1px solid var(--border);
+background:#0c0d11;color:#fff;font-size:14px;outline:none
+}
+.ai-composer input:focus{border-color:var(--gold)}
+.ai-send-btn{
+border:none;background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d;
+font-weight:800;padding:12px 15px;border-radius:12px;font-size:13px;cursor:pointer
+}
+.ai-key-box{
+margin-top:10px;padding-top:10px;border-top:1px solid rgba(229,196,119,.15)
+}
+.ai-key-row{display:flex;gap:6px}
+.ai-key-row input{
+flex:1;padding:9px 10px;border-radius:10px;border:1px solid var(--border);
+background:#0c0d11;color:#fff;font-size:12px;direction:ltr;text-align:left
+}
+.ai-key-row button{
+border:1px solid var(--border);background:#22232c;color:var(--gold2);
+border-radius:10px;padding:0 11px;font-size:11.5px;font-weight:700;cursor:pointer
+}
+.ai-note{font-size:10px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.45}
+
 .diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 14px}
 .diag-card{
 background:#0e0f14;border:1px solid var(--border);border-radius:14px;
@@ -353,6 +441,17 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 
 <input class="search" id="search" type="search" placeholder="🔎 قلب على التطبيق..." autocomplete="off">
 
+<button class="ai-banner-btn" type="button" onclick="openCharafiAI()">
+<div class="ai-banner-left">
+<div class="ai-banner-badge">🤖</div>
+<div>
+<div class="ai-banner-title">CHARAFI AI ASSISTANT</div>
+<div class="ai-banner-sub">هضر بالدارجة · ترجمة الإسبانية · رسائل للشركة</div>
+</div>
+</div>
+<span class="ai-banner-pill">TALK TO AI</span>
+</button>
+
 <div class="vip-dock" id="vipDock"></div>
 
 <div class="cat-tabs" id="catTabs">
@@ -379,8 +478,45 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v46 READY</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v47 AI READY</footer>
 <div class="toast" id="toast"></div>
+
+<div class="modal-backdrop" id="aiAssistantModal">
+<div class="modal">
+<h2>🤖 CHARAFI AI ASSISTANT</h2>
+
+<button class="ai-hero-btn" id="aiTalkHeroBtn" type="button" onclick="startAssistantVoice()">
+<span>🎙️</span>
+<span id="aiTalkHeroText">TALK TO CHARAFI AI</span>
+</button>
+
+<div class="ai-tools-row">
+<button class="ai-tool-chip" type="button" onclick="runAssistantPreset('es')">🇪🇸 ترجمة وشرح إسبانية</button>
+<button class="ai-tool-chip" type="button" onclick="runAssistantPreset('company')">💬 رسالة احترافية للشركة</button>
+</div>
+
+<div class="ai-chat-box" id="aiChatBox">
+<div class="ai-msg bot">مرحبا بك فـ CHARAFI AI 🤖
+هضر بالدارجة ببركة على <b>TALK TO CHARAFI AI</b>، ولا كتب هنا أي رسالة إسبانية نشرحها ونترجمها ليك، ولا قول ليا نصيغ ليك رسالة احترافية للشركة.</div>
+</div>
+
+<div class="ai-composer">
+<input id="aiPromptInput" type="text" placeholder="كتب هنا أو لصق رسالة إسبانية / طلب للشركة...">
+<button class="ai-send-btn" type="button" onclick="sendAssistantPrompt()">إرسال</button>
+</div>
+
+<div class="ai-key-box">
+<label style="display:block;font-size:11px;color:var(--gold);margin-bottom:5px">مفتاح Gemini API (اختياري لردود حرة أعمق)</label>
+<div class="ai-key-row">
+<input id="aiApiKeyInput" type="password" placeholder="AIza... (محفوظ محلياً على جهازك)">
+<button type="button" onclick="saveAssistantApiKey()">حفظ</button>
+</div>
+<div class="ai-note">يشتغل فوراً بالدارجة لترجمة الإسبانية وصياغة رسائل الشركة، ومع مفتاح API يعطي ردوداً ذكية موسعة.</div>
+</div>
+
+<button class="btn-secondary" type="button" style="width:100%;margin-top:10px" onclick="closeModals()">إغلاق المساعد</button>
+</div>
+</div>
 
 <div class="modal-backdrop" id="diagModal">
 <div class="modal">
@@ -548,6 +684,7 @@ const CHARAFI_ONE = "https://charafi-iptv-new.charafi.workers.dev/";
 const CHARAFI_TRABAJO_URL = "https://charafiiptv-beep.github.io/index.html/";
 const JSPDF_CDN = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
 const FOCUS_KEY = "charafi_hub_focus_mode";
+const AI_KEY_STORAGE = "charafi_hub_gemini_api_key";
 
 const CATEGORIES = [
 {id:"social",label:"💬 مواقع التواصل"},
@@ -615,6 +752,199 @@ return;
 }
 
 window.location.href=target;
+}
+
+/* CHARAFI AI ASSISTANT */
+let aiSpeechRec=null;
+let aiListening=false;
+
+function openCharafiAI(){
+if(editing)return;
+document.getElementById("aiAssistantModal").classList.add("open");
+try{
+const savedKey=localStorage.getItem(AI_KEY_STORAGE)||"";
+document.getElementById("aiApiKeyInput").value=savedKey;
+}catch(e){}
+}
+
+function saveAssistantApiKey(){
+const val=(document.getElementById("aiApiKeyInput").value||"").trim();
+try{
+if(val)localStorage.setItem(AI_KEY_STORAGE,val);
+else localStorage.removeItem(AI_KEY_STORAGE);
+showToast(val?"تم حفظ مفتاح AI بنجاح":"تم حذف المفتاح");
+}catch(e){showToast("تعذر حفظ المفتاح");}
+}
+
+function appendAiMessage(role,text){
+const box=document.getElementById("aiChatBox");
+if(!box)return;
+const div=document.createElement("div");
+div.className="ai-msg "+(role==="user"?"user":"bot");
+div.textContent=text;
+box.appendChild(div);
+box.scrollTop=box.scrollHeight;
+}
+
+function runAssistantPreset(type){
+const input=document.getElementById("aiPromptInput");
+if(type==="es"){
+const current=(input.value||"").trim();
+if(current){
+sendAssistantPrompt("ترجم واشرح هاد الرسالة الإسبانية بالدارجة: "+current);
+}else{
+input.placeholder="لصق هنا الرسالة الإسبانية اللي بغيتي ترجمتها وشرحها...";
+input.focus();
+appendAiMessage("bot","🇪🇸 لصق أو كتب الرسالة الإسبانية لتحت وندير ليك الترجمة والشرح ديالها بالدارجة.");
+}
+}else if(type==="company"){
+const current=(input.value||"").trim();
+if(current){
+sendAssistantPrompt("صيغ رسالة مهنية ومرتبة للشركة بناء على هاد النقطة: "+current);
+}else{
+input.placeholder="كتب شنو بغيتي تقول للشركة (مثال: تأخر بسيط أو استفسار أو إشعار)...";
+input.focus();
+appendAiMessage("bot","💬 كتب شنو بغيتي توصل للشركة فـ سطر أو جوج، ونصيغها ليك بأسلوب مهني ومرتب.");
+}
+}
+}
+
+function buildLocalAssistantReply(rawText){
+const txt=rawText.trim();
+const lower=txt.toLowerCase();
+
+const looksSpanish=/[áéíóúñ¿¡]/i.test(txt)||/\b(hola|buenos|buenas|gracias|por favor|mañana|hoy|aviso|reunion|reunión|cambio|urgente|saludo|empresa|trabajo|cliente|envío|envio)\b/i.test(lower);
+if(looksSpanish||lower.includes("اسبانية")||lower.includes("إسبانية")||lower.includes("ترجم")){
+const cleanEs=txt.replace(/^(ترجم واشرح هاد الرسالة الإسبانية بالدارجة:|ترجم|ترجمة)\s*/i,"").trim();
+const dict=[
+["buenos días","صباح الخير"],
+["buenas tardes","مساء الخير"],
+["buenas noches","مساء الخير / ليلة سعيدة"],
+["hola","أهلاً / مرحباً"],
+["gracias","شكراً"],
+["por favor","من فضلك"],
+["mañana","غداً"],
+["hoy","اليوم"],
+["urgente","عاجل"],
+["cambio","تغيير / تبديل"],
+["aviso","إشعار / تنبيه"],
+["reunión","اجتماع"],
+["reunion","اجتماع"],
+["problema","مشكلة"],
+["listo","جاهز / تم"],
+["confirmar","تأكيد"],
+["enviar","إرسال"]
+];
+let hints=[];
+dict.forEach(([es,ar])=>{
+if(new RegExp("\\b"+es+"\\b","i").test(cleanEs))hints.push("• "+es+" ← "+ar);
+});
+let reply="🇪🇸 قريت الرسالة الإسبانية:\n«"+(cleanEs||txt)+"»\n\n";
+if(hints.length){
+reply+="الكلمات المفتاحية اللي بانو فيها:\n"+hints.join("\n")+"\n\n";
+}
+reply+="💡 الشرح بالدارجة: هاد الرسالة كتعلق بتواصل أو إشعار بالإسبانية. إلا بغيتي ترجمة حرفية دقيقة 100% لأي جملة طويلة، دخّل مفتاح Gemini API لتحت وغادي يترجمها ويشرحها بالتفصيل.";
+return reply;
+}
+
+if(lower.includes("شركة")||lower.includes("رسالة")||lower.includes("إدارة")||lower.includes("ادارة")||lower.includes("company")){
+const core=txt.replace(/^(صيغ رسالة مهنية ومرتبة للشركة بناء على هاد النقطة:|اكتب رسالة للشركة|رسالة للشركة)\s*/i,"").trim();
+return "💬 اقتراح رسالة احترافية للشركة:\n\n"
++"«السلام عليكم ورحمة الله،\n"
++"أود إحاطتكم علماً بخصوص: "+(core||"الموضوع المشار إليه")+"، مع التزامي التام بالمتابعة وتنفيذ المطلوب على أكمل وجه.\n"
++"شكراً لتعاونكم وتفهمكم.\n"
++"تحياتي.»";
+}
+
+return "🤖 سمعتك بالدارجة: «"+txt+"»\n\nنقدر نعاونك دابا فـ:\n• 🇪🇸 ترجمة وشرح أي رسالة إسبانية\n• 💬 صياغة رسائل احترافية للشركة\n\nإلى بغيتي نجاوبك على أسئلة مفتوحة ومتنوعة بشكل مباشر، دخّل مفتاح Gemini API فـ الخانة لتحت.";
+}
+
+async function sendAssistantPrompt(overrideText){
+const input=document.getElementById("aiPromptInput");
+const prompt=(overrideText!==undefined?overrideText:input.value||"").trim();
+if(!prompt){showToast("كتب أو تكلم أولاً");return;}
+if(overrideText===undefined)input.value="";
+appendAiMessage("user",prompt);
+
+let apiKey="";
+try{apiKey=(localStorage.getItem(AI_KEY_STORAGE)||"").trim();}catch(e){}
+
+if(apiKey && navigator.onLine!==false){
+const thinkingMsg=document.createElement("div");
+thinkingMsg.className="ai-msg bot";
+thinkingMsg.textContent="⏳ جاري التفكير...";
+const box=document.getElementById("aiChatBox");
+box.appendChild(thinkingMsg);
+box.scrollTop=box.scrollHeight;
+
+try{
+const sysInstr="أنت CHARAFI AI ASSISTANT، مساعد ذكي بالدارجة المغربية واضح ومختصر. ساعد المستخدم في ترجمة وشرح الرسائل الإسبانية، وكتابة رسائل احترافية للشركة، والإجابة بوضوح بالدارجة.";
+const res=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key="+encodeURIComponent(apiKey),{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+systemInstruction:{parts:[{text:sysInstr}]},
+contents:[{role:"user",parts:[{text:prompt}]}]
+})
+});
+const data=await res.json();
+const aiText=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts&&data.candidates[0].content.parts[0]&&data.candidates[0].content.parts[0].text;
+thinkingMsg.remove();
+if(aiText){
+appendAiMessage("bot",aiText.trim());
+return;
+}
+}catch(e){
+thinkingMsg.remove();
+}
+}
+
+appendAiMessage("bot",buildLocalAssistantReply(prompt));
+}
+
+function startAssistantVoice(){
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+const btn=document.getElementById("aiTalkHeroBtn");
+const label=document.getElementById("aiTalkHeroText");
+if(!SpeechRecognition){
+showToast("الميكروفون غير مدعوم هنا، كتب رسالتك لتحت");
+document.getElementById("aiPromptInput").focus();
+return;
+}
+if(aiSpeechRec&&aiListening){
+try{aiSpeechRec.stop();}catch(e){}
+return;
+}
+const rec=new SpeechRecognition();
+rec.lang="ar-MA";
+rec.continuous=false;
+rec.interimResults=false;
+rec.onstart=function(){
+aiListening=true;
+btn.classList.add("listening");
+label.textContent="كنسمع ليك بالدارجة...";
+};
+rec.onresult=function(e){
+const transcript=e.results&&e.results[0]&&e.results[0][0]&&e.results[0][0].transcript?e.results[0][0].transcript:"";
+if(transcript){
+document.getElementById("aiPromptInput").value=transcript;
+sendAssistantPrompt(transcript);
+}
+};
+rec.onerror=function(){
+showToast("ما قدرتش نسمعك، جرب مرة أخرى أو كتب لتحت");
+};
+rec.onend=function(){
+aiListening=false;
+btn.classList.remove("listening");
+label.textContent="TALK TO CHARAFI AI";
+};
+aiSpeechRec=rec;
+try{rec.start();}catch(e){
+aiListening=false;
+btn.classList.remove("listening");
+label.textContent="TALK TO CHARAFI AI";
+}
 }
 
 function openDiagModal(){
@@ -1213,6 +1543,7 @@ if(typeof pendingConfirmAction==="function")pendingConfirmAction();closeModals()
 });
 function closeModals(){
 pendingConfirmAction=null;editingIndex=null;
+if(aiSpeechRec&&aiListening){try{aiSpeechRec.stop();}catch(e){}}
 document.querySelectorAll(".modal-backdrop").forEach(m=>m.classList.remove("open"));
 }
 document.querySelectorAll(".modal-backdrop").forEach(backdrop=>{
