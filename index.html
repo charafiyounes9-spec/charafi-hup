@@ -9,14 +9,12 @@
 <meta name="theme-color" content="#090a0d">
 <link rel="apple-touch-icon" href="./f423d5ec-0e47-f299-e186-449b0c802214.jpeg">
 <link rel="icon" type="image/jpeg" href="./f423d5ec-0e47-f299-e186-449b0c802214.jpeg">
-<link rel="preconnect" href="https://cdn.simpleicons.org" crossorigin>
-<link rel="preconnect" href="https://www.google.com" crossorigin>
 <title>CHARAFI HUB</title>
 
 <style>
 :root{
 --bg:#090a0d;--panel:#14151a;--gold:#e5c477;--gold2:#f8e4ae;
---muted:#92939b;--border:rgba(229,196,119,.20);--danger:#b84338;
+--muted:#92939b;--border:rgba(229,196,119,.22);--danger:#b84338;
 --wallpaper:radial-gradient(ellipse at top,#252016 0%,#090a0d 65%);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -32,14 +30,26 @@ min-height:100vh;padding:env(safe-area-inset-top) 15px calc(env(safe-area-inset-
 .mini-btn{
 display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);
 background:rgba(25,26,32,.95);color:var(--gold2);border-radius:12px;
-padding:8px 10px;font-size:11.5px;font-weight:700;cursor:pointer;touch-action:manipulation;text-decoration:none
+padding:8px 10px;font-size:11.5px;font-weight:700;cursor:pointer;touch-action:manipulation
 }
 .mini-btn:active{transform:scale(.96);border-color:var(--gold)}
 .mini-btn.active{background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d;border-color:#f8e4ae}
-.mini-btn.spinning .spin-icon{display:inline-block;animation:spin .7s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
 
-header{text-align:center;padding:10px 0 14px}
+.ajustes-standalone-wrap{
+display:flex;justify-content:center;margin:6px 0 12px
+}
+.ajustes-standalone-btn{
+display:inline-flex;align-items:center;justify-content:center;gap:8px;
+padding:10px 24px;border-radius:999px;
+border:1px solid rgba(248,228,174,.45);
+background:linear-gradient(135deg,rgba(42,35,20,.96),rgba(20,21,26,.98));
+color:var(--gold2);font-size:13.5px;font-weight:800;
+cursor:pointer;touch-action:manipulation;
+box-shadow:0 6px 20px rgba(0,0,0,.45)
+}
+.ajustes-standalone-btn:active{transform:scale(.96);border-color:var(--gold)}
+
+header{text-align:center;padding:10px 0 8px}
 .crown{font-size:35px}
 h1{margin:7px 0;font-size:27px;letter-spacing:2px;color:var(--gold2)}
 .subtitle{font-size:12px;color:var(--muted)}
@@ -49,7 +59,6 @@ background:rgba(21,22,27,.95);color:#fff;font-size:15px;outline:none;margin:6px 
 }
 .search:focus{border-color:var(--gold)}
 
-/* 1. VIP QUICK DOCK */
 .vip-dock{
 display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;
 scrollbar-width:none;-ms-overflow-style:none
@@ -61,7 +70,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;gap
 padding:11px 12px;border-radius:17px;
 background:linear-gradient(145deg,rgba(28,29,35,.98),rgba(17,18,22,.98));
 border:1px solid var(--border);
-color:#fff;text-decoration:none;font-size:11.5px;font-weight:700;
+color:#fff;font-size:11.5px;font-weight:700;
 cursor:pointer;touch-action:manipulation;box-shadow:0 6px 18px rgba(0,0,0,.35)
 }
 .vip-chip:active{transform:scale(.96);border-color:var(--gold)}
@@ -109,9 +118,9 @@ display:flex;align-items:center;justify-content:space-between
 .app{
 position:relative;min-width:0;background:linear-gradient(145deg,rgba(27,28,33,.98),rgba(17,18,22,.98));
 border:1px solid var(--border);border-radius:19px;padding:18px 7px 13px;
-text-align:center;text-decoration:none;color:#fff;min-height:124px;
+text-align:center;color:#fff;min-height:124px;
 display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
-touch-action:manipulation;will-change:transform
+cursor:pointer;touch-action:manipulation
 }
 .app:active{transform:scale(.96);border-color:var(--gold)}
 .editing .app{border-style:dashed;border-color:rgba(229,196,119,.45)}
@@ -206,7 +215,6 @@ border:none;background:var(--danger);color:#fff;font-weight:700;
 padding:12px;border-radius:12px;font-size:13px;cursor:pointer
 }
 
-/* CHARAFI SCANNER */
 #scannerModal .modal{max-width:440px}
 .scanner-head{text-align:center;margin-bottom:16px}
 .scanner-head .scan-symbol{font-size:42px}
@@ -242,7 +250,6 @@ background:#0c0d11;color:white;font-size:14px;margin-top:8px
 .scan-actions button{min-height:44px}
 .scan-note{font-size:10px;color:#9697a0;text-align:center;line-height:1.5;margin-top:12px}
 
-/* CHARAFI VOICE */
 #charafiVoiceBtn{
 position:fixed;bottom:25px;left:50%;
 transform:translateX(-50%);
@@ -289,7 +296,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <body>
 
 <div class="topbar">
-<button class="mini-btn" id="refreshBtn" type="button" onclick="forceRefreshPage()"><span class="spin-icon">↻</span><span>تحديث</span></button>
+<button class="mini-btn" id="refreshBtn" type="button" onclick="forceRefreshPage()">↻ تحديث</button>
 <div class="topbar-group">
 <button class="mini-btn" id="focusBtn" type="button" onclick="toggleFocusMode()">👁️ تركيز</button>
 <button class="mini-btn" type="button" onclick="openBackupModal()">💾 حفظ</button>
@@ -302,6 +309,13 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <h1>CHARAFI HUB</h1>
 <div class="subtitle">كل تطبيقاتك منظمة ومفتوحة مباشرة</div>
 </header>
+
+<div class="ajustes-standalone-wrap">
+<button class="ajustes-standalone-btn" id="standaloneAjustesBtn" type="button" onclick="openAjustesDirect()">
+<span>⚙️</span>
+<span>Ajustes</span>
+</button>
+</div>
 
 <input class="search" id="search" type="search" placeholder="🔎 قلب على التطبيق..." autocomplete="off">
 
@@ -365,7 +379,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 </div>
 </div>
 <div class="field"><label for="appUrlInput">رابط الموقع أو التطبيق (URL)</label><input id="appUrlInput" type="text" placeholder="https://example.com"></div>
-<div class="field"><label for="appSchemeInput">رابط فتح التطبيق مباشرة (مثال: imaginbank://)</label><input id="appSchemeInput" type="text" placeholder="مثال: imaginbank://"></div>
+<div class="field"><label for="appSchemeInput">رابط فتح التطبيق مباشرة (مثال: flashscore://)</label><input id="appSchemeInput" type="text" placeholder="مثال: flashscore://"></div>
 <div class="modal-btns">
 <button class="btn-secondary" type="button" onclick="closeModals()">إلغاء</button>
 <button class="btn-primary" type="button" onclick="saveAppModal()">حفظ</button>
@@ -434,8 +448,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <div id="charafiVoicePanel">
 <h3>👑 CHARAFI VOICE COMMAND</h3>
 <p id="charafiVoiceStatus">قول مثلاً: حل Imagin أو حل FlashScores</p>
-<input id="charafiVoiceInput"
-type="text" placeholder="كتب الأمر أو استعمل ميكروفون لوحة المفاتيح">
+<input id="charafiVoiceInput" type="text" placeholder="كتب الأمر أو استعمل ميكروفون لوحة المفاتيح">
 <div>
 <button type="button" onclick="charafiRunTypedCommand()">⚡ تنفيذ الأمر</button>
 <button type="button" onclick="charafiStartVoice()">🎙️ تكلم</button>
@@ -443,10 +456,7 @@ type="text" placeholder="كتب الأمر أو استعمل ميكروفون ل
 </div>
 </div>
 
-<button id="charafiVoiceBtn" type="button"
-onclick="charafiToggleVoice()" title="CHARAFI Voice">
-🎙️
-</button>
+<button id="charafiVoiceBtn" type="button" onclick="charafiToggleVoice()" title="CHARAFI Voice">🎙️</button>
 
 <script>
 (function changeWallpaperOnEntry(){
@@ -488,23 +498,29 @@ name:"CHARAFI SCANNER",cat:"tools",url:"charafi-scanner://",sameTab:true,
 fav:true,vip:true,icon:null,color:"E5C477",emoji:"📄",scanner:true
 };
 
+const RESTRICTED_IOS_SCHEMES = /^(App-Prefs|prefs|camera|contacts):/i;
+
 function openNativeOrDirectApp(app){
 if(!app)return;
 const scheme=(app.appScheme||"").trim();
 const fallbackUrl=(app.url||"").trim();
+const target=(scheme||fallbackUrl).trim();
+if(!target)return;
 
-if(scheme){
-window.location.href=scheme;
+if(RESTRICTED_IOS_SCHEMES.test(target)){
+showToast("فـ iOS خاصك اختصار Shortcuts لـ "+app.name);
 return;
 }
 
-if(fallbackUrl&&!/apps\.apple\.com/i.test(fallbackUrl)){
-window.location.href=fallbackUrl;
+window.location.href=target;
 }
+
+function openAjustesDirect(){
+if(editing)return;
+showToast("فـ iOS خاصك اختصار Shortcuts باسم Ajustes");
 }
 
 const DEFAULT_APPS = [
-/* مواقع التواصل */
 {name:"wa.me",cat:"social",url:"https://wa.me/",sameTab:true,fav:true,vip:false,icon:"whatsapp",color:"25D366",emoji:"💬"},
 {name:"Messenger",cat:"social",appScheme:"fb-messenger://",url:"https://m.me/",sameTab:true,fav:false,vip:false,icon:"messenger",color:"00B2FF",emoji:"💬"},
 {name:"Instagram",cat:"social",appScheme:"instagram://app",url:"https://www.instagram.com/",sameTab:true,fav:false,vip:false,icon:"instagram",color:"E4405F",emoji:"📸"},
@@ -512,12 +528,11 @@ const DEFAULT_APPS = [
 {name:"Facebook",cat:"social",appScheme:"fb://",url:"https://www.facebook.com/",sameTab:true,fav:false,vip:false,icon:"facebook",color:"0866FF",emoji:"📘"},
 {name:"Telegram",cat:"social",appScheme:"tg://",url:"https://t.me/",sameTab:true,fav:false,vip:false,icon:"telegram",color:"26A5E4",emoji:"✈️"},
 {name:"Snapchat",cat:"social",appScheme:"snapchat://",url:"https://www.snapchat.com/",sameTab:true,fav:false,vip:false,icon:"snapchat",color:"FFFC00",emoji:"👻"},
+{name:"Contact",cat:"social",appScheme:"contacts://",url:"contacts://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"👤"},
 
-/* البنكات */
 {name:"Imagin",cat:"banks",appScheme:"imaginbank://",url:"https://www.imagin.com/",sameTab:true,fav:true,vip:true,icon:null,customFavicon:IMAGIN_ICON,color:"00D4AA",emoji:"💳"},
 {name:"PayPal",cat:"banks",appScheme:"paypal://",url:"https://www.paypal.com/",sameTab:true,fav:false,vip:false,icon:"paypal",color:"0079C1",emoji:"💳"},
 
-/* Google */
 {name:"Google بحث",cat:"google",appScheme:"googleapp://",url:"https://www.google.com/",sameTab:true,fav:false,vip:false,icon:"google",color:"4285F4",emoji:"🔎"},
 {name:"Google ترجمة",cat:"google",appScheme:"googletranslate://",url:"https://translate.google.com/",sameTab:true,fav:false,vip:false,icon:"googletranslate",color:"4285F4",emoji:"🌐"},
 {name:"Google Drive",cat:"google",appScheme:"googledrive://",url:"https://drive.google.com/",sameTab:true,fav:false,vip:false,icon:"googledrive",color:"4285F4",emoji:"📁"},
@@ -529,19 +544,19 @@ const DEFAULT_APPS = [
 {name:"YouTube",cat:"google",appScheme:"youtube://",url:"https://www.youtube.com/",sameTab:true,fav:false,vip:false,icon:"youtube",color:"FF0033",emoji:"▶️"},
 {name:"Gemini",cat:"google",appScheme:"googleapp://",url:"https://gemini.google.com/",sameTab:true,fav:false,vip:false,icon:"googlegemini",color:"8E75FF",emoji:"✨"},
 
-/* أدوات وخدمات — المجموعة 1: CHARAFI IPTV + FlashScores + PANEL IPTV */
+/* المجموعة 1: CHARAFI IPTV + FlashScores + PANEL IPTV */
 {name:"CHARAFI IPTV 1",cat:"tools",url:CHARAFI_ONE,sameTab:true,fav:true,vip:false,icon:null,color:"E5C477",emoji:"📺"},
 {name:"CHARAFI IPTV 2",cat:"tools",url:CHARAFI_ONE,sameTab:true,fav:true,vip:false,icon:null,color:"E5C477",emoji:"📺"},
 {name:"FlashScores",cat:"tools",appScheme:"flashscore://",url:"https://www.flashscore.com/",sameTab:true,fav:false,vip:false,icon:null,color:"25D366",emoji:"⚽"},
 {name:"PANEL IPTV",cat:"tools",url:"https://newpanel.cx/login",sameTab:true,fav:true,vip:true,icon:null,color:"E5C477",emoji:"🎛️"},
 
-/* أدوات وخدمات — المجموعة 2: Calendria + Calculatris + Spotify + Notas */
+/* المجموعة 2: Calendria + Calculatris + Camara + Spotify + Notas */
 {name:"Calendria",cat:"tools",appScheme:"calshow://",url:"calshow://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"🗓️"},
 {name:"Calculatris",cat:"tools",appScheme:"calcshow://",url:"calcshow://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"🧮"},
+{name:"Camara",cat:"tools",appScheme:"camera://",url:"camera://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"📷"},
 {name:"Spotify",cat:"tools",appScheme:"spotify://",url:"https://open.spotify.com/",sameTab:true,fav:false,vip:false,icon:"spotify",color:"1DB954",emoji:"🎧"},
 {name:"Notas",cat:"tools",appScheme:"mobilenotes://",url:"mobilenotes://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"🗒️"},
 
-/* أدوات مساعدة إضافية */
 {name:"CHARAFI TRABAJO",cat:"tools",url:CHARAFI_TRABAJO_URL,sameTab:true,fav:true,vip:true,icon:null,customFavicon:WORK_ICON,color:"E5C477",emoji:"🕒"},
 {name:"SIMO SMART BOX",cat:"tools",url:"https://example.com/",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"📦"},
 SCANNER_APP
@@ -579,10 +594,10 @@ function isFilteredApp(app){
 if(!app||typeof app.name!=="string")return false;
 const n=app.name.trim().toLowerCase();
 if(n==="charafi photos")return true;
-if(/^(chatgpt|aliexpress|amazon|netflix|github|google keep|x|twitter|x \/ twitter|ing|البنك ديالي 1|ajustes|camara|camera|contact|contacts)$/i.test(n))return true;
+if(/^(chatgpt|aliexpress|amazon|netflix|github|google keep|x|twitter|x \/ twitter|ing|البنك ديالي 1|ajustes)$/i.test(n))return true;
 const s=(app.appScheme||"").trim().toLowerCase();
 const u=(app.url||"").trim().toLowerCase();
-if(/774858627/.test(s)||/774858627/.test(u)||s.startsWith("ingdirect://")||s.startsWith("app-prefs:")||s.startsWith("camera://")||s.startsWith("contacts://"))return true;
+if(/774858627/.test(s)||/774858627/.test(u)||s.startsWith("ingdirect://"))return true;
 if(/whatsapp|واتساب|وتساب|واتس/.test(n)&&u!=="https://wa.me/")return true;
 return /business/.test(n)||s.includes("business")||s.includes("wab");
 }
@@ -591,7 +606,7 @@ function inferCategory(app){
 if(app&&["social","banks","google","tools"].includes(app.cat))return app.cat;
 const n=(app&&app.name||"").toLowerCase();
 if(/imagin|paypal|بنك|bank/.test(n))return "banks";
-if(/wa\.me|messenger|instagram|tiktok|facebook|telegram|snapchat|تواصل/.test(n))return "social";
+if(/wa\.me|messenger|instagram|tiktok|facebook|telegram|snapchat|contact|تواصل/.test(n))return "social";
 if(/google|gmail|youtube|gemini|maps|drive|photos|translate|calendar|docs/.test(n))return "google";
 return "tools";
 }
@@ -622,8 +637,6 @@ return jspdfLoadPromise;
 }
 
 async function forceRefreshPage(){
-const btn=document.getElementById("refreshBtn");
-btn.classList.add("spinning");
 showToast("جاري تحديث الصفحة...");
 try{
 if("caches" in window){
@@ -631,7 +644,7 @@ const keys=await caches.keys();
 await Promise.all(keys.map(k=>caches.delete(k)));
 }
 }catch(e){}
-setTimeout(()=>{window.location.href=window.location.pathname+"?reload="+Date.now();},150);
+window.location.href=window.location.pathname+"?reload="+Date.now();
 }
 
 function orderDefaultGroups(list){
@@ -694,7 +707,7 @@ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));}catch(e){}
 function normalizeUrl(value){
 let raw=value.trim();
 if(!raw)return null;
-if(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(raw)||/^mailto:/i.test(raw))return raw;
+if(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(raw)||/^mailto:/i.test(raw)||/^App-Prefs:/i.test(raw))return raw;
 raw="https://"+raw;
 try{const u=new URL(raw);if(u.protocol==="https:"||u.protocol==="http:")return u.href;}catch(e){}
 return null;
@@ -718,7 +731,7 @@ function showToast(message){
 const t=document.getElementById("toast");
 t.textContent=message;t.style.display="block";
 clearTimeout(showToast._timer);
-showToast._timer=setTimeout(()=>{t.style.display="none";},1600);
+showToast._timer=setTimeout(()=>{t.style.display="none";},1800);
 }
 
 function renderVipDock(){
@@ -733,9 +746,9 @@ return;
 dock.style.display="flex";
 const frag=document.createDocumentFragment();
 vipApps.forEach(app=>{
-const chip=document.createElement("a");
+const chip=document.createElement("button");
+chip.type="button";
 chip.className="vip-chip";
-chip.href=app.scanner?"#scanner":((app.appScheme&&app.appScheme.trim())||app.url);
 const accent="#"+((app.color||"E5C477").replace(/^#/,""));
 chip.style.borderColor=accent+"66";
 
@@ -773,13 +786,10 @@ label.style.color=accent;
 label.textContent=app.name;
 
 chip.append(iconBox,label);
-chip.addEventListener("click",function(e){
-if(editing){e.preventDefault();return;}
-if(app.scanner){e.preventDefault();openScanner();return;}
-if(app.appScheme&&app.appScheme.trim()){
-e.preventDefault();
+chip.addEventListener("click",function(){
+if(editing)return;
+if(app.scanner){openScanner();return;}
 openNativeOrDirectApp(app);
-}
 });
 frag.appendChild(chip);
 });
@@ -787,23 +797,21 @@ dock.replaceChildren(frag);
 }
 
 function buildCard(app,index){
-const card=document.createElement("a");
+const card=document.createElement("div");
 card.className="app";
-card.href=app.scanner?"#scanner":((app.appScheme&&app.appScheme.trim())||app.url);
+card.role="button";
+card.tabIndex=0;
 
 const accent="#"+((app.color||"E5C477").replace(/^#/,""));
 if(app.color&&app.color.toUpperCase()!=="E5C477"){
 card.style.borderColor=accent+"55";
 }
 
-const isDirectScheme=!/^https?:\/\//i.test(card.href);
-if(!app.sameTab&&!isDirectScheme){card.target="_blank";card.rel="noopener noreferrer";}
-
 const favBtn=document.createElement("button");
 favBtn.className="fav-btn"+(app.fav?" active":"");
 favBtn.type="button";favBtn.textContent=app.fav?"★":"☆";favBtn.title="مفضلة";
 favBtn.onclick=function(e){
-e.preventDefault();e.stopPropagation();app.fav=!app.fav;save();render();
+e.stopPropagation();app.fav=!app.fav;save();render();
 showToast(app.fav?"تزاد فالمفضلة ★":"تحيد من المفضلة");
 };
 
@@ -812,7 +820,7 @@ vipBtn.className="vip-toggle-btn"+(app.vip?" active":"");
 vipBtn.type="button";vipBtn.textContent=app.vip?"VIP ✓":"VIP";
 vipBtn.title="وصول سريع";
 vipBtn.onclick=function(e){
-e.preventDefault();e.stopPropagation();app.vip=!app.vip;save();render();
+e.stopPropagation();app.vip=!app.vip;save();render();
 showToast(app.vip?"تزاد فالوصول السريع":"تحيد من الوصول السريع");
 };
 
@@ -843,7 +851,7 @@ const editItemBtn=document.createElement("button");
 editItemBtn.className="edit-item-btn";editItemBtn.type="button";
 editItemBtn.textContent="✎";editItemBtn.title="تعديل الاسم أو الرابط أو اللون";
 editItemBtn.onclick=function(e){
-e.preventDefault();e.stopPropagation();
+e.stopPropagation();
 if(app.scanner){showToast("هاد الأداة مدمجة داخل HUB");return;}
 openEditItemModal(index);
 };
@@ -851,7 +859,7 @@ openEditItemModal(index);
 const remove=document.createElement("button");
 remove.className="remove";remove.type="button";remove.textContent="×";
 remove.onclick=function(e){
-e.preventDefault();e.stopPropagation();
+e.stopPropagation();
 openConfirm("حذف التطبيق","واش متأكد بغيتي تحيد «"+app.name+"»؟",function(){
 apps.splice(index,1);save();render();showToast("تحيد التطبيق");
 });
@@ -860,22 +868,19 @@ apps.splice(index,1);save();render();showToast("تحيد التطبيق");
 const moveControls=document.createElement("div");moveControls.className="move-controls";
 const upBtn=document.createElement("button");upBtn.className="move-btn";
 upBtn.type="button";upBtn.textContent="▲";
-upBtn.onclick=function(e){e.preventDefault();e.stopPropagation();if(index>0){
+upBtn.onclick=function(e){e.stopPropagation();if(index>0){
 [apps[index-1],apps[index]]=[apps[index],apps[index-1]];save();render();}};
 const downBtn=document.createElement("button");downBtn.className="move-btn";
 downBtn.type="button";downBtn.textContent="▼";
-downBtn.onclick=function(e){e.preventDefault();e.stopPropagation();if(index<apps.length-1){
+downBtn.onclick=function(e){e.stopPropagation();if(index<apps.length-1){
 [apps[index],apps[index+1]]=[apps[index+1],apps[index]];save();render();}};
 moveControls.append(upBtn,downBtn);
 card.append(favBtn,vipBtn,logo,name,editItemBtn,remove,moveControls);
 
-card.addEventListener("click",function(e){
-if(editing){e.preventDefault();return;}
-if(app.scanner){e.preventDefault();openScanner();return;}
-if(app.appScheme&&app.appScheme.trim()){
-e.preventDefault();
+card.addEventListener("click",function(){
+if(editing)return;
+if(app.scanner){openScanner();return;}
 openNativeOrDirectApp(app);
-}
 });
 return card;
 }
@@ -1074,7 +1079,6 @@ render();
 }
 document.getElementById("search").addEventListener("input",render);
 
-/* وظائف CHARAFI SCANNER */
 function openScanner(){
 if(editing)return;
 document.getElementById("scannerModal").classList.add("open");
@@ -1140,4 +1144,149 @@ if(!filename.toLowerCase().endsWith(".pdf"))filename+=".pdf";
 const blob=pdf.output("blob");const file=new File([blob],filename,{type:"application/pdf"});
 if(navigator.canShare&&navigator.canShare({files:[file]})){
 try{await navigator.share({files:[file],title:filename});showToast("توجد ملف PDF للمشاركة");}
-catch(err){if(err.name
+catch(err){if(err.name!=="AbortError")downloadPDF(blob,filename);}
+}else downloadPDF(blob,filename);
+}catch(error){showToast("خاص الإنترنت لتحميل أداة PDF");}
+finally{progress.style.display="none";btn.disabled=false;btn.textContent="📄 إنشاء PDF";}
+}
+function downloadPDF(blob,filename){
+const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),30000);showToast("وجد PDF، شوف الملفات ديالك");
+}
+
+(function(){
+let recognition=null,listening=false,launched=false,fallbackTried=false;
+const panel=document.getElementById("charafiVoicePanel");
+const mic=document.getElementById("charafiVoiceBtn");
+const status=document.getElementById("charafiVoiceStatus");
+const input=document.getElementById("charafiVoiceInput");
+
+function normalize(s){
+return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+.replace(/[أإآ]/g,"ا").replace(/[ة]/g,"ه").replace(/[ى]/g,"ي")
+.replace(/[^\p{L}\p{N}\s]+/gu," ").replace(/\s+/g," ").trim();
+}
+function cleanCommand(command){
+return normalize(command).replace(/^(حل|حيد|افتح|فتح|شغل|دخل|سير|اوبن|open|hyd|7el|7l)\s+/,"").trim();
+}
+window.charafiToggleVoice=function(){
+const isOpen=panel.style.display==="block";
+panel.style.display=isOpen?"none":"block";
+if(!isOpen){status.textContent="قول: حل Imagin أو حل FlashScores...";setTimeout(()=>charafiStartVoice(),120);}
+else charafiCloseVoice();
+};
+window.charafiCloseVoice=function(){
+if(recognition&&listening){try{recognition.stop();}catch(e){}}
+listening=false;mic.classList.remove("listening");panel.style.display="none";
+};
+function findApp(command){
+const rawQ=normalize(command);const q=cleanCommand(command);
+if(/^(اعدادات|ajustes|settings|الضبط|اجوستيس)$/.test(q)){
+return {name:"Ajustes",appScheme:"App-Prefs://",url:"App-Prefs://"};
+}
+const aliases=[
+{keys:["wa me","wa","واتساب","whatsapp","واتس","وتساب","watsap","whats app","whatssap"],names:["wa.me"]},
+{keys:["ماسنجر","messenger","مسنجر"],names:["Messenger"]},
+{keys:["تيليجرام","telegram","تلغرام","تيليغرام"],names:["Telegram"]},
+{keys:["سناب شات","snapchat","سناب"],names:["Snapchat"]},
+{keys:["سبوتيفاي","spotify"],names:["Spotify"]},
+{keys:["باي بال","paypal","بيبال"],names:["PayPal"]},
+{keys:["imagin","ايماجين","اماغن","ايماجن","البنك الثاني","بنك imagin"],names:["Imagin"]},
+{keys:["يوتيوب","youtube","يوتوب","yt"],names:["YouTube"]},
+{keys:["انستغرام","انستجرام","instagram","انستا"],names:["Instagram"]},
+{keys:["تيك توك","tiktok","تيكتوك"],names:["TikTok"]},
+{keys:["فيسبوك","facebook","فايسبوك","فيس"],names:["Facebook"]},
+{keys:["غوغل","جوجل","google","بحث"],names:["Google بحث"]},
+{keys:["ترجمة","ترجم","translate","ترجمه"],names:["Google ترجمة"]},
+{keys:["خرائط","الخريطة","maps","مابس","خريطه"],names:["Google Maps"]},
+{keys:["جيميل","gmail","جميل"],names:["Gmail"]},
+{keys:["درايف","drive","دريف"],names:["Google Drive"]},
+{keys:["صور غوغل","google photos","صور جوجل"],names:["Google Photos"]},
+{keys:["جيميني","gemini","جميني"],names:["Gemini"]},
+{keys:["شارافي عمل","تطبيق العمل","العمل","charafi trabajo","تراباخو","ترباخو"],names:["CHARAFI TRABAJO"]},
+{keys:["شارافي اي بي تي في 1","شارافي iptv 1","iptv 1","اي بي تي في 1"],names:["CHARAFI IPTV 1"]},
+{keys:["شارافي اي بي تي في 2","شارافي iptv 2","iptv 2","اي بي تي في 2"],names:["CHARAFI IPTV 2"]},
+{keys:["بانيل اي بي تي في","panel iptv","بانل","بانيل"],names:["PANEL IPTV"]},
+{keys:["سكانير","scanner","سكانر","سكان"],names:["CHARAFI SCANNER"]},
+{keys:["حاسبة","اله حاسبة","calculatris","calculator","كالكولاتريس"],names:["Calculatris"]},
+{keys:["تقويم","calendria","calendar","كالندريا"],names:["Calendria"]},
+{keys:["فلاش سكور","flashscores","flashscore","فلاش سكورز","نتائج"],names:["FlashScores"]},
+{keys:["جهات الاتصال","contact","contacts","الاسماء","كونتاكت"],names:["Contact"]},
+{keys:["كاميرا","camara","camera","تصوير"],names:["Camara"]},
+{keys:["ملاحظات","notas","notes","نوطاس"],names:["Notas"]}
+];
+for(const item of aliases){
+if(item.keys.some(k=>{const nk=normalize(k);return q===nk||rawQ.includes(nk)||(nk.includes(q)&&q.length>=2);})){
+const app=apps.find(a=>item.names.includes(a.name)&&!isFilteredApp(a));
+if(app)return app;
+}
+}
+return apps.find(a=>{
+if(isFilteredApp(a))return false;
+const nn=normalize(a.name);return nn.includes(q)||q.includes(nn);
+});
+}
+function launchApp(app){
+if(launched)return false;launched=true;
+if(recognition&&listening){try{recognition.abort();}catch(e){}}
+listening=false;mic.classList.remove("listening");panel.style.display="none";
+if(typeof showToast==="function")showToast("كنفتح "+app.name);
+if(app.scanner){if(typeof openScanner==="function")openScanner();return true;}
+if(app.appScheme||app.url){openNativeOrDirectApp(app);return true;}
+return false;
+}
+window.charafiRunTypedCommand=function(command,isInterim){
+const phrase=(command!==undefined?command:input.value)||"";
+if(!phrase.trim()){if(!isInterim)status.textContent="كتب الأمر أو تكلم أولاً";return false;}
+const app=findApp(phrase);
+if(!app){
+if(!isInterim){status.textContent="ما فهمتش الأمر. جرب: حل Imagin أو حل FlashScores";if(typeof showToast==="function")showToast("ما لقيتش التطبيق");}
+return false;
+}
+status.textContent="كنفتح "+app.name+"...";return launchApp(app);
+};
+function createRecognizer(lang){
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SpeechRecognition)return null;
+const rec=new SpeechRecognition();
+rec.lang=lang;rec.continuous=false;rec.interimResults=true;rec.maxAlternatives=5;
+rec.onstart=function(){listening=true;mic.classList.add("listening");status.textContent="🎙️ كنسمع ليك... قول الأمر دابا";};
+rec.onresult=function(event){
+let bestTranscript="",isFinal=false;
+for(let i=event.resultIndex;i<event.results.length;i++){
+const res=event.results[i];if(res.isFinal)isFinal=true;
+for(let j=0;j<res.length;j++){const candidate=res[j].transcript||"";if(!bestTranscript)bestTranscript=candidate;if(findApp(candidate)){bestTranscript=candidate;break;}}
+}
+if(!bestTranscript)return;
+input.value=bestTranscript;status.textContent="سمعت: "+bestTranscript;
+const opened=window.charafiRunTypedCommand(bestTranscript,!isFinal);
+if(opened){try{rec.stop();}catch(e){}}
+};
+rec.onerror=function(event){
+if(launched)return;
+if(!fallbackTried&&lang==="ar-MA"&&event.error!=="not-allowed"){
+fallbackTried=true;recognition=createRecognizer("ar-SA");
+if(recognition){try{recognition.start();return;}catch(e){}}
+}
+status.textContent=event.error==="not-allowed"?"خاصك تسمح باستعمال الميكروفون من إعدادات Safari.":"ما قدرتش نسمعك. جرب مرة أخرى أو استعمل ميكروفون لوحة المفاتيح.";
+};
+rec.onend=function(){listening=false;mic.classList.remove("listening");};
+return rec;
+}
+window.charafiStartVoice=function(){
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SpeechRecognition){status.textContent="التعرف الصوتي غير مدعوم هنا. استعمل ميكروفون لوحة المفاتيح.";input.focus();return;}
+launched=false;fallbackTried=false;
+try{
+if(recognition&&listening){recognition.stop();return;}
+recognition=createRecognizer("ar-MA");recognition.start();
+}catch(e){listening=false;mic.classList.remove("listening");status.textContent="ما قدرش يبدا الميكروفون. جرب مرة أخرى.";}
+};
+})();
+
+applyFocusMode();
+render();
+</script>
+</body>
+</html>
