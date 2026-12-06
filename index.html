@@ -56,8 +56,7 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;gap
 padding:11px 12px;border-radius:17px;
 background:linear-gradient(145deg,rgba(28,29,35,.98),rgba(17,18,22,.98));
 border:1px solid var(--border);
-color:#fff;font-size:11.5px;font-weight:700;
-cursor:pointer;touch-action:manipulation;box-shadow:0 6px 18px rgba(0,0,0,.35)
+color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;touch-action:manipulation;box-shadow:0 6px 18px rgba(0,0,0,.35)
 }
 .vip-chip:active{transform:scale(.96);border-color:var(--gold)}
 .vip-icon{
@@ -264,18 +263,39 @@ border:1px solid #e5c477;border-radius:19px;
 padding:17px;display:none;text-align:center;
 box-shadow:0 10px 35px #000;
 }
-#charafiVoicePanel h3{color:#f8e4ae;margin:4px 0 10px}
-#charafiVoicePanel p{color:#ccc;font-size:13px}
+#charafiVoicePanel h3{color:#f8e4ae;margin:4px 0 8px}
+#charafiVoicePanel p{color:#ccc;font-size:13px;margin:0 0 8px}
 #charafiVoiceInput{
 width:100%;padding:13px;border-radius:12px;
 background:#090a0d;color:white;
 border:1px solid #8e713d;font-size:15px;
-margin:8px 0;
+margin:6px 0 10px;
 }
-#charafiVoicePanel button{
+.quick-cmd-title{
+font-size:11px;color:var(--gold);margin:2px 0 7px;text-align:right;font-weight:700
+}
+.quick-cmd-grid{
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:11px
+}
+#charafiVoicePanel .quick-cmd-btn{
+padding:9px 6px;border-radius:11px;border:1px solid rgba(229,196,119,.35);
+background:linear-gradient(145deg,#232530,#14151c);color:#f8e4ae;
+font-size:11.5px;font-weight:700;margin:0;cursor:pointer;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis;touch-action:manipulation
+}
+#charafiVoicePanel .quick-cmd-btn:active{
+transform:scale(.96);border-color:#f8e4ae;background:#2f313e
+}
+.voice-main-actions{
+display:flex;justify-content:center;gap:6px;flex-wrap:wrap
+}
+#charafiVoicePanel .voice-action-btn{
 padding:11px 15px;border-radius:11px;
 border:1px solid #e5c477;background:#292a30;
-color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
+color:#f8e4ae;font-weight:bold;margin:0;cursor:pointer;touch-action:manipulation
+}
+#charafiVoicePanel .voice-action-btn.primary{
+background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 }
 </style>
 </head>
@@ -324,7 +344,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v43 READY</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v44 READY</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="appModal">
@@ -426,12 +446,16 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 
 <div id="charafiVoicePanel">
 <h3>👑 CHARAFI VOICE COMMAND</h3>
-<p id="charafiVoiceStatus">قول مثلاً: حل Imagin أو حل Notas</p>
+<p id="charafiVoiceStatus">قول الأمر أو برك على زر سريع بلا ميكروفون</p>
 <input id="charafiVoiceInput" type="text" placeholder="كتب الأمر أو استعمل ميكروفون لوحة المفاتيح">
-<div>
-<button type="button" onclick="charafiRunTypedCommand()">⚡ تنفيذ الأمر</button>
-<button type="button" onclick="charafiStartVoice()">🎙️ تكلم</button>
-<button type="button" onclick="charafiCloseVoice()">إغلاق</button>
+
+<div class="quick-cmd-title">⚡ أوامر سريعة (بلا صوت):</div>
+<div class="quick-cmd-grid" id="quickCmdGrid"></div>
+
+<div class="voice-main-actions">
+<button class="voice-action-btn primary" type="button" onclick="charafiRunTypedCommand()">⚡ تنفيذ الأمر</button>
+<button class="voice-action-btn" type="button" onclick="charafiStartVoice()">🎙️ تكلم</button>
+<button class="voice-action-btn" type="button" onclick="charafiCloseVoice()">إغلاق</button>
 </div>
 </div>
 
@@ -1131,6 +1155,34 @@ const panel=document.getElementById("charafiVoicePanel");
 const mic=document.getElementById("charafiVoiceBtn");
 const status=document.getElementById("charafiVoiceStatus");
 const input=document.getElementById("charafiVoiceInput");
+const quickGrid=document.getElementById("quickCmdGrid");
+
+const QUICK_COMMANDS=[
+{label:"💳 Imagin",cmd:"حل Imagin"},
+{label:"🕒 العمل",cmd:"حل CHARAFI TRABAJO"},
+{label:"🎛️ PANEL IPTV",cmd:"حل PANEL IPTV"},
+{label:"📄 سكانير",cmd:"حل سكانير"},
+{label:"💬 wa.me",cmd:"حل wa.me"},
+{label:"🗒️ Notas",cmd:"حل Notas"}
+];
+
+function renderQuickCommands(){
+if(!quickGrid)return;
+const frag=document.createDocumentFragment();
+QUICK_COMMANDS.forEach(item=>{
+const b=document.createElement("button");
+b.type="button";
+b.className="quick-cmd-btn";
+b.textContent=item.label;
+b.onclick=function(){
+launched=false;
+input.value=item.cmd;
+window.charafiRunTypedCommand(item.cmd,false);
+};
+frag.appendChild(b);
+});
+quickGrid.replaceChildren(frag);
+}
 
 function normalize(s){
 return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
@@ -1143,7 +1195,11 @@ return normalize(command).replace(/^(حل|حيد|افتح|فتح|شغل|دخل|�
 window.charafiToggleVoice=function(){
 const isOpen=panel.style.display==="block";
 panel.style.display=isOpen?"none":"block";
-if(!isOpen){status.textContent="قول: حل Imagin أو حل Notas...";setTimeout(()=>charafiStartVoice(),120);}
+if(!isOpen){
+renderQuickCommands();
+status.textContent="قول الأمر أو برك على زر سريع بلا ميكروفون";
+setTimeout(()=>charafiStartVoice(),120);
+}
 else charafiCloseVoice();
 };
 window.charafiCloseVoice=function(){
@@ -1233,20 +1289,21 @@ if(!fallbackTried&&lang==="ar-MA"&&event.error!=="not-allowed"){
 fallbackTried=true;recognition=createRecognizer("ar-SA");
 if(recognition){try{recognition.start();return;}catch(e){}}
 }
-status.textContent=event.error==="not-allowed"?"خاصك تسمح باستعمال الميكروفون من إعدادات Safari.":"ما قدرتش نسمعك. جرب مرة أخرى أو استعمل ميكروفون لوحة المفاتيح.";
+status.textContent=event.error==="not-allowed"?"خاصك تسمح باستعمال الميكروفون من إعدادات Safari.":"ما قدرتش نسمعك. جرب مرة أخرى أو برك على الأوامر السريعة.";
 };
 rec.onend=function(){listening=false;mic.classList.remove("listening");};
 return rec;
 }
 window.charafiStartVoice=function(){
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SpeechRecognition){status.textContent="التعرف الصوتي غير مدعوم هنا. استعمل ميكروفون لوحة المفاتيح.";input.focus();return;}
+if(!SpeechRecognition){status.textContent="التعرف الصوتي غير مدعوم هنا. برك على الأوامر السريعة لتحت.";input.focus();return;}
 launched=false;fallbackTried=false;
 try{
 if(recognition&&listening){recognition.stop();return;}
 recognition=createRecognizer("ar-MA");recognition.start();
-}catch(e){listening=false;mic.classList.remove("listening");status.textContent="ما قدرش يبدا الميكروفون. جرب مرة أخرى.";}
+}catch(e){listening=false;mic.classList.remove("listening");status.textContent="ما قدرش يبدا الميكروفون. استعمل الأوامر السريعة لتحت.";}
 };
+renderQuickCommands();
 })();
 
 applyFocusMode();
