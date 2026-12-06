@@ -221,6 +221,7 @@ display:none;align-items:center;justify-content:center;padding:16px;z-index:50
 .modal-backdrop.open{display:flex}
 #secretVaultModal{z-index:110;background:rgba(0,0,0,.92);padding:10px}
 #vaultPhotoViewModal{z-index:130;background:rgba(0,0,0,.94);padding:14px}
+#vaultTitlesModal{z-index:140;background:rgba(0,0,0,.92);padding:14px}
 .modal{
 width:100%;max-width:380px;background:#14151a;border:1px solid var(--border);
 border-radius:22px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.75);
@@ -327,13 +328,13 @@ font-weight:800;font-size:13px;background:#1b1c24;color:var(--gold2);cursor:poin
 }
 
 .vault-topbar-inner{
-display:flex;align-items:center;justify-content:space-between;gap:8px;
+display:flex;align-items:center;justify-content:space-between;gap:6px;
 margin-bottom:10px;flex-wrap:wrap
 }
-.vault-badge-title{font-size:15.5px;font-weight:900;color:var(--gold2)}
+.vault-badge-title{font-size:15px;font-weight:900;color:var(--gold2)}
 .vault-pill-btn{
 border:1px solid var(--border);background:#1a1b23;color:var(--gold2);
-border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:700;cursor:pointer
+border-radius:10px;padding:7px 9px;font-size:11px;font-weight:700;cursor:pointer
 }
 .vault-pill-btn.gold{
 background:linear-gradient(135deg,#f8e4ae,#c8a352);color:#090a0d;border:none;font-weight:800
@@ -622,7 +623,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div class="tr-banner-badge">🔐</div>
 <div>
 <div class="tr-banner-title">SECRET VAULT</div>
-<div class="tr-banner-sub">🪪 جواز · 📄 Depat · 🎓 Diplomas/CV</div>
+<div class="tr-banner-sub" id="vaultBannerSub">🪪 جواز سفر · 📄 Depat · 🎓 Diploma/CV</div>
 </div>
 </div>
 <span class="tr-banner-pill">فتح</span>
@@ -666,7 +667,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v53 DEPAT & DIPLOMAS VAULT</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v54 MULTI-PDF & CUSTOM TITLES VAULT</footer>
 <div class="toast" id="toast"></div>
 
 <!-- CHARAFI SECRET VAULT MODAL -->
@@ -703,7 +704,8 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div id="vaultUnlockedBody" style="display:none">
 <div class="vault-topbar-inner">
 <div class="vault-badge-title">👑 CHARAFI VAULT <span style="font-size:10.5px;color:#8ff0a4">● AES-GCM</span></div>
-<div style="display:flex;gap:6px;flex-wrap:wrap">
+<div style="display:flex;gap:5px;flex-wrap:wrap">
+<button class="vault-pill-btn" type="button" onclick="openVaultTitlesModal()">✎ العناوين</button>
 <button class="vault-pill-btn gold" type="button" onclick="openVaultAddForm()">＋ هز وثيقة</button>
 <button class="vault-pill-btn" type="button" onclick="exportVaultBackup()">💾 تصدير</button>
 <button class="vault-pill-btn" type="button" onclick="lockVaultNow()">🔒 قفل</button>
@@ -721,33 +723,22 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 </label>
 </div>
 <input id="vaultQuickCameraInput" type="file" accept="image/*" capture="environment" style="display:none">
-<input id="vaultQuickGalleryInput" type="file" accept="image/*,.pdf,application/pdf" style="display:none">
+<input id="vaultQuickGalleryInput" type="file" accept="application/pdf,.pdf,image/*" style="display:none">
 
-<div class="vault-tabs" id="vaultTabs">
-<button class="vault-tab active" type="button" data-vcat="all" onclick="selectVaultCat('all')">✦ الكل</button>
-<button class="vault-tab" type="button" data-vcat="passport" onclick="selectVaultCat('passport')">🪪 الجواز والإقامة</button>
-<button class="vault-tab" type="button" data-vcat="depat" onclick="selectVaultCat('depat')">📄 Depat</button>
-<button class="vault-tab" type="button" data-vcat="diploma_cv_curso" onclick="selectVaultCat('diploma_cv_curso')">🎓 Diplomas / CV / Cursos</button>
-<button class="vault-tab" type="button" data-vcat="docs" onclick="selectVaultCat('docs')">🔐 وثائق مهمة</button>
-</div>
+<div class="vault-tabs" id="vaultTabs"></div>
 
 <div id="vaultAddForm" class="vault-card" style="display:none;border-color:rgba(248,228,174,.65)">
 <div style="font-size:13.5px;font-weight:800;color:var(--gold2);margin-bottom:8px" id="vaultFormTitle">📥 هز وثيقة أو ورقة للتليفون</div>
 
 <div class="field">
-<label for="vCatSelect">نوع الوثيقة / القسم</label>
-<select id="vCatSelect">
-<option value="passport">🪪 نسخة جواز السفر / الإقامة</option>
-<option value="depat">📄 Depat</option>
-<option value="diploma_cv_curso">🎓 Diplomas / CV / Cursos</option>
-<option value="docs">🔐 وثائق مهمة</option>
-</select>
+<label for="vCatSelect">العنوان / القسم</label>
+<select id="vCatSelect"></select>
 </div>
 
 <div class="field">
 <label for="vTitleInput">اسم الورقة أو الوثيقة</label>
 <div class="input-paste-row">
-<input id="vTitleInput" type="text" placeholder="مثال: نسخة Pasaporte / Depat / CV / Curso">
+<input id="vTitleInput" type="text" placeholder="مثال: Diploma / CV / جواز سفر / Depat">
 <button type="button" class="paste-mini-btn" onclick="pasteIntoField('vTitleInput')">📋 لصق</button>
 </div>
 </div>
@@ -775,7 +766,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <label class="photo-pick-btn" for="vGalInput" style="text-align:center">🖼️ اختيار صورة أو PDF</label>
 </div>
 <input id="vCamInput" type="file" accept="image/*" capture="environment" style="display:none">
-<input id="vGalInput" type="file" accept="image/*,.pdf,application/pdf" style="display:none">
+<input id="vGalInput" type="file" accept="application/pdf,.pdf,image/*" style="display:none">
 <img id="vPhotoPreview" class="vault-doc-thumb" style="display:none" alt="معاينة الوثيقة">
 </div>
 
@@ -789,6 +780,44 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <button class="btn-secondary" type="button" style="width:100%;margin-top:8px" onclick="closeModals()">إغلاق الخزنة</button>
 </div>
 
+</div>
+</div>
+
+<!-- EDIT VAULT SECTION TITLES MODAL -->
+<div class="modal-backdrop" id="vaultTitlesModal">
+<div class="modal" style="max-width:420px">
+<h2>✎ تعديل أسماء العناوين</h2>
+<p style="margin-bottom:12px;font-size:12px">بدّل سمية أي عنوان باللي بغيتي (بحال Diploma، CV، جواز سفر، Depat) ثم برك على حفظ.</p>
+
+<div class="field">
+<label for="editCatPassport">العنوان 1 (الافتراضي: جواز سفر)</label>
+<input id="editCatPassport" type="text" placeholder="جواز سفر">
+</div>
+
+<div class="field">
+<label for="editCatDepat">العنوان 2 (الافتراضي: Depat)</label>
+<input id="editCatDepat" type="text" placeholder="Depat">
+</div>
+
+<div class="field">
+<label for="editCatDiploma">العنوان 3 (الافتراضي: Diploma / CV)</label>
+<input id="editCatDiploma" type="text" placeholder="Diploma / CV">
+</div>
+
+<div class="field">
+<label for="editCatDocs">العنوان 4 (الافتراضي: وثائق مهمة)</label>
+<input id="editCatDocs" type="text" placeholder="وثائق مهمة">
+</div>
+
+<div style="display:flex;gap:8px;margin-bottom:8px">
+<button type="button" class="btn-secondary" style="flex:1;padding:9px;font-size:11.5px" onclick="fillPresetTitles('diploma_cv_passport')">🎓 Diploma + CV + جواز سفر</button>
+<button type="button" class="btn-secondary" style="flex:1;padding:9px;font-size:11.5px" onclick="resetVaultTitlesDefault()">↺ الافتراضي</button>
+</div>
+
+<div class="modal-btns">
+<button type="button" class="btn-secondary" onclick="closeVaultTitlesModal()">إلغاء</button>
+<button type="button" class="btn-primary" onclick="saveVaultTitles()">💾 حفظ العناوين</button>
+</div>
 </div>
 </div>
 
@@ -1026,13 +1055,13 @@ const CHARAFI_ONE = "https://charafi-iptv-new.charafi.workers.dev/";
 const CHARAFI_TRABAJO_URL = "https://charafiiptv-beep.github.io/index.html/";
 const JSPDF_CDN = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
 const PDFJS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
-const PDFJS_WORKER_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 const TESSERACT_CDN = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
 const FOCUS_KEY = "charafi_hub_focus_mode";
 const SAVED_PHRASES_KEY = "charafi_live_translator_saved_v1";
 const VAULT_BLOB_KEY = "charafi_secret_docs_vault_blob_v3";
 const VAULT_PIN_HASH_KEY = "charafi_secret_vault_pin_hash_v1";
 const VAULT_PASSKEY_ID_KEY = "charafi_secret_vault_passkey_id_v1";
+const VAULT_TITLES_KEY = "charafi_secret_vault_custom_titles_v1";
 
 const CATEGORIES = [
 {id:"social",label:"💬 مواقع التواصل"},
@@ -1138,7 +1167,7 @@ window.location.href=target;
 }
 
 /* =========================================================
-   👑 CHARAFI SECRET VAULT (DEPAT + DIPLOMA/CV/CURSO + PDF)
+   👑 CHARAFI SECRET VAULT (CUSTOM TITLES + MULTI-PDF FIX)
    ========================================================= */
 let vaultUnlocked=false;
 let vaultSessionKey=null;
@@ -1147,13 +1176,125 @@ let vaultCurrentCat="all";
 let vaultEditingId=null;
 let vaultDraftPhoto="";
 let pdfjsLoadPromise=null;
+let pdfBusyLock=false;
 
-const VAULT_CAT_LABELS={
-passport:"🪪 الجواز والإقامة",
-depat:"📄 Depat",
-diploma_cv_curso:"🎓 Diplomas / CV / Cursos",
-docs:"🔐 وثائق مهمة"
+const DEFAULT_VAULT_TITLES={
+passport:"جواز سفر",
+depat:"Depat",
+diploma_cv_curso:"Diploma / CV",
+docs:"وثائق مهمة"
 };
+
+const VAULT_CAT_ICONS={
+passport:"🪪",
+depat:"📄",
+diploma_cv_curso:"🎓",
+docs:"🔐"
+};
+
+function getVaultTitles(){
+try{
+const raw=localStorage.getItem(VAULT_TITLES_KEY);
+if(raw){
+const parsed=JSON.parse(raw);
+return {
+passport:(parsed.passport||DEFAULT_VAULT_TITLES.passport).trim()||DEFAULT_VAULT_TITLES.passport,
+depat:(parsed.depat||DEFAULT_VAULT_TITLES.depat).trim()||DEFAULT_VAULT_TITLES.depat,
+diploma_cv_curso:(parsed.diploma_cv_curso||DEFAULT_VAULT_TITLES.diploma_cv_curso).trim()||DEFAULT_VAULT_TITLES.diploma_cv_curso,
+docs:(parsed.docs||DEFAULT_VAULT_TITLES.docs).trim()||DEFAULT_VAULT_TITLES.docs
+};
+}
+}catch(e){}
+return {...DEFAULT_VAULT_TITLES};
+}
+
+function getVaultCatLabel(catKey){
+const t=getVaultTitles();
+const icon=VAULT_CAT_ICONS[catKey]||"🔐";
+const name=t[catKey]||t.docs||"وثائق مهمة";
+return icon+" "+name;
+}
+
+function syncVaultTitlesUI(){
+const t=getVaultTitles();
+const sub=document.getElementById("vaultBannerSub");
+if(sub){
+sub.textContent="🪪 "+t.passport+" · 📄 "+t.depat+" · 🎓 "+t.diploma_cv_curso;
+}
+
+const tabsWrap=document.getElementById("vaultTabs");
+if(tabsWrap){
+const cats=["all","passport","depat","diploma_cv_curso","docs"];
+tabsWrap.innerHTML="";
+cats.forEach(c=>{
+const btn=document.createElement("button");
+btn.type="button";
+btn.className="vault-tab"+(vaultCurrentCat===c?" active":"");
+btn.dataset.vcat=c;
+btn.textContent=c==="all"?"✦ الكل":getVaultCatLabel(c);
+btn.onclick=()=>selectVaultCat(c);
+tabsWrap.appendChild(btn);
+});
+}
+
+const sel=document.getElementById("vCatSelect");
+if(sel){
+const prevVal=sel.value;
+sel.innerHTML="";
+["passport","depat","diploma_cv_curso","docs"].forEach(c=>{
+const opt=document.createElement("option");
+opt.value=c;
+opt.textContent=getVaultCatLabel(c);
+sel.appendChild(opt);
+});
+if(prevVal && ["passport","depat","diploma_cv_curso","docs"].includes(prevVal)){
+sel.value=prevVal;
+}
+}
+}
+
+function openVaultTitlesModal(){
+const t=getVaultTitles();
+document.getElementById("editCatPassport").value=t.passport;
+document.getElementById("editCatDepat").value=t.depat;
+document.getElementById("editCatDiploma").value=t.diploma_cv_curso;
+document.getElementById("editCatDocs").value=t.docs;
+document.getElementById("vaultTitlesModal").classList.add("open");
+}
+
+function closeVaultTitlesModal(){
+document.getElementById("vaultTitlesModal").classList.remove("open");
+}
+
+function fillPresetTitles(preset){
+if(preset==="diploma_cv_passport"){
+document.getElementById("editCatPassport").value="جواز سفر";
+document.getElementById("editCatDepat").value="CV";
+document.getElementById("editCatDiploma").value="Diploma";
+document.getElementById("editCatDocs").value="Curso";
+}
+}
+
+function resetVaultTitlesDefault(){
+document.getElementById("editCatPassport").value=DEFAULT_VAULT_TITLES.passport;
+document.getElementById("editCatDepat").value=DEFAULT_VAULT_TITLES.depat;
+document.getElementById("editCatDiploma").value=DEFAULT_VAULT_TITLES.diploma_cv_curso;
+document.getElementById("editCatDocs").value=DEFAULT_VAULT_TITLES.docs;
+}
+
+function saveVaultTitles(){
+const nextTitles={
+passport:(document.getElementById("editCatPassport").value||"").trim()||DEFAULT_VAULT_TITLES.passport,
+depat:(document.getElementById("editCatDepat").value||"").trim()||DEFAULT_VAULT_TITLES.depat,
+diploma_cv_curso:(document.getElementById("editCatDiploma").value||"").trim()||DEFAULT_VAULT_TITLES.diploma_cv_curso,
+docs:(document.getElementById("editCatDocs").value||"").trim()||DEFAULT_VAULT_TITLES.docs
+};
+try{localStorage.setItem(VAULT_TITLES_KEY,JSON.stringify(nextTitles));}catch(e){}
+syncVaultTitlesUI();
+if(vaultUnlocked)renderVaultItems();
+closeVaultTitlesModal();
+showToast("✅ تحفظات العناوين الجديدة");
+}
 
 function bytesToB64(bytes){
 let bin="";
@@ -1223,6 +1364,7 @@ return savedPinHash || "CHARAFI_ROYAL_DOCS_VAULT_2026";
 
 async function openSecretVault(){
 if(editing)return;
+syncVaultTitlesUI();
 document.getElementById("secretVaultModal").classList.add("open");
 const hasPin=Boolean(localStorage.getItem(VAULT_PIN_HASH_KEY));
 const hint=document.getElementById("vaultAuthHint");
@@ -1271,6 +1413,7 @@ await persistVaultItems();
 }
 vaultUnlocked=true;
 document.getElementById("vaultPinInput").value="";
+syncVaultTitlesUI();
 showUnlockedVaultUI(true);
 renderVaultItems();
 showToast("🔓 تحل باب الخزنة الذهبي");
@@ -1397,6 +1540,7 @@ renderVaultItems();
 }
 
 function openVaultAddForm(editObj){
+syncVaultTitlesUI();
 const form=document.getElementById("vaultAddForm");
 form.style.display="block";
 if(editObj){
@@ -1430,20 +1574,15 @@ document.getElementById("vaultAddForm").style.display="none";
 }
 
 function ensurePdfJs(){
-if(window.pdfjsLib){
-if(window.pdfjsLib.GlobalWorkerOptions)window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKER_CDN;
-return Promise.resolve(window.pdfjsLib);
-}
+if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);
 if(pdfjsLoadPromise)return pdfjsLoadPromise;
 pdfjsLoadPromise=new Promise((resolve,reject)=>{
 const s=document.createElement("script");
 s.src=PDFJS_CDN;
 s.async=true;
 s.onload=function(){
-if(window.pdfjsLib){
-if(window.pdfjsLib.GlobalWorkerOptions)window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKER_CDN;
-resolve(window.pdfjsLib);
-}else reject(new Error("pdfjs unavailable"));
+if(window.pdfjsLib)resolve(window.pdfjsLib);
+else reject(new Error("pdfjs unavailable"));
 };
 s.onerror=()=>{pdfjsLoadPromise=null;reject(new Error("pdfjs load failed"));};
 document.head.appendChild(s);
@@ -1453,20 +1592,34 @@ return pdfjsLoadPromise;
 
 async function pdfFileToImageDataUrl(file){
 const pdfjs=await ensurePdfJs();
-const buf=await file.arrayBuffer();
-const doc=await pdfjs.getDocument({data:buf}).promise;
+const arrBuf=await file.arrayBuffer();
+const bytes=new Uint8Array(arrBuf);
+const loadingTask=pdfjs.getDocument({data:bytes,disableWorker:true});
+let doc=null;
+let canvas=null;
+try{
+doc=await loadingTask.promise;
 const page=await doc.getPage(1);
-const viewport=page.getViewport({scale:1.5});
-const maxW=1100;
-const scale=viewport.width>maxW?(maxW/viewport.width)*1.5:1.5;
+const baseVp=page.getViewport({scale:1});
+const maxW=1050;
+const scale=baseVp.width>0?Math.min(1.6,Math.max(1.0,maxW/baseVp.width)):1.35;
 const vp=page.getViewport({scale:scale});
-const canvas=document.createElement("canvas");
-canvas.width=Math.round(vp.width);
-canvas.height=Math.round(vp.height);
-const ctx=canvas.getContext("2d");
+canvas=document.createElement("canvas");
+canvas.width=Math.max(1,Math.round(vp.width));
+canvas.height=Math.max(1,Math.round(vp.height));
+const ctx=canvas.getContext("2d",{alpha:false});
+ctx.fillStyle="#ffffff";
+ctx.fillRect(0,0,canvas.width,canvas.height);
 await page.render({canvasContext:ctx,viewport:vp}).promise;
+const dataUrl=canvas.toDataURL("image/jpeg",0.8);
 const pagesNote=doc.numPages>1?(" (صفحة 1 من "+doc.numPages+")"):"";
-return {dataUrl:canvas.toDataURL("image/jpeg",0.8),pagesNote:pagesNote};
+page.cleanup();
+return {dataUrl:dataUrl,pagesNote:pagesNote};
+}finally{
+try{if(canvas){canvas.width=1;canvas.height=1;}}catch(e){}
+try{if(doc&&typeof doc.cleanup==="function")doc.cleanup();}catch(e){}
+try{if(doc&&typeof doc.destroy==="function")await doc.destroy();}catch(e){}
+}
 }
 
 function compressVaultImage(file){
@@ -1482,7 +1635,9 @@ const canvas=document.createElement("canvas");
 canvas.width=w;canvas.height=h;
 const ctx=canvas.getContext("2d");
 ctx.drawImage(img,0,0,w,h);
-resolve(canvas.toDataURL("image/jpeg",0.78));
+const out=canvas.toDataURL("image/jpeg",0.78);
+canvas.width=1;canvas.height=1;
+resolve(out);
 };
 img.onerror=reject;
 img.src=reader.result;
@@ -1494,7 +1649,13 @@ reader.readAsDataURL(file);
 
 async function handleVaultFileSelected(file,autoOpenForm){
 if(!file)return;
+if(pdfBusyLock){
+showToast("لحظة، كيعالج ملف دابا...");
+return;
+}
+pdfBusyLock=true;
 if(autoOpenForm){
+syncVaultTitlesUI();
 document.getElementById("vaultAddForm").style.display="block";
 if(!vaultEditingId){
 document.getElementById("vCatSelect").value=vaultCurrentCat==="all"?"passport":vaultCurrentCat;
@@ -1503,26 +1664,29 @@ document.getElementById("vCatSelect").value=vaultCurrentCat==="all"?"passport":v
 const isPdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name||"");
 try{
 if(isPdf){
-showToast("📄 جاري تحويل ملف PDF وتهزاتو...");
+showToast("📄 جاري تحويل ملف PDF...");
 const pdfRes=await pdfFileToImageDataUrl(file);
 vaultDraftPhoto=pdfRes.dataUrl;
 const titleEl=document.getElementById("vTitleInput");
-if(titleEl && !titleEl.value.trim()){
+if(titleEl){
 titleEl.value=(file.name||"وثيقة PDF").replace(/\.pdf$/i,"");
 }
 const notesEl=document.getElementById("vNotesInput");
-if(notesEl && pdfRes.pagesNote && !notesEl.value.includes("صفحة")){
-notesEl.value=(notesEl.value?notesEl.value+" — ":"")+"ملف PDF"+pdfRes.pagesNote;
+if(notesEl){
+notesEl.value="ملف PDF"+(pdfRes.pagesNote||"");
 }
 }else{
 vaultDraftPhoto=await compressVaultImage(file);
 }
 const prev=document.getElementById("vPhotoPreview");
+prev.src="";
 prev.src=vaultDraftPhoto;
 prev.style.display="block";
 showToast("📥 تهزات الوثيقة، برك على حفظ");
 }catch(e){
-showToast(isPdf?"تعذر قراءة ملف PDF، جرب صورة أو تأكد من الإنترنت":"تعذر تحميل الصورة");
+showToast(isPdf?"تعذر قراءة ملف PDF، جرب مرة أخرى أو تأكد من الإنترنت":"تعذر تحميل الصورة");
+}finally{
+pdfBusyLock=false;
 }
 }
 
@@ -1569,7 +1733,7 @@ if(!title&&!secret&&!vaultDraftPhoto){
 showToast("هز صورة أو ملف PDF أو دخل عنوان أولاً");
 return;
 }
-const defaultTitle=VAULT_CAT_LABELS[cat]?VAULT_CAT_LABELS[cat].replace(/^[^\s]+\s*/,""):"وثيقة مهمة";
+const defaultTitle=getVaultTitles()[cat]||"وثيقة مهمة";
 if(vaultEditingId){
 vaultItemsCache=vaultItemsCache.map(item=>item.id===vaultEditingId?{
 ...item,cat,title:title||defaultTitle,secret,notes,photo:vaultDraftPhoto,updatedAt:Date.now()
@@ -1616,10 +1780,11 @@ document.getElementById("vaultPhotoViewModal").classList.remove("open");
 }
 
 function renderVaultItems(){
+syncVaultTitlesUI();
 const listEl=document.getElementById("vaultItemsList");
 const items=vaultItemsCache.filter(it=>vaultCurrentCat==="all"||it.cat===vaultCurrentCat);
 if(!items.length){
-listEl.innerHTML='<div class="vault-card" style="text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6">الخزنة نقية فهاد القسم 👑<br>برك على «📷 صور ورقة وهزها» أو «🖼️ هز صورة أو PDF» باش تهز الجواز أو Depat أو Diplomas / CV / Cursos.</div>';
+listEl.innerHTML='<div class="vault-card" style="text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6">الخزنة نقية فهاد العنوان 👑<br>برك على «📷 صور ورقة وهزها» أو «🖼️ هز صورة أو PDF» باش تهز الوثائق.</div>';
 return;
 }
 const frag=document.createDocumentFragment();
@@ -1630,7 +1795,7 @@ card.className="vault-card";
 const dateStr=it.updatedAt?new Date(it.updatedAt).toLocaleDateString("ar-MA"):"";
 const head=document.createElement("div");
 head.className="vault-card-head";
-head.innerHTML='<div><div class="vault-card-title">'+escapeHtml(it.title)+'</div><div class="vault-card-meta">'+(VAULT_CAT_LABELS[it.cat]||"🔐 وثيقة مهمة")+(dateStr?" · "+dateStr:"")+'</div></div>';
+head.innerHTML='<div><div class="vault-card-title">'+escapeHtml(it.title)+'</div><div class="vault-card-meta">'+escapeHtml(getVaultCatLabel(it.cat))+(dateStr?" · "+dateStr:"")+'</div></div>';
 card.appendChild(head);
 
 if(it.secret){
@@ -2331,7 +2496,7 @@ return raw+"://";
 }
 
 function getFaviconUrl(url){
-try{const u=new URL(url);if(!u.hostname)return null;
+try{const u=new URL(url);if(u.hostname)return null;
 return "https://www.google.com/s2/favicons?domain="+encodeURIComponent(u.hostname)+"&sz=128";
 }catch(e){return null;}
 }
@@ -2920,6 +3085,7 @@ recognition=createRecognizer("ar-MA");recognition.start();
 renderQuickCommands();
 })();
 
+syncVaultTitlesUI();
 updateNetworkUI(false);
 applyFocusMode();
 render();
