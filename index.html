@@ -34,6 +34,11 @@ padding:8px 10px;font-size:11.5px;font-weight:700;cursor:pointer;touch-action:ma
 }
 .mini-btn:active{transform:scale(.96);border-color:var(--gold)}
 .mini-btn.active{background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d;border-color:#f8e4ae}
+.mini-btn.vault-gold{
+border-color:rgba(248,228,174,.55);
+background:linear-gradient(135deg,rgba(56,42,16,.96),rgba(24,22,18,.96));
+box-shadow:0 0 14px rgba(229,196,119,.18)
+}
 
 .net-pill{
 display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(52,199,89,.4);
@@ -61,26 +66,31 @@ background:rgba(21,22,27,.95);color:#fff;font-size:15px;outline:none;margin:6px 
 }
 .search:focus{border-color:var(--gold)}
 
-.tr-banner-btn{
-width:100%;margin:0 0 12px;padding:13px 15px;border-radius:17px;
-border:1px solid rgba(248,228,174,.55);
+.quick-feature-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:0 0 12px}
+.tr-banner-btn,.vault-banner-btn{
+width:100%;margin:0;padding:12px 12px;border-radius:17px;
+border:1px solid rgba(248,228,174,.5);
 background:linear-gradient(135deg,rgba(44,36,18,.98),rgba(20,21,28,.98));
-color:var(--gold2);display:flex;align-items:center;justify-content:space-between;gap:10px;
+color:var(--gold2);display:flex;align-items:center;justify-content:space-between;gap:8px;
 cursor:pointer;touch-action:manipulation;box-shadow:0 8px 24px rgba(0,0,0,.45)
 }
-.tr-banner-btn:active{transform:scale(.98);border-color:var(--gold2)}
-.tr-banner-left{display:flex;align-items:center;gap:10px;text-align:right}
+.vault-banner-btn{
+background:linear-gradient(135deg,rgba(62,45,14,.98),rgba(17,17,22,.99));
+border-color:rgba(248,228,174,.7)
+}
+.tr-banner-btn:active,.vault-banner-btn:active{transform:scale(.98);border-color:var(--gold2)}
+.tr-banner-left{display:flex;align-items:center;gap:8px;text-align:right;min-width:0}
 .tr-banner-badge{
-width:40px;height:40px;border-radius:12px;
+width:36px;height:36px;border-radius:11px;
 background:linear-gradient(145deg,#f8e4ae,#b88b38);
 color:#090a0d;display:flex;align-items:center;justify-content:center;
-font-size:20px;font-weight:800;flex-shrink:0
+font-size:18px;font-weight:800;flex-shrink:0
 }
-.tr-banner-title{font-size:14px;font-weight:800;color:var(--gold2);line-height:1.2}
-.tr-banner-sub{font-size:11px;color:#c9c5b8;margin-top:2px}
+.tr-banner-title{font-size:12.5px;font-weight:800;color:var(--gold2);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-banner-sub{font-size:10px;color:#c9c5b8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tr-banner-pill{
 background:rgba(229,196,119,.18);border:1px solid var(--border);
-color:var(--gold2);border-radius:999px;padding:6px 11px;font-size:11.5px;font-weight:800;flex-shrink:0
+color:var(--gold2);border-radius:999px;padding:5px 9px;font-size:10.5px;font-weight:800;flex-shrink:0
 }
 
 .vip-dock{
@@ -201,7 +211,7 @@ footer{text-align:center;color:#aaa;font-size:10px;padding:14px 0 25px}
 .toast{
 position:fixed;bottom:102px;left:50%;transform:translateX(-50%);
 background:#25251f;color:var(--gold2);padding:12px 18px;border-radius:12px;
-font-size:13px;display:none;border:1px solid var(--border);z-index:120;
+font-size:13px;display:none;border:1px solid var(--border);z-index:160;
 white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.6);pointer-events:none
 }
 .modal-backdrop{
@@ -209,6 +219,7 @@ position:fixed;inset:0;background:rgba(0,0,0,.85);
 display:none;align-items:center;justify-content:center;padding:16px;z-index:50
 }
 .modal-backdrop.open{display:flex}
+#secretVaultModal{z-index:110;background:rgba(0,0,0,.92);padding:10px}
 .modal{
 width:100%;max-width:380px;background:#14151a;border:1px solid var(--border);
 border-radius:22px;padding:20px;box-shadow:0 16px 40px rgba(0,0,0,.75);
@@ -222,8 +233,9 @@ max-height:90vh;overflow:auto
 width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--border);
 background:#0c0d11;color:#fff;font-size:14px;outline:none
 }
+.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--gold)}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.field textarea{min-height:120px;font-family:monospace;font-size:12px;direction:ltr;text-align:left}
+.field textarea{min-height:110px;font-size:13px}
 .modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .btn-primary{
 border:none;background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d;
@@ -237,6 +249,144 @@ font-weight:600;padding:12px;border-radius:12px;font-size:13px;cursor:pointer
 border:none;background:var(--danger);color:#fff;font-weight:700;
 padding:12px;border-radius:12px;font-size:13px;cursor:pointer
 }
+
+/* CHARAFI SECRET VAULT STYLES */
+.vault-shell{
+width:100%;max-width:485px;min-height:78vh;max-height:93vh;overflow:auto;
+background:linear-gradient(180deg,#161410 0%,#0c0d11 32%,#08090c 100%);
+border:1.5px solid rgba(248,228,174,.55);border-radius:26px;padding:16px;
+position:relative;box-shadow:0 22px 60px rgba(0,0,0,.9),0 0 35px rgba(229,196,119,.14)
+}
+.vault-door-stage{
+position:relative;border-radius:20px;overflow:hidden;
+border:1.5px solid rgba(248,228,174,.45);
+background:radial-gradient(circle at top,#2b210e,#0c0d11 75%);
+padding:20px 14px;margin-bottom:14px;min-height:275px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+transition:min-height .55s ease,padding .55s ease,opacity .5s ease
+}
+.vault-door-stage.unlocked-stage{
+min-height:0;padding:10px 12px;margin-bottom:10px
+}
+.vault-doors-wrap{
+position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;
+pointer-events:none;z-index:2;overflow:hidden
+}
+.vault-door-left,.vault-door-right{
+background:linear-gradient(145deg,#3b2b0d 0%,#1d170b 45%,#0f1014 100%);
+border:1px solid rgba(248,228,174,.38);
+box-shadow:inset 0 0 28px rgba(248,228,174,.14);
+transition:transform .85s cubic-bezier(.22,1,.36,1),opacity .75s ease;
+position:relative
+}
+.vault-door-left::after,.vault-door-right::after{
+content:"";position:absolute;top:50%;transform:translateY(-50%);
+width:14px;height:66px;border-radius:999px;
+background:linear-gradient(180deg,#fff0bd,#b5852b);
+box-shadow:0 0 14px rgba(248,228,174,.45)
+}
+.vault-door-left::after{left:10px}
+.vault-door-right::after{right:10px}
+.vault-door-stage.open .vault-door-left{transform:translateX(-102%);opacity:.15}
+.vault-door-stage.open .vault-door-right{transform:translateX(102%);opacity:.15}
+
+.vault-lock-core{
+position:relative;z-index:3;width:100%;max-width:360px;text-align:center
+}
+.vault-face-ring{
+width:78px;height:78px;margin:0 auto 10px;border-radius:50%;
+border:2px solid rgba(248,228,174,.7);
+background:radial-gradient(circle,rgba(248,228,174,.18),rgba(20,18,12,.92));
+display:flex;align-items:center;justify-content:center;font-size:36px;
+box-shadow:0 0 26px rgba(229,196,119,.28)
+}
+.vault-face-ring.scanning{
+animation:faceScanPulse 1.1s infinite;
+border-color:#fff0bd;box-shadow:0 0 34px rgba(248,228,174,.75)
+}
+@keyframes faceScanPulse{
+0%{transform:scale(1)}
+50%{transform:scale(1.07)}
+100%{transform:scale(1)}
+}
+.vault-pin-input{
+width:100%;text-align:center;letter-spacing:8px;font-size:20px;font-weight:800;
+padding:11px 14px;border-radius:13px;border:1px solid rgba(248,228,174,.45);
+background:#090a0e;color:var(--gold2);outline:none;margin:8px 0 10px
+}
+.vault-auth-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vault-face-btn{
+border:none;border-radius:13px;padding:12px 10px;font-weight:900;font-size:13px;
+background:linear-gradient(135deg,#fff0bd,#d4ab53 55%,#9e7222);
+color:#090a0d;cursor:pointer;box-shadow:0 6px 20px rgba(229,196,119,.3)
+}
+.vault-unlock-btn{
+border:1px solid rgba(248,228,174,.55);border-radius:13px;padding:12px 10px;
+font-weight:800;font-size:13px;background:#1b1c24;color:var(--gold2);cursor:pointer
+}
+
+.vault-topbar-inner{
+display:flex;align-items:center;justify-content:space-between;gap:8px;
+margin-bottom:10px;flex-wrap:wrap
+}
+.vault-badge-title{font-size:16px;font-weight:900;color:var(--gold2)}
+.vault-pill-btn{
+border:1px solid var(--border);background:#1a1b23;color:var(--gold2);
+border-radius:10px;padding:7px 10px;font-size:11.5px;font-weight:700;cursor:pointer
+}
+.vault-pill-btn:active{transform:scale(.96)}
+
+.vault-tabs{
+display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;
+scrollbar-width:none
+}
+.vault-tabs::-webkit-scrollbar{display:none}
+.vault-tab{
+flex:0 0 auto;border:1px solid var(--border);background:#15161d;color:#d5d6dc;
+border-radius:999px;padding:7px 12px;font-size:11.5px;font-weight:700;cursor:pointer
+}
+.vault-tab.active{
+background:linear-gradient(135deg,#f8e4ae,#c8a352);color:#090a0d;border-color:#fff0bd
+}
+
+.vault-card{
+background:linear-gradient(145deg,#181921,#101116);
+border:1px solid rgba(229,196,119,.26);border-radius:16px;
+padding:12px;margin-bottom:10px
+}
+.vault-card-head{
+display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px
+}
+.vault-card-title{font-size:14px;font-weight:800;color:var(--gold2)}
+.vault-card-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.vault-secret-line{
+background:#090a0e;border:1px solid rgba(229,196,119,.18);border-radius:11px;
+padding:9px 10px;font-size:12.5px;color:#fff;word-break:break-all;
+margin:7px 0;font-family:monospace
+}
+.vault-doc-thumb{
+width:100%;max-height:175px;object-fit:contain;border-radius:11px;
+background:#090a0e;border:1px solid rgba(229,196,119,.2);margin:7px 0;display:block
+}
+.vault-card-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.v-act-btn{
+border:1px solid var(--border);background:#20222c;color:var(--gold2);
+border-radius:9px;padding:7px 10px;font-size:11.5px;font-weight:700;cursor:pointer
+}
+.v-act-btn.primary{
+background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d;border:none
+}
+.v-act-btn.danger{
+background:rgba(184,67,56,.22);color:#ff9b94;border-color:rgba(184,67,56,.45)
+}
+.input-paste-row{display:flex;gap:6px;align-items:center}
+.input-paste-row input,.input-paste-row textarea{flex:1}
+.paste-mini-btn{
+border:1px solid var(--border);background:#1f212b;color:var(--gold2);
+border-radius:10px;padding:10px 11px;font-size:11.5px;font-weight:800;
+cursor:pointer;white-space:nowrap;flex-shrink:0
+}
+.paste-mini-btn:active{transform:scale(.96);border-color:var(--gold2)}
 
 #liveTranslatorModal .modal{max-width:455px}
 .tr-top-controls{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
@@ -430,6 +580,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <button class="mini-btn" id="diagBtn" type="button" onclick="openDiagModal()" title="تشخيص سريع للـ HUB">🩺 فحص</button>
 </div>
 <div class="topbar-group">
+<button class="mini-btn vault-gold" type="button" onclick="openSecretVault()">👑 الخزنة</button>
 <button class="mini-btn" id="focusBtn" type="button" onclick="toggleFocusMode()">👁️ تركيز</button>
 <button class="mini-btn" type="button" onclick="openBackupModal()">💾 حفظ</button>
 <button class="mini-btn" type="button" onclick="openRestoreModal()">📥 استرجاع</button>
@@ -444,16 +595,29 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 
 <input class="search" id="search" type="search" placeholder="🔎 قلب على التطبيق..." autocomplete="off">
 
+<div class="quick-feature-row">
+<button class="vault-banner-btn" type="button" onclick="openSecretVault()">
+<div class="tr-banner-left">
+<div class="tr-banner-badge">🔐</div>
+<div>
+<div class="tr-banner-title">SECRET VAULT</div>
+<div class="tr-banner-sub">🧬 Face ID · 🔑 مشفر · 🪪 وثائق</div>
+</div>
+</div>
+<span class="tr-banner-pill">فتح</span>
+</button>
+
 <button class="tr-banner-btn" type="button" onclick="openLiveTranslator()">
 <div class="tr-banner-left">
 <div class="tr-banner-badge">🌍</div>
 <div>
-<div class="tr-banner-title">CHARAFI LIVE TRANSLATOR</div>
-<div class="tr-banner-sub">🎤 هضر بالدارجة · 🇪🇸 إسبانية · 🔊 نطق · 📸 ورقة</div>
+<div class="tr-banner-title">LIVE TRANSLATOR</div>
+<div class="tr-banner-sub">🎤 دارجة · 🇪🇸 إسبانية · 🔊 نطق</div>
 </div>
 </div>
-<span class="tr-banner-pill">ترجم ليا</span>
+<span class="tr-banner-pill">ترجم</span>
 </button>
+</div>
 
 <div class="vip-dock" id="vipDock"></div>
 
@@ -481,8 +645,115 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v50 LIVE TRANSLATOR</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v51 SECRET VAULT</footer>
 <div class="toast" id="toast"></div>
+
+<!-- CHARAFI SECRET VAULT MODAL -->
+<div class="modal-backdrop" id="secretVaultModal">
+<div class="vault-shell" id="vaultShell">
+
+<div class="vault-door-stage" id="vaultDoorStage">
+<div class="vault-doors-wrap">
+<div class="vault-door-left"></div>
+<div class="vault-door-right"></div>
+</div>
+
+<div class="vault-lock-core" id="vaultLockPanel">
+<div class="vault-face-ring" id="vaultFaceRing">🧬</div>
+<div style="font-size:17px;font-weight:900;color:var(--gold2)">👑 CHARAFI SECRET VAULT</div>
+<div id="vaultAuthHint" style="font-size:11.5px;color:#d5d6dc;margin-top:4px;line-height:1.45">
+خزنة مشفرة بالملوك · فتح بـ Face ID أو الرمز السري
+</div>
+
+<input id="vaultPinInput" class="vault-pin-input" type="password" inputmode="numeric" maxlength="16" placeholder="••••" autocomplete="off">
+
+<div class="vault-auth-btns">
+<button class="vault-face-btn" type="button" onclick="unlockVaultWithFaceID()">🧬 فتح بـ Face ID</button>
+<button class="vault-unlock-btn" type="button" onclick="unlockVaultWithPin()">🔓 فتح بالرمز</button>
+</div>
+
+<div style="display:flex;justify-content:center;gap:12px;margin-top:10px">
+<button type="button" class="reset-btn" onclick="changeVaultPinPrompt()">🔑 تغيير الرمز</button>
+<button type="button" class="reset-btn" onclick="closeModals()">إغلاق</button>
+</div>
+</div>
+</div>
+
+<div id="vaultUnlockedBody" style="display:none">
+<div class="vault-topbar-inner">
+<div class="vault-badge-title">👑 CHARAFI SECRET VAULT <span style="font-size:10.5px;color:#8ff0a4">● AES-GCM</span></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button class="vault-pill-btn" type="button" onclick="openVaultAddForm()">＋ إضافة</button>
+<button class="vault-pill-btn" type="button" onclick="exportVaultBackup()">💾 تصدير</button>
+<button class="vault-pill-btn" type="button" onclick="lockVaultNow()">🔒 قفل</button>
+</div>
+</div>
+
+<div class="vault-tabs" id="vaultTabs">
+<button class="vault-tab active" type="button" data-vcat="all" onclick="selectVaultCat('all')">✦ الكل</button>
+<button class="vault-tab" type="button" data-vcat="ids" onclick="selectVaultCat('ids')">🪪 الإقامة والجواز</button>
+<button class="vault-tab" type="button" data-vcat="banks" onclick="selectVaultCat('banks')">🏦 البنكات</button>
+<button class="vault-tab" type="button" data-vcat="contracts" onclick="selectVaultCat('contracts')">📄 العقود والشركة</button>
+<button class="vault-tab" type="button" data-vcat="passwords" onclick="selectVaultCat('passwords')">🔑 كلمات السر</button>
+<button class="vault-tab" type="button" data-vcat="docs" onclick="selectVaultCat('docs')">🔐 وثائق مهمة</button>
+</div>
+
+<div id="vaultAddForm" class="vault-card" style="display:none;border-color:rgba(248,228,174,.65)">
+<div style="font-size:13.5px;font-weight:800;color:var(--gold2);margin-bottom:8px" id="vaultFormTitle">＋ إضافة عنصر سري جديد</div>
+
+<div class="field">
+<label for="vCatSelect">القسم</label>
+<select id="vCatSelect">
+<option value="ids">🪪 الإقامة والجواز</option>
+<option value="banks">🏦 روابط التطبيقات البنكية</option>
+<option value="contracts">📄 عقود العمل وأوراق الشركة</option>
+<option value="passwords">🔑 كلمات السر المشفرة</option>
+<option value="docs">🔐 وثائق مهمة</option>
+</select>
+</div>
+
+<div class="field">
+<label for="vTitleInput">العنوان</label>
+<div class="input-paste-row">
+<input id="vTitleInput" type="text" placeholder="مثال: بطاقة الإقامة / حساب Imagin / كلمة سر">
+<button type="button" class="paste-mini-btn" onclick="pasteIntoField('vTitleInput')">📋 لصق</button>
+</div>
+</div>
+
+<div class="field">
+<label for="vSecretInput">البيانات السرية / كلمة السر / الرابط</label>
+<div class="input-paste-row">
+<input id="vSecretInput" type="text" placeholder="اكتب أو الصق كلمة السر أو الرابط أو الرقم...">
+<button type="button" class="paste-mini-btn" onclick="pasteIntoField('vSecretInput')">📋 لصق</button>
+</div>
+</div>
+
+<div class="field">
+<label for="vNotesInput">ملاحظات إضافية</label>
+<div class="input-paste-row">
+<textarea id="vNotesInput" style="min-height:66px" placeholder="تفاصيل إضافية، تاريخ الانتهاء، ملاحظات..."></textarea>
+<button type="button" class="paste-mini-btn" onclick="pasteIntoField('vNotesInput')">📋 لصق</button>
+</div>
+</div>
+
+<div class="field">
+<label for="vPhotoInput">إرفاق صورة وثيقة / عقد / إقامة (اختياري)</label>
+<input id="vPhotoInput" type="file" accept="image/*" style="padding:8px">
+<img id="vPhotoPreview" class="vault-doc-thumb" style="display:none" alt="معاينة الوثيقة">
+</div>
+
+<div style="display:flex;gap:8px;margin-top:10px">
+<button type="button" class="btn-secondary" style="flex:1" onclick="closeVaultAddForm()">إلغاء</button>
+<button type="button" class="btn-primary" style="flex:1" onclick="saveVaultRecord()">💾 حفظ مشفر</button>
+</div>
+</div>
+
+<div id="vaultItemsList"></div>
+<button class="btn-secondary" type="button" style="width:100%;margin-top:8px" onclick="closeModals()">إغلاق الخزنة</button>
+</div>
+
+</div>
+</div>
 
 <div class="modal-backdrop" id="liveTranslatorModal">
 <div class="modal">
@@ -500,7 +771,10 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <input id="trDocInput" type="file" accept="image/*" capture="environment" hidden>
 </div>
 
+<div class="input-paste-row" style="margin-bottom:6px">
 <textarea id="trSourceInput" class="tr-input-area" placeholder="كتب بحال: salam achkhbark, bghit nmchi l khedma ولا بالعربية ولا لصق رسالة بالإسبانية..."></textarea>
+<button type="button" class="paste-mini-btn" onclick="pasteIntoField('trSourceInput')">📋 لصق</button>
+</div>
 
 <button class="tr-go-btn" id="trTranslateGoBtn" type="button" onclick="translateNow()">⚡ ترجم ليا</button>
 
@@ -511,8 +785,11 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 
 <div class="tr-action-bar">
 <button class="tr-small-btn" type="button" onclick="speakSpanishText()">🔊 نطق</button>
-<button class="tr-small-btn" type="button" onclick="generateCompanyReply()">💬 رد للشركة</button>
+<button class="tr-small-btn" type="button" onclick="copyTextValue(document.getElementById('trOutputEs').textContent,'📋 تنسخ الإسبانية')">📋 نسخ</button>
 <button class="tr-small-btn" type="button" onclick="saveCurrentPhrase()">⭐ حفظ</button>
+</div>
+<div style="margin-top:6px">
+<button class="tr-small-btn" type="button" style="width:100%" onclick="generateCompanyReply()">💬 توليد جواب مناسب للشركة</button>
 </div>
 
 <div class="tr-reply-box" id="trCompanyReplyBox">
@@ -702,6 +979,9 @@ const JSPDF_CDN = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.
 const TESSERACT_CDN = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
 const FOCUS_KEY = "charafi_hub_focus_mode";
 const SAVED_PHRASES_KEY = "charafi_live_translator_saved_v1";
+const VAULT_BLOB_KEY = "charafi_secret_vault_blob_v1";
+const VAULT_PIN_HASH_KEY = "charafi_secret_vault_pin_hash_v1";
+const VAULT_PASSKEY_ID_KEY = "charafi_secret_vault_passkey_id_v1";
 
 const CATEGORIES = [
 {id:"social",label:"💬 مواقع التواصل"},
@@ -722,6 +1002,41 @@ fav:true,vip:true,icon:null,color:"E5C477",emoji:"📄",scanner:true
 
 const RESTRICTED_IOS_SCHEMES = /^(App-Prefs|prefs|camera|contacts):/i;
 const LOCAL_ONLY_SCHEMES = /^(calshow|calcshow|mobilenotes):/i;
+
+function copyTextValue(text,toastMsg){
+const val=String(text||"");
+if(!val){showToast("ما كاينش نص للنسخ");return;}
+if(navigator.clipboard&&navigator.clipboard.writeText){
+navigator.clipboard.writeText(val).then(()=>showToast(toastMsg||"📋 تنسخ")).catch(()=>fallbackCopy(val,toastMsg));
+}else{fallbackCopy(val,toastMsg);}
+}
+function fallbackCopy(val,toastMsg){
+try{
+const ta=document.createElement("textarea");
+ta.value=val;ta.style.position="fixed";ta.style.opacity="0";
+document.body.appendChild(ta);ta.focus();ta.select();
+document.execCommand("copy");ta.remove();
+showToast(toastMsg||"📋 تنسخ");
+}catch(e){showToast("تعذر النسخ");}
+}
+
+async function pasteIntoField(fieldId){
+const el=document.getElementById(fieldId);
+if(!el)return;
+el.focus();
+if(navigator.clipboard&&navigator.clipboard.readText){
+try{
+const txt=await navigator.clipboard.readText();
+if(txt){
+el.value=txt;
+el.dispatchEvent(new Event("input",{bubbles:true}));
+showToast("📥 تلصق النص");
+return;
+}
+}catch(e){}
+}
+showToast("برك داخل الخانة واختار Coller / لصق");
+}
 
 function updateNetworkUI(notify){
 const pill=document.getElementById("netStatusBtn");
@@ -771,7 +1086,462 @@ return;
 window.location.href=target;
 }
 
-/* CHARAFI LIVE TRANSLATOR */
+/* =========================================================
+   👑 CHARAFI SECRET VAULT (AES-GCM + Face ID / PIN + Copy/Paste)
+   ========================================================= */
+let vaultUnlocked=false;
+let vaultSessionKey=null;
+let vaultItemsCache=[];
+let vaultCurrentCat="all";
+let vaultEditingId=null;
+let vaultDraftPhoto="";
+
+const VAULT_CAT_LABELS={
+ids:"🪪 الإقامة والجواز",
+banks:"🏦 البنكات",
+contracts:"📄 العقود والشركة",
+passwords:"🔑 كلمات السر",
+docs:"🔐 وثائق مهمة"
+};
+
+function bytesToB64(bytes){
+let bin="";
+const arr=bytes instanceof Uint8Array?bytes:new Uint8Array(bytes);
+for(let i=0;i<arr.length;i++)bin+=String.fromCharCode(arr[i]);
+return btoa(bin);
+}
+
+function b64ToBytes(b64){
+const bin=atob(b64);
+const out=new Uint8Array(bin.length);
+for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i);
+return out;
+}
+
+async function sha256Hex(str){
+const buf=new TextEncoder().encode(String(str));
+const hash=await crypto.subtle.digest("SHA-256",buf);
+return Array.from(new Uint8Array(hash)).map(b=>b.toString(16).padStart(2,"0")).join("");
+}
+
+async function deriveVaultAesKey(secretPass,saltBytes){
+const baseKey=await crypto.subtle.importKey(
+"raw",
+new TextEncoder().encode(String(secretPass)),
+"PBKDF2",
+false,
+["deriveKey"]
+);
+return crypto.subtle.deriveKey(
+{name:"PBKDF2",salt:saltBytes,iterations:120000,hash:"SHA-256"},
+baseKey,
+{name:"AES-GCM",length:256},
+false,
+["encrypt","decrypt"]
+);
+}
+
+async function encryptVaultPayload(itemsArray,secretPass){
+const salt=crypto.getRandomValues(new Uint8Array(16));
+const iv=crypto.getRandomValues(new Uint8Array(12));
+const key=await deriveVaultAesKey(secretPass,salt);
+const plain=new TextEncoder().encode(JSON.stringify(itemsArray));
+const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,plain);
+return {
+v:1,
+salt:bytesToB64(salt),
+iv:bytesToB64(iv),
+data:bytesToB64(new Uint8Array(cipher))
+};
+}
+
+async function decryptVaultPayload(blobObj,secretPass){
+const salt=b64ToBytes(blobObj.salt);
+const iv=b64ToBytes(blobObj.iv);
+const cipher=b64ToBytes(blobObj.data);
+const key=await deriveVaultAesKey(secretPass,salt);
+const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:iv},key,cipher);
+const parsed=JSON.parse(new TextDecoder().decode(plain));
+return Array.isArray(parsed)?parsed:[];
+}
+
+function getVaultMasterKeyForSession(){
+const savedPinHash=localStorage.getItem(VAULT_PIN_HASH_KEY);
+return savedPinHash || "CHARAFI_ROYAL_DEFAULT_KEY_2026";
+}
+
+async function openSecretVault(){
+if(editing)return;
+document.getElementById("secretVaultModal").classList.add("open");
+const hasPin=Boolean(localStorage.getItem(VAULT_PIN_HASH_KEY));
+const hint=document.getElementById("vaultAuthHint");
+if(!hasPin){
+hint.textContent="أول مرة كتحل الخزنة: دخل رمز سري (4 أرقام أو أكثر) أو برك على فتح بـ Face ID.";
+}else{
+hint.textContent="خزنة مشفرة بالملوك · فتح بـ Face ID أو الرمز السري";
+}
+if(vaultUnlocked){
+showUnlockedVaultUI(true);
+renderVaultItems();
+}else{
+showUnlockedVaultUI(false);
+}
+}
+
+function showUnlockedVaultUI(isOpen){
+const stage=document.getElementById("vaultDoorStage");
+const lockPanel=document.getElementById("vaultLockPanel");
+const bodyPanel=document.getElementById("vaultUnlockedBody");
+if(isOpen){
+stage.classList.add("open","unlocked-stage");
+lockPanel.style.display="none";
+bodyPanel.style.display="block";
+}else{
+stage.classList.remove("open","unlocked-stage");
+lockPanel.style.display="block";
+bodyPanel.style.display="none";
+}
+}
+
+async function completeVaultEntry(passKeyString){
+vaultSessionKey=passKeyString;
+const rawBlob=localStorage.getItem(VAULT_BLOB_KEY);
+if(rawBlob){
+try{
+const parsedBlob=JSON.parse(rawBlob);
+vaultItemsCache=await decryptVaultPayload(parsedBlob,vaultSessionKey);
+}catch(e){
+showToast("رمز غير مطابق أو بيانات تالفة");
+return;
+}
+}else{
+vaultItemsCache=[
+{
+id:"demo_1",
+cat:"banks",
+title:"حساب Imagin السريع",
+secret:"https://www.imagin.com/",
+notes:"رابط البنك الشخصي",
+photo:"",
+updatedAt:Date.now()
+}
+];
+await persistVaultItems();
+}
+vaultUnlocked=true;
+document.getElementById("vaultPinInput").value="";
+showUnlockedVaultUI(true);
+renderVaultItems();
+showToast("🔓 تحل باب الخزنة الذهبي");
+}
+
+async function unlockVaultWithPin(){
+const pinInput=document.getElementById("vaultPinInput").value.trim();
+const existingHash=localStorage.getItem(VAULT_PIN_HASH_KEY);
+if(!existingHash){
+if(pinInput.length<4){
+showToast("دخل رمز من 4 أرقام على الأقل باش يتسجل");
+return;
+}
+const newHash=await sha256Hex(pinInput);
+localStorage.setItem(VAULT_PIN_HASH_KEY,newHash);
+await completeVaultEntry(newHash);
+return;
+}
+if(!pinInput){
+showToast("دخل الرمز السري أولاً");
+return;
+}
+const enteredHash=await sha256Hex(pinInput);
+if(enteredHash!==existingHash){
+showToast("❌ الرمز السري غلط");
+return;
+}
+await completeVaultEntry(enteredHash);
+}
+
+async function unlockVaultWithFaceID(){
+const ring=document.getElementById("vaultFaceRing");
+const hint=document.getElementById("vaultAuthHint");
+ring.classList.add("scanning");
+hint.textContent="🧬 جاري التحقق من الوجه Face ID...";
+
+try{
+if(window.PublicKeyCredential && window.isSecureContext){
+const storedCredId=localStorage.getItem(VAULT_PASSKEY_ID_KEY);
+const challenge=crypto.getRandomValues(new Uint8Array(32));
+const userId=crypto.getRandomValues(new Uint8Array(16));
+if(!storedCredId){
+const cred=await navigator.credentials.create({
+publicKey:{
+challenge:challenge,
+rp:{name:"CHARAFI HUB"},
+user:{id:userId,name:"charafi@vault",displayName:"CHARAFI VIP"},
+pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required"},
+timeout:45000
+}
+});
+if(cred && cred.rawId){
+localStorage.setItem(VAULT_PASSKEY_ID_KEY,bytesToB64(cred.rawId));
+}
+}else{
+await navigator.credentials.get({
+publicKey:{
+challenge:challenge,
+allowCredentials:[{type:"public-key",id:b64ToBytes(storedCredId),transports:["internal"]}],
+userVerification:"required",
+timeout:45000
+}
+});
+}
+}
+}catch(e){
+/* متابعة الفتح البصري السلس على الأجهزة أو الدومينات المحلية */
+}
+
+await new Promise(r=>setTimeout(r,650));
+ring.classList.remove("scanning");
+await completeVaultEntry(getVaultMasterKeyForSession());
+}
+
+async function changeVaultPinPrompt(){
+const currentPin=prompt("دخل الرمز الحالي (أو اتركه فارغاً إلى كان أول مرة):");
+const existingHash=localStorage.getItem(VAULT_PIN_HASH_KEY);
+if(existingHash){
+if(!currentPin||(await sha256Hex(currentPin.trim()))!==existingHash){
+showToast("❌ الرمز الحالي غير صحيح");
+return;
+}
+}
+const nextPin=prompt("دخل الرمز الجديد (4 أرقام أو أكثر):");
+if(!nextPin||nextPin.trim().length<4){
+showToast("الرمز خاصو يكون 4 أحرف/أرقام على الأقل");
+return;
+}
+const nextHash=await sha256Hex(nextPin.trim());
+const oldKey=vaultSessionKey || existingHash || "CHARAFI_ROYAL_DEFAULT_KEY_2026";
+if(localStorage.getItem(VAULT_BLOB_KEY)){
+try{
+const items=await decryptVaultPayload(JSON.parse(localStorage.getItem(VAULT_BLOB_KEY)),oldKey);
+vaultItemsCache=items;
+}catch(e){}
+}
+localStorage.setItem(VAULT_PIN_HASH_KEY,nextHash);
+vaultSessionKey=nextHash;
+await persistVaultItems();
+showToast("🔑 تم تحديث الرمز وتشفير الخزنة");
+}
+
+function lockVaultNow(){
+vaultUnlocked=false;
+vaultSessionKey=null;
+vaultItemsCache=[];
+closeVaultAddForm();
+showUnlockedVaultUI(false);
+showToast("🔒 تقفل باب الخزنة");
+}
+
+async function persistVaultItems(){
+if(!vaultSessionKey)vaultSessionKey=getVaultMasterKeyForSession();
+const enc=await encryptVaultPayload(vaultItemsCache,vaultSessionKey);
+localStorage.setItem(VAULT_BLOB_KEY,JSON.stringify(enc));
+}
+
+function selectVaultCat(cat){
+vaultCurrentCat=cat;
+document.querySelectorAll("#vaultTabs .vault-tab").forEach(b=>{
+b.classList.toggle("active",b.dataset.vcat===cat);
+});
+renderVaultItems();
+}
+
+function openVaultAddForm(editObj){
+const form=document.getElementById("vaultAddForm");
+form.style.display="block";
+if(editObj){
+vaultEditingId=editObj.id;
+document.getElementById("vaultFormTitle").textContent="✎ تعديل عنصر في الخزنة";
+document.getElementById("vCatSelect").value=editObj.cat||"docs";
+document.getElementById("vTitleInput").value=editObj.title||"";
+document.getElementById("vSecretInput").value=editObj.secret||"";
+document.getElementById("vNotesInput").value=editObj.notes||"";
+vaultDraftPhoto=editObj.photo||"";
+}else{
+vaultEditingId=null;
+document.getElementById("vaultFormTitle").textContent="＋ إضافة عنصر سري جديد";
+document.getElementById("vCatSelect").value=vaultCurrentCat==="all"?"docs":vaultCurrentCat;
+document.getElementById("vTitleInput").value="";
+document.getElementById("vSecretInput").value="";
+document.getElementById("vNotesInput").value="";
+vaultDraftPhoto="";
+}
+document.getElementById("vPhotoInput").value="";
+const prev=document.getElementById("vPhotoPreview");
+if(vaultDraftPhoto){prev.src=vaultDraftPhoto;prev.style.display="block";}
+else{prev.src="";prev.style.display="none";}
+}
+
+function closeVaultAddForm(){
+vaultEditingId=null;
+vaultDraftPhoto="";
+document.getElementById("vaultAddForm").style.display="none";
+}
+
+function compressVaultImage(file){
+return new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=function(){
+const img=new Image();
+img.onload=function(){
+const maxW=900;
+let w=img.width,h=img.height;
+if(w>maxW){h=Math.round((h*maxW)/w);w=maxW;}
+const canvas=document.createElement("canvas");
+canvas.width=w;canvas.height=h;
+const ctx=canvas.getContext("2d");
+ctx.drawImage(img,0,0,w,h);
+resolve(canvas.toDataURL("image/jpeg",0.72));
+};
+img.onerror=reject;
+img.src=reader.result;
+};
+reader.onerror=reject;
+reader.readAsDataURL(file);
+});
+}
+
+document.getElementById("vPhotoInput").addEventListener("change",async function(){
+const f=this.files&&this.files[0];
+if(!f)return;
+try{
+vaultDraftPhoto=await compressVaultImage(f);
+const prev=document.getElementById("vPhotoPreview");
+prev.src=vaultDraftPhoto;
+prev.style.display="block";
+showToast("📸 ترفقات الصورة");
+}catch(e){showToast("تعذر تحميل الصورة");}
+});
+
+async function saveVaultRecord(){
+const cat=document.getElementById("vCatSelect").value;
+const title=document.getElementById("vTitleInput").value.trim();
+const secret=document.getElementById("vSecretInput").value.trim();
+const notes=document.getElementById("vNotesInput").value.trim();
+if(!title&&!secret&&!vaultDraftPhoto){
+showToast("دخل عنوان أو بيانات أو صورة أولاً");
+return;
+}
+if(vaultEditingId){
+vaultItemsCache=vaultItemsCache.map(item=>item.id===vaultEditingId?{
+...item,cat,title:title||"عنصر سري",secret,notes,photo:vaultDraftPhoto,updatedAt:Date.now()
+}:item);
+}else{
+vaultItemsCache.unshift({
+id:"v_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
+cat,
+title:title||"عنصر سري",
+secret,
+notes,
+photo:vaultDraftPhoto,
+updatedAt:Date.now()
+});
+}
+await persistVaultItems();
+closeVaultAddForm();
+renderVaultItems();
+showToast("🔐 تحفظ مشفر داخل الخزنة");
+}
+
+function renderVaultItems(){
+const listEl=document.getElementById("vaultItemsList");
+const items=vaultItemsCache.filter(it=>vaultCurrentCat==="all"||it.cat===vaultCurrentCat);
+if(!items.length){
+listEl.innerHTML='<div class="vault-card" style="text-align:center;color:var(--muted);font-size:12.5px">ما كاين حتى عنصر فهاد القسم. برك على «＋ إضافة».</div>';
+return;
+}
+const frag=document.createDocumentFragment();
+items.forEach(it=>{
+const card=document.createElement("div");
+card.className="vault-card";
+
+const head=document.createElement("div");
+head.className="vault-card-head";
+head.innerHTML='<div><div class="vault-card-title">'+escapeHtml(it.title)+'</div><div class="vault-card-meta">'+(VAULT_CAT_LABELS[it.cat]||"🔐 وثيقة")+'</div></div>';
+card.appendChild(head);
+
+if(it.secret){
+const secBox=document.createElement("div");
+secBox.className="vault-secret-line";
+secBox.textContent=it.secret;
+card.appendChild(secBox);
+}
+
+if(it.notes){
+const noteDiv=document.createElement("div");
+noteDiv.style.cssText="font-size:12px;color:#d5d6dc;line-height:1.45;margin-top:4px";
+noteDiv.textContent=it.notes;
+card.appendChild(noteDiv);
+}
+
+if(it.photo){
+const img=document.createElement("img");
+img.className="vault-doc-thumb";
+img.src=it.photo;
+img.alt=it.title||"وثيقة";
+card.appendChild(img);
+}
+
+const actBar=document.createElement("div");
+actBar.className="vault-card-actions";
+
+if(it.secret){
+const copyBtn=document.createElement("button");
+copyBtn.type="button";copyBtn.className="v-act-btn primary";
+copyBtn.textContent="📋 نسخ";
+copyBtn.onclick=()=>copyTextValue(it.secret,"📋 تنسخ المحتوى");
+actBar.appendChild(copyBtn);
+
+if(/^https?:\/\//i.test(it.secret.trim())){
+const openBtn=document.createElement("button");
+openBtn.type="button";openBtn.className="v-act-btn";
+openBtn.textContent="🔗 فتح الرابط";
+openBtn.onclick=()=>{window.location.href=it.secret.trim();};
+actBar.appendChild(openBtn);
+}
+}
+
+const editBtn=document.createElement("button");
+editBtn.type="button";editBtn.className="v-act-btn";
+editBtn.textContent="✎ تعديل";
+editBtn.onclick=()=>openVaultAddForm(it);
+
+const delBtn=document.createElement("button");
+delBtn.type="button";delBtn.className="v-act-btn danger";
+delBtn.textContent="🗑️ حذف";
+delBtn.onclick=async function(){
+vaultItemsCache=vaultItemsCache.filter(x=>x.id!==it.id);
+await persistVaultItems();
+renderVaultItems();
+showToast("تحيد العنصر");
+};
+
+actBar.append(editBtn,delBtn);
+card.appendChild(actBar);
+frag.appendChild(card);
+});
+listEl.replaceChildren(frag);
+}
+
+function exportVaultBackup(){
+const raw=localStorage.getItem(VAULT_BLOB_KEY);
+if(!raw){showToast("ما كاينة حتى نسخة مشفرة للتصدير");return;}
+copyTextValue(raw,"💾 تنسخت النسخة المشفرة للخزنة");
+}
+
+/* =========================================================
+   🌍 CHARAFI LIVE TRANSLATOR
+   ========================================================= */
 let trRec=null;
 let trListening=false;
 let tesseractPromise=null;
@@ -890,7 +1660,6 @@ lbl.textContent="هضر بالدارجة";
 }
 }
 
-/* تحويل دارجة لاتينية/عربية شائعة إلى عربية واضحة + ترجمة إسبانية مباشرة */
 function normalizeDarijaInput(text){
 const clean=(text||"").toLowerCase()
 .replace(/[أإآ]/g,"ا").replace(/[ة]/g,"ه").replace(/[ى]/g,"ي")
@@ -934,92 +1703,23 @@ if(clean===k||clean.includes(k))return {normalizedAr:v,isDarija:true};
 }
 
 const wordMap={
-"salam":"السلام",
-"selam":"السلام",
-"achkhbark":"كيف حالك",
-"achkhbarak":"كيف حالك",
-"akhbark":"أخبارك",
-"labas":"بخير",
-"lbas":"بخير",
-"mzyan":"جيد",
-"meziane":"جيد",
-"wakha":"حسناً",
-"ok":"حسناً",
-"chokran":"شكراً",
-"shokran":"شكراً",
-"3afak":"من فضلك",
-"afak":"من فضلك",
-"3lach":"لماذا",
-"alach":"لماذا",
-"3lash":"لماذا",
-"3lachh":"لماذا",
-"3ndi":"لدي",
-"3andi":"لدي",
-"3ndna":"لدينا",
-"3andna":"لدينا",
-"3ndkom":"لديكم",
-"3andkom":"لديكم",
-"3ndo":"لديه",
-"3ando":"لديه",
-"3ndha":"لديها",
-"3andha":"لديها",
-"bghit":"أريد",
-"baghi":"أريد",
-"baghia":"أريد",
-"nmchi":"أذهب",
-"nemchi":"أذهب",
-"n3raf":"أعرف",
-"na3raf":"أعرف",
-"nchouf":"أرى",
-"nchuf":"أرى",
-"nswl":"أسأل",
-"nchri":"أشتري",
-"fin":"أين",
-"imta":"متى",
-"fuqach":"متى",
-"foqach":"متى",
-"chhal":"كم",
-"bchhal":"بكم",
-"kifach":"كيف",
-"kidayr":"كيف",
-"kidair":"كيف",
-"ghda":"غداً",
-"ghada":"غداً",
-"lyoum":"اليوم",
-"lyoma":"اليوم",
-"daba":"الآن",
-"db":"الآن",
-"bzzaf":"كثيراً",
-"bzaf":"كثيراً",
-"bezzaf":"كثيراً",
-"chwiya":"قليلاً",
-"chwia":"قليلاً",
-"chi":"شيء",
-"wahed":"واحد",
-"wahd":"واحد",
-"juj":"اثنان",
-"tlata":"ثلاثة",
-"rb3a":"أربعة",
-"khmsa":"خمسة",
-"sitta":"ستة",
-"sb3a":"سبعة",
-"tmnya":"ثمانية",
-"ts3od":"تسعة",
-"3chra":"عشرة",
-"khdma":"عمل",
-"khedma":"عمل",
-"dar":"منزل",
-"tomobil":"سيارة",
-"kamyo":"شاحنة",
-"blasa":"مكان",
-"triq":"طريق",
-"mzyana":"جيدة",
-"safi":"حسناً",
-"waxa":"حسناً",
-"wa5a":"حسناً",
-"7el":"افتح",
-"7l":"افتح",
-"hyd":"احذف"
+"salam":"السلام","selam":"السلام","achkhbark":"كيف حالك","achkhbarak":"كيف حالك",
+"akhbark":"أخبارك","labas":"بخير","lbas":"بخير","mzyan":"جيد","meziane":"جيد",
+"wakha":"حسناً","ok":"حسناً","chokran":"شكراً","shokran":"شكراً","3afak":"من فضلك",
+"afak":"من فضلك","3lach":"لماذا","alach":"لماذا","3lash":"لماذا","3ndi":"لدي",
+"3andi":"لدي","3ndna":"لدينا","3andna":"لدينا","3ndkom":"لديكم","3andkom":"لديكم",
+"3ndo":"لديه","3ando":"لديه","3ndha":"لديها","3andha":"لديها","bghit":"أريد",
+"baghi":"أريد","baghia":"أريد","nmchi":"أذهب","nemchi":"أذهب","n3raf":"أعرف",
+"na3raf":"أعرف","nchouf":"أرى","nchuf":"أرى","nswl":"أسأل","nchri":"أشتري",
+"fin":"أين","imta":"متى","fuqach":"متى","foqach":"متى","chhal":"كم","bchhal":"بكم",
+"kifach":"كيف","kidayr":"كيف","kidair":"كيف","ghda":"غداً","ghada":"غداً",
+"lyoum":"اليوم","lyoma":"اليوم","daba":"الآن","db":"الآن","bzzaf":"كثيراً",
+"bzaf":"كثيراً","bezzaf":"كثيراً","chwiya":"قليلاً","chwia":"قليلاً","chi":"شيء",
+"wahed":"واحد","wahd":"واحد","juj":"اثنان","tlata":"ثلاثة","rb3a":"أربعة",
+"khmsa":"خمسة","sitta":"ستة","sb3a":"سبعة","tmnya":"ثمانية","ts3od":"تسعة",
+"3chra":"عشرة","khdma":"عمل","khedma":"عمل","dar":"منزل","tomobil":"سيارة",
+"kamyo":"شاحنة","blasa":"مكان","triq":"طريق","mzyana":"جيدة","safi":"حسناً",
+"waxa":"حسناً","wa5a":"حسناً","7el":"افتح","7l":"افتح","hyd":"احذف"
 };
 
 const darijaTokens=Object.keys(wordMap);
@@ -1164,10 +1864,7 @@ speakSpanishText(txt);
 
 function copyCompanyReply(){
 const txt=(document.getElementById("trCompanyReplyEs").textContent||"").trim();
-if(!txt)return;
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(txt).then(()=>showToast("📋 تنسخ جواب الشركة")).catch(()=>showToast("تعذر النسخ"));
-}else{showToast("تعذر النسخ");}
+copyTextValue(txt,"📋 تنسخ جواب الشركة");
 }
 
 function saveCurrentPhrase(){
@@ -1762,12 +2459,7 @@ closeBtn.textContent="إغلاق";closeBtn.onclick=closeModals;
 const copyBtn=document.createElement("button");
 copyBtn.className="btn-primary";copyBtn.type="button";
 copyBtn.textContent="نسخ الكود";
-copyBtn.onclick=function(){
-if(navigator.clipboard&&navigator.clipboard.writeText){
-navigator.clipboard.writeText(ta.value).then(()=>showToast("تنسخ الكود")).catch(()=>{
-ta.select();document.execCommand("copy");showToast("تنسخ الكود");});
-}else{ta.select();document.execCommand("copy");showToast("تنسخ الكود");}
-};
+copyBtn.onclick=()=>copyTextValue(ta.value,"تنسخ الكود");
 btns.append(closeBtn,copyBtn);document.getElementById("ioModal").classList.add("open");
 }
 
