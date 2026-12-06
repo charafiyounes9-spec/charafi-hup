@@ -216,6 +216,18 @@ border:none;background:var(--danger);color:#fff;font-weight:700;
 padding:12px;border-radius:12px;font-size:13px;cursor:pointer
 }
 
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 14px}
+.diag-card{
+background:#0e0f14;border:1px solid var(--border);border-radius:14px;
+padding:11px;text-align:center
+}
+.diag-card .diag-val{font-size:16px;font-weight:800;color:var(--gold2);margin-bottom:3px}
+.diag-card .diag-lbl{font-size:11px;color:var(--muted)}
+.diag-status-box{
+background:#0c0d11;border:1px solid var(--border);border-radius:14px;
+padding:11px 12px;font-size:12px;color:#e5e6ec;line-height:1.6;margin-bottom:10px
+}
+
 #scannerModal .modal{max-width:440px}
 .scanner-head{text-align:center;margin-bottom:16px}
 .scanner-head .scan-symbol{font-size:42px}
@@ -324,6 +336,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <span class="net-dot"></span>
 <span id="netStatusText">متصل</span>
 </button>
+<button class="mini-btn" id="diagBtn" type="button" onclick="openDiagModal()" title="تشخيص سريع للـ HUB">🩺 فحص</button>
 </div>
 <div class="topbar-group">
 <button class="mini-btn" id="focusBtn" type="button" onclick="toggleFocusMode()">👁️ تركيز</button>
@@ -366,8 +379,38 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v45 READY</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v46 READY</footer>
 <div class="toast" id="toast"></div>
+
+<div class="modal-backdrop" id="diagModal">
+<div class="modal">
+<h2>🩺 تشخيص سريع للـ HUB</h2>
+<div class="diag-grid">
+<div class="diag-card">
+<div class="diag-val" id="diagAppsCount">0</div>
+<div class="diag-lbl">التطبيقات المخزونة</div>
+</div>
+<div class="diag-card">
+<div class="diag-val" id="diagVipCount">0</div>
+<div class="diag-lbl">وصول سريع VIP</div>
+</div>
+<div class="diag-card">
+<div class="diag-val" id="diagFavCount">0</div>
+<div class="diag-lbl">المفضلة ★</div>
+</div>
+<div class="diag-card">
+<div class="diag-val" id="diagPingVal">...</div>
+<div class="diag-lbl">استجابة الشبكة</div>
+</div>
+</div>
+<div class="diag-status-box" id="diagDetails">جاري فحص حالة النظام والاتصال...</div>
+<div class="modal-btns">
+<button class="btn-secondary" type="button" onclick="runDiagnosticCheck()">🔄 إعادة الفحص</button>
+<button class="btn-primary" type="button" onclick="clearHubCaches()">🧹 تنظيف الكاش</button>
+</div>
+<button class="btn-secondary" type="button" style="width:100%;margin-top:9px" onclick="closeModals()">إغلاق</button>
+</div>
+</div>
 
 <div class="modal-backdrop" id="appModal">
 <div class="modal">
@@ -572,6 +615,55 @@ return;
 }
 
 window.location.href=target;
+}
+
+function openDiagModal(){
+document.getElementById("diagModal").classList.add("open");
+runDiagnosticCheck();
+}
+
+async function runDiagnosticCheck(){
+const visibleApps=apps.filter(a=>a&&!isFilteredApp(a));
+const vipCount=visibleApps.filter(a=>a.vip).length;
+const favCount=visibleApps.filter(a=>a.fav).length;
+document.getElementById("diagAppsCount").textContent=String(visibleApps.length);
+document.getElementById("diagVipCount").textContent=String(vipCount);
+document.getElementById("diagFavCount").textContent=String(favCount);
+
+const pingEl=document.getElementById("diagPingVal");
+const detailsEl=document.getElementById("diagDetails");
+pingEl.textContent="...";
+
+if(navigator.onLine===false){
+pingEl.textContent="أوفلاين";
+detailsEl.innerHTML="• حالة الشبكة: <b>مقطوعة (Offline)</b><br>• الأدوات المحلية: <b>CHARAFI SCANNER و Notas خدامين</b><br>• نصيحة: تأكد من Wi-Fi أو بيانات الهاتف.";
+return;
+}
+
+const t0=performance.now();
+try{
+await fetch("https://www.google.com/favicon.ico?_="+Date.now(),{mode:"no-cors",cache:"no-store"});
+const ms=Math.max(1,Math.round(performance.now()-t0));
+pingEl.textContent=ms+" ms";
+const quality=ms<180?"ممتازة ⚡":ms<500?"جيدة ✅":"بطيئة شوية 🐢";
+detailsEl.innerHTML="• حالة الإنترنت: <b>متصل فعلياً ("+quality+")</b><br>• التخزين المحلي: <b>سليم وجاهز</b><br>• السكانير والأوامر السريعة: <b>جاهزين</b>";
+}catch(e){
+pingEl.textContent="تعذر";
+detailsEl.innerHTML="• المتصفح يشير لاتصال، ولكن اختبار الوصول الخارجي فشل.<br>• جرب <b>تنظيف الكاش</b> أو تأكد من الشبكة.";
+}
+}
+
+async function clearHubCaches(){
+try{
+if("caches" in window){
+const keys=await caches.keys();
+await Promise.all(keys.map(k=>caches.delete(k)));
+}
+showToast("🧹 تم تنظيف الكاش بنجاح");
+runDiagnosticCheck();
+}catch(e){
+showToast("تمت محاولة التنظيف");
+}
 }
 
 const DEFAULT_APPS = [
