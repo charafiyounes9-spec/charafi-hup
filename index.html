@@ -289,7 +289,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v36 READY</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v37 READY</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="appModal">
@@ -436,16 +436,11 @@ const scheme=(app.appScheme||"").trim();
 const fallbackUrl=(app.url||"").trim();
 
 if(scheme){
-const link=document.createElement("a");
-link.href=scheme;
-link.rel="noopener noreferrer";
-document.body.appendChild(link);
-link.click();
-link.remove();
+window.location.href=scheme;
 return;
 }
 
-if(fallbackUrl){
+if(fallbackUrl&&!/apps\.apple\.com/i.test(fallbackUrl)){
 window.location.href=fallbackUrl;
 }
 }
@@ -494,7 +489,7 @@ SCANNER_APP,
 {name:"Spotify",cat:"tools",appScheme:"spotify://",url:"https://open.spotify.com/",sameTab:true,fav:false,icon:"spotify",color:"1DB954",emoji:"🎧"}
 ];
 
-const STORAGE_KEY = "charafi_hub_royal_v19";
+const STORAGE_KEY = "charafi_hub_royal_v20";
 
 let currentCategory = "social";
 let apps = loadApps();
@@ -563,14 +558,16 @@ setTimeout(()=>{window.location.href=window.location.pathname+"?reload="+Date.no
 
 function loadApps(){
 try{
-const saved=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("charafi_hub_royal_v18")||localStorage.getItem("charafi_hub_royal_v17")||localStorage.getItem("charafi_hub_royal_v16");
+const saved=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("charafi_hub_royal_v19")||localStorage.getItem("charafi_hub_royal_v18")||localStorage.getItem("charafi_hub_royal_v17")||localStorage.getItem("charafi_hub_royal_v16");
 if(saved){
 const parsed=JSON.parse(saved);
 if(Array.isArray(parsed)&&parsed.length){
 const cleaned=parsed
 .filter(a=>a&&a.name!=="CHARAFI PHOTO CLEANER"&&a.name!=="CHARAFI VAULT"&&a.name!=="CHARAFI PHOTOS"&&!isFilteredApp(a))
 .map(a=>{
-if(a.name==="البنك ديالي 1")return {...DEFAULT_APPS.find(d=>d.name==="ING")};
+if(a.name==="البنك ديالي 1"||/ing/i.test(a.name)||/774858627/.test(a.url||"")||/774858627/.test(a.appScheme||"")){
+return {...DEFAULT_APPS.find(d=>d.name==="ING"),fav:a.fav!==undefined?a.fav:true};
+}
 if(a.name==="البنك ديالي 2")return {...DEFAULT_APPS.find(d=>d.name==="Imagin")};
 const cat=inferCategory(a);
 return {...a,cat};
@@ -584,7 +581,7 @@ cleaned.push({...d});
 if(!existing.appScheme&&d.appScheme)existing.appScheme=d.appScheme;
 if(d.name==="ING"){
 existing.cat="banks";
-existing.appScheme=existing.appScheme||"ingdirect://";
+existing.appScheme="ingdirect://";
 existing.url="https://www.ing.es/";
 existing.icon=null;existing.customFavicon=ING_ICON;existing.emoji="🦁";
 }else if(d.name==="Imagin"){
@@ -623,6 +620,7 @@ return null;
 function normalizeScheme(value){
 const raw=(value||"").trim();
 if(!raw)return "";
+if(/apps\.apple\.com/i.test(raw))return "";
 if(/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw))return raw;
 return raw+"://";
 }
@@ -860,7 +858,12 @@ const parsed=JSON.parse(ta.value.trim());
 if(!Array.isArray(parsed)||!parsed.length){showToast("الكود غير صالح");return;}
 const valid=parsed.filter(item=>item&&!isFilteredApp(item)&&typeof item.name==="string"&&(normalizeUrl(item.url||"")||normalizeScheme(item.appScheme||"")));
 if(!valid.length){showToast("ما كاينش عناصر صالحة");return;}
-apps=valid.map(item=>({...item,cat:inferCategory(item),url:normalizeUrl(item.url||"")||normalizeScheme(item.appScheme||""),appScheme:normalizeScheme(item.appScheme||"")}));
+apps=valid.map(item=>{
+if(/ing/i.test(item.name)||/774858627/.test(item.url||"")){
+return {...DEFAULT_APPS.find(d=>d.name==="ING"),fav:item.fav!==undefined?item.fav:true};
+}
+return {...item,cat:inferCategory(item),url:normalizeUrl(item.url||"")||normalizeScheme(item.appScheme||""),appScheme:normalizeScheme(item.appScheme||"")};
+});
 if(!apps.some(a=>a.name==="CHARAFI SCANNER"))apps.push({...SCANNER_APP});
 save();render();closeModals();showToast("ترجعات القائمة بنجاح");
 }catch(e){showToast("تأكد من صحة الكود");}
