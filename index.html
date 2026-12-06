@@ -35,6 +35,22 @@ padding:8px 10px;font-size:11.5px;font-weight:700;cursor:pointer;touch-action:ma
 .mini-btn:active{transform:scale(.96);border-color:var(--gold)}
 .mini-btn.active{background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d;border-color:#f8e4ae}
 
+.net-pill{
+display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(52,199,89,.4);
+background:rgba(18,32,24,.95);color:#8ff0a4;border-radius:12px;
+padding:8px 9px;font-size:11px;font-weight:700;cursor:pointer;touch-action:manipulation
+}
+.net-pill .net-dot{
+width:7px;height:7px;border-radius:50%;background:#34c759;box-shadow:0 0 8px #34c759;flex-shrink:0
+}
+.net-pill.offline{
+border-color:rgba(255,95,86,.5);background:rgba(42,18,18,.95);color:#ff9b94
+}
+.net-pill.offline .net-dot{
+background:#ff5f56;box-shadow:0 0 8px #ff5f56
+}
+.net-pill:active{transform:scale(.96)}
+
 header{text-align:center;padding:10px 0 8px}
 .crown{font-size:35px}
 h1{margin:7px 0;font-size:27px;letter-spacing:2px;color:var(--gold2)}
@@ -302,7 +318,13 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <body>
 
 <div class="topbar">
+<div class="topbar-group">
 <button class="mini-btn" id="refreshBtn" type="button" onclick="forceRefreshPage()">↻ تحديث</button>
+<button class="net-pill" id="netStatusBtn" type="button" onclick="checkNetworkNow()" title="حالة الاتصال بالشبكة">
+<span class="net-dot"></span>
+<span id="netStatusText">متصل</span>
+</button>
+</div>
 <div class="topbar-group">
 <button class="mini-btn" id="focusBtn" type="button" onclick="toggleFocusMode()">👁️ تركيز</button>
 <button class="mini-btn" type="button" onclick="openBackupModal()">💾 حفظ</button>
@@ -344,7 +366,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v44 READY</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v45 READY</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="appModal">
@@ -502,6 +524,34 @@ fav:true,vip:true,icon:null,color:"E5C477",emoji:"📄",scanner:true
 };
 
 const RESTRICTED_IOS_SCHEMES = /^(App-Prefs|prefs|camera|contacts):/i;
+const LOCAL_ONLY_SCHEMES = /^(calshow|calcshow|mobilenotes):/i;
+
+function updateNetworkUI(notify){
+const pill=document.getElementById("netStatusBtn");
+const text=document.getElementById("netStatusText");
+if(!pill||!text)return;
+const online=navigator.onLine!==false;
+pill.classList.toggle("offline",!online);
+text.textContent=online?"متصل":"أوفلاين";
+if(notify){
+showToast(online?"🌐 رجع الاتصال بالإنترنت":"📴 انقطع الاتصال بالإنترنت");
+}
+}
+
+function checkNetworkNow(){
+const online=navigator.onLine!==false;
+updateNetworkUI(false);
+if(!online){
+showToast("📴 الهاتف غير متصل بالإنترنت");
+return;
+}
+const conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+const speed=conn&&conn.effectiveType?" ("+conn.effectiveType.toUpperCase()+")":"";
+showToast("🌐 الشبكة خدامة"+speed);
+}
+
+window.addEventListener("online",()=>updateNetworkUI(true));
+window.addEventListener("offline",()=>updateNetworkUI(true));
 
 function openNativeOrDirectApp(app){
 if(!app)return;
@@ -512,6 +562,12 @@ if(!target)return;
 
 if(RESTRICTED_IOS_SCHEMES.test(target)){
 showToast("فـ iOS خاصك اختصار Shortcuts لـ "+app.name);
+return;
+}
+
+const isLocalApp=LOCAL_ONLY_SCHEMES.test(target);
+if(!isLocalApp && navigator.onLine===false){
+showToast("📴 ما كاينش إنترنت دابا لـ "+app.name);
 return;
 }
 
@@ -631,6 +687,10 @@ return jspdfLoadPromise;
 }
 
 async function forceRefreshPage(){
+if(navigator.onLine===false){
+showToast("📴 ما كاينش إنترنت للتحديث دابا");
+return;
+}
 showToast("جاري تحديث الصفحة...");
 try{
 if("caches" in window){
@@ -725,7 +785,7 @@ function showToast(message){
 const t=document.getElementById("toast");
 t.textContent=message;t.style.display="block";
 clearTimeout(showToast._timer);
-showToast._timer=setTimeout(()=>{t.style.display="none";},1600);
+showToast._timer=setTimeout(()=>{t.style.display="none";},1800);
 }
 
 function renderVipDock(){
@@ -1251,8 +1311,11 @@ function launchApp(app){
 if(launched)return false;launched=true;
 if(recognition&&listening){try{recognition.abort();}catch(e){}}
 listening=false;mic.classList.remove("listening");panel.style.display="none";
+if(app.scanner){
 if(typeof showToast==="function")showToast("كنفتح "+app.name);
-if(app.scanner){if(typeof openScanner==="function")openScanner();return true;}
+if(typeof openScanner==="function")openScanner();
+return true;
+}
 if(app.appScheme||app.url){openNativeOrDirectApp(app);return true;}
 return false;
 }
@@ -1306,6 +1369,7 @@ recognition=createRecognizer("ar-MA");recognition.start();
 renderQuickCommands();
 })();
 
+updateNetworkUI(false);
 applyFocusMode();
 render();
 </script>
