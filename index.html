@@ -347,7 +347,7 @@ display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px
 border:1px solid rgba(248,228,174,.48);
 background:linear-gradient(145deg,rgba(46,35,14,.95),rgba(19,20,27,.98));
 color:var(--gold2);border-radius:14px;padding:11px 10px;
-font-size:12px;font-weight:800;cursor:pointer;
+font-size:12px;font-weight:800;cursor:pointer;touch-action:manipulation;
 display:flex;align-items:center;justify-content:center;gap:6px
 }
 .vault-extract-btn:active{transform:scale(.97);border-color:#fff0bd}
@@ -406,7 +406,7 @@ cursor:pointer;white-space:nowrap;flex-shrink:0
 .photo-pick-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 .photo-pick-btn{
 border:1px solid rgba(248,228,174,.42);background:#1b1d26;color:var(--gold2);
-border-radius:11px;padding:10px 8px;font-size:12px;font-weight:800;cursor:pointer
+border-radius:11px;padding:10px 8px;font-size:12px;font-weight:800;cursor:pointer;touch-action:manipulation
 }
 
 #liveTranslatorModal .modal{max-width:455px}
@@ -622,7 +622,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div class="tr-banner-badge">🔐</div>
 <div>
 <div class="tr-banner-title">SECRET VAULT</div>
-<div class="tr-banner-sub">🪪 جواز · 📄 Depat & Cuseat</div>
+<div class="tr-banner-sub">🪪 جواز · 📄 Depat · 🎓 Diplomas/CV</div>
 </div>
 </div>
 <span class="tr-banner-pill">فتح</span>
@@ -666,7 +666,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v52 SECRET DOCS VAULT</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v53 DEPAT & DIPLOMAS VAULT</footer>
 <div class="toast" id="toast"></div>
 
 <!-- CHARAFI SECRET VAULT MODAL -->
@@ -711,24 +711,24 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 </div>
 
 <div class="vault-extract-bar">
-<button class="vault-extract-btn" type="button" onclick="quickExtractDoc('camera')">
+<label class="vault-extract-btn" for="vaultQuickCameraInput">
 <span>📷</span>
 <span>صور ورقة وهزها</span>
-</button>
-<button class="vault-extract-btn" type="button" onclick="quickExtractDoc('gallery')">
+</label>
+<label class="vault-extract-btn" for="vaultQuickGalleryInput">
 <span>🖼️</span>
-<span>هز صورة من التليفون</span>
-</button>
+<span>هز صورة أو PDF</span>
+</label>
 </div>
-<input id="vaultQuickCameraInput" type="file" accept="image/*" capture="environment" hidden>
-<input id="vaultQuickGalleryInput" type="file" accept="image/*" hidden>
+<input id="vaultQuickCameraInput" type="file" accept="image/*" capture="environment" style="display:none">
+<input id="vaultQuickGalleryInput" type="file" accept="image/*,.pdf,application/pdf" style="display:none">
 
 <div class="vault-tabs" id="vaultTabs">
 <button class="vault-tab active" type="button" data-vcat="all" onclick="selectVaultCat('all')">✦ الكل</button>
 <button class="vault-tab" type="button" data-vcat="passport" onclick="selectVaultCat('passport')">🪪 الجواز والإقامة</button>
-<button class="vault-tab" type="button" data-vcat="depat_cuseat" onclick="selectVaultCat('depat_cuseat')">📄 Depat & Cuseat</button>
+<button class="vault-tab" type="button" data-vcat="depat" onclick="selectVaultCat('depat')">📄 Depat</button>
+<button class="vault-tab" type="button" data-vcat="diploma_cv_curso" onclick="selectVaultCat('diploma_cv_curso')">🎓 Diplomas / CV / Cursos</button>
 <button class="vault-tab" type="button" data-vcat="docs" onclick="selectVaultCat('docs')">🔐 وثائق مهمة</button>
-<button class="vault-tab" type="button" data-vcat="other" onclick="selectVaultCat('other')">🗂️ أوراق أخرى</button>
 </div>
 
 <div id="vaultAddForm" class="vault-card" style="display:none;border-color:rgba(248,228,174,.65)">
@@ -738,16 +738,16 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <label for="vCatSelect">نوع الوثيقة / القسم</label>
 <select id="vCatSelect">
 <option value="passport">🪪 نسخة جواز السفر / الإقامة</option>
-<option value="depat_cuseat">📄 Depat / Cuseat</option>
+<option value="depat">📄 Depat</option>
+<option value="diploma_cv_curso">🎓 Diplomas / CV / Cursos</option>
 <option value="docs">🔐 وثائق مهمة</option>
-<option value="other">🗂️ أوراق أخرى</option>
 </select>
 </div>
 
 <div class="field">
 <label for="vTitleInput">اسم الورقة أو الوثيقة</label>
 <div class="input-paste-row">
-<input id="vTitleInput" type="text" placeholder="مثال: نسخة Pasaporte / Depat / Cuseat">
+<input id="vTitleInput" type="text" placeholder="مثال: نسخة Pasaporte / Depat / CV / Curso">
 <button type="button" class="paste-mini-btn" onclick="pasteIntoField('vTitleInput')">📋 لصق</button>
 </div>
 </div>
@@ -769,13 +769,13 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 </div>
 
 <div class="field">
-<label>صورة الوثيقة / الورقة (من الكاميرا أو الصور)</label>
+<label>صورة الوثيقة أو ملف PDF (من الكاميرا أو الصور أو الملفات)</label>
 <div class="photo-pick-row">
-<button type="button" class="photo-pick-btn" onclick="document.getElementById('vCamInput').click()">📷 تصوير بالكاميرا</button>
-<button type="button" class="photo-pick-btn" onclick="document.getElementById('vGalInput').click()">🖼️ اختيار من الصور</button>
+<label class="photo-pick-btn" for="vCamInput" style="text-align:center">📷 تصوير بالكاميرا</label>
+<label class="photo-pick-btn" for="vGalInput" style="text-align:center">🖼️ اختيار صورة أو PDF</label>
 </div>
-<input id="vCamInput" type="file" accept="image/*" capture="environment" hidden>
-<input id="vGalInput" type="file" accept="image/*" hidden>
+<input id="vCamInput" type="file" accept="image/*" capture="environment" style="display:none">
+<input id="vGalInput" type="file" accept="image/*,.pdf,application/pdf" style="display:none">
 <img id="vPhotoPreview" class="vault-doc-thumb" style="display:none" alt="معاينة الوثيقة">
 </div>
 
@@ -813,11 +813,11 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <span>🎤</span>
 <span id="trMicLabel">هضر بالدارجة</span>
 </button>
-<button class="tr-photo-btn" type="button" onclick="document.getElementById('trDocInput').click()">
+<label class="tr-photo-btn" for="trDocInput">
 <span>📸</span>
 <span>تصوير ورقة / رسالة</span>
-</button>
-<input id="trDocInput" type="file" accept="image/*" capture="environment" hidden>
+</label>
+<input id="trDocInput" type="file" accept="image/*" capture="environment" style="display:none">
 </div>
 
 <div class="input-paste-row" style="margin-bottom:6px">
@@ -957,16 +957,16 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 </div>
 
 <div class="scan-buttons">
-<button class="scan-pick" type="button" onclick="document.getElementById('cameraInput').click()">
+<label class="scan-pick" for="cameraInput">
 <span>📷</span> تصوير بالكاميرا
-</button>
-<button class="scan-pick" type="button" onclick="document.getElementById('galleryInput').click()">
+</label>
+<label class="scan-pick" for="galleryInput">
 <span>🖼️</span> اختيار من الصور
-</button>
+</label>
 </div>
 
-<input id="cameraInput" type="file" accept="image/*" capture="environment" hidden>
-<input id="galleryInput" type="file" accept="image/*" multiple hidden>
+<input id="cameraInput" type="file" accept="image/*" capture="environment" style="display:none">
+<input id="galleryInput" type="file" accept="image/*" multiple style="display:none">
 
 <div id="scanPages" class="scan-pages"></div>
 <div id="scanEmpty" class="scan-empty">مازال ما زدتي حتى وثيقة.<br>صور ورقة أو اختار صورة من الهاتف.</div>
@@ -1025,10 +1025,12 @@ try{localStorage.setItem("charafi_hub_wallpaper_index",String(next));}catch(e){}
 const CHARAFI_ONE = "https://charafi-iptv-new.charafi.workers.dev/";
 const CHARAFI_TRABAJO_URL = "https://charafiiptv-beep.github.io/index.html/";
 const JSPDF_CDN = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+const PDFJS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+const PDFJS_WORKER_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
 const TESSERACT_CDN = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
 const FOCUS_KEY = "charafi_hub_focus_mode";
 const SAVED_PHRASES_KEY = "charafi_live_translator_saved_v1";
-const VAULT_BLOB_KEY = "charafi_secret_docs_vault_blob_v2";
+const VAULT_BLOB_KEY = "charafi_secret_docs_vault_blob_v3";
 const VAULT_PIN_HASH_KEY = "charafi_secret_vault_pin_hash_v1";
 const VAULT_PASSKEY_ID_KEY = "charafi_secret_vault_passkey_id_v1";
 
@@ -1136,7 +1138,7 @@ window.location.href=target;
 }
 
 /* =========================================================
-   👑 CHARAFI SECRET VAULT (CLEANED + DOCUMENT EXTRACTION)
+   👑 CHARAFI SECRET VAULT (DEPAT + DIPLOMA/CV/CURSO + PDF)
    ========================================================= */
 let vaultUnlocked=false;
 let vaultSessionKey=null;
@@ -1144,12 +1146,13 @@ let vaultItemsCache=[];
 let vaultCurrentCat="all";
 let vaultEditingId=null;
 let vaultDraftPhoto="";
+let pdfjsLoadPromise=null;
 
 const VAULT_CAT_LABELS={
 passport:"🪪 الجواز والإقامة",
-depat_cuseat:"📄 Depat & Cuseat",
-docs:"🔐 وثائق مهمة",
-other:"🗂️ أوراق أخرى"
+depat:"📄 Depat",
+diploma_cv_curso:"🎓 Diplomas / CV / Cursos",
+docs:"🔐 وثائق مهمة"
 };
 
 function bytesToB64(bytes){
@@ -1196,7 +1199,7 @@ const key=await deriveVaultAesKey(secretPass,salt);
 const plain=new TextEncoder().encode(JSON.stringify(itemsArray));
 const cipher=await crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,plain);
 return {
-v:2,
+v:3,
 salt:bytesToB64(salt),
 iv:bytesToB64(iv),
 data:bytesToB64(new Uint8Array(cipher))
@@ -1263,7 +1266,6 @@ showToast("رمز غير مطابق أو بيانات تالفة");
 return;
 }
 }else{
-/* خزنة نظيفة فارغة مهيأة لهز الوثائق والأوراق مباشرة */
 vaultItemsCache=[];
 await persistVaultItems();
 }
@@ -1271,7 +1273,7 @@ vaultUnlocked=true;
 document.getElementById("vaultPinInput").value="";
 showUnlockedVaultUI(true);
 renderVaultItems();
-showToast("🔓 تحل باب الخزنة الذهبي للوثائق");
+showToast("🔓 تحل باب الخزنة الذهبي");
 }
 
 async function unlockVaultWithPin(){
@@ -1336,7 +1338,6 @@ timeout:45000
 }
 }
 }catch(e){
-/* متابعة الفتح البصري السلس على الأجهزة أو الدومينات المحلية */
 }
 
 await new Promise(r=>setTimeout(r,650));
@@ -1428,6 +1429,46 @@ vaultDraftPhoto="";
 document.getElementById("vaultAddForm").style.display="none";
 }
 
+function ensurePdfJs(){
+if(window.pdfjsLib){
+if(window.pdfjsLib.GlobalWorkerOptions)window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKER_CDN;
+return Promise.resolve(window.pdfjsLib);
+}
+if(pdfjsLoadPromise)return pdfjsLoadPromise;
+pdfjsLoadPromise=new Promise((resolve,reject)=>{
+const s=document.createElement("script");
+s.src=PDFJS_CDN;
+s.async=true;
+s.onload=function(){
+if(window.pdfjsLib){
+if(window.pdfjsLib.GlobalWorkerOptions)window.pdfjsLib.GlobalWorkerOptions.workerSrc=PDFJS_WORKER_CDN;
+resolve(window.pdfjsLib);
+}else reject(new Error("pdfjs unavailable"));
+};
+s.onerror=()=>{pdfjsLoadPromise=null;reject(new Error("pdfjs load failed"));};
+document.head.appendChild(s);
+});
+return pdfjsLoadPromise;
+}
+
+async function pdfFileToImageDataUrl(file){
+const pdfjs=await ensurePdfJs();
+const buf=await file.arrayBuffer();
+const doc=await pdfjs.getDocument({data:buf}).promise;
+const page=await doc.getPage(1);
+const viewport=page.getViewport({scale:1.5});
+const maxW=1100;
+const scale=viewport.width>maxW?(maxW/viewport.width)*1.5:1.5;
+const vp=page.getViewport({scale:scale});
+const canvas=document.createElement("canvas");
+canvas.width=Math.round(vp.width);
+canvas.height=Math.round(vp.height);
+const ctx=canvas.getContext("2d");
+await page.render({canvasContext:ctx,viewport:vp}).promise;
+const pagesNote=doc.numPages>1?(" (صفحة 1 من "+doc.numPages+")"):"";
+return {dataUrl:canvas.toDataURL("image/jpeg",0.8),pagesNote:pagesNote};
+}
+
 function compressVaultImage(file){
 return new Promise((resolve,reject)=>{
 const reader=new FileReader();
@@ -1451,53 +1492,72 @@ reader.readAsDataURL(file);
 });
 }
 
-async function handleVaultPhotoSelected(file){
+async function handleVaultFileSelected(file,autoOpenForm){
 if(!file)return;
+if(autoOpenForm){
+document.getElementById("vaultAddForm").style.display="block";
+if(!vaultEditingId){
+document.getElementById("vCatSelect").value=vaultCurrentCat==="all"?"passport":vaultCurrentCat;
+}
+}
+const isPdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name||"");
 try{
+if(isPdf){
+showToast("📄 جاري تحويل ملف PDF وتهزاتو...");
+const pdfRes=await pdfFileToImageDataUrl(file);
+vaultDraftPhoto=pdfRes.dataUrl;
+const titleEl=document.getElementById("vTitleInput");
+if(titleEl && !titleEl.value.trim()){
+titleEl.value=(file.name||"وثيقة PDF").replace(/\.pdf$/i,"");
+}
+const notesEl=document.getElementById("vNotesInput");
+if(notesEl && pdfRes.pagesNote && !notesEl.value.includes("صفحة")){
+notesEl.value=(notesEl.value?notesEl.value+" — ":"")+"ملف PDF"+pdfRes.pagesNote;
+}
+}else{
 vaultDraftPhoto=await compressVaultImage(file);
+}
 const prev=document.getElementById("vPhotoPreview");
 prev.src=vaultDraftPhoto;
 prev.style.display="block";
-showToast("📥 تهزات صورة الوثيقة، برك على حفظ");
-}catch(e){showToast("تعذر تحميل الصورة");}
+showToast("📥 تهزات الوثيقة، برك على حفظ");
+}catch(e){
+showToast(isPdf?"تعذر قراءة ملف PDF، جرب صورة أو تأكد من الإنترنت":"تعذر تحميل الصورة");
+}
 }
 
 document.getElementById("vCamInput").addEventListener("change",async function(){
 const f=this.files&&this.files[0];
 this.value="";
-await handleVaultPhotoSelected(f);
+await handleVaultFileSelected(f,true);
 });
 
 document.getElementById("vGalInput").addEventListener("change",async function(){
 const f=this.files&&this.files[0];
 this.value="";
-await handleVaultPhotoSelected(f);
+await handleVaultFileSelected(f,true);
 });
-
-function quickExtractDoc(mode){
-if(!vaultUnlocked){showToast("حل الخزنة أولاً");return;}
-openVaultAddForm(null);
-if(mode==="camera"){
-document.getElementById("vaultQuickCameraInput").click();
-}else{
-document.getElementById("vaultQuickGalleryInput").click();
-}
-}
 
 document.getElementById("vaultQuickCameraInput").addEventListener("change",async function(){
 const f=this.files&&this.files[0];
 this.value="";
 if(!f)return;
-openVaultAddForm(null);
-await handleVaultPhotoSelected(f);
+if(!vaultUnlocked){
+showToast("حل الخزنة أولاً");
+return;
+}
+await handleVaultFileSelected(f,true);
 });
 
 document.getElementById("vaultQuickGalleryInput").addEventListener("change",async function(){
 const f=this.files&&this.files[0];
 this.value="";
 if(!f)return;
-openVaultAddForm(null);
-await handleVaultPhotoSelected(f);
+if(!vaultUnlocked){
+showToast("حل الخزنة أولاً");
+return;
+}
+await handleVaultFileSelected(f,true);
 });
 
 async function saveVaultRecord(){
@@ -1506,7 +1566,7 @@ const title=document.getElementById("vTitleInput").value.trim();
 const secret=document.getElementById("vSecretInput").value.trim();
 const notes=document.getElementById("vNotesInput").value.trim();
 if(!title&&!secret&&!vaultDraftPhoto){
-showToast("هز صورة الوثيقة أو دخل عنوان أولاً");
+showToast("هز صورة أو ملف PDF أو دخل عنوان أولاً");
 return;
 }
 const defaultTitle=VAULT_CAT_LABELS[cat]?VAULT_CAT_LABELS[cat].replace(/^[^\s]+\s*/,""):"وثيقة مهمة";
@@ -1528,7 +1588,7 @@ updatedAt:Date.now()
 await persistVaultItems();
 closeVaultAddForm();
 renderVaultItems();
-showToast("🔐 تحفظات الوثيقة داخل الخزنة؛ تقدر تحيد نسختها من الصور");
+showToast("🔐 تحفظات الوثيقة داخل الخزنة؛ تقدر تحيد نسختها من الهاتف");
 }
 
 function openVaultPhotoView(title,photoSrc){
@@ -1559,7 +1619,7 @@ function renderVaultItems(){
 const listEl=document.getElementById("vaultItemsList");
 const items=vaultItemsCache.filter(it=>vaultCurrentCat==="all"||it.cat===vaultCurrentCat);
 if(!items.length){
-listEl.innerHTML='<div class="vault-card" style="text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6">الخزنة نقية فهاد القسم 👑<br>برك على «📷 صور ورقة وهزها» أو «🖼️ هز صورة من التليفون» باش تهز نسخة من الجواز أو Depat أو Cuseat أو أي وثيقة.</div>';
+listEl.innerHTML='<div class="vault-card" style="text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6">الخزنة نقية فهاد القسم 👑<br>برك على «📷 صور ورقة وهزها» أو «🖼️ هز صورة أو PDF» باش تهز الجواز أو Depat أو Diplomas / CV / Cursos.</div>';
 return;
 }
 const frag=document.createDocumentFragment();
