@@ -48,7 +48,7 @@ background:rgba(21,22,27,.95);color:#fff;font-size:15px;outline:none;margin:6px 
 }
 .search:focus{border-color:var(--gold)}
 
-/* 1. VIP QUICK DOCK (كبار وواضحين بالأيقونات) */
+/* 1. VIP QUICK DOCK */
 .vip-dock{
 display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;
 scrollbar-width:none;-ms-overflow-style:none
@@ -330,13 +330,13 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v39 READY</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v40 READY</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="appModal">
 <div class="modal">
 <h2 id="appModalTitle">＋ إضافة موقع جديد</h2>
-<div class="field"><label for="appNameInput">اسم التطبيق أو الموقع</label><input id="appNameInput" type="text" placeholder="مثال: ING أو Imagin"></div>
+<div class="field"><label for="appNameInput">اسم التطبيق أو الموقع</label><input id="appNameInput" type="text" placeholder="مثال: Imagin أو FlashScores"></div>
 <div class="field">
 <label for="appCatInput">القسم</label>
 <select id="appCatInput">
@@ -349,13 +349,12 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <div class="field field-row">
 <div>
 <label for="appEmojiInput">إيموجي البطاقة</label>
-<input id="appEmojiInput" type="text" maxlength="4" placeholder="🦁">
+<input id="appEmojiInput" type="text" maxlength="4" placeholder="⚡">
 </div>
 <div>
 <label for="appColorInput">لون الإطار / الأيقونة</label>
 <select id="appColorInput">
 <option value="E5C477">ذهبي ملكي</option>
-<option value="FF6200">برتقالي ING</option>
 <option value="00D4AA">فيروزي Imagin</option>
 <option value="25D366">أخضر زمردي</option>
 <option value="4285F4">أزرق سماوي</option>
@@ -365,7 +364,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 </div>
 </div>
 <div class="field"><label for="appUrlInput">رابط الموقع أو التطبيق (URL)</label><input id="appUrlInput" type="text" placeholder="https://example.com"></div>
-<div class="field"><label for="appSchemeInput">رابط فتح التطبيق مباشرة (مثال: ingdirect://)</label><input id="appSchemeInput" type="text" placeholder="مثال: ingdirect://"></div>
+<div class="field"><label for="appSchemeInput">رابط فتح التطبيق مباشرة (مثال: flashscore://)</label><input id="appSchemeInput" type="text" placeholder="مثال: flashscore://"></div>
 <div class="modal-btns">
 <button class="btn-secondary" type="button" onclick="closeModals()">إلغاء</button>
 <button class="btn-primary" type="button" onclick="saveAppModal()">حفظ</button>
@@ -433,7 +432,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 
 <div id="charafiVoicePanel">
 <h3>👑 CHARAFI VOICE COMMAND</h3>
-<p id="charafiVoiceStatus">قول مثلاً: حل ING أو حل Imagin</p>
+<p id="charafiVoiceStatus">قول مثلاً: حل Imagin أو حل FlashScores</p>
 <input id="charafiVoiceInput"
 type="text" placeholder="كتب الأمر أو استعمل ميكروفون لوحة المفاتيح">
 <div>
@@ -481,8 +480,6 @@ const CATEGORIES = [
 
 const WORK_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0bd"/><stop offset="1" stop-color="#c59a43"/></linearGradient></defs><rect width="128" height="128" rx="25" fill="#171820"/><rect x="17" y="13" width="72" height="96" rx="10" fill="#24252c" stroke="url(#g)" stroke-width="4"/><path d="M32 31h42M32 42h27" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/><circle cx="79" cy="82" r="31" fill="#171820" stroke="url(#g)" stroke-width="5"/><path d="M79 63v20l13 8" fill="none" stroke="#f8e4ae" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 61h17M32 75h13" stroke="#e5c477" stroke-width="4" stroke-linecap="round"/><path d="M28 94l6 6 11-13" fill="none" stroke="#e5c477" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
 
-const ING_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#FF6200"/><circle cx="64" cy="50" r="22" fill="#FFF" opacity=".95"/><path d="M47 47c4-8 30-8 34 0" fill="none" stroke="#FF6200" stroke-width="4.5" stroke-linecap="round"/><circle cx="56" cy="48" r="3" fill="#FF6200"/><circle cx="72" cy="48" r="3" fill="#FF6200"/><path d="M58 56q6 6 12 0" fill="none" stroke="#FF6200" stroke-width="3.5" stroke-linecap="round"/><text x="64" y="102" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="28" fill="#FFFFFF" letter-spacing="2">ING</text></svg>`);
-
 const IMAGIN_ICON = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="imgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00D4AA"/><stop offset="1" stop-color="#008299"/></linearGradient></defs><rect width="128" height="128" rx="28" fill="#0B192C"/><rect x="8" y="8" width="112" height="112" rx="22" fill="none" stroke="url(#imgGrad)" stroke-width="3"/><circle cx="64" cy="36" r="8" fill="#00E5B8"/><rect x="57" y="50" width="14" height="34" rx="7" fill="#FFFFFF"/><text x="64" y="106" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="20" fill="#00E5B8" letter-spacing="1">imagin</text></svg>`);
 
 const SCANNER_APP = {
@@ -512,12 +509,11 @@ const DEFAULT_APPS = [
 {name:"Instagram",cat:"social",appScheme:"instagram://app",url:"https://www.instagram.com/",sameTab:true,fav:false,vip:false,icon:"instagram",color:"E4405F",emoji:"📸"},
 {name:"TikTok",cat:"social",appScheme:"tiktok://",url:"https://www.tiktok.com/",sameTab:true,fav:false,vip:false,icon:"tiktok",color:"FFFFFF",emoji:"🎵"},
 {name:"Facebook",cat:"social",appScheme:"fb://",url:"https://www.facebook.com/",sameTab:true,fav:false,vip:false,icon:"facebook",color:"0866FF",emoji:"📘"},
-{name:"X / Twitter",cat:"social",appScheme:"twitter://",url:"https://x.com/",sameTab:true,fav:false,vip:false,icon:"x",color:"FFFFFF",emoji:"𝕏"},
 {name:"Telegram",cat:"social",appScheme:"tg://",url:"https://t.me/",sameTab:true,fav:false,vip:false,icon:"telegram",color:"26A5E4",emoji:"✈️"},
 {name:"Snapchat",cat:"social",appScheme:"snapchat://",url:"https://www.snapchat.com/",sameTab:true,fav:false,vip:false,icon:"snapchat",color:"FFFC00",emoji:"👻"},
+{name:"Contact",cat:"social",appScheme:"contacts://",url:"contacts://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"👤"},
 
 /* البنكات */
-{name:"ING",cat:"banks",appScheme:"ingdirect://",url:"https://www.ing.es/",sameTab:true,fav:true,vip:true,icon:null,customFavicon:ING_ICON,color:"FF6200",emoji:"🦁"},
 {name:"Imagin",cat:"banks",appScheme:"imaginbank://",url:"https://www.imagin.com/",sameTab:true,fav:true,vip:true,icon:null,customFavicon:IMAGIN_ICON,color:"00D4AA",emoji:"💳"},
 {name:"PayPal",cat:"banks",appScheme:"paypal://",url:"https://www.paypal.com/",sameTab:true,fav:false,vip:false,icon:"paypal",color:"0079C1",emoji:"💳"},
 
@@ -528,7 +524,6 @@ const DEFAULT_APPS = [
 {name:"Google Photos",cat:"google",appScheme:"googlephotos://",url:"https://photos.google.com/",sameTab:true,fav:false,vip:false,icon:"googlephotos",color:"4285F4",emoji:"🖼️"},
 {name:"Google Maps",cat:"google",appScheme:"comgooglemaps://",url:"https://maps.google.com/",sameTab:true,fav:false,vip:false,icon:"googlemaps",color:"34A853",emoji:"🗺️"},
 {name:"Gmail",cat:"google",appScheme:"googlegmail://",url:"https://mail.google.com/",sameTab:true,fav:false,vip:false,icon:"gmail",color:"EA4335",emoji:"✉️"},
-{name:"Google Keep",cat:"google",appScheme:"googlenotes://",url:"https://keep.google.com/",sameTab:true,fav:false,vip:false,icon:"googlekeep",color:"FBBC05",emoji:"📝"},
 {name:"Google Calendar",cat:"google",appScheme:"googlecalendar://",url:"https://calendar.google.com/",sameTab:true,fav:false,vip:false,icon:"googlecalendar",color:"4285F4",emoji:"📅"},
 {name:"Google Docs",cat:"google",appScheme:"googledocs://",url:"https://docs.google.com/",sameTab:true,fav:false,vip:false,icon:"googledocs",color:"4285F4",emoji:"📄"},
 {name:"YouTube",cat:"google",appScheme:"youtube://",url:"https://www.youtube.com/",sameTab:true,fav:false,vip:false,icon:"youtube",color:"FF0033",emoji:"▶️"},
@@ -541,15 +536,16 @@ const DEFAULT_APPS = [
 {name:"SIMO SMART BOX",cat:"tools",url:"https://example.com/",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"📦"},
 {name:"PANEL IPTV",cat:"tools",url:"https://newpanel.cx/login",sameTab:true,fav:true,vip:true,icon:null,color:"E5C477",emoji:"🎛️"},
 SCANNER_APP,
-{name:"ChatGPT",cat:"tools",url:"https://chatgpt.com/",sameTab:true,fav:false,vip:false,icon:"openai",color:"FFFFFF",emoji:"🤖"},
-{name:"GitHub",cat:"tools",url:"https://github.com/",sameTab:true,fav:false,vip:false,icon:"github",color:"FFFFFF",emoji:"🐙"},
-{name:"Amazon",cat:"tools",appScheme:"com.amazon.mobile.shopping://",url:"https://www.amazon.com/",sameTab:true,fav:false,vip:false,icon:"amazon",color:"FF9900",emoji:"🛒"},
-{name:"AliExpress",cat:"tools",appScheme:"aliexpress://",url:"https://www.aliexpress.com/",sameTab:true,fav:false,vip:false,icon:"aliexpress",color:"FF4747",emoji:"🛍️"},
-{name:"Netflix",cat:"tools",appScheme:"nflx://",url:"https://www.netflix.com/",sameTab:true,fav:false,vip:false,icon:"netflix",color:"E50914",emoji:"🎬"},
+{name:"Calculatris",cat:"tools",appScheme:"calcshow://",url:"calcshow://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"🧮"},
+{name:"Calendria",cat:"tools",appScheme:"calshow://",url:"calshow://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"🗓️"},
+{name:"FlashScores",cat:"tools",appScheme:"flashscore://",url:"https://www.flashscore.com/",sameTab:true,fav:false,vip:false,icon:null,color:"25D366",emoji:"⚽"},
+{name:"Camara",cat:"tools",appScheme:"camera://",url:"camera://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"📷"},
+{name:"Ajustes",cat:"tools",appScheme:"App-Prefs://",url:"App-Prefs://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"⚙️"},
+{name:"Notas",cat:"tools",appScheme:"mobilenotes://",url:"mobilenotes://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"🗒️"},
 {name:"Spotify",cat:"tools",appScheme:"spotify://",url:"https://open.spotify.com/",sameTab:true,fav:false,vip:false,icon:"spotify",color:"1DB954",emoji:"🎧"}
 ];
 
-const STORAGE_KEY = "charafi_hub_royal_v22";
+const STORAGE_KEY = "charafi_hub_royal_v23";
 
 let currentCategory = "social";
 let apps = loadApps();
@@ -581,8 +577,10 @@ function isFilteredApp(app){
 if(!app||typeof app.name!=="string")return false;
 const n=app.name.trim().toLowerCase();
 if(n==="charafi photos")return true;
+if(/^(chatgpt|aliexpress|amazon|netflix|github|google keep|x|twitter|x \/ twitter|ing|البنك ديالي 1)$/i.test(n))return true;
 const s=(app.appScheme||"").trim().toLowerCase();
 const u=(app.url||"").trim().toLowerCase();
+if(/774858627/.test(s)||/774858627/.test(u)||s.startsWith("ingdirect://"))return true;
 if(/whatsapp|واتساب|وتساب|واتس/.test(n)&&u!=="https://wa.me/")return true;
 return /business/.test(n)||s.includes("business")||s.includes("wab");
 }
@@ -590,9 +588,9 @@ return /business/.test(n)||s.includes("business")||s.includes("wab");
 function inferCategory(app){
 if(app&&["social","banks","google","tools"].includes(app.cat))return app.cat;
 const n=(app&&app.name||"").toLowerCase();
-if(/ing|imagin|paypal|بنك|bank/.test(n))return "banks";
-if(/wa\.me|messenger|instagram|tiktok|facebook|twitter|telegram|snapchat|تواصل/.test(n))return "social";
-if(/google|gmail|youtube|gemini|maps|drive|photos|translate|keep|calendar|docs/.test(n))return "google";
+if(/imagin|paypal|بنك|bank/.test(n))return "banks";
+if(/wa\.me|messenger|instagram|tiktok|facebook|telegram|snapchat|contact|تواصل/.test(n))return "social";
+if(/google|gmail|youtube|gemini|maps|drive|photos|translate|calendar|docs/.test(n))return "google";
 return "tools";
 }
 
@@ -636,16 +634,13 @@ setTimeout(()=>{window.location.href=window.location.pathname+"?reload="+Date.no
 
 function loadApps(){
 try{
-const saved=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("charafi_hub_royal_v21")||localStorage.getItem("charafi_hub_royal_v20")||localStorage.getItem("charafi_hub_royal_v19")||localStorage.getItem("charafi_hub_royal_v18")||localStorage.getItem("charafi_hub_royal_v17")||localStorage.getItem("charafi_hub_royal_v16");
+const saved=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("charafi_hub_royal_v22")||localStorage.getItem("charafi_hub_royal_v21")||localStorage.getItem("charafi_hub_royal_v20")||localStorage.getItem("charafi_hub_royal_v19")||localStorage.getItem("charafi_hub_royal_v18")||localStorage.getItem("charafi_hub_royal_v17")||localStorage.getItem("charafi_hub_royal_v16");
 if(saved){
 const parsed=JSON.parse(saved);
 if(Array.isArray(parsed)&&parsed.length){
 const cleaned=parsed
 .filter(a=>a&&a.name!=="CHARAFI PHOTO CLEANER"&&a.name!=="CHARAFI VAULT"&&a.name!=="CHARAFI PHOTOS"&&!isFilteredApp(a))
 .map(a=>{
-if(a.name==="البنك ديالي 1"||/ing/i.test(a.name)||/774858627/.test(a.url||"")||/774858627/.test(a.appScheme||"")){
-return {...DEFAULT_APPS.find(d=>d.name==="ING"),fav:a.fav!==undefined?a.fav:true,vip:a.vip!==undefined?a.vip:true};
-}
 if(a.name==="البنك ديالي 2")return {...DEFAULT_APPS.find(d=>d.name==="Imagin")};
 const cat=inferCategory(a);
 return {...a,cat,vip:Boolean(a.vip)};
@@ -658,12 +653,7 @@ cleaned.push({...d});
 }else{
 if(!existing.appScheme&&d.appScheme)existing.appScheme=d.appScheme;
 if(existing.vip===undefined)existing.vip=Boolean(d.vip);
-if(d.name==="ING"){
-existing.cat="banks";
-existing.appScheme="ingdirect://";
-existing.url="https://www.ing.es/";
-existing.icon=null;existing.customFavicon=ING_ICON;existing.emoji=existing.emoji||"🦁";
-}else if(d.name==="Imagin"){
+if(d.name==="Imagin"){
 existing.cat="banks";
 existing.appScheme="imaginbank://";
 existing.url="https://www.imagin.com/";
@@ -1033,9 +1023,6 @@ if(!Array.isArray(parsed)||!parsed.length){showToast("الكود غير صالح
 const valid=parsed.filter(item=>item&&!isFilteredApp(item)&&typeof item.name==="string"&&(normalizeUrl(item.url||"")||normalizeScheme(item.appScheme||"")));
 if(!valid.length){showToast("ما كاينش عناصر صالحة");return;}
 apps=valid.map(item=>{
-if(/ing/i.test(item.name)||/774858627/.test(item.url||"")){
-return {...DEFAULT_APPS.find(d=>d.name==="ING"),fav:item.fav!==undefined?item.fav:true,vip:item.vip!==undefined?item.vip:true};
-}
 return {...item,cat:inferCategory(item),vip:Boolean(item.vip),url:normalizeUrl(item.url||"")||normalizeScheme(item.appScheme||""),appScheme:normalizeScheme(item.appScheme||"")};
 });
 if(!apps.some(a=>a.name==="CHARAFI SCANNER"))apps.push({...SCANNER_APP});
@@ -1169,7 +1156,7 @@ return normalize(command).replace(/^(حل|حيد|افتح|فتح|شغل|دخل|�
 window.charafiToggleVoice=function(){
 const isOpen=panel.style.display==="block";
 panel.style.display=isOpen?"none":"block";
-if(!isOpen){status.textContent="قول: حل ING أو حل Imagin...";setTimeout(()=>charafiStartVoice(),120);}
+if(!isOpen){status.textContent="قول: حل Imagin أو حل FlashScores...";setTimeout(()=>charafiStartVoice(),120);}
 else charafiCloseVoice();
 };
 window.charafiCloseVoice=function(){
@@ -1183,13 +1170,10 @@ const aliases=[
 {keys:["ماسنجر","messenger","مسنجر"],names:["Messenger"]},
 {keys:["تيليجرام","telegram","تلغرام","تيليغرام"],names:["Telegram"]},
 {keys:["سناب شات","snapchat","سناب"],names:["Snapchat"]},
-{keys:["نتفليكس","netflix","نتفلكس"],names:["Netflix"]},
 {keys:["سبوتيفاي","spotify"],names:["Spotify"]},
 {keys:["باي بال","paypal","بيبال"],names:["PayPal"]},
-{keys:["ing","ing direct","اي ان جي","البنك الاول","بنك ing"],names:["ING"]},
 {keys:["imagin","ايماجين","اماغن","ايماجن","البنك الثاني","بنك imagin"],names:["Imagin"]},
 {keys:["يوتيوب","youtube","يوتوب","yt"],names:["YouTube"]},
-{keys:["شات جي بي تي","شات جيبتي","chatgpt","تشات جي بي تي","شات"],names:["ChatGPT"]},
 {keys:["انستغرام","انستجرام","instagram","انستا"],names:["Instagram"]},
 {keys:["تيك توك","tiktok","تيكتوك"],names:["TikTok"]},
 {keys:["فيسبوك","facebook","فايسبوك","فيس"],names:["Facebook"]},
@@ -1199,15 +1183,19 @@ const aliases=[
 {keys:["جيميل","gmail","جميل"],names:["Gmail"]},
 {keys:["درايف","drive","دريف"],names:["Google Drive"]},
 {keys:["صور غوغل","google photos","صور جوجل"],names:["Google Photos"]},
-{keys:["جيت هاب","github","جيتها ب"],names:["GitHub"]},
-{keys:["أمازون","amazon","امازون"],names:["Amazon"]},
-{keys:["علي اكسبريس","aliexpress","علي اكسبرس"],names:["AliExpress"]},
 {keys:["جيميني","gemini","جميني"],names:["Gemini"]},
 {keys:["شارافي عمل","تطبيق العمل","العمل","charafi trabajo","تراباخو","ترباخو"],names:["CHARAFI TRABAJO"]},
 {keys:["شارافي اي بي تي في 1","شارافي iptv 1","iptv 1","اي بي تي في 1"],names:["CHARAFI IPTV 1"]},
 {keys:["شارافي اي بي تي في 2","شارافي iptv 2","iptv 2","اي بي تي في 2"],names:["CHARAFI IPTV 2"]},
 {keys:["بانيل اي بي تي في","panel iptv","بانل","بانيل"],names:["PANEL IPTV"]},
-{keys:["سكانير","scanner","سكانر","سكان"],names:["CHARAFI SCANNER"]}
+{keys:["سكانير","scanner","سكانر","سكان"],names:["CHARAFI SCANNER"]},
+{keys:["حاسبة","اله حاسبة","calculatris","calculator","كالكولاتريس"],names:["Calculatris"]},
+{keys:["تقويم","calendria","calendar","كالندريا"],names:["Calendria"]},
+{keys:["فلاش سكور","flashscores","flashscore","فلاش سكورز","نتائج"],names:["FlashScores"]},
+{keys:["جهات الاتصال","contact","contacts","الاسماء","كونتاكت"],names:["Contact"]},
+{keys:["كاميرا","camara","camera","تصوير"],names:["Camara"]},
+{keys:["اعدادات","ajustes","settings","الضبط","اجوستيس"],names:["Ajustes"]},
+{keys:["ملاحظات","notas","notes","نوطاس"],names:["Notas"]}
 ];
 for(const item of aliases){
 if(item.keys.some(k=>{const nk=normalize(k);return q===nk||rawQ.includes(nk)||(nk.includes(q)&&q.length>=2);})){
@@ -1234,7 +1222,7 @@ const phrase=(command!==undefined?command:input.value)||"";
 if(!phrase.trim()){if(!isInterim)status.textContent="كتب الأمر أو تكلم أولاً";return false;}
 const app=findApp(phrase);
 if(!app){
-if(!isInterim){status.textContent="ما فهمتش الأمر. جرب: حل ING أو حل Imagin";if(typeof showToast==="function")showToast("ما لقيتش التطبيق");}
+if(!isInterim){status.textContent="ما فهمتش الأمر. جرب: حل Imagin أو حل FlashScores";if(typeof showToast==="function")showToast("ما لقيتش التطبيق");}
 return false;
 }
 status.textContent="كنفتح "+app.name+"...";return launchApp(app);
