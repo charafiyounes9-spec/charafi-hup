@@ -35,20 +35,6 @@ padding:8px 10px;font-size:11.5px;font-weight:700;cursor:pointer;touch-action:ma
 .mini-btn:active{transform:scale(.96);border-color:var(--gold)}
 .mini-btn.active{background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d;border-color:#f8e4ae}
 
-.ajustes-standalone-wrap{
-display:flex;justify-content:center;margin:6px 0 12px
-}
-.ajustes-standalone-btn{
-display:inline-flex;align-items:center;justify-content:center;gap:8px;
-padding:10px 24px;border-radius:999px;
-border:1px solid rgba(248,228,174,.45);
-background:linear-gradient(135deg,rgba(42,35,20,.96),rgba(20,21,26,.98));
-color:var(--gold2);font-size:13.5px;font-weight:800;
-cursor:pointer;touch-action:manipulation;
-box-shadow:0 6px 20px rgba(0,0,0,.45)
-}
-.ajustes-standalone-btn:active{transform:scale(.96);border-color:var(--gold)}
-
 header{text-align:center;padding:10px 0 8px}
 .crown{font-size:35px}
 h1{margin:7px 0;font-size:27px;letter-spacing:2px;color:var(--gold2)}
@@ -310,13 +296,6 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <div class="subtitle">كل تطبيقاتك منظمة ومفتوحة مباشرة</div>
 </header>
 
-<div class="ajustes-standalone-wrap">
-<button class="ajustes-standalone-btn" id="standaloneAjustesBtn" type="button" onclick="openAjustesDirect()">
-<span>⚙️</span>
-<span>Ajustes</span>
-</button>
-</div>
-
 <input class="search" id="search" type="search" placeholder="🔎 قلب على التطبيق..." autocomplete="off">
 
 <div class="vip-dock" id="vipDock"></div>
@@ -345,13 +324,13 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · ROYAL EDITION · v42 READY</footer>
+<footer>CHARAFI HUB 👑 · ROYAL EDITION · v43 READY</footer>
 <div class="toast" id="toast"></div>
 
 <div class="modal-backdrop" id="appModal">
 <div class="modal">
 <h2 id="appModalTitle">＋ إضافة موقع جديد</h2>
-<div class="field"><label for="appNameInput">اسم التطبيق أو الموقع</label><input id="appNameInput" type="text" placeholder="مثال: Imagin أو FlashScores"></div>
+<div class="field"><label for="appNameInput">اسم التطبيق أو الموقع</label><input id="appNameInput" type="text" placeholder="مثال: Imagin أو Notas"></div>
 <div class="field">
 <label for="appCatInput">القسم</label>
 <select id="appCatInput">
@@ -379,7 +358,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 </div>
 </div>
 <div class="field"><label for="appUrlInput">رابط الموقع أو التطبيق (URL)</label><input id="appUrlInput" type="text" placeholder="https://example.com"></div>
-<div class="field"><label for="appSchemeInput">رابط فتح التطبيق مباشرة (مثال: flashscore://)</label><input id="appSchemeInput" type="text" placeholder="مثال: flashscore://"></div>
+<div class="field"><label for="appSchemeInput">رابط فتح التطبيق مباشرة (مثال: spotify://)</label><input id="appSchemeInput" type="text" placeholder="مثال: spotify://"></div>
 <div class="modal-btns">
 <button class="btn-secondary" type="button" onclick="closeModals()">إلغاء</button>
 <button class="btn-primary" type="button" onclick="saveAppModal()">حفظ</button>
@@ -447,7 +426,7 @@ color:#f8e4ae;font-weight:bold;margin:4px;cursor:pointer;
 
 <div id="charafiVoicePanel">
 <h3>👑 CHARAFI VOICE COMMAND</h3>
-<p id="charafiVoiceStatus">قول مثلاً: حل Imagin أو حل FlashScores</p>
+<p id="charafiVoiceStatus">قول مثلاً: حل Imagin أو حل Notas</p>
 <input id="charafiVoiceInput" type="text" placeholder="كتب الأمر أو استعمل ميكروفون لوحة المفاتيح">
 <div>
 <button type="button" onclick="charafiRunTypedCommand()">⚡ تنفيذ الأمر</button>
@@ -515,11 +494,6 @@ return;
 window.location.href=target;
 }
 
-function openAjustesDirect(){
-if(editing)return;
-showToast("فـ iOS خاصك اختصار Shortcuts باسم Ajustes");
-}
-
 const DEFAULT_APPS = [
 {name:"wa.me",cat:"social",url:"https://wa.me/",sameTab:true,fav:true,vip:false,icon:"whatsapp",color:"25D366",emoji:"💬"},
 {name:"Messenger",cat:"social",appScheme:"fb-messenger://",url:"https://m.me/",sameTab:true,fav:false,vip:false,icon:"messenger",color:"00B2FF",emoji:"💬"},
@@ -528,7 +502,6 @@ const DEFAULT_APPS = [
 {name:"Facebook",cat:"social",appScheme:"fb://",url:"https://www.facebook.com/",sameTab:true,fav:false,vip:false,icon:"facebook",color:"0866FF",emoji:"📘"},
 {name:"Telegram",cat:"social",appScheme:"tg://",url:"https://t.me/",sameTab:true,fav:false,vip:false,icon:"telegram",color:"26A5E4",emoji:"✈️"},
 {name:"Snapchat",cat:"social",appScheme:"snapchat://",url:"https://www.snapchat.com/",sameTab:true,fav:false,vip:false,icon:"snapchat",color:"FFFC00",emoji:"👻"},
-{name:"Contact",cat:"social",appScheme:"contacts://",url:"contacts://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"👤"},
 
 {name:"Imagin",cat:"banks",appScheme:"imaginbank://",url:"https://www.imagin.com/",sameTab:true,fav:true,vip:true,icon:null,customFavicon:IMAGIN_ICON,color:"00D4AA",emoji:"💳"},
 {name:"PayPal",cat:"banks",appScheme:"paypal://",url:"https://www.paypal.com/",sameTab:true,fav:false,vip:false,icon:"paypal",color:"0079C1",emoji:"💳"},
@@ -544,16 +517,12 @@ const DEFAULT_APPS = [
 {name:"YouTube",cat:"google",appScheme:"youtube://",url:"https://www.youtube.com/",sameTab:true,fav:false,vip:false,icon:"youtube",color:"FF0033",emoji:"▶️"},
 {name:"Gemini",cat:"google",appScheme:"googleapp://",url:"https://gemini.google.com/",sameTab:true,fav:false,vip:false,icon:"googlegemini",color:"8E75FF",emoji:"✨"},
 
-/* المجموعة 1: CHARAFI IPTV + FlashScores + PANEL IPTV */
 {name:"CHARAFI IPTV 1",cat:"tools",url:CHARAFI_ONE,sameTab:true,fav:true,vip:false,icon:null,color:"E5C477",emoji:"📺"},
 {name:"CHARAFI IPTV 2",cat:"tools",url:CHARAFI_ONE,sameTab:true,fav:true,vip:false,icon:null,color:"E5C477",emoji:"📺"},
-{name:"FlashScores",cat:"tools",appScheme:"flashscore://",url:"https://www.flashscore.com/",sameTab:true,fav:false,vip:false,icon:null,color:"25D366",emoji:"⚽"},
 {name:"PANEL IPTV",cat:"tools",url:"https://newpanel.cx/login",sameTab:true,fav:true,vip:true,icon:null,color:"E5C477",emoji:"🎛️"},
 
-/* المجموعة 2: Calendria + Calculatris + Camara + Spotify + Notas */
 {name:"Calendria",cat:"tools",appScheme:"calshow://",url:"calshow://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"🗓️"},
 {name:"Calculatris",cat:"tools",appScheme:"calcshow://",url:"calcshow://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"🧮"},
-{name:"Camara",cat:"tools",appScheme:"camera://",url:"camera://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"📷"},
 {name:"Spotify",cat:"tools",appScheme:"spotify://",url:"https://open.spotify.com/",sameTab:true,fav:false,vip:false,icon:"spotify",color:"1DB954",emoji:"🎧"},
 {name:"Notas",cat:"tools",appScheme:"mobilenotes://",url:"mobilenotes://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"🗒️"},
 
@@ -562,7 +531,7 @@ const DEFAULT_APPS = [
 SCANNER_APP
 ];
 
-const STORAGE_KEY = "charafi_hub_royal_v25";
+const STORAGE_KEY = "charafi_hub_royal_v26";
 
 let currentCategory = "social";
 let apps = loadApps();
@@ -594,10 +563,11 @@ function isFilteredApp(app){
 if(!app||typeof app.name!=="string")return false;
 const n=app.name.trim().toLowerCase();
 if(n==="charafi photos")return true;
-if(/^(chatgpt|aliexpress|amazon|netflix|github|google keep|x|twitter|x \/ twitter|ing|البنك ديالي 1|ajustes)$/i.test(n))return true;
+if(/^(chatgpt|aliexpress|amazon|netflix|github|google keep|x|twitter|x \/ twitter|ing|البنك ديالي 1|flashscores|flashscore|contact|contacts|camara|camera|ajustes)$/i.test(n))return true;
 const s=(app.appScheme||"").trim().toLowerCase();
 const u=(app.url||"").trim().toLowerCase();
 if(/774858627/.test(s)||/774858627/.test(u)||s.startsWith("ingdirect://"))return true;
+if(s.startsWith("flashscore://")||s.startsWith("contacts://")||s.startsWith("camera://")||s.startsWith("app-prefs://"))return true;
 if(/whatsapp|واتساب|وتساب|واتس/.test(n)&&u!=="https://wa.me/")return true;
 return /business/.test(n)||s.includes("business")||s.includes("wab");
 }
@@ -606,7 +576,7 @@ function inferCategory(app){
 if(app&&["social","banks","google","tools"].includes(app.cat))return app.cat;
 const n=(app&&app.name||"").toLowerCase();
 if(/imagin|paypal|بنك|bank/.test(n))return "banks";
-if(/wa\.me|messenger|instagram|tiktok|facebook|telegram|snapchat|contact|تواصل/.test(n))return "social";
+if(/wa\.me|messenger|instagram|tiktok|facebook|telegram|snapchat|تواصل/.test(n))return "social";
 if(/google|gmail|youtube|gemini|maps|drive|photos|translate|calendar|docs/.test(n))return "google";
 return "tools";
 }
@@ -661,7 +631,7 @@ return 0;
 
 function loadApps(){
 try{
-const saved=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("charafi_hub_royal_v24")||localStorage.getItem("charafi_hub_royal_v23")||localStorage.getItem("charafi_hub_royal_v22")||localStorage.getItem("charafi_hub_royal_v21")||localStorage.getItem("charafi_hub_royal_v20")||localStorage.getItem("charafi_hub_royal_v19")||localStorage.getItem("charafi_hub_royal_v18")||localStorage.getItem("charafi_hub_royal_v17")||localStorage.getItem("charafi_hub_royal_v16");
+const saved=localStorage.getItem(STORAGE_KEY)||localStorage.getItem("charafi_hub_royal_v25")||localStorage.getItem("charafi_hub_royal_v24")||localStorage.getItem("charafi_hub_royal_v23")||localStorage.getItem("charafi_hub_royal_v22")||localStorage.getItem("charafi_hub_royal_v21")||localStorage.getItem("charafi_hub_royal_v20")||localStorage.getItem("charafi_hub_royal_v19")||localStorage.getItem("charafi_hub_royal_v18")||localStorage.getItem("charafi_hub_royal_v17")||localStorage.getItem("charafi_hub_royal_v16");
 if(saved){
 const parsed=JSON.parse(saved);
 if(Array.isArray(parsed)&&parsed.length){
@@ -707,7 +677,7 @@ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));}catch(e){}
 function normalizeUrl(value){
 let raw=value.trim();
 if(!raw)return null;
-if(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(raw)||/^mailto:/i.test(raw)||/^App-Prefs:/i.test(raw))return raw;
+if(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(raw)||/^mailto:/i.test(raw))return raw;
 raw="https://"+raw;
 try{const u=new URL(raw);if(u.protocol==="https:"||u.protocol==="http:")return u.href;}catch(e){}
 return null;
@@ -731,7 +701,7 @@ function showToast(message){
 const t=document.getElementById("toast");
 t.textContent=message;t.style.display="block";
 clearTimeout(showToast._timer);
-showToast._timer=setTimeout(()=>{t.style.display="none";},1800);
+showToast._timer=setTimeout(()=>{t.style.display="none";},1600);
 }
 
 function renderVipDock(){
@@ -1173,7 +1143,7 @@ return normalize(command).replace(/^(حل|حيد|افتح|فتح|شغل|دخل|�
 window.charafiToggleVoice=function(){
 const isOpen=panel.style.display==="block";
 panel.style.display=isOpen?"none":"block";
-if(!isOpen){status.textContent="قول: حل Imagin أو حل FlashScores...";setTimeout(()=>charafiStartVoice(),120);}
+if(!isOpen){status.textContent="قول: حل Imagin أو حل Notas...";setTimeout(()=>charafiStartVoice(),120);}
 else charafiCloseVoice();
 };
 window.charafiCloseVoice=function(){
@@ -1182,9 +1152,6 @@ listening=false;mic.classList.remove("listening");panel.style.display="none";
 };
 function findApp(command){
 const rawQ=normalize(command);const q=cleanCommand(command);
-if(/^(اعدادات|ajustes|settings|الضبط|اجوستيس)$/.test(q)){
-return {name:"Ajustes",appScheme:"App-Prefs://",url:"App-Prefs://"};
-}
 const aliases=[
 {keys:["wa me","wa","واتساب","whatsapp","واتس","وتساب","watsap","whats app","whatssap"],names:["wa.me"]},
 {keys:["ماسنجر","messenger","مسنجر"],names:["Messenger"]},
@@ -1211,9 +1178,6 @@ const aliases=[
 {keys:["سكانير","scanner","سكانر","سكان"],names:["CHARAFI SCANNER"]},
 {keys:["حاسبة","اله حاسبة","calculatris","calculator","كالكولاتريس"],names:["Calculatris"]},
 {keys:["تقويم","calendria","calendar","كالندريا"],names:["Calendria"]},
-{keys:["فلاش سكور","flashscores","flashscore","فلاش سكورز","نتائج"],names:["FlashScores"]},
-{keys:["جهات الاتصال","contact","contacts","الاسماء","كونتاكت"],names:["Contact"]},
-{keys:["كاميرا","camara","camera","تصوير"],names:["Camara"]},
 {keys:["ملاحظات","notas","notes","نوطاس"],names:["Notas"]}
 ];
 for(const item of aliases){
@@ -1241,7 +1205,7 @@ const phrase=(command!==undefined?command:input.value)||"";
 if(!phrase.trim()){if(!isInterim)status.textContent="كتب الأمر أو تكلم أولاً";return false;}
 const app=findApp(phrase);
 if(!app){
-if(!isInterim){status.textContent="ما فهمتش الأمر. جرب: حل Imagin أو حل FlashScores";if(typeof showToast==="function")showToast("ما لقيتش التطبيق");}
+if(!isInterim){status.textContent="ما فهمتش الأمر. جرب: حل Imagin أو حل Notas";if(typeof showToast==="function")showToast("ما لقيتش التطبيق");}
 return false;
 }
 status.textContent="كنفتح "+app.name+"...";return launchApp(app);
