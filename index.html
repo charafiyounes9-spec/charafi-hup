@@ -89,7 +89,7 @@ background:rgba(21,22,27,.95);color:#fff;font-size:15px;outline:none;margin:6px 
 .search:focus{border-color:var(--gold)}
 
 .quick-feature-row{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 12px}
-.tr-banner-btn,.vault-banner-btn,.match-banner-btn{
+.tr-banner-btn,.vault-banner-btn{
 width:100%;margin:0;padding:13px 14px;border-radius:18px;
 border:1px solid rgba(248,228,174,.52);
 background:linear-gradient(135deg,rgba(44,36,18,.98),rgba(20,21,28,.98));
@@ -100,21 +100,11 @@ cursor:pointer;touch-action:manipulation;box-shadow:0 8px 24px rgba(0,0,0,.45)
 background:linear-gradient(135deg,rgba(62,45,14,.98),rgba(17,17,22,.99));
 border-color:rgba(248,228,174,.72)
 }
-.match-banner-btn{
-background:linear-gradient(135deg,rgba(24,42,31,.98),rgba(16,18,24,.99));
-border-color:rgba(248,228,174,.62)
-}
-.tr-banner-btn:active,.vault-banner-btn:active,.match-banner-btn:active{transform:scale(.98);border-color:var(--gold2)}
+.tr-banner-btn:active,.vault-banner-btn:active{transform:scale(.98);border-color:var(--gold2)}
 .tr-banner-left{display:flex;align-items:center;gap:10px;text-align:right;min-width:0}
 .tr-banner-badge{
 width:38px;height:38px;border-radius:12px;
 background:linear-gradient(145deg,#f8e4ae,#b88b38);
-color:#090a0d;display:flex;align-items:center;justify-content:center;
-font-size:19px;font-weight:800;flex-shrink:0
-}
-.match-banner-badge{
-width:38px;height:38px;border-radius:12px;
-background:linear-gradient(145deg,#8ff0a4,#278a47);
 color:#090a0d;display:flex;align-items:center;justify-content:center;
 font-size:19px;font-weight:800;flex-shrink:0
 }
@@ -124,87 +114,6 @@ font-size:19px;font-weight:800;flex-shrink:0
 background:rgba(229,196,119,.18);border:1px solid var(--border);
 color:var(--gold2);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;flex-shrink:0
 }
-
-/* CHARAFI MATCH CENTER STYLES */
-#matchCenterModal .modal{max-width:495px;padding:16px}
-.mc-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.mc-title-wrap{display:flex;align-items:center;gap:8px}
-.mc-crown{font-size:22px}
-.mc-main-title{font-size:16px;font-weight:900;color:var(--gold2);line-height:1.15}
-.mc-sub-title{font-size:11px;color:#b9babf;margin-top:2px}
-.mc-top-actions{display:flex;gap:6px}
-.mc-icon-btn{
-border:1px solid var(--border);background:#1b1c24;color:var(--gold2);
-border-radius:10px;padding:7px 9px;font-size:11.5px;font-weight:800;cursor:pointer
-}
-.mc-icon-btn.gold{background:linear-gradient(135deg,#f8e4ae,#c8a352);color:#090a0d;border:none}
-.mc-day-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:10px}
-.mc-day-btn{
-border:1px solid var(--border);background:#14151d;color:#d5d6dc;
-border-radius:12px;padding:9px 6px;font-size:12px;font-weight:800;cursor:pointer;
-display:flex;flex-direction:column;align-items:center;gap:2px
-}
-.mc-day-btn span{font-size:10px;color:var(--muted);font-weight:600;direction:ltr}
-.mc-day-btn.active{
-background:linear-gradient(135deg,#f8e4ae,#c8a352);color:#090a0d;border-color:#fff0bd
-}
-.mc-day-btn.active span{color:#29210d}
-.mc-leagues{
-display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;
-scrollbar-width:none
-}
-.mc-leagues::-webkit-scrollbar{display:none}
-.mc-league-chip{
-flex:0 0 auto;border:1px solid var(--border);background:#15161e;color:#d5d6dc;
-border-radius:999px;padding:7px 12px;font-size:11.5px;font-weight:700;cursor:pointer
-}
-.mc-league-chip.active{
-background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d;border-color:#f8e4ae
-}
-.mc-match-card{
-background:linear-gradient(145deg,#181922,#101117);
-border:1px solid rgba(229,196,119,.26);border-radius:18px;
-padding:12px;margin-bottom:10px;cursor:pointer;transition:border-color .2s,transform .15s
-}
-.mc-match-card:active{transform:scale(.99);border-color:var(--gold2)}
-.mc-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:11px}
-.mc-league-badge{color:var(--gold2);font-weight:800}
-.mc-status-pill{
-padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:800;
-background:rgba(229,196,119,.14);color:var(--gold2);border:1px solid rgba(229,196,119,.3)
-}
-.mc-status-pill.live{
-background:rgba(255,69,58,.18);color:#ff8a84;border-color:rgba(255,69,58,.45)
-}
-.mc-status-pill.ft{
-background:rgba(52,199,89,.15);color:#8ff0a4;border-color:rgba(52,199,89,.35)
-}
-.mc-teams-row{
-display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px
-}
-.mc-team-box{min-width:0}
-.mc-team-box.home{text-align:right}
-.mc-team-box.away{text-align:left}
-.mc-team-ar{font-size:13.5px;font-weight:800;color:#fff;line-height:1.25}
-.mc-team-es{font-size:10.5px;color:var(--muted);direction:ltr;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mc-score-center{
-background:#0b0c10;border:1px solid rgba(248,228,174,.35);
-border-radius:12px;padding:7px 11px;text-align:center;min-width:76px
-}
-.mc-score-val{font-size:15px;font-weight:900;color:var(--gold2);letter-spacing:1px;direction:ltr}
-.mc-tz-note{font-size:9.5px;color:#9ea0ab;margin-top:2px}
-.mc-card-foot{
-display:flex;align-items:center;justify-content:space-between;gap:6px;
-margin-top:9px;padding-top:8px;border-top:1px solid rgba(229,196,119,.12);
-font-size:10.5px;color:#b8bac2
-}
-#matchDetailModal .modal{max-width:460px}
-.mc-detail-box{
-background:#0c0d12;border:1px solid var(--border);border-radius:15px;
-padding:12px;margin-bottom:10px;font-size:12px;line-height:1.6
-}
-.mc-detail-title{font-size:12px;font-weight:800;color:var(--gold2);margin-bottom:5px}
-.mc-lineup-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:11.5px;color:#dcdde3}
 
 .vip-dock{
 display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px;
@@ -333,9 +242,6 @@ display:none;align-items:center;justify-content:center;padding:16px;z-index:50
 }
 .modal-backdrop.open{display:flex}
 #secretVaultModal{z-index:110;background:rgba(0,0,0,.92);padding:10px}
-#matchCenterModal{z-index:112;background:rgba(0,0,0,.92);padding:10px}
-#matchDetailModal{z-index:125;background:rgba(0,0,0,.93);padding:14px}
-#matchFormModal{z-index:128;background:rgba(0,0,0,.93);padding:14px}
 #vaultPhotoViewModal{z-index:130;background:rgba(0,0,0,.94);padding:14px}
 #vaultTitlesModal{z-index:140;background:rgba(0,0,0,.92);padding:14px}
 .modal{
@@ -733,17 +639,6 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <input class="search" id="search" type="search" placeholder="🔎 قلب على التطبيق..." autocomplete="off">
 
 <div class="quick-feature-row">
-<button class="match-banner-btn" type="button" onclick="openMatchCenter()">
-<div class="tr-banner-left">
-<div class="match-banner-badge">⚽</div>
-<div>
-<div class="tr-banner-title">CHARAFI MATCH CENTER</div>
-<div class="tr-banner-sub" id="mcBannerSub">البارح · اليوم · غداً · تحديث أوتوماتيكي بتوقيت إسبانيا</div>
-</div>
-</div>
-<span class="tr-banner-pill">المباريات</span>
-</button>
-
 <button class="vault-banner-btn" type="button" onclick="openSecretVault()">
 <div class="tr-banner-left">
 <div class="tr-banner-badge">🔐</div>
@@ -793,150 +688,8 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
 </div>
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · MATCH CENTER ⚽ · APP MODE</footer>
+<footer>CHARAFI HUB 👑 · APP MODE</footer>
 <div class="toast" id="toast"></div>
-
-<!-- CHARAFI MATCH CENTER MODAL -->
-<div class="modal-backdrop" id="matchCenterModal">
-<div class="modal">
-<div class="mc-header">
-<div class="mc-title-wrap">
-<div class="mc-crown">⚽</div>
-<div>
-<div class="mc-main-title">CHARAFI MATCH CENTER</div>
-<div class="mc-sub-title" id="mcClockInfo">توقيت إسبانيا · تحديث يومي تلقائي</div>
-</div>
-</div>
-<div class="mc-top-actions">
-<button class="mc-icon-btn" type="button" onclick="refreshMatchesFeed(true, true)">↻ تحديث</button>
-<button class="mc-icon-btn gold" type="button" onclick="openMatchFormModal()">＋ مباراة</button>
-</div>
-</div>
-
-<div class="mc-day-tabs">
-<button class="mc-day-btn" type="button" data-mday="yesterday" onclick="selectMatchDay('yesterday')">
-البارح
-<span id="mcDateLabel_yesterday">--/--</span>
-</button>
-<button class="mc-day-btn active" type="button" data-mday="today" onclick="selectMatchDay('today')">
-اليوم
-<span id="mcDateLabel_today">--/--</span>
-</button>
-<button class="mc-day-btn" type="button" data-mday="tomorrow" onclick="selectMatchDay('tomorrow')">
-غداً
-<span id="mcDateLabel_tomorrow">--/--</span>
-</button>
-</div>
-
-<div class="mc-leagues" id="mcLeaguesBar">
-<button class="mc-league-chip active" type="button" data-mleague="all" onclick="selectMatchLeague('all')">✦ الكل</button>
-<button class="mc-league-chip" type="button" data-mleague="spain" onclick="selectMatchLeague('spain')">إسبانيا LaLiga</button>
-<button class="mc-league-chip" type="button" data-mleague="england" onclick="selectMatchLeague('england')">إنجلترا EPL</button>
-<button class="mc-league-chip" type="button" data-mleague="italy" onclick="selectMatchLeague('italy')">إيطاليا Serie A</button>
-<button class="mc-league-chip" type="button" data-mleague="morocco" onclick="selectMatchLeague('morocco')">المغرب Botola</button>
-<button class="mc-league-chip" type="button" data-mleague="africa" onclick="selectMatchLeague('africa')">إفريقيا CAF</button>
-<button class="mc-league-chip" type="button" data-mleague="europe" onclick="selectMatchLeague('europe')">أوروبا UCL</button>
-</div>
-
-<div id="mcMatchesList"></div>
-
-<button class="btn-secondary" type="button" style="width:100%;margin-top:8px" onclick="closeMatchCenter()">إغلاق مركز المباريات</button>
-</div>
-</div>
-
-<!-- MATCH DETAILS MODAL -->
-<div class="modal-backdrop" id="matchDetailModal">
-<div class="modal">
-<h2 id="mcDetailHeader">تفاصيل المباراة</h2>
-<div class="mc-detail-box" id="mcDetailSummary"></div>
-<div class="mc-detail-box">
-<div class="mc-detail-title">⚽ الأهداف والبطاقات</div>
-<div id="mcDetailEvents"></div>
-</div>
-<div class="mc-detail-box">
-<div class="mc-detail-title">📋 التشكيلة المتوقعة</div>
-<div class="mc-lineup-grid" id="mcDetailLineups"></div>
-</div>
-<div class="mc-detail-box">
-<div class="mc-detail-title">📺 القنوات الناقلة</div>
-<div id="mcDetailChannels"></div>
-</div>
-<div class="modal-btns">
-<button class="btn-secondary" type="button" id="mcEditMatchBtn">✎ تعديل</button>
-<button class="btn-primary" type="button" onclick="closeMatchDetailModal()">إغلاق</button>
-</div>
-</div>
-</div>
-
-<!-- ADD / EDIT MATCH MODAL -->
-<div class="modal-backdrop" id="matchFormModal">
-<div class="modal">
-<h2 id="mcFormTitle">＋ إضافة مباراة</h2>
-<div class="field-row">
-<div>
-<label for="mcDaySelect">اليوم</label>
-<select id="mcDaySelect">
-<option value="yesterday">البارح (النتائج)</option>
-<option value="today">اليوم (المباريات)</option>
-<option value="tomorrow">غداً (البرنامج)</option>
-</select>
-</div>
-<div>
-<label for="mcLeagueKeySelect">المنطقة / البطولة</label>
-<select id="mcLeagueKeySelect">
-<option value="spain">إسبانيا LaLiga</option>
-<option value="england">إنجلترا EPL</option>
-<option value="italy">إيطاليا Serie A</option>
-<option value="morocco">المغرب Botola</option>
-<option value="africa">إفريقيا CAF</option>
-<option value="europe">أوروبا UCL</option>
-</select>
-</div>
-</div>
-<div class="field">
-<label for="mcCompetitionInput">اسم البطولة</label>
-<input id="mcCompetitionInput" type="text" placeholder="مثال: الدوري الإسباني · LaLiga">
-</div>
-<div class="field-row">
-<div>
-<label for="mcHomeArInput">الفريق الأول (عربي)</label>
-<input id="mcHomeArInput" type="text" placeholder="ريال مدريد">
-</div>
-<div>
-<label for="mcHomeEsInput">الفريق الأول (إسباني / أصلي)</label>
-<input id="mcHomeEsInput" type="text" placeholder="Real Madrid">
-</div>
-</div>
-<div class="field-row">
-<div>
-<label for="mcAwayArInput">الفريق الثاني (عربي)</label>
-<input id="mcAwayArInput" type="text" placeholder="برشلونة">
-</div>
-<div>
-<label for="mcAwayEsInput">الفريق الثاني (إسباني / أصلي)</label>
-<input id="mcAwayEsInput" type="text" placeholder="FC Barcelona">
-</div>
-</div>
-<div class="field-row">
-<div>
-<label for="mcScoreOrTimeInput">النتيجة أو التوقيت (إسبانيا)</label>
-<input id="mcScoreOrTimeInput" type="text" placeholder="2 - 1 أو 21:00">
-</div>
-<div>
-<label for="mcStatusInput">الحالة</label>
-<input id="mcStatusInput" type="text" placeholder="انتهت أو 21:00 CET">
-</div>
-</div>
-<div class="field">
-<label for="mcChannelsInput">القنوات الناقلة</label>
-<input id="mcChannelsInput" type="text" placeholder="DAZN LaLiga · beIN Sports">
-</div>
-<div class="modal-btns">
-<button class="btn-secondary" type="button" onclick="closeMatchFormModal()">إلغاء</button>
-<button class="btn-primary" type="button" onclick="saveMatchItem()">حفظ المباراة</button>
-</div>
-</div>
-</div>
 
 <!-- CHARAFI SECRET VAULT MODAL -->
 <div class="modal-backdrop" id="secretVaultModal">
@@ -1324,14 +1077,12 @@ const CHARAFI_TRABAJO_URL = "https://charafiiptv-beep.github.io/index.html/";
 const JSPDF_CDN = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
 const PDFJS_CDN = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
 const TESSERACT_CDN = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
-const SPORTSDB_EVENTS_BY_DAY = "https://www.thesportsdb.com/api/v1/json/3/eventsday.php";
 const FOCUS_KEY = "charafi_hub_focus_mode";
 const SAVED_PHRASES_KEY = "charafi_live_translator_saved_v1";
 const VAULT_BLOB_KEY = "charafi_secret_docs_vault_blob_v3";
 const VAULT_PIN_HASH_KEY = "charafi_secret_vault_pin_hash_v1";
 const VAULT_PASSKEY_ID_KEY = "charafi_secret_vault_passkey_id_v1";
 const VAULT_TITLES_KEY = "charafi_secret_vault_custom_titles_v1";
-const MATCHES_CACHE_PREFIX = "charafi_mc_day_v4_";
 
 const CATEGORIES = [
 {id:"social",label:"💬 مواقع التواصل"},
@@ -1352,516 +1103,6 @@ fav:true,vip:true,icon:null,color:"E5C477",emoji:"📄",scanner:true
 
 const RESTRICTED_IOS_SCHEMES = /^(App-Prefs|prefs|camera|contacts):/i;
 const LOCAL_ONLY_SCHEMES = /^(calshow|calcshow|mobilenotes):/i;
-
-/* =========================================================
-   ⚽ CHARAFI MATCH CENTER (AUTO DAILY SYNC + SPAIN TIME)
-   ========================================================= */
-const DAY_OFFSETS = {
-yesterday: -1,
-today: 0,
-tomorrow: 1
-};
-
-const TEAM_AR_MAP = {
-"real madrid":"ريال مدريد","fc barcelona":"برشلونة","barcelona":"برشلونة",
-"atletico madrid":"أتلتيكو مدريد","atlético madrid":"أتلتيكو مدريد","athletic bilbao":"أتلتيك بلباو","athletic club":"أتلتيك بلباو",
-"real sociedad":"ريال سوسيداد","real betis":"ريال بيتيس","sevilla":"إشبيلية","villarreal":"فياريال",
-"valencia":"فالنسيا","girona":"جيرونا","celta vigo":"سيلتا فيغو","osasuna":"أوساسونا",
-"mallorca":"مايوركا","getafe":"خيتافي","las palmas":"لاس بالماس","alaves":"ديبورتيفو ألافيس",
-"arsenal":"أرسنال","liverpool":"ليفربول","manchester city":"مانشستر سيتي","manchester united":"مانشستر يونايتد",
-"chelsea":"تشيلسي","tottenham":"توتنهام","tottenham hotspur":"توتنهام","newcastle":"نيوكاسل",
-"aston villa":"أستون فيلا","brighton":"برايتون","west ham":"وست هام","bournemouth":"بورنموث",
-"inter":"إنتر ميلان","inter milan":"إنتر ميلان","ac milan":"إيه سي ميلان","milan":"إيه سي ميلان",
-"juventus":"يوفنتوس","napoli":"نابولي","roma":"روما","as roma":"روما","lazio":"لاتسيو","atalanta":"أتالانتا","fiorentina":"فيورنتينا",
-"raja casablanca":"الرجاء الرياضي","raja club athletic":"الرجاء الرياضي","wydad casablanca":"الوداد الرياضي","wydad ac":"الوداد الرياضي",
-"as far":"الجيش الملكي","far rabat":"الجيش الملكي","rs berkane":"نهضة بركان","renaissance berkane":"نهضة بركان",
-"al ahly":"الأهلي المصري","zamalek":"الزمالك","mamelodi sundowns":"ماميلودي صنداونز","esperance":"الترجي التونسي",
-"bayern munich":"بايرن ميونخ","borussia dortmund":"بوروسيا دورتموند","paris saint-germain":"باريس سان جيرمان","psg":"باريس سان جيرمان"
-};
-
-function translateTeamToAr(name){
-const raw = String(name || "").trim();
-if(!raw) return "فريق";
-if(/[\u0600-\u06FF]/.test(raw)) return raw;
-const low = raw.toLowerCase();
-if(TEAM_AR_MAP[low]) return TEAM_AR_MAP[low];
-for(const [k,v] of Object.entries(TEAM_AR_MAP)){
-if(low.includes(k)) return v;
-}
-return raw;
-}
-
-function getSpainDateObj(offsetDays){
-const now = new Date();
-const spainNowStr = now.toLocaleString("en-CA", { timeZone: "Europe/Madrid" });
-const parts = spainNowStr.split(",")[0].split("-");
-const base = new Date(Date.UTC(parseInt(parts[0],10), parseInt(parts[1],10)-1, parseInt(parts[2],10)));
-base.setUTCDate(base.getUTCDate() + (offsetDays || 0));
-return base;
-}
-
-function formatIsoDate(d){
-const y = d.getUTCFullYear();
-const m = String(d.getUTCMonth()+1).padStart(2,"0");
-const day = String(d.getUTCDate()).padStart(2,"0");
-return `${y}-${m}-${day}`;
-}
-
-function formatShortDm(d){
-const day = String(d.getUTCDate()).padStart(2,"0");
-const m = String(d.getUTCMonth()+1).padStart(2,"0");
-return `${day}/${m}`;
-}
-
-function syncDayTabDates(){
-Object.entries(DAY_OFFSETS).forEach(([key, off])=>{
-const el = document.getElementById("mcDateLabel_" + key);
-if(el) el.textContent = formatShortDm(getSpainDateObj(off));
-});
-}
-
-function classifyLeagueKey(leagueName){
-const s = String(leagueName || "").toLowerCase();
-if(/la liga|primera division|copa del rey|spain|spanish|segunda/.test(s)) return "spain";
-if(/premier league|efl|fa cup|england|english|championship/.test(s)) return "england";
-if(/serie a|coppa italia|italy|italian|serie b/.test(s)) return "italy";
-if(/botola|morocco|moroccan|maroc/.test(s)) return "morocco";
-if(/caf|africa|african|champions league africa|confederation/.test(s)) return "africa";
-if(/champions league|europa league|conference league|uefa|bundesliga|ligue 1|friendly|friendlies|international/.test(s)) return "europe";
-return "europe";
-}
-
-function convertUtcEventToSpainTime(dateStr, timeStr){
-if(!dateStr) return "--:--";
-const cleanTime = (timeStr && timeStr !== "00:00:00") ? timeStr.slice(0,5) : "20:00";
-const isoCandidate = `${dateStr}T${cleanTime}:00Z`;
-const dt = new Date(isoCandidate);
-if(isNaN(dt.getTime())) return cleanTime;
-try{
-return new Intl.DateTimeFormat("es-ES", {
-timeZone: "Europe/Madrid",
-hour: "2-digit",
-minute: "2-digit"
-}).format(dt);
-}catch(e){
-return cleanTime;
-}
-}
-
-async function fetchLiveMatchesForDay(dayKey){
-const offset = DAY_OFFSETS[dayKey] ?? 0;
-const dObj = getSpainDateObj(offset);
-const isoDate = formatIsoDate(dObj);
-const shortDm = formatShortDm(dObj);
-if(navigator.onLine === false) return null;
-
-try{
-const url = `${SPORTSDB_EVENTS_BY_DAY}?d=${encodeURIComponent(isoDate)}&s=Soccer`;
-const res = await fetch(url, { cache: "no-store" });
-if(!res.ok) return null;
-const data = await res.json();
-const events = Array.isArray(data && data.events) ? data.events : [];
-if(!events.length) return [];
-
-const mapped = [];
-for(const ev of events){
-const homeEs = (ev.strHomeTeam || "").trim();
-const awayEs = (ev.strAwayTeam || "").trim();
-if(!homeEs || !awayEs) continue;
-
-const lKey = classifyLeagueKey(ev.strLeague);
-const spainTime = convertUtcEventToSpainTime(ev.dateEvent || isoDate, ev.strTime);
-const hasScore = ev.intHomeScore !== null && ev.intHomeScore !== undefined && ev.intHomeScore !== "" &&
-ev.intAwayScore !== null && ev.intAwayScore !== undefined && ev.intAwayScore !== "";
-const isFinished = hasScore && (offset < 0 || /ft|finished|aet|pen/i.test(String(ev.strStatus || "")));
-
-let scoreOrTime = spainTime;
-let status = `${spainTime} CET (${shortDm})`;
-let statusType = "sched";
-
-if(isFinished){
-scoreOrTime = `${ev.intHomeScore} - ${ev.intAwayScore}`;
-status = `انتهت (${shortDm})`;
-statusType = "ft";
-}else if(hasScore && offset === 0){
-scoreOrTime = `${ev.intHomeScore} - ${ev.intAwayScore}`;
-status = `مباشر (${shortDm})`;
-statusType = "live";
-}
-
-const goalsArr = (ev.strHomeGoalDetails || ev.strAwayGoalDetails)
-? [ev.strHomeGoalDetails, ev.strAwayGoalDetails].filter(Boolean)
-: [isFinished ? "النتيجة النهائية مسجلة" : "موعد المباراة بتوقيت إسبانيا"];
-
-mapped.push({
-id: "live_" + isoDate + "_" + (ev.idEvent || mapped.length),
-day: dayKey,
-isoDate: isoDate,
-leagueKey: lKey,
-competition: ev.strLeague || "بطولة كرة القدم",
-homeAr: translateTeamToAr(homeEs),
-homeEs: homeEs,
-awayAr: translateTeamToAr(awayEs),
-awayEs: awayEs,
-scoreOrTime: scoreOrTime,
-status: status,
-statusType: statusType,
-dateLabel: `${shortDm} · توقيت إسبانيا`,
-goals: goalsArr,
-cards: [],
-homeLineup: [homeEs + " (التشكيلة الرسمية / المتوقعة)"],
-awayLineup: [awayEs + " (التشكيلة الرسمية / المتوقعة)"],
-channels: [ev.strVenue || "حسب البث المتوفر"]
-});
-if(mapped.length >= 36) break;
-}
-
-return mapped;
-}catch(e){
-return null;
-}
-}
-
-function loadCachedDayMatches(dayKey, expectedIsoDate){
-try{
-const raw = localStorage.getItem(MATCHES_CACHE_PREFIX + dayKey);
-if(!raw) return null;
-const parsed = JSON.parse(raw);
-if(parsed && parsed.isoDate === expectedIsoDate && Array.isArray(parsed.items)){
-return parsed.items;
-}
-}catch(e){}
-return null;
-}
-
-function saveCachedDayMatches(dayKey, isoDate, items){
-try{
-localStorage.setItem(MATCHES_CACHE_PREFIX + dayKey, JSON.stringify({
-isoDate: isoDate,
-syncedAt: Date.now(),
-items: items
-}));
-}catch(e){}
-}
-
-let mcDay = "today";
-let mcLeague = "all";
-let mcMatches = [];
-let mcEditingId = null;
-let mcSyncInFlight = false;
-let mcLastSyncMessage = "";
-
-function updateSpainClockLabel(){
-const el = document.getElementById("mcClockInfo");
-const bannerSub = document.getElementById("mcBannerSub");
-try{
-const nowEs = new Intl.DateTimeFormat("es-ES",{
-timeZone:"Europe/Madrid",
-weekday:"short",
-day:"2-digit",
-month:"2-digit",
-hour:"2-digit",
-minute:"2-digit"
-}).format(new Date());
-if(el) el.textContent = "توقيت إسبانيا · " + nowEs;
-if(bannerSub) bannerSub.textContent = "البارح · اليوم · غداً · تحديث تلقائي (" + nowEs + ")";
-}catch(e){
-if(el) el.textContent = "توقيت إسبانيا · النتائج والمواعيد";
-}
-}
-
-async function autoSyncAllThreeDays(forceRefresh){
-if(navigator.onLine === false) return;
-const days = ["yesterday", "today", "tomorrow"];
-for(const dKey of days){
-const isoDate = formatIsoDate(getSpainDateObj(DAY_OFFSETS[dKey] ?? 0));
-const existing = loadCachedDayMatches(dKey, isoDate);
-if(!forceRefresh && existing && existing.length > 0) continue;
-const liveItems = await fetchLiveMatchesForDay(dKey);
-if(Array.isArray(liveItems)){
-const manualItems = (existing || []).filter(m=>m && m.manual === true);
-const combined = [...manualItems, ...liveItems];
-saveCachedDayMatches(dKey, isoDate, combined);
-if(dKey === mcDay){
-mcMatches = combined;
-if(document.getElementById("matchCenterModal").classList.contains("open")){
-renderMatchCenter();
-}
-}
-}
-}
-}
-
-async function openMatchCenter(){
-if(editing) return;
-syncDayTabDates();
-updateSpainClockLabel();
-const currentIso = formatIsoDate(getSpainDateObj(DAY_OFFSETS[mcDay] ?? 0));
-const cached = loadCachedDayMatches(mcDay, currentIso);
-if(cached && cached.length){
-mcMatches = cached;
-}
-renderMatchCenter();
-document.getElementById("matchCenterModal").classList.add("open");
-await refreshMatchesFeed(false, false);
-}
-
-function closeMatchCenter(){
-document.getElementById("matchCenterModal").classList.remove("open");
-}
-
-async function selectMatchDay(dayKey){
-mcDay = dayKey;
-document.querySelectorAll(".mc-day-btn").forEach(b=>{
-b.classList.toggle("active", b.dataset.mday === dayKey);
-});
-const currentIso = formatIsoDate(getSpainDateObj(DAY_OFFSETS[mcDay] ?? 0));
-const cached = loadCachedDayMatches(mcDay, currentIso);
-mcMatches = cached || [];
-mcLastSyncMessage = "";
-renderMatchCenter();
-await refreshMatchesFeed(false, false);
-}
-
-function selectMatchLeague(leagueKey){
-mcLeague = leagueKey;
-document.querySelectorAll(".mc-league-chip").forEach(c=>{
-c.classList.toggle("active", c.dataset.mleague === leagueKey);
-});
-renderMatchCenter();
-}
-
-async function refreshMatchesFeed(showFeedback, forceNetwork){
-syncDayTabDates();
-updateSpainClockLabel();
-if(mcSyncInFlight) return;
-mcSyncInFlight = true;
-
-const targetDay = mcDay;
-const targetIso = formatIsoDate(getSpainDateObj(DAY_OFFSETS[targetDay] ?? 0));
-
-try{
-const existingCache = loadCachedDayMatches(targetDay, targetIso);
-if(!forceNetwork && existingCache && existingCache.length > 0){
-if(mcDay === targetDay){
-mcMatches = existingCache;
-mcLastSyncMessage = "";
-renderMatchCenter();
-}
-autoSyncAllThreeDays(false).catch(()=>{});
-return;
-}
-
-const liveDayItems = await fetchLiveMatchesForDay(targetDay);
-if(Array.isArray(liveDayItems)){
-const manualItems = (existingCache || []).filter(m=>m && m.manual === true);
-const combined = [...manualItems, ...liveDayItems];
-saveCachedDayMatches(targetDay, targetIso, combined);
-if(mcDay === targetDay){
-mcMatches = combined;
-mcLastSyncMessage = combined.length ? "" : `ما كايناش مباريات مسجلة فـ ${formatShortDm(getSpainDateObj(DAY_OFFSETS[targetDay] ?? 0))}، تقدر تزيد مباراة يدوياً من «＋ مباراة».`;
-renderMatchCenter();
-}
-autoSyncAllThreeDays(false).catch(()=>{});
-if(showFeedback) showToast("تحدّث جدول المباريات ديال " + formatShortDm(getSpainDateObj(DAY_OFFSETS[targetDay] ?? 0)));
-}else{
-const cached = existingCache || [];
-if(mcDay === targetDay){
-mcMatches = cached;
-mcLastSyncMessage = "تعذر الاتصال بمصدر المباريات المباشر دابا، تأكد من الإنترنت أو زيد مباراة يدوياً.";
-renderMatchCenter();
-}
-if(showFeedback) showToast("تعذر جلب التحديث المباشر من المصدر");
-}
-}finally{
-mcSyncInFlight = false;
-}
-}
-
-function renderMatchCenter(){
-const listEl = document.getElementById("mcMatchesList");
-if(!listEl) return;
-const filtered = mcMatches.filter(m=>{
-const dayOk = m.day === mcDay;
-const leagueOk = mcLeague === "all" || m.leagueKey === mcLeague;
-return dayOk && leagueOk;
-});
-
-if(!filtered.length){
-const msg = mcLastSyncMessage || "ما كايناش مباريات فهاد القسم لهاد اليوم دابا.<br>بدّل البطولة أو اليوم أو زيد مباراة من «＋ مباراة».";
-listEl.innerHTML = '<div class="mc-match-card" style="text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6">' + msg + '</div>';
-return;
-}
-
-const frag = document.createDocumentFragment();
-filtered.forEach(m=>{
-const card = document.createElement("div");
-card.className = "mc-match-card";
-
-const statusCls = m.statusType === "live" ? "live" : (m.statusType === "ft" ? "ft" : "");
-
-card.innerHTML =
-'<div class="mc-card-top">' +
-'<span class="mc-league-badge">' + escapeHtml(m.competition) + '</span>' +
-'<span class="mc-status-pill ' + statusCls + '">' + escapeHtml(m.status || m.scoreOrTime) + '</span>' +
-'</div>' +
-'<div class="mc-teams-row">' +
-'<div class="mc-team-box home">' +
-'<div class="mc-team-ar">' + escapeHtml(m.homeAr) + '</div>' +
-'<div class="mc-team-es">' + escapeHtml(m.homeEs) + '</div>' +
-'</div>' +
-'<div class="mc-score-center">' +
-'<div class="mc-score-val">' + escapeHtml(m.scoreOrTime) + '</div>' +
-'<div class="mc-tz-note">توقيت إسبانيا</div>' +
-'</div>' +
-'<div class="mc-team-box away">' +
-'<div class="mc-team-ar">' + escapeHtml(m.awayAr) + '</div>' +
-'<div class="mc-team-es">' + escapeHtml(m.awayEs) + '</div>' +
-'</div>' +
-'</div>' +
-'<div class="mc-card-foot">' +
-'<span>' + escapeHtml(m.dateLabel || "توقيت إسبانيا") + '</span>' +
-'<span>التشكيلة والقنوات ←</span>' +
-'</div>';
-
-card.onclick = () => openMatchDetailModal(m.id);
-frag.appendChild(card);
-});
-
-listEl.replaceChildren(frag);
-}
-
-function openMatchDetailModal(matchId){
-const m = mcMatches.find(x=>x.id === matchId);
-if(!m) return;
-
-document.getElementById("mcDetailHeader").textContent = m.homeAr + " vs " + m.awayAr;
-document.getElementById("mcDetailSummary").innerHTML =
-'<div style="color:var(--gold2);font-weight:800;margin-bottom:4px">' + escapeHtml(m.competition) + '</div>' +
-'<div><b>النتيجة / التوقيت:</b> ' + escapeHtml(m.scoreOrTime) + ' (' + escapeHtml(m.status) + ') · توقيت إسبانيا</div>' +
-'<div style="color:var(--muted);margin-top:3px">' + escapeHtml(m.homeEs) + ' × ' + escapeHtml(m.awayEs) + '</div>';
-
-const goalsList = Array.isArray(m.goals) ? m.goals : [];
-const cardsList = Array.isArray(m.cards) ? m.cards : [];
-document.getElementById("mcDetailEvents").innerHTML =
-'<div>' + goalsList.map(g=>'• '+escapeHtml(g)).join("<br>") + '</div>' +
-(cardsList.length ? '<div style="margin-top:6px;color:#ffd27d">' + cardsList.map(c=>'• '+escapeHtml(c)).join("<br>") + '</div>' : '');
-
-const hLine = Array.isArray(m.homeLineup) && m.homeLineup.length ? m.homeLineup : ["تشكيلة الفريق الأول"];
-const aLine = Array.isArray(m.awayLineup) && m.awayLineup.length ? m.awayLineup : ["تشكيلة الفريق الثاني"];
-document.getElementById("mcDetailLineups").innerHTML =
-'<div><b style="color:var(--gold2)">' + escapeHtml(m.homeAr) + '</b><br>' + hLine.map(p=>'• '+escapeHtml(p)).join("<br>") + '</div>' +
-'<div><b style="color:var(--gold2)">' + escapeHtml(m.awayAr) + '</b><br>' + aLine.map(p=>'• '+escapeHtml(p)).join("<br>") + '</div>';
-
-const chList = Array.isArray(m.channels) && m.channels.length ? m.channels : ["حسب المتوفر"];
-document.getElementById("mcDetailChannels").textContent = chList.join(" · ");
-
-const editBtn = document.getElementById("mcEditMatchBtn");
-editBtn.onclick = () => {
-closeMatchDetailModal();
-openMatchFormModal(m);
-};
-
-document.getElementById("matchDetailModal").classList.add("open");
-}
-
-function closeMatchDetailModal(){
-document.getElementById("matchDetailModal").classList.remove("open");
-}
-
-function openMatchFormModal(existing){
-if(existing){
-mcEditingId = existing.id;
-document.getElementById("mcFormTitle").textContent = "✎ تعديل المباراة";
-document.getElementById("mcDaySelect").value = existing.day || mcDay;
-document.getElementById("mcLeagueKeySelect").value = existing.leagueKey || "spain";
-document.getElementById("mcCompetitionInput").value = existing.competition || "";
-document.getElementById("mcHomeArInput").value = existing.homeAr || "";
-document.getElementById("mcHomeEsInput").value = existing.homeEs || "";
-document.getElementById("mcAwayArInput").value = existing.awayAr || "";
-document.getElementById("mcAwayEsInput").value = existing.awayEs || "";
-document.getElementById("mcScoreOrTimeInput").value = existing.scoreOrTime || "";
-document.getElementById("mcStatusInput").value = existing.status || "";
-document.getElementById("mcChannelsInput").value = Array.isArray(existing.channels) ? existing.channels.join(" · ") : (existing.channels || "");
-}else{
-mcEditingId = null;
-document.getElementById("mcFormTitle").textContent = "＋ إضافة مباراة";
-document.getElementById("mcDaySelect").value = mcDay;
-document.getElementById("mcLeagueKeySelect").value = mcLeague === "all" ? "spain" : mcLeague;
-document.getElementById("mcCompetitionInput").value = "الدوري الإسباني · LaLiga";
-document.getElementById("mcHomeArInput").value = "";
-document.getElementById("mcHomeEsInput").value = "";
-document.getElementById("mcAwayArInput").value = "";
-document.getElementById("mcAwayEsInput").value = "";
-document.getElementById("mcScoreOrTimeInput").value = "21:00";
-document.getElementById("mcStatusInput").value = "21:00 CET";
-document.getElementById("mcChannelsInput").value = "DAZN · Movistar+";
-}
-document.getElementById("matchFormModal").classList.add("open");
-}
-
-function closeMatchFormModal(){
-mcEditingId = null;
-document.getElementById("matchFormModal").classList.remove("open");
-}
-
-function saveMatchItem(){
-const day = document.getElementById("mcDaySelect").value || "today";
-const leagueKey = document.getElementById("mcLeagueKeySelect").value || "spain";
-const competition = (document.getElementById("mcCompetitionInput").value || "").trim() || "بطولة كرة القدم";
-const homeAr = (document.getElementById("mcHomeArInput").value || "").trim();
-const homeEs = (document.getElementById("mcHomeEsInput").value || "").trim() || homeAr;
-const awayAr = (document.getElementById("mcAwayArInput").value || "").trim();
-const awayEs = (document.getElementById("mcAwayEsInput").value || "").trim() || awayAr;
-const scoreOrTime = (document.getElementById("mcScoreOrTimeInput").value || "").trim() || "20:00";
-const status = (document.getElementById("mcStatusInput").value || "").trim() || scoreOrTime;
-const channelsRaw = (document.getElementById("mcChannelsInput").value || "").trim();
-const channels = channelsRaw ? channelsRaw.split(/[،,·|]+/).map(s=>s.trim()).filter(Boolean) : ["حسب المتوفر"];
-
-if(!homeAr || !awayAr){
-showToast("كتب اسم الفريق الأول والثاني أولاً");
-return;
-}
-
-const statusType = /مباشر|live|\d+'/i.test(status) ? "live" : (/انتهت|نهاية|ft|\d+\s*-\s*\d+/i.test(status + " " + scoreOrTime) && !/^\d{1,2}:\d{2}$/.test(scoreOrTime) ? "ft" : "sched");
-const dObj = getSpainDateObj(DAY_OFFSETS[day] ?? 0);
-const isoDate = formatIsoDate(dObj);
-const dShort = formatShortDm(dObj);
-const dateLabel = `${dShort} · توقيت إسبانيا`;
-
-const currentDayList = loadCachedDayMatches(day, isoDate) || [];
-let updatedList;
-if(mcEditingId){
-updatedList = currentDayList.map(m=>m.id === mcEditingId ? {
-...m, day, isoDate, leagueKey, competition, homeAr, homeEs, awayAr, awayEs, scoreOrTime, status, statusType, dateLabel, channels, manual:true
-} : m);
-if(!updatedList.some(m=>m.id === mcEditingId)){
-updatedList.unshift({
-id: mcEditingId, day, isoDate, leagueKey, competition, homeAr, homeEs, awayAr, awayEs, scoreOrTime, status, statusType, dateLabel, channels, manual:true
-});
-}
-showToast("تم تحديث المباراة");
-}else{
-updatedList = [{
-id:"m_"+Date.now()+"_"+Math.random().toString(36).slice(2,6),
-day, isoDate, leagueKey, competition, homeAr, homeEs, awayAr, awayEs, scoreOrTime, status, statusType, dateLabel,
-goals:["مباراة مضافة يدوياً"],
-cards:[],
-homeLineup:[homeAr + " XI الأساسي"],
-awayLineup:[awayAr + " XI الأساسي"],
-channels,
-manual:true
-}, ...currentDayList];
-showToast("تزادت المباراة في المركز");
-}
-
-saveCachedDayMatches(day, isoDate, updatedList);
-if(mcDay === day){
-mcMatches = updatedList;
-renderMatchCenter();
-}
-closeMatchFormModal();
-}
 
 function copyTextValue(text,toastMsg){
 const val=String(text||"");
@@ -1907,7 +1148,6 @@ pill.classList.toggle("offline",!online);
 text.textContent=online?"متصل":"أوفلاين";
 if(notify){
 showToast(online?"رجع الاتصال بالإنترنت":"انقطع الاتصال بالإنترنت");
-if(online) autoSyncAllThreeDays(false).catch(()=>{});
 }
 }
 
@@ -3222,14 +2462,13 @@ if(navigator.onLine===false){
 showToast("ما كاينش إنترنت للتحديث دابا");
 return;
 }
-showToast("جاري تحديث الصفحة والمباريات...");
+showToast("جاري تحديث الصفحة...");
 try{
 if("caches" in window){
 const keys=await caches.keys();
 await Promise.all(keys.map(k=>caches.delete(k)));
 }
 }catch(e){}
-await autoSyncAllThreeDays(true).catch(()=>{});
 window.location.href=window.location.pathname+"?reload="+Date.now();
 }
 
@@ -3746,12 +2985,12 @@ const input=document.getElementById("charafiVoiceInput");
 const quickGrid=document.getElementById("quickCmdGrid");
 
 const QUICK_COMMANDS=[
-{label:"⚽ المباريات",cmd:"حل المباريات"},
 {label:"💳 Imagin",cmd:"حل Imagin"},
 {label:"🕒 العمل",cmd:"حل CHARAFI TRABAJO"},
 {label:"🎛️ PANEL IPTV",cmd:"حل PANEL IPTV"},
 {label:"📄 سكانير",cmd:"حل سكانير"},
-{label:"💬 wa.me",cmd:"حل wa.me"}
+{label:"💬 wa.me",cmd:"حل wa.me"},
+{label:"▶️ YouTube",cmd:"حل YouTube"}
 ];
 
 function renderQuickCommands(){
@@ -3796,9 +3035,6 @@ listening=false;mic.classList.remove("listening");panel.style.display="none";
 };
 function findApp(command){
 const rawQ=normalize(command);const q=cleanCommand(command);
-if(/مباريات|مباراه|match|كوره|كورة|نتائج/.test(rawQ)||/مباريات|مباراه|match|كوره|كورة|نتائج/.test(q)){
-return {__matchCenter:true,name:"CHARAFI MATCH CENTER"};
-}
 const aliases=[
 {keys:["wa me","wa","واتساب","whatsapp","واتس","وتساب","watsap","whats app","whatssap"],names:["wa.me"]},
 {keys:["ماسنجر","messenger","مسنجر"],names:["Messenger"]},
@@ -3842,11 +3078,6 @@ function launchApp(app){
 if(launched)return false;launched=true;
 if(recognition&&listening){try{recognition.abort();}catch(e){}}
 listening=false;mic.classList.remove("listening");panel.style.display="none";
-if(app.__matchCenter){
-if(typeof showToast==="function")showToast("كنفتح "+app.name);
-if(typeof openMatchCenter==="function")openMatchCenter();
-return true;
-}
 if(app.scanner){
 if(typeof showToast==="function")showToast("كنفتح "+app.name);
 if(typeof openScanner==="function")openScanner();
@@ -3860,7 +3091,7 @@ const phrase=(command!==undefined?command:input.value)||"";
 if(!phrase.trim()){if(!isInterim)status.textContent="كتب الأمر أو تكلم أولاً";return false;}
 const app=findApp(phrase);
 if(!app){
-if(!isInterim){status.textContent="ما فهمتش الأمر. جرب: حل المباريات أو حل Imagin";if(typeof showToast==="function")showToast("ما لقيتش التطبيق");}
+if(!isInterim){status.textContent="ما فهمتش الأمر. جرب: حل Imagin أو حل العمل";if(typeof showToast==="function")showToast("ما لقيتش التطبيق");}
 return false;
 }
 status.textContent="كنفتح "+app.name+"...";return launchApp(app);
@@ -3905,13 +3136,10 @@ recognition=createRecognizer("ar-MA");recognition.start();
 renderQuickCommands();
 })();
 
-syncDayTabDates();
-updateSpainClockLabel();
 syncVaultTitlesUI();
 updateNetworkUI(false);
 applyFocusMode();
 render();
-autoSyncAllThreeDays(false).catch(()=>{});
 </script>
 </body>
 </html>
