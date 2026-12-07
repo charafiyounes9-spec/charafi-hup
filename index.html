@@ -527,42 +527,80 @@ display:flex;align-items:center;justify-content:center;gap:6px
 }
 .vault-extract-btn:active{transform:scale(.97);border-color:#fff0bd}
 
-.vault-tabs{
-display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;
-scrollbar-width:none
+/* iPhone Files Style Folders & Compact Rows */
+.vault-breadcrumb{
+display:flex;align-items:center;justify-content:space-between;gap:8px;
+background:#121319;border:1px solid rgba(229,196,119,.24);
+border-radius:13px;padding:8px 11px;margin-bottom:10px;font-size:12px
 }
-.vault-tabs::-webkit-scrollbar{display:none}
-.vault-tab{
-flex:0 0 auto;border:1px solid var(--border);background:#15161d;color:#d5d6dc;
-border-radius:999px;padding:7px 12px;font-size:11.5px;font-weight:700;cursor:pointer
+.vault-back-link{
+border:none;background:rgba(229,196,119,.16);color:var(--gold2);
+border-radius:9px;padding:5px 10px;font-size:11.5px;font-weight:800;cursor:pointer
 }
-.vault-tab.active{
-background:linear-gradient(135deg,#f8e4ae,#c8a352);color:#090a0d;border-color:#fff0bd
+.vault-folders-grid{
+display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:10px
 }
+.vault-folder-card{
+background:linear-gradient(145deg,#191a23,#101117);
+border:1px solid rgba(229,196,119,.28);border-radius:16px;
+padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+cursor:pointer;text-align:right;touch-action:manipulation
+}
+.vault-folder-card:active{transform:scale(.97);border-color:var(--gold2)}
+.vault-folder-ico{font-size:24px;line-height:1;flex-shrink:0}
+.vault-folder-name{font-size:13px;font-weight:800;color:var(--gold2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vault-folder-count{font-size:11px;color:var(--muted);margin-top:2px}
+.vault-folder-chev{color:var(--muted);font-size:14px;flex-shrink:0}
+
+.vault-file-row{
+position:relative;background:linear-gradient(145deg,#171820,#0f1015);
+border:1px solid rgba(229,196,119,.22);border-radius:14px;
+padding:10px 11px;margin-bottom:8px;
+display:flex;align-items:center;gap:10px
+}
+.vault-row-thumb{
+width:44px;height:44px;border-radius:10px;object-fit:cover;
+background:#090a0e;border:1px solid rgba(229,196,119,.28);
+flex-shrink:0;cursor:pointer
+}
+.vault-row-iconbox{
+width:44px;height:44px;border-radius:10px;
+background:#1f212b;border:1px solid rgba(229,196,119,.24);
+display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0
+}
+.vault-row-main{flex:1;min-width:0;cursor:pointer}
+.vault-row-title{
+font-size:13px;font-weight:800;color:#fff;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.vault-row-sub{
+font-size:11px;color:var(--muted);margin-top:2px;
+white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.vault-more-btn{
+border:1px solid var(--border);background:#1f212c;color:var(--gold2);
+border-radius:10px;padding:6px 9px;font-size:13px;font-weight:800;
+cursor:pointer;flex-shrink:0
+}
+.vault-row-menu{
+display:none;margin-top:8px;padding-top:8px;
+border-top:1px solid rgba(229,196,119,.16);
+gap:6px;flex-wrap:wrap
+}
+.vault-row-menu.open{display:flex}
 
 .vault-card{
 background:linear-gradient(145deg,#181921,#101116);
 border:1px solid rgba(229,196,119,.26);border-radius:16px;
 padding:12px;margin-bottom:10px
 }
-.vault-card-head{
-display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:6px
-}
-.vault-card-title{font-size:14px;font-weight:800;color:var(--gold2)}
-.vault-card-meta{font-size:11px;color:var(--muted);margin-top:2px}
-.vault-secret-line{
-background:#090a0e;border:1px solid rgba(229,196,119,.18);border-radius:11px;
-padding:9px 10px;font-size:12px;color:#fff;word-break:break-word;
-margin:7px 0;line-height:1.45
-}
 .vault-doc-thumb{
 width:100%;max-height:210px;object-fit:contain;border-radius:12px;
 background:#090a0e;border:1px solid rgba(229,196,119,.25);margin:7px 0;display:block;cursor:pointer
 }
-.vault-card-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .v-act-btn{
 border:1px solid var(--border);background:#20222c;color:var(--gold2);
-border-radius:9px;padding:7px 10px;font-size:11.5px;font-weight:700;cursor:pointer
+border-radius:9px;padding:6px 9px;font-size:11px;font-weight:700;cursor:pointer
 }
 .v-act-btn.primary{
 background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d;border:none
@@ -1007,7 +1045,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 </div>
 </div>
 
-<!-- CHARAFI SECRET VAULT MODAL (PDF & DOCS ARCHIVE) -->
+<!-- CHARAFI SECRET VAULT MODAL (IPHONE FILES FOLDER ARCHITECTURE) -->
 <div class="modal-backdrop" id="secretVaultModal">
 <div class="vault-shell" id="vaultShell">
 
@@ -1021,7 +1059,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div class="vault-face-ring" id="vaultFaceRing">🧬</div>
 <div style="font-size:17px;font-weight:900;color:var(--gold2)">👑 CHARAFI SECRET VAULT</div>
 <div id="vaultAuthHint" style="font-size:11.5px;color:#d5d6dc;margin-top:4px;line-height:1.45">
-أرشيف ملفات PDF والوثائق · كل حاجة في ملف ديالها · فتح بـ Face ID أو الرمز
+أرشيف ملفات PDF والوثائق · منظم داخل مجلدات بحال iPhone Files · فتح بـ Face ID أو الرمز
 </div>
 
 <input id="vaultPinInput" class="vault-pin-input" type="password" inputmode="numeric" maxlength="16" placeholder="••••" autocomplete="off">
@@ -1042,7 +1080,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div class="vault-topbar-inner">
 <div class="vault-badge-title">👑 CHARAFI VAULT <span style="font-size:10.5px;color:#8ff0a4">● أرشيف نشط</span></div>
 <div style="display:flex;gap:5px;flex-wrap:wrap">
-<button class="vault-pill-btn" type="button" onclick="openVaultTitlesModal()">📁 الملفات</button>
+<button class="vault-pill-btn" type="button" onclick="openVaultTitlesModal()">📁 المجلدات</button>
 <button class="vault-pill-btn gold" type="button" onclick="openVaultAddForm()">＋ إضافة ملف</button>
 <button class="vault-pill-btn" type="button" onclick="exportVaultBackup()">💾 تصدير</button>
 <button class="vault-pill-btn" type="button" onclick="lockVaultNow()">🔒 قفل</button>
@@ -1068,14 +1106,14 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div style="font-size:13.5px;font-weight:800;color:var(--gold2);margin-bottom:8px" id="vaultFormTitle">📥 إضافة ملف أو PDF للأرشيف</div>
 
 <div class="field">
-<label for="vCatSelect">الملف / المجلد</label>
+<label for="vCatSelect">المجلد الوجهة</label>
 <select id="vCatSelect"></select>
 </div>
 
 <div class="field">
 <label for="vTitleInput">اسم الملف أو الوثيقة</label>
 <div class="input-paste-row">
-<input id="vTitleInput" type="text" placeholder="مثال: Contrato / Nómina / Diploma / Pasaporte">
+<input id="vTitleInput" type="text" placeholder="مثال: DIPLOMA / CV / Pasaporte">
 <button type="button" class="paste-mini-btn" onclick="pasteIntoField('vTitleInput')">📋 لصق</button>
 </div>
 </div>
@@ -1109,7 +1147,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 
 <div style="display:flex;gap:8px;margin-top:10px">
 <button type="button" class="btn-secondary" style="flex:1" onclick="closeVaultAddForm()">إلغاء</button>
-<button type="button" class="btn-primary" style="flex:1" onclick="saveVaultRecord()">🔐 حفظ في الملف</button>
+<button type="button" class="btn-primary" style="flex:1" onclick="saveVaultRecord()">🔐 حفظ في المجلد</button>
 </div>
 </div>
 
@@ -1124,26 +1162,26 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div class="modal-backdrop" id="vaultTitlesModal">
 <div class="modal" style="max-width:420px">
 <h2>📁 تسمية مجلدات الأرشيف</h2>
-<p style="margin-bottom:12px;font-size:12px">كل قسم يشتغل كملف/مجلد مستقل؛ بدّل الأسماء باللي يناسبك.</p>
+<p style="margin-bottom:12px;font-size:12px">كل مجلد كيعزل الملفات ديالو بحال iPhone Files؛ بدّل الأسماء باللي يناسبك.</p>
 
 <div class="field">
-<label for="editCatPassport">ملف 1 (الافتراضي: جواز سفر)</label>
+<label for="editCatPassport">مجلد 1 (الافتراضي: جواز سفر)</label>
 <input id="editCatPassport" type="text" placeholder="جواز سفر">
 </div>
 
 <div class="field">
-<label for="editCatDepat">ملف 2 (الافتراضي: Depat)</label>
-<input id="editCatDepat" type="text" placeholder="Depat">
+<label for="editCatDepat">مجلد 2 (الافتراضي: CV)</label>
+<input id="editCatDepat" type="text" placeholder="CV">
 </div>
 
 <div class="field">
-<label for="editCatDiploma">ملف 3 (الافتراضي: Diploma / CV)</label>
-<input id="editCatDiploma" type="text" placeholder="Diploma / CV">
+<label for="editCatDiploma">مجلد 3 (الافتراضي: Diploma)</label>
+<input id="editCatDiploma" type="text" placeholder="Diploma">
 </div>
 
 <div class="field">
-<label for="editCatDocs">ملف 4 (الافتراضي: أرشيف PDF وملفات)</label>
-<input id="editCatDocs" type="text" placeholder="أرشيف PDF وملفات">
+<label for="editCatDocs">مجلد 4 (الافتراضي: ملفات PDF)</label>
+<input id="editCatDocs" type="text" placeholder="ملفات PDF">
 </div>
 
 <div style="display:flex;gap:8px;margin-bottom:8px">
@@ -1708,7 +1746,6 @@ downloadPhotoLabResult();
 let radarCoords={lat:41.6488,lon:-0.8891,city:"Zaragoza",accurate:false};
 let radarPlaceType="pharmacy";
 
-// أسعار حقيقية مسجلة لمحطات المازوت (Diésel) في Zaragoza
 const ZARAGOZA_DIESEL_STATIONS=[
 {
 name:"FAMILY ENERGY (Ronda Canal Imperial)",
@@ -2064,22 +2101,23 @@ toggleRadarSos(true);
 }
 
 /* =========================================================
-   👑 CHARAFI SECRET VAULT (PDF & DOCS ARCHIVE + LARGE VIEW)
+   👑 CHARAFI SECRET VAULT (IPHONE FILES FOLDER STYLE)
    ========================================================= */
 let vaultUnlocked=false;
 let vaultSessionKey=null;
 let vaultItemsCache=[];
-let vaultCurrentCat="all";
+let vaultCurrentCat="folders";
 let vaultEditingId=null;
 let vaultDraftPhoto="";
 let pdfjsLoadPromise=null;
 let pdfBusyLock=false;
+let openVaultMenuId=null;
 
 const DEFAULT_VAULT_TITLES={
 passport:"جواز سفر",
-depat:"Depat",
-diploma_cv_curso:"Diploma / CV",
-docs:"أرشيف PDF وملفات"
+depat:"CV",
+diploma_cv_curso:"Diploma",
+docs:"ملفات PDF"
 };
 
 const VAULT_CAT_ICONS={
@@ -2108,7 +2146,7 @@ return {...DEFAULT_VAULT_TITLES};
 function getVaultCatLabel(catKey){
 const t=getVaultTitles();
 const icon=VAULT_CAT_ICONS[catKey]||"📁";
-const name=t[catKey]||t.docs||"أرشيف PDF وملفات";
+const name=t[catKey]||t.docs||"ملفات PDF";
 return icon+" "+name;
 }
 
@@ -2116,20 +2154,26 @@ function syncVaultTitlesUI(){
 const t=getVaultTitles();
 const sub=document.getElementById("vaultBannerSub");
 if(sub){
-sub.textContent="📁 "+t.passport+" · 📁 "+t.depat+" · 📁 "+t.diploma_cv_curso+" · 📄 PDF";
+sub.textContent="📁 "+t.passport+" · 📁 "+t.depat+" · 📁 "+t.diploma_cv_curso+" · 📁 "+t.docs;
 }
 
 const tabsWrap=document.getElementById("vaultTabs");
 if(tabsWrap){
-const cats=["all","passport","depat","diploma_cv_curso","docs"];
+const tabs=[
+{key:"folders",label:"🗂️ المجلدات"},
+{key:"passport",label:getVaultCatLabel("passport")},
+{key:"depat",label:getVaultCatLabel("depat")},
+{key:"diploma_cv_curso",label:getVaultCatLabel("diploma_cv_curso")},
+{key:"docs",label:getVaultCatLabel("docs")}
+];
 tabsWrap.innerHTML="";
-cats.forEach(c=>{
+tabs.forEach(tb=>{
 const btn=document.createElement("button");
 btn.type="button";
-btn.className="vault-tab"+(vaultCurrentCat===c?" active":"");
-btn.dataset.vcat=c;
-btn.textContent=c==="all"?"✦ كل الملفات":getVaultCatLabel(c);
-btn.onclick=()=>selectVaultCat(c);
+btn.className="vault-tab"+(vaultCurrentCat===tb.key?" active":"");
+btn.dataset.vcat=tb.key;
+btn.textContent=tb.label;
+btn.onclick=()=>selectVaultCat(tb.key);
 tabsWrap.appendChild(btn);
 });
 }
@@ -2144,7 +2188,10 @@ opt.value=c;
 opt.textContent=getVaultCatLabel(c);
 sel.appendChild(opt);
 });
-if(prevVal && ["passport","depat","diploma_cv_curso","docs"].includes(prevVal)){
+const defaultFolder=(vaultCurrentCat==="folders"||vaultCurrentCat==="all")?"docs":vaultCurrentCat;
+if(["passport","depat","diploma_cv_curso","docs"].includes(defaultFolder)){
+sel.value=defaultFolder;
+}else if(prevVal && ["passport","depat","diploma_cv_curso","docs"].includes(prevVal)){
 sel.value=prevVal;
 }
 }
@@ -2190,7 +2237,7 @@ try{localStorage.setItem(VAULT_TITLES_KEY,JSON.stringify(nextTitles));}catch(e){
 syncVaultTitlesUI();
 if(vaultUnlocked)renderVaultItems();
 closeVaultTitlesModal();
-showToast("تحفظات أسماء الملفات");
+showToast("تحفظات أسماء المجلدات");
 }
 
 function bytesToB64(bytes){
@@ -2268,7 +2315,7 @@ const hint=document.getElementById("vaultAuthHint");
 if(!hasPin){
 hint.textContent="أول مرة كتحل الخزنة: دخل رمز سري (4 أرقام أو أكثر) أو برك على فتح بـ Face ID.";
 }else{
-hint.textContent="أرشيف ملفات PDF والوثائق · فتح بـ Face ID أو الرمز السري";
+hint.textContent="أرشيف ملفات PDF والوثائق · منظم داخل مجلدات · فتح بـ Face ID أو الرمز";
 }
 if(vaultUnlocked){
 showUnlockedVaultUI(true);
@@ -2309,6 +2356,8 @@ vaultItemsCache=[];
 await persistVaultItems();
 }
 vaultUnlocked=true;
+vaultCurrentCat="folders";
+openVaultMenuId=null;
 document.getElementById("vaultPinInput").value="";
 syncVaultTitlesUI();
 showUnlockedVaultUI(true);
@@ -2416,6 +2465,7 @@ function lockVaultNow(){
 vaultUnlocked=false;
 vaultSessionKey=null;
 vaultItemsCache=[];
+openVaultMenuId=null;
 closeVaultAddForm();
 showUnlockedVaultUI(false);
 showToast("تقفل باب الخزنة");
@@ -2429,6 +2479,7 @@ localStorage.setItem(VAULT_BLOB_KEY,JSON.stringify(enc));
 
 function selectVaultCat(cat){
 vaultCurrentCat=cat;
+openVaultMenuId=null;
 document.querySelectorAll("#vaultTabs .vault-tab").forEach(b=>{
 b.classList.toggle("active",b.dataset.vcat===cat);
 });
@@ -2441,7 +2492,7 @@ const form=document.getElementById("vaultAddForm");
 form.style.display="block";
 if(editObj){
 vaultEditingId=editObj.id;
-document.getElementById("vaultFormTitle").textContent="✎ تعديل الملف في الأرشيف";
+document.getElementById("vaultFormTitle").textContent="✎ تعديل الملف في المجلد";
 document.getElementById("vCatSelect").value=editObj.cat||"docs";
 document.getElementById("vTitleInput").value=editObj.title||"";
 document.getElementById("vSecretInput").value=editObj.secret||"";
@@ -2449,8 +2500,9 @@ document.getElementById("vNotesInput").value=editObj.notes||"";
 vaultDraftPhoto=editObj.photo||"";
 }else{
 vaultEditingId=null;
-document.getElementById("vaultFormTitle").textContent="📥 إضافة ملف أو PDF للأرشيف";
-document.getElementById("vCatSelect").value=vaultCurrentCat==="all"?"docs":vaultCurrentCat;
+document.getElementById("vaultFormTitle").textContent="📥 إضافة ملف أو PDF للمجلد";
+const targetFolder=(vaultCurrentCat==="folders"||vaultCurrentCat==="all")?"docs":vaultCurrentCat;
+document.getElementById("vCatSelect").value=targetFolder;
 document.getElementById("vTitleInput").value="";
 document.getElementById("vSecretInput").value="";
 document.getElementById("vNotesInput").value="";
@@ -2508,7 +2560,7 @@ ctx.fillStyle="#ffffff";
 ctx.fillRect(0,0,canvas.width,canvas.height);
 await page.render({canvasContext:ctx,viewport:vp}).promise;
 const dataUrl=canvas.toDataURL("image/jpeg",0.82);
-const pagesNote=doc.numPages>1?(" · ملف PDF ("+doc.numPages+" صفحات)"):" · ملف PDF";
+const pagesNote=doc.numPages>1?(" · PDF ("+doc.numPages+" صفحات)"):(" · PDF");
 page.cleanup();
 return {dataUrl:dataUrl,pagesNote:pagesNote};
 }finally{
@@ -2545,7 +2597,8 @@ reader.readAsDataURL(file);
 
 async function autoSavePickedFile(file,catKey,customNotes){
 const cleanName=(file.name||"ملف").replace(/\.pdf$/i,"");
-const notesText=customNotes||((file.type==="application/pdf"||/\.pdf$/i.test(file.name||""))?"ملف PDF محفوظ في الأرشيف":"صورة محفوظة في الأرشيف");
+const isPdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name||"");
+const notesText=customNotes||(isPdf?"PDF محفوظ في المجلد":"صورة محفوظة في المجلد");
 if(!vaultSessionKey){
 vaultSessionKey=getVaultMasterKeyForSession();
 }
@@ -2563,12 +2616,13 @@ title:cleanName,
 secret:"",
 notes:notesText,
 photo:vaultDraftPhoto,
+isPdf:isPdf,
 updatedAt:Date.now()
 });
 vaultItemsCache=existingList;
 await persistVaultItems();
 renderVaultItems();
-showToast("تحفظ في ملفه؛ غادي تلقاه ديما");
+showToast("تحفظ داخل مجلده ("+getVaultCatLabel(catKey)+")");
 }
 
 async function handleVaultFileSelected(file,autoOpenForm){
@@ -2578,7 +2632,7 @@ showToast("لحظة، كيعالج ملف دابا...");
 return;
 }
 pdfBusyLock=true;
-const targetCat=vaultCurrentCat==="all"?"docs":vaultCurrentCat;
+const targetCat=(vaultCurrentCat==="folders"||vaultCurrentCat==="all")?"docs":vaultCurrentCat;
 if(autoOpenForm){
 syncVaultTitlesUI();
 document.getElementById("vaultAddForm").style.display="block";
@@ -2663,9 +2717,10 @@ showToast("اختار PDF أو صورة أو دخل عنوان أولاً");
 return;
 }
 const defaultTitle=getVaultTitles()[cat]||"ملف محفوظ";
+const isPdf=Boolean(/pdf/i.test(notes)||/pdf/i.test(title));
 if(vaultEditingId){
 vaultItemsCache=vaultItemsCache.map(item=>item.id===vaultEditingId?{
-...item,cat,title:title||defaultTitle,secret,notes,photo:vaultDraftPhoto,updatedAt:Date.now()
+...item,cat,title:title||defaultTitle,secret,notes,photo:vaultDraftPhoto,isPdf,updatedAt:Date.now()
 }:item);
 }else{
 vaultItemsCache.unshift({
@@ -2675,11 +2730,13 @@ title:title||defaultTitle,
 secret,
 notes,
 photo:vaultDraftPhoto,
+isPdf,
 updatedAt:Date.now()
 });
 }
 await persistVaultItems();
 closeVaultAddForm();
+if(vaultCurrentCat==="folders")vaultCurrentCat=cat;
 renderVaultItems();
 showToast("تحفظ الملف داخل مجلده");
 }
@@ -2698,9 +2755,9 @@ img.style.display="none";
 
 const noteBox=document.getElementById("vaultPhotoViewNote");
 const parts=[];
+parts.push("📁 المجلد: "+getVaultCatLabel(item.cat));
 if(item.secret)parts.push("📌 النص/المرجع: "+item.secret);
-if(item.notes)parts.push("📝 ملاحظات: "+item.notes);
-if(!parts.length)parts.push("ملف محفوظ في "+getVaultCatLabel(item.cat));
+if(item.notes)parts.push("📝 التفاصيل: "+item.notes);
 noteBox.textContent=parts.join("\n");
 
 const shareBtn=document.getElementById("vaultViewShareBtn");
@@ -2751,60 +2808,136 @@ document.getElementById("vaultPhotoViewModal").classList.remove("open");
 function renderVaultItems(){
 syncVaultTitlesUI();
 const listEl=document.getElementById("vaultItemsList");
-const items=vaultItemsCache.filter(it=>vaultCurrentCat==="all"||it.cat===vaultCurrentCat);
-if(!items.length){
-listEl.innerHTML='<div class="vault-card" style="text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6">الملف فارغ حالياً 📁<br>برك على «إضافة PDF أو صورة» لحفظ ملفاتك داخل هذا المجلد.</div>';
+if(!listEl)return;
+
+if(vaultCurrentCat==="folders"){
+const folders=["passport","depat","diploma_cv_curso","docs"];
+const titles=getVaultTitles();
+const gridDiv=document.createElement("div");
+gridDiv.className="vault-folders-grid";
+
+folders.forEach(catKey=>{
+const count=vaultItemsCache.filter(it=>it.cat===catKey).length;
+const card=document.createElement("button");
+card.type="button";
+card.className="vault-folder-card";
+card.innerHTML=`
+<div style="display:flex;align-items:center;gap:9px;min-width:0">
+<span class="vault-folder-ico">📁</span>
+<div style="min-width:0">
+<div class="vault-folder-name">${escapeHtml(titles[catKey])}</div>
+<div class="vault-folder-count">${count} ${count===1?"عنصر":"عناصر"}</div>
+</div>
+</div>
+<span class="vault-folder-chev">‹</span>
+`;
+card.onclick=()=>selectVaultCat(catKey);
+gridDiv.appendChild(card);
+});
+
+const summaryCard=document.createElement("div");
+summaryCard.className="vault-card";
+summaryCard.style.cssText="text-align:center;color:var(--muted);font-size:11.5px;margin-top:4px";
+summaryCard.textContent="برك على أي مجلد لفتح ملفاته المرتبة بحال iPhone Files (المجموع: "+vaultItemsCache.length+" ملف).";
+
+listEl.replaceChildren(gridDiv,summaryCard);
 return;
 }
+
+const items=vaultItemsCache.filter(it=>it.cat===vaultCurrentCat);
 const frag=document.createDocumentFragment();
+
+const bar=document.createElement("div");
+bar.className="vault-breadcrumb";
+const backBtn=document.createElement("button");
+backBtn.type="button";
+backBtn.className="vault-back-link";
+backBtn.textContent="← المجلدات";
+backBtn.onclick=()=>selectVaultCat("folders");
+const folderTitleSpan=document.createElement("span");
+folderTitleSpan.style.cssText="font-weight:800;color:var(--gold2)";
+folderTitleSpan.textContent=getVaultCatLabel(vaultCurrentCat)+" ("+items.length+")";
+bar.append(backBtn,folderTitleSpan);
+frag.appendChild(bar);
+
+if(!items.length){
+const emptyBox=document.createElement("div");
+emptyBox.className="vault-card";
+emptyBox.style.cssText="text-align:center;color:var(--muted);font-size:12px;line-height:1.6";
+emptyBox.innerHTML="هاد المجلد خاوي دابا 📁<br>برك على «إضافة PDF أو صورة» لحفظ ملفك داخلو.";
+frag.appendChild(emptyBox);
+listEl.replaceChildren(frag);
+return;
+}
+
 items.forEach(it=>{
-const card=document.createElement("div");
-card.className="vault-card";
+const row=document.createElement("div");
+row.className="vault-file-row";
+row.style.flexDirection="column";
+row.style.alignItems="stretch";
 
-const dateStr=it.updatedAt?new Date(it.updatedAt).toLocaleDateString("ar-MA"):"";
-const head=document.createElement("div");
-head.className="vault-card-head";
-head.innerHTML='<div><div class="vault-card-title">'+escapeHtml(it.title)+'</div><div class="vault-card-meta">'+escapeHtml(getVaultCatLabel(it.cat))+(dateStr?" · "+dateStr:"")+'</div></div>';
-card.appendChild(head);
-
-if(it.secret){
-const secBox=document.createElement("div");
-secBox.className="vault-secret-line";
-secBox.textContent=it.secret;
-card.appendChild(secBox);
-}
-
-if(it.notes){
-const noteDiv=document.createElement("div");
-noteDiv.style.cssText="font-size:12px;color:#d5d6dc;line-height:1.45;margin-top:4px";
-noteDiv.textContent=it.notes;
-card.appendChild(noteDiv);
-}
+const topLine=document.createElement("div");
+topLine.style.cssText="display:flex;align-items:center;gap:10px;width:100%";
 
 if(it.photo){
-const img=document.createElement("img");
-img.className="vault-doc-thumb";
-img.src=it.photo;
-img.alt=it.title||"ملف";
-img.title="برك لفتح الملف في صفحة كبيرة";
-img.onclick=()=>openVaultLargePage(it);
-card.appendChild(img);
+const thumb=document.createElement("img");
+thumb.className="vault-row-thumb";
+thumb.src=it.photo;
+thumb.alt=it.title||"ملف";
+thumb.onclick=()=>openVaultLargePage(it);
+topLine.appendChild(thumb);
+}else{
+const iconBox=document.createElement("div");
+iconBox.className="vault-row-iconbox";
+iconBox.textContent=it.isPdf?"📕":"📄";
+topLine.appendChild(iconBox);
 }
 
-const actBar=document.createElement("div");
-actBar.className="vault-card-actions";
+const mainInfo=document.createElement("div");
+mainInfo.className="vault-row-main";
+mainInfo.onclick=()=>openVaultLargePage(it);
+
+const dateStr=it.updatedAt?new Date(it.updatedAt).toLocaleDateString("ar-MA"):"";
+const kindTag=it.isPdf?"PDF":(it.photo?"صورة":"ملاحظة");
+const subParts=[kindTag];
+if(dateStr)subParts.push(dateStr);
+if(it.secret)subParts.push(it.secret);
+
+const titleEl=document.createElement("div");
+titleEl.className="vault-row-title";
+titleEl.textContent=it.title||"ملف محفوظ";
+
+const subEl=document.createElement("div");
+subEl.className="vault-row-sub";
+subEl.textContent=subParts.join(" · ");
+
+mainInfo.append(titleEl,subEl);
+topLine.appendChild(mainInfo);
+
+const moreBtn=document.createElement("button");
+moreBtn.type="button";
+moreBtn.className="vault-more-btn";
+moreBtn.textContent="•••";
+moreBtn.title="خيارات الملف";
+
+const menuBar=document.createElement("div");
+menuBar.className="vault-row-menu"+(openVaultMenuId===it.id?" open":"");
+
+moreBtn.onclick=function(e){
+e.stopPropagation();
+openVaultMenuId=(openVaultMenuId===it.id)?null:it.id;
+menuBar.classList.toggle("open",openVaultMenuId===it.id);
+};
 
 const openBigBtn=document.createElement("button");
 openBigBtn.type="button";openBigBtn.className="v-act-btn primary";
-openBigBtn.textContent="📖 فتح في صفحة كبيرة";
+openBigBtn.textContent="📖 عرض كبير";
 openBigBtn.onclick=()=>openVaultLargePage(it);
-actBar.appendChild(openBigBtn);
 
 const copyBtn=document.createElement("button");
 copyBtn.type="button";copyBtn.className="v-act-btn";
 copyBtn.textContent="📋 نسخ";
 copyBtn.onclick=()=>copyTextValue(it.secret||it.notes||it.title,"تنسخ المحتوى");
-actBar.appendChild(copyBtn);
 
 const editBtn=document.createElement("button");
 editBtn.type="button";editBtn.className="v-act-btn";
@@ -2816,15 +2949,18 @@ delBtn.type="button";delBtn.className="v-act-btn danger";
 delBtn.textContent="🗑️ حذف";
 delBtn.onclick=async function(){
 vaultItemsCache=vaultItemsCache.filter(x=>x.id!==it.id);
+if(openVaultMenuId===it.id)openVaultMenuId=null;
 await persistVaultItems();
 renderVaultItems();
 showToast("تحيد الملف");
 };
 
-actBar.append(editBtn,delBtn);
-card.appendChild(actBar);
-frag.appendChild(card);
+menuBar.append(openBigBtn,copyBtn,editBtn,delBtn);
+topLine.appendChild(moreBtn);
+row.append(topLine,menuBar);
+frag.appendChild(row);
 });
+
 listEl.replaceChildren(frag);
 }
 
