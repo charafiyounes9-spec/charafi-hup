@@ -738,7 +738,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div class="match-banner-badge">⚽</div>
 <div>
 <div class="tr-banner-title">CHARAFI MATCH CENTER</div>
-<div class="tr-banner-sub">البارح · اليوم · غداً · تحديث يومي بتوقيت إسبانيا</div>
+<div class="tr-banner-sub" id="mcBannerSub">البارح · اليوم · غداً · تحديث أوتوماتيكي بتوقيت إسبانيا</div>
 </div>
 </div>
 <span class="tr-banner-pill">المباريات</span>
@@ -804,11 +804,11 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div class="mc-crown">⚽</div>
 <div>
 <div class="mc-main-title">CHARAFI MATCH CENTER</div>
-<div class="mc-sub-title" id="mcClockInfo">توقيت إسبانيا · النتائج والمواعيد</div>
+<div class="mc-sub-title" id="mcClockInfo">توقيت إسبانيا · تحديث يومي تلقائي</div>
 </div>
 </div>
 <div class="mc-top-actions">
-<button class="mc-icon-btn" type="button" onclick="refreshMatchesFeed(true)">↻ تحديث</button>
+<button class="mc-icon-btn" type="button" onclick="refreshMatchesFeed(true, true)">↻ تحديث</button>
 <button class="mc-icon-btn gold" type="button" onclick="openMatchFormModal()">＋ مباراة</button>
 </div>
 </div>
@@ -1331,7 +1331,7 @@ const VAULT_BLOB_KEY = "charafi_secret_docs_vault_blob_v3";
 const VAULT_PIN_HASH_KEY = "charafi_secret_vault_pin_hash_v1";
 const VAULT_PASSKEY_ID_KEY = "charafi_secret_vault_passkey_id_v1";
 const VAULT_TITLES_KEY = "charafi_secret_vault_custom_titles_v1";
-const MATCHES_CACHE_PREFIX = "charafi_mc_day_v3_";
+const MATCHES_CACHE_PREFIX = "charafi_mc_day_v4_";
 
 const CATEGORIES = [
 {id:"social",label:"💬 مواقع التواصل"},
@@ -1354,7 +1354,7 @@ const RESTRICTED_IOS_SCHEMES = /^(App-Prefs|prefs|camera|contacts):/i;
 const LOCAL_ONLY_SCHEMES = /^(calshow|calcshow|mobilenotes):/i;
 
 /* =========================================================
-   ⚽ CHARAFI MATCH CENTER (REAL DAILY MATCHES + SPAIN TIME)
+   ⚽ CHARAFI MATCH CENTER (AUTO DAILY SYNC + SPAIN TIME)
    ========================================================= */
 const DAY_OFFSETS = {
 yesterday: -1,
@@ -1422,13 +1422,13 @@ if(el) el.textContent = formatShortDm(getSpainDateObj(off));
 
 function classifyLeagueKey(leagueName){
 const s = String(leagueName || "").toLowerCase();
-if(/spanish la liga|la liga|primera division|copa del rey|spain/.test(s)) return "spain";
-if(/english premier league|premier league|efl cup|fa cup|england/.test(s)) return "england";
-if(/italian serie a|serie a|coppa italia|italy/.test(s)) return "italy";
-if(/botola|morocco|moroccan/.test(s)) return "morocco";
-if(/caf|africa|african|champions league africa/.test(s)) return "africa";
-if(/uefa champions league|champions league|europa league|conference league|uefa/.test(s)) return "europe";
-return null;
+if(/la liga|primera division|copa del rey|spain|spanish|segunda/.test(s)) return "spain";
+if(/premier league|efl|fa cup|england|english|championship/.test(s)) return "england";
+if(/serie a|coppa italia|italy|italian|serie b/.test(s)) return "italy";
+if(/botola|morocco|moroccan|maroc/.test(s)) return "morocco";
+if(/caf|africa|african|champions league africa|confederation/.test(s)) return "africa";
+if(/champions league|europa league|conference league|uefa|bundesliga|ligue 1|friendly|friendlies|international/.test(s)) return "europe";
+return "europe";
 }
 
 function convertUtcEventToSpainTime(dateStr, timeStr){
@@ -1457,7 +1457,7 @@ if(navigator.onLine === false) return null;
 
 try{
 const url = `${SPORTSDB_EVENTS_BY_DAY}?d=${encodeURIComponent(isoDate)}&s=Soccer`;
-const res = await fetch(url);
+const res = await fetch(url, { cache: "no-store" });
 if(!res.ok) return null;
 const data = await res.json();
 const events = Array.isArray(data && data.events) ? data.events : [];
@@ -1465,12 +1465,11 @@ if(!events.length) return [];
 
 const mapped = [];
 for(const ev of events){
-const lKey = classifyLeagueKey(ev.strLeague);
-if(!lKey) continue;
 const homeEs = (ev.strHomeTeam || "").trim();
 const awayEs = (ev.strAwayTeam || "").trim();
 if(!homeEs || !awayEs) continue;
 
+const lKey = classifyLeagueKey(ev.strLeague);
 const spainTime = convertUtcEventToSpainTime(ev.dateEvent || isoDate, ev.strTime);
 const hasScore = ev.intHomeScore !== null && ev.intHomeScore !== undefined && ev.intHomeScore !== "" &&
 ev.intAwayScore !== null && ev.intAwayScore !== undefined && ev.intAwayScore !== "";
@@ -1514,7 +1513,7 @@ homeLineup: [homeEs + " (التشكيلة الرسمية / المتوقعة)"],
 awayLineup: [awayEs + " (التشكيلة الرسمية / المتوقعة)"],
 channels: [ev.strVenue || "حسب البث المتوفر"]
 });
-if(mapped.length >= 28) break;
+if(mapped.length >= 36) break;
 }
 
 return mapped;
@@ -1539,6 +1538,7 @@ function saveCachedDayMatches(dayKey, isoDate, items){
 try{
 localStorage.setItem(MATCHES_CACHE_PREFIX + dayKey, JSON.stringify({
 isoDate: isoDate,
+syncedAt: Date.now(),
 items: items
 }));
 }catch(e){}
@@ -1553,7 +1553,7 @@ let mcLastSyncMessage = "";
 
 function updateSpainClockLabel(){
 const el = document.getElementById("mcClockInfo");
-if(!el) return;
+const bannerSub = document.getElementById("mcBannerSub");
 try{
 const nowEs = new Intl.DateTimeFormat("es-ES",{
 timeZone:"Europe/Madrid",
@@ -1563,9 +1563,32 @@ month:"2-digit",
 hour:"2-digit",
 minute:"2-digit"
 }).format(new Date());
-el.textContent = "توقيت إسبانيا · " + nowEs;
+if(el) el.textContent = "توقيت إسبانيا · " + nowEs;
+if(bannerSub) bannerSub.textContent = "البارح · اليوم · غداً · تحديث تلقائي (" + nowEs + ")";
 }catch(e){
-el.textContent = "توقيت إسبانيا · النتائج والمواعيد";
+if(el) el.textContent = "توقيت إسبانيا · النتائج والمواعيد";
+}
+}
+
+async function autoSyncAllThreeDays(forceRefresh){
+if(navigator.onLine === false) return;
+const days = ["yesterday", "today", "tomorrow"];
+for(const dKey of days){
+const isoDate = formatIsoDate(getSpainDateObj(DAY_OFFSETS[dKey] ?? 0));
+const existing = loadCachedDayMatches(dKey, isoDate);
+if(!forceRefresh && existing && existing.length > 0) continue;
+const liveItems = await fetchLiveMatchesForDay(dKey);
+if(Array.isArray(liveItems)){
+const manualItems = (existing || []).filter(m=>m && m.manual === true);
+const combined = [...manualItems, ...liveItems];
+saveCachedDayMatches(dKey, isoDate, combined);
+if(dKey === mcDay){
+mcMatches = combined;
+if(document.getElementById("matchCenterModal").classList.contains("open")){
+renderMatchCenter();
+}
+}
+}
 }
 }
 
@@ -1580,7 +1603,7 @@ mcMatches = cached;
 }
 renderMatchCenter();
 document.getElementById("matchCenterModal").classList.add("open");
-await refreshMatchesFeed(false);
+await refreshMatchesFeed(false, false);
 }
 
 function closeMatchCenter(){
@@ -1597,7 +1620,7 @@ const cached = loadCachedDayMatches(mcDay, currentIso);
 mcMatches = cached || [];
 mcLastSyncMessage = "";
 renderMatchCenter();
-await refreshMatchesFeed(false);
+await refreshMatchesFeed(false, false);
 }
 
 function selectMatchLeague(leagueKey){
@@ -1608,7 +1631,7 @@ c.classList.toggle("active", c.dataset.mleague === leagueKey);
 renderMatchCenter();
 }
 
-async function refreshMatchesFeed(showFeedback){
+async function refreshMatchesFeed(showFeedback, forceNetwork){
 syncDayTabDates();
 updateSpainClockLabel();
 if(mcSyncInFlight) return;
@@ -1618,19 +1641,31 @@ const targetDay = mcDay;
 const targetIso = formatIsoDate(getSpainDateObj(DAY_OFFSETS[targetDay] ?? 0));
 
 try{
+const existingCache = loadCachedDayMatches(targetDay, targetIso);
+if(!forceNetwork && existingCache && existingCache.length > 0){
+if(mcDay === targetDay){
+mcMatches = existingCache;
+mcLastSyncMessage = "";
+renderMatchCenter();
+}
+autoSyncAllThreeDays(false).catch(()=>{});
+return;
+}
+
 const liveDayItems = await fetchLiveMatchesForDay(targetDay);
 if(Array.isArray(liveDayItems)){
-const manualItems = (loadCachedDayMatches(targetDay, targetIso) || []).filter(m=>m && m.manual === true);
+const manualItems = (existingCache || []).filter(m=>m && m.manual === true);
 const combined = [...manualItems, ...liveDayItems];
 saveCachedDayMatches(targetDay, targetIso, combined);
 if(mcDay === targetDay){
 mcMatches = combined;
-mcLastSyncMessage = combined.length ? "" : `ما كايناش مباريات رسمية من المصدر فـ ${formatShortDm(getSpainDateObj(DAY_OFFSETS[targetDay] ?? 0))}، تقدر تزيد مباراة يدوياً من «＋ مباراة».`;
+mcLastSyncMessage = combined.length ? "" : `ما كايناش مباريات مسجلة فـ ${formatShortDm(getSpainDateObj(DAY_OFFSETS[targetDay] ?? 0))}، تقدر تزيد مباراة يدوياً من «＋ مباراة».`;
 renderMatchCenter();
 }
+autoSyncAllThreeDays(false).catch(()=>{});
 if(showFeedback) showToast("تحدّث جدول المباريات ديال " + formatShortDm(getSpainDateObj(DAY_OFFSETS[targetDay] ?? 0)));
 }else{
-const cached = loadCachedDayMatches(targetDay, targetIso) || [];
+const cached = existingCache || [];
 if(mcDay === targetDay){
 mcMatches = cached;
 mcLastSyncMessage = "تعذر الاتصال بمصدر المباريات المباشر دابا، تأكد من الإنترنت أو زيد مباراة يدوياً.";
@@ -1872,6 +1907,7 @@ pill.classList.toggle("offline",!online);
 text.textContent=online?"متصل":"أوفلاين";
 if(notify){
 showToast(online?"رجع الاتصال بالإنترنت":"انقطع الاتصال بالإنترنت");
+if(online) autoSyncAllThreeDays(false).catch(()=>{});
 }
 }
 
@@ -3186,13 +3222,14 @@ if(navigator.onLine===false){
 showToast("ما كاينش إنترنت للتحديث دابا");
 return;
 }
-showToast("جاري تحديث الصفحة...");
+showToast("جاري تحديث الصفحة والمباريات...");
 try{
 if("caches" in window){
 const keys=await caches.keys();
 await Promise.all(keys.map(k=>caches.delete(k)));
 }
 }catch(e){}
+await autoSyncAllThreeDays(true).catch(()=>{});
 window.location.href=window.location.pathname+"?reload="+Date.now();
 }
 
@@ -3869,10 +3906,12 @@ renderQuickCommands();
 })();
 
 syncDayTabDates();
+updateSpainClockLabel();
 syncVaultTitlesUI();
 updateNetworkUI(false);
 applyFocusMode();
 render();
+autoSyncAllThreeDays(false).catch(()=>{});
 </script>
 </body>
 </html>
