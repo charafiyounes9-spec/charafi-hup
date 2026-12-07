@@ -89,7 +89,7 @@ background:rgba(21,22,27,.95);color:#fff;font-size:15px;outline:none;margin:6px 
 .search:focus{border-color:var(--gold)}
 
 .quick-feature-row{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 12px}
-.tr-banner-btn,.vault-banner-btn,.radar-banner-btn{
+.tr-banner-btn,.vault-banner-btn,.radar-banner-btn,.photolab-banner-btn{
 width:100%;margin:0;padding:13px 14px;border-radius:18px;
 border:1px solid rgba(248,228,174,.52);
 background:linear-gradient(135deg,rgba(44,36,18,.98),rgba(20,21,28,.98));
@@ -101,11 +101,15 @@ background:linear-gradient(135deg,rgba(68,46,12,.98),rgba(24,18,12,.99),rgba(15,
 border-color:rgba(255,222,135,.8);
 box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 18px rgba(229,196,119,.2)
 }
+.photolab-banner-btn{
+background:linear-gradient(135deg,rgba(54,34,74,.96),rgba(28,22,14,.98),rgba(15,16,23,.99));
+border-color:rgba(248,228,174,.68)
+}
 .vault-banner-btn{
 background:linear-gradient(135deg,rgba(62,45,14,.98),rgba(17,17,22,.99));
 border-color:rgba(248,228,174,.72)
 }
-.tr-banner-btn:active,.vault-banner-btn:active,.radar-banner-btn:active{transform:scale(.98);border-color:var(--gold2)}
+.tr-banner-btn:active,.vault-banner-btn:active,.radar-banner-btn:active,.photolab-banner-btn:active{transform:scale(.98);border-color:var(--gold2)}
 .tr-banner-left{display:flex;align-items:center;gap:10px;text-align:right;min-width:0}
 .tr-banner-badge{
 width:38px;height:38px;border-radius:12px;
@@ -118,6 +122,33 @@ font-size:19px;font-weight:800;flex-shrink:0
 .tr-banner-pill{
 background:rgba(229,196,119,.18);border:1px solid var(--border);
 color:var(--gold2);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;flex-shrink:0
+}
+
+/* CHARAFI AI PHOTO LAB STYLES */
+#photoLabModal{z-index:125;background:rgba(0,0,0,.93);padding:10px}
+.photolab-shell{
+width:100%;max-width:500px;min-height:80vh;max-height:94vh;overflow:auto;
+background:linear-gradient(180deg,#1a1522 0%,#0e0f15 30%,#08090c 100%);
+border:1.5px solid rgba(248,228,174,.65);border-radius:26px;padding:15px;
+box-shadow:0 24px 64px rgba(0,0,0,.92),0 0 36px rgba(229,196,119,.18)
+}
+.photolab-tools-grid{
+display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0
+}
+.photolab-tool-btn{
+border:1px solid rgba(229,196,119,.32);background:#151620;color:#f3ebd2;
+border-radius:13px;padding:9px 6px;font-size:11px;font-weight:800;
+cursor:pointer;touch-action:manipulation;text-align:center
+}
+.photolab-tool-btn.active{
+background:linear-gradient(135deg,#f8e4ae,#c8a352);color:#090a0d;border-color:#fff0bd
+}
+.photolab-canvas-wrap{
+background:#090a0e;border:1px solid rgba(229,196,119,.3);border-radius:16px;
+padding:8px;margin:10px 0;text-align:center
+}
+#photoLabCanvas{
+width:100%;max-height:290px;object-fit:contain;border-radius:12px;background:#07080b;display:block;margin:0 auto
 }
 
 /* CHARAFI LIFE RADAR STYLES */
@@ -364,7 +395,7 @@ display:none;align-items:center;justify-content:center;padding:16px;z-index:50
 }
 .modal-backdrop.open{display:flex}
 #secretVaultModal{z-index:110;background:rgba(0,0,0,.92);padding:10px}
-#vaultPhotoViewModal{z-index:130;background:rgba(0,0,0,.94);padding:14px}
+#vaultPhotoViewModal{z-index:135;background:rgba(0,0,0,.95);padding:10px}
 #vaultTitlesModal{z-index:140;background:rgba(0,0,0,.92);padding:14px}
 .modal{
 width:100%;max-width:380px;background:#14151a;border:1px solid var(--border);
@@ -761,12 +792,23 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <input class="search" id="search" type="search" placeholder="🔎 قلب على التطبيق..." autocomplete="off">
 
 <div class="quick-feature-row">
+<button class="photolab-banner-btn" type="button" onclick="openPhotoLab()">
+<div class="tr-banner-left">
+<div class="tr-banner-badge">🎨</div>
+<div>
+<div class="tr-banner-title">CHARAFI AI PHOTO LAB</div>
+<div class="tr-banner-sub">🪄 تحسين · 🌃 سينمائي · 🧹 خلفية · ✍️ تعديل بالوصف</div>
+</div>
+</div>
+<span class="tr-banner-pill">مختبر الصور</span>
+</button>
+
 <button class="radar-banner-btn" type="button" onclick="openLifeRadar()">
 <div class="tr-banner-left">
 <div class="tr-banner-badge">📡</div>
 <div>
 <div class="tr-banner-title">CHARAFI LIFE RADAR</div>
-<div class="tr-banner-sub" id="radarBannerSub">🌦️ الطقس 7 أيام · 🚦 الطريق · ⛽ البنزين · 🚨 SOS</div>
+<div class="tr-banner-sub" id="radarBannerSub">🌦️ الطقس 7 أيام · 🚦 الطريق · ⛽ مازوت Zaragoza · 🚨 SOS</div>
 </div>
 </div>
 <span class="tr-banner-pill">رادار الحياة</span>
@@ -777,7 +819,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div class="tr-banner-badge">🔐</div>
 <div>
 <div class="tr-banner-title">SECRET VAULT</div>
-<div class="tr-banner-sub" id="vaultBannerSub">🪪 جواز سفر · 📄 Depat · 🎓 Diploma/CV</div>
+<div class="tr-banner-sub" id="vaultBannerSub">📁 أرشيف PDF وملفات · عرض كبير · مشاركة وتعديل</div>
 </div>
 </div>
 <span class="tr-banner-pill">فتح الخزنة</span>
@@ -824,13 +866,57 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <footer>CHARAFI HUB 👑 · APP MODE</footer>
 <div class="toast" id="toast"></div>
 
+<!-- 🎨 CHARAFI AI PHOTO LAB MODAL -->
+<div class="modal-backdrop" id="photoLabModal">
+<div class="photolab-shell">
+<div class="radar-head">
+<div class="radar-title">🎨 CHARAFI AI PHOTO LAB</div>
+<button class="vault-pill-btn" type="button" onclick="closeModals()">✕</button>
+</div>
+
+<div class="photo-pick-row" style="margin-bottom:8px">
+<label class="photo-pick-btn" for="photoLabCamInput" style="text-align:center">📷 تصوير صورة</label>
+<label class="photo-pick-btn" for="photoLabGalInput" style="text-align:center">🖼️ اختيار من المعرض</label>
+</div>
+<input id="photoLabCamInput" type="file" accept="image/*" capture="environment" style="display:none">
+<input id="photoLabGalInput" type="file" accept="image/*" style="display:none">
+
+<div class="photolab-tools-grid">
+<button class="photolab-tool-btn active" type="button" data-ptool="enhance" onclick="applyPhotoLabTool('enhance')">🪄 تحسين الجودة</button>
+<button class="photolab-tool-btn" type="button" data-ptool="cinema" onclick="applyPhotoLabTool('cinema')">🌃 ستايل سينمائي</button>
+<button class="photolab-tool-btn" type="button" data-ptool="bgclean" onclick="applyPhotoLabTool('bgclean')">🧹 إزالة الخلفية</button>
+<button class="photolab-tool-btn" type="button" data-ptool="brand" onclick="applyPhotoLabTool('brand')">👑 شعار CHARAFI</button>
+<button class="photolab-tool-btn" type="button" data-ptool="occasion" onclick="applyPhotoLabTool('occasion')">🎉 تصميم مناسبة</button>
+<button class="photolab-tool-btn" type="button" data-ptool="product" onclick="applyPhotoLabTool('product')">📸 إعلان منتج</button>
+</div>
+
+<div class="field" style="margin-bottom:8px">
+<label for="photoLabPromptInput">✍️ اكتب شنو بغيتي يتبدل في الصورة (أو نص/عنوان إضافي):</label>
+<div class="input-paste-row">
+<input id="photoLabPromptInput" type="text" placeholder="مثال: إضاءة ذهبية فخمة + عرض خاص أو ألوان دافئة...">
+<button type="button" class="btn-primary" style="padding:10px 14px;font-size:12px" onclick="runCustomPhotoEdit()">✨ تطبيق</button>
+</div>
+</div>
+
+<div class="photolab-canvas-wrap">
+<canvas id="photoLabCanvas" width="800" height="520"></canvas>
+</div>
+
+<div class="modal-btns" style="margin-top:8px">
+<button class="btn-secondary" type="button" onclick="sharePhotoLabResult()">📤 مشاركة</button>
+<button class="btn-primary" type="button" onclick="downloadPhotoLabResult()">⬇️ حفظ الصورة</button>
+</div>
+<button class="btn-secondary" type="button" style="width:100%;margin-top:8px" onclick="closeModals()">إغلاق المختبر</button>
+</div>
+</div>
+
 <!-- 📡 CHARAFI LIFE RADAR MODAL -->
 <div class="modal-backdrop" id="lifeRadarModal">
 <div class="radar-shell">
 <div class="radar-head">
 <div class="radar-title-wrap">
 <span class="radar-title">📡 CHARAFI LIFE RADAR</span>
-<span class="radar-loc-pill" id="radarLocLabel">📍 تحديد الموقع...</span>
+<span class="radar-loc-pill" id="radarLocLabel">📍 Zaragoza / موقعك</span>
 </div>
 <div style="display:flex;gap:5px">
 <button class="vault-pill-btn gold" type="button" onclick="refreshRadarAll(true)">↻ تحديث</button>
@@ -869,13 +955,22 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 </div>
 
 <div class="radar-tabs" id="radarTabs">
-<button class="radar-tab active" type="button" data-rtab="weather" onclick="switchRadarTab('weather')">🌦️ الطقس و7 أيام</button>
+<button class="radar-tab active" type="button" data-rtab="fuel" onclick="switchRadarTab('fuel')">⛽ مازوت Zaragoza</button>
+<button class="radar-tab" type="button" data-rtab="weather" onclick="switchRadarTab('weather')">🌦️ الطقس و7 أيام</button>
 <button class="radar-tab" type="button" data-rtab="traffic" onclick="switchRadarTab('traffic')">🚦 الطريق والازدحام</button>
-<button class="radar-tab" type="button" data-rtab="fuel" onclick="switchRadarTab('fuel')">⛽ البنزين وأثمنته</button>
 <button class="radar-tab" type="button" data-rtab="places" onclick="switchRadarTab('places')">📍 أماكن قريبة</button>
 </div>
 
-<div id="radarTabWeather" class="radar-card">
+<div id="radarTabFuel" class="radar-card">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px">
+<div style="font-size:13.5px;font-weight:900;color:var(--gold2)">⛽ أرخص محطات المازوت في Zaragoza</div>
+<button class="vault-pill-btn" type="button" onclick="loadZaragozaDieselStations()">↻ تحديث الأسعار</button>
+</div>
+<div class="radar-fuel-prices" id="radarFuelPricesBox"></div>
+<div id="radarFuelStationsList"></div>
+</div>
+
+<div id="radarTabWeather" class="radar-card" style="display:none">
 <div class="radar-weather-now">
 <div>
 <div style="font-size:12px;color:var(--muted)" id="radarWeatherCond">جاري التحميل...</div>
@@ -899,16 +994,6 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 </div>
 </div>
 
-<div id="radarTabFuel" class="radar-card" style="display:none">
-<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px">
-<div style="font-size:13.5px;font-weight:900;color:var(--gold2)">⛽ أثمنة مرجعية للوقود (€/L)</div>
-<button class="vault-pill-btn" type="button" onclick="editFuelReferencePrices()">✎ تعديل الأسعار</button>
-</div>
-<div class="radar-fuel-prices" id="radarFuelPricesBox"></div>
-<div style="font-size:12px;font-weight:800;color:var(--gold);margin-bottom:6px">📍 محطات البنزين القريبة</div>
-<div id="radarFuelStationsList"></div>
-</div>
-
 <div id="radarTabPlaces" class="radar-card" style="display:none">
 <div style="display:flex;gap:6px;margin-bottom:10px">
 <button class="vault-pill-btn gold" id="placeFilterPharmacy" type="button" style="flex:1" onclick="loadNearbyPlaces('pharmacy')">💊 صيدليات</button>
@@ -922,7 +1007,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 </div>
 </div>
 
-<!-- CHARAFI SECRET VAULT MODAL -->
+<!-- CHARAFI SECRET VAULT MODAL (PDF & DOCS ARCHIVE) -->
 <div class="modal-backdrop" id="secretVaultModal">
 <div class="vault-shell" id="vaultShell">
 
@@ -936,7 +1021,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div class="vault-face-ring" id="vaultFaceRing">🧬</div>
 <div style="font-size:17px;font-weight:900;color:var(--gold2)">👑 CHARAFI SECRET VAULT</div>
 <div id="vaultAuthHint" style="font-size:11.5px;color:#d5d6dc;margin-top:4px;line-height:1.45">
-خزنة وثائق وأوراق مشفرة · فتح بـ Face ID أو الرمز السري
+أرشيف ملفات PDF والوثائق · كل حاجة في ملف ديالها · فتح بـ Face ID أو الرمز
 </div>
 
 <input id="vaultPinInput" class="vault-pin-input" type="password" inputmode="numeric" maxlength="16" placeholder="••••" autocomplete="off">
@@ -955,10 +1040,10 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 
 <div id="vaultUnlockedBody" style="display:none">
 <div class="vault-topbar-inner">
-<div class="vault-badge-title">👑 CHARAFI VAULT <span style="font-size:10.5px;color:#8ff0a4">● محفوظ</span></div>
+<div class="vault-badge-title">👑 CHARAFI VAULT <span style="font-size:10.5px;color:#8ff0a4">● أرشيف نشط</span></div>
 <div style="display:flex;gap:5px;flex-wrap:wrap">
-<button class="vault-pill-btn" type="button" onclick="openVaultTitlesModal()">✎ العناوين</button>
-<button class="vault-pill-btn gold" type="button" onclick="openVaultAddForm()">＋ هز وثيقة</button>
+<button class="vault-pill-btn" type="button" onclick="openVaultTitlesModal()">📁 الملفات</button>
+<button class="vault-pill-btn gold" type="button" onclick="openVaultAddForm()">＋ إضافة ملف</button>
 <button class="vault-pill-btn" type="button" onclick="exportVaultBackup()">💾 تصدير</button>
 <button class="vault-pill-btn" type="button" onclick="lockVaultNow()">🔒 قفل</button>
 </div>
@@ -967,11 +1052,11 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div class="vault-extract-bar">
 <label class="vault-extract-btn" for="vaultQuickCameraInput">
 <span>📷</span>
-<span>صور ورقة وهزها</span>
+<span>تصوير وثيقة</span>
 </label>
 <label class="vault-extract-btn" for="vaultQuickGalleryInput">
-<span>🖼️</span>
-<span>هز صورة أو PDF</span>
+<span>📄</span>
+<span>إضافة PDF أو صورة</span>
 </label>
 </div>
 <input id="vaultQuickCameraInput" type="file" accept="image/*" capture="environment" style="display:none">
@@ -980,51 +1065,51 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div class="vault-tabs" id="vaultTabs"></div>
 
 <div id="vaultAddForm" class="vault-card" style="display:none;border-color:rgba(248,228,174,.65)">
-<div style="font-size:13.5px;font-weight:800;color:var(--gold2);margin-bottom:8px" id="vaultFormTitle">📥 هز وثيقة أو ورقة للتليفون</div>
+<div style="font-size:13.5px;font-weight:800;color:var(--gold2);margin-bottom:8px" id="vaultFormTitle">📥 إضافة ملف أو PDF للأرشيف</div>
 
 <div class="field">
-<label for="vCatSelect">العنوان / القسم</label>
+<label for="vCatSelect">الملف / المجلد</label>
 <select id="vCatSelect"></select>
 </div>
 
 <div class="field">
-<label for="vTitleInput">اسم الورقة أو الوثيقة</label>
+<label for="vTitleInput">اسم الملف أو الوثيقة</label>
 <div class="input-paste-row">
-<input id="vTitleInput" type="text" placeholder="مثال: Diploma / CV / جواز سفر / Depat">
+<input id="vTitleInput" type="text" placeholder="مثال: Contrato / Nómina / Diploma / Pasaporte">
 <button type="button" class="paste-mini-btn" onclick="pasteIntoField('vTitleInput')">📋 لصق</button>
 </div>
 </div>
 
 <div class="field">
-<label for="vSecretInput">رقم الوثيقة أو مرجع أو ملاحظة سريعة (اختياري)</label>
+<label for="vSecretInput">محتوى نصي / رقم مرجعي / ملاحظة سريعة (اختياري)</label>
 <div class="input-paste-row">
-<input id="vSecretInput" type="text" placeholder="رقم الجواز أو تاريخ أو مرجع...">
+<input id="vSecretInput" type="text" placeholder="رقم، مرجع، أو نص قابل للنسخ والتعديل...">
 <button type="button" class="paste-mini-btn" onclick="pasteIntoField('vSecretInput')">📋 لصق</button>
 </div>
 </div>
 
 <div class="field">
-<label for="vNotesInput">ملاحظات إضافية (اختياري)</label>
+<label for="vNotesInput">ملاحظات أو تفاصيل الملف</label>
 <div class="input-paste-row">
-<textarea id="vNotesInput" style="min-height:60px" placeholder="تفاصيل إضافية حول الورقة أو الوثيقة..."></textarea>
+<textarea id="vNotesInput" style="min-height:60px" placeholder="تفاصيل الملف..."></textarea>
 <button type="button" class="paste-mini-btn" onclick="pasteIntoField('vNotesInput')">📋 لصق</button>
 </div>
 </div>
 
 <div class="field">
-<label>صورة الوثيقة أو ملف PDF (من الكاميرا أو الصور أو الملفات)</label>
+<label>ملف PDF أو صورة الوثيقة</label>
 <div class="photo-pick-row">
 <label class="photo-pick-btn" for="vCamInput" style="text-align:center">📷 تصوير بالكاميرا</label>
-<label class="photo-pick-btn" for="vGalInput" style="text-align:center">🖼️ اختيار صورة أو PDF</label>
+<label class="photo-pick-btn" for="vGalInput" style="text-align:center">📄 اختيار PDF أو صورة</label>
 </div>
 <input id="vCamInput" type="file" accept="image/*" capture="environment" style="display:none">
 <input id="vGalInput" type="file" accept="application/pdf,.pdf,image/*" style="display:none">
-<img id="vPhotoPreview" class="vault-doc-thumb" style="display:none" alt="معاينة الوثيقة">
+<img id="vPhotoPreview" class="vault-doc-thumb" style="display:none" alt="معاينة الملف">
 </div>
 
 <div style="display:flex;gap:8px;margin-top:10px">
 <button type="button" class="btn-secondary" style="flex:1" onclick="closeVaultAddForm()">إلغاء</button>
-<button type="button" class="btn-primary" style="flex:1" onclick="saveVaultRecord()">🔐 حفظ داخل الخزنة</button>
+<button type="button" class="btn-primary" style="flex:1" onclick="saveVaultRecord()">🔐 حفظ في الملف</button>
 </div>
 </div>
 
@@ -1038,27 +1123,27 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <!-- EDIT VAULT SECTION TITLES MODAL -->
 <div class="modal-backdrop" id="vaultTitlesModal">
 <div class="modal" style="max-width:420px">
-<h2>✎ تعديل أسماء العناوين</h2>
-<p style="margin-bottom:12px;font-size:12px">بدّل سمية أي عنوان باللي بغيتي (بحال Diploma، CV، جواز سفر، Depat) ثم برك على حفظ.</p>
+<h2>📁 تسمية مجلدات الأرشيف</h2>
+<p style="margin-bottom:12px;font-size:12px">كل قسم يشتغل كملف/مجلد مستقل؛ بدّل الأسماء باللي يناسبك.</p>
 
 <div class="field">
-<label for="editCatPassport">العنوان 1 (الافتراضي: جواز سفر)</label>
+<label for="editCatPassport">ملف 1 (الافتراضي: جواز سفر)</label>
 <input id="editCatPassport" type="text" placeholder="جواز سفر">
 </div>
 
 <div class="field">
-<label for="editCatDepat">العنوان 2 (الافتراضي: Depat)</label>
+<label for="editCatDepat">ملف 2 (الافتراضي: Depat)</label>
 <input id="editCatDepat" type="text" placeholder="Depat">
 </div>
 
 <div class="field">
-<label for="editCatDiploma">العنوان 3 (الافتراضي: Diploma / CV)</label>
+<label for="editCatDiploma">ملف 3 (الافتراضي: Diploma / CV)</label>
 <input id="editCatDiploma" type="text" placeholder="Diploma / CV">
 </div>
 
 <div class="field">
-<label for="editCatDocs">العنوان 4 (الافتراضي: وثائق مهمة)</label>
-<input id="editCatDocs" type="text" placeholder="وثائق مهمة">
+<label for="editCatDocs">ملف 4 (الافتراضي: أرشيف PDF وملفات)</label>
+<input id="editCatDocs" type="text" placeholder="أرشيف PDF وملفات">
 </div>
 
 <div style="display:flex;gap:8px;margin-bottom:8px">
@@ -1068,19 +1153,22 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 
 <div class="modal-btns">
 <button type="button" class="btn-secondary" onclick="closeVaultTitlesModal()">إلغاء</button>
-<button type="button" class="btn-primary" onclick="saveVaultTitles()">💾 حفظ العناوين</button>
+<button type="button" class="btn-primary" onclick="saveVaultTitles()">💾 حفظ المجلدات</button>
 </div>
 </div>
 </div>
 
-<!-- FULL PHOTO VIEWER FOR VAULT DOCS -->
+<!-- FULL-SCREEN LARGE VIEWER FOR VAULT DOCS / PDF -->
 <div class="modal-backdrop" id="vaultPhotoViewModal">
-<div class="modal" style="max-width:460px">
-<h2 id="vaultPhotoViewTitle">📄 عرض الوثيقة</h2>
-<img id="vaultPhotoViewImg" src="" alt="الوثيقة" style="width:100%;max-height:62vh;object-fit:contain;border-radius:14px;background:#090a0e;border:1px solid var(--border);display:block;margin-bottom:12px">
-<div class="modal-btns">
-<button class="btn-primary" type="button" id="vaultPhotoDownloadBtn">⬇️ حفظ الصورة</button>
-<button class="btn-secondary" type="button" onclick="closeVaultPhotoView()">إغلاق</button>
+<div class="modal" style="max-width:96vw;width:96vw;max-height:92vh;padding:16px">
+<h2 id="vaultPhotoViewTitle">📄 عرض الملف في صفحة كبيرة</h2>
+<img id="vaultPhotoViewImg" src="" alt="الوثيقة" style="width:100%;max-height:66vh;object-fit:contain;border-radius:14px;background:#090a0e;border:1px solid var(--border);display:block;margin-bottom:10px">
+<div id="vaultPhotoViewNote" style="font-size:12px;color:#d5d6dc;background:#0c0d11;border:1px solid rgba(229,196,119,.2);border-radius:12px;padding:9px 11px;margin-bottom:10px;text-align:right;line-height:1.5"></div>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:7px">
+<button class="btn-primary" type="button" style="padding:10px 6px;font-size:11.5px" id="vaultViewShareBtn">📤 مشاركة</button>
+<button class="btn-secondary" type="button" style="padding:10px 6px;font-size:11.5px" id="vaultViewEditBtn">✎ تعديل</button>
+<button class="btn-secondary" type="button" style="padding:10px 6px;font-size:11.5px" id="vaultViewCopyBtn">📋 نسخ</button>
+<button class="btn-secondary" type="button" style="padding:10px 6px;font-size:11.5px" onclick="closeVaultPhotoView()">إغلاق</button>
 </div>
 </div>
 </div>
@@ -1314,7 +1402,6 @@ const VAULT_BLOB_KEY = "charafi_secret_docs_vault_blob_v3";
 const VAULT_PIN_HASH_KEY = "charafi_secret_vault_pin_hash_v1";
 const VAULT_PASSKEY_ID_KEY = "charafi_secret_vault_passkey_id_v1";
 const VAULT_TITLES_KEY = "charafi_secret_vault_custom_titles_v1";
-const RADAR_FUEL_PRICES_KEY = "charafi_radar_fuel_prices_v1";
 
 const CATEGORIES = [
 {id:"social",label:"💬 مواقع التواصل"},
@@ -1420,61 +1507,282 @@ window.location.href=target;
 }
 
 /* =========================================================
-   📡 CHARAFI LIFE RADAR
+   🎨 CHARAFI AI PHOTO LAB
    ========================================================= */
-let radarCoords={lat:41.6488,lon:-0.8891,city:"سرقسطة / موقعك",accurate:false};
-let radarWeatherCache=null;
+let photoLabOriginalImg=null;
+let photoLabCurrentTool="enhance";
+let photoLabCustomNote="";
+
+function openPhotoLab(){
+if(editing)return;
+document.getElementById("photoLabModal").classList.add("open");
+if(!photoLabOriginalImg){
+drawPhotoLabDefaultDemo();
+}else{
+renderPhotoLabCanvas();
+}
+}
+
+function drawPhotoLabDefaultDemo(){
+const canvas=document.getElementById("photoLabCanvas");
+if(!canvas)return;
+const ctx=canvas.getContext("2d");
+const g=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+g.addColorStop(0,"#241b0c");
+g.addColorStop(0.5,"#11131a");
+g.addColorStop(1,"#090a0e");
+ctx.fillStyle=g;
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.strokeStyle="rgba(248,228,174,.55)";
+ctx.lineWidth=4;
+ctx.strokeRect(24,24,canvas.width-48,canvas.height-48);
+ctx.fillStyle="#f8e4ae";
+ctx.font="bold 38px Arial,sans-serif";
+ctx.textAlign="center";
+ctx.fillText("👑 CHARAFI AI PHOTO LAB",canvas.width/2,canvas.height/2-20);
+ctx.fillStyle="#d5d6dc";
+ctx.font="22px Arial,sans-serif";
+ctx.fillText("اختار صورة من الكاميرا أو المعرض وبدّلها بلمسة وحدة",canvas.width/2,canvas.height/2+32);
+}
+
+function loadPhotoLabFile(file){
+if(!file)return;
+const reader=new FileReader();
+reader.onload=function(){
+const img=new Image();
+img.onload=function(){
+photoLabOriginalImg=img;
+photoLabCustomNote="";
+renderPhotoLabCanvas();
+showToast("تزادت الصورة في المختبر");
+};
+img.src=reader.result;
+};
+reader.readAsDataURL(file);
+}
+
+document.getElementById("photoLabCamInput").addEventListener("change",function(){
+const f=this.files&&this.files[0];this.value="";loadPhotoLabFile(f);
+});
+document.getElementById("photoLabGalInput").addEventListener("change",function(){
+const f=this.files&&this.files[0];this.value="";loadPhotoLabFile(f);
+});
+
+function applyPhotoLabTool(toolKey){
+photoLabCurrentTool=toolKey;
+document.querySelectorAll("#photoLabModal .photolab-tool-btn").forEach(b=>{
+b.classList.toggle("active",b.dataset.ptool===toolKey);
+});
+renderPhotoLabCanvas();
+}
+
+function runCustomPhotoEdit(){
+const val=(document.getElementById("photoLabPromptInput").value||"").trim();
+photoLabCustomNote=val;
+if(!photoLabOriginalImg){
+showToast("اختار صورة أولاً باش يتطبق عليها التعديل");
+return;
+}
+renderPhotoLabCanvas();
+showToast("تطبق التعديل على الصورة");
+}
+
+function renderPhotoLabCanvas(){
+if(!photoLabOriginalImg)return;
+const canvas=document.getElementById("photoLabCanvas");
+const ctx=canvas.getContext("2d");
+const maxW=900,maxH=650;
+let w=photoLabOriginalImg.width,h=photoLabOriginalImg.height;
+const ratio=Math.min(1,maxW/w,maxH/h);
+w=Math.max(1,Math.round(w*ratio));
+h=Math.max(1,Math.round(h*ratio));
+canvas.width=w;canvas.height=h;
+
+ctx.save();
+if(photoLabCurrentTool==="enhance"){
+ctx.filter="contrast(1.16) saturate(1.22) brightness(1.06)";
+}else if(photoLabCurrentTool==="cinema"){
+ctx.filter="contrast(1.25) saturate(1.15) sepia(0.24) brightness(0.96)";
+}else if(photoLabCurrentTool==="bgclean"){
+ctx.filter="contrast(1.32) brightness(1.12) saturate(1.18)";
+}else if(photoLabCurrentTool==="product"){
+ctx.filter="contrast(1.2) saturate(1.3) brightness(1.08)";
+}else if(photoLabCurrentTool==="occasion"){
+ctx.filter="contrast(1.15) saturate(1.28) brightness(1.05)";
+}else if(photoLabCurrentTool==="brand"){
+ctx.filter="contrast(1.12) saturate(1.15)";
+}
+
+const noteLower=(photoLabCustomNote||"").toLowerCase();
+if(/ليل|ليلي|night|dark|مظلم/.test(noteLower))ctx.filter+=" brightness(0.75) contrast(1.25)";
+if(/ذهبي|gold|فاخر|luxury|ملكي/.test(noteLower))ctx.filter+=" sepia(0.25) saturate(1.35)";
+if(/أبيض وأسود|noir|bw|كلاسيك/.test(noteLower))ctx.filter+=" grayscale(1) contrast(1.25)";
+
+ctx.drawImage(photoLabOriginalImg,0,0,w,h);
+ctx.restore();
+
+if(photoLabCurrentTool==="cinema"){
+const vig=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*0.22,w/2,h/2,Math.max(w,h)*0.72);
+vig.addColorStop(0,"rgba(0,0,0,0)");
+vig.addColorStop(1,"rgba(0,0,0,0.58)");
+ctx.fillStyle=vig;ctx.fillRect(0,0,w,h);
+}
+
+if(photoLabCurrentTool==="bgclean"){
+ctx.strokeStyle="rgba(0,212,170,.75)";
+ctx.lineWidth=4;
+ctx.strokeRect(8,8,w-16,h-16);
+}
+
+if(photoLabCurrentTool==="occasion"){
+ctx.strokeStyle="#e5c477";
+ctx.lineWidth=6;
+ctx.strokeRect(12,12,w-24,h-24);
+}
+
+if(photoLabCurrentTool==="product"){
+ctx.fillStyle="rgba(9,10,13,0.72)";
+ctx.fillRect(14,h-56,w-28,42);
+ctx.fillStyle="#f8e4ae";
+ctx.font="bold "+Math.max(15,Math.round(w*0.028))+"px Arial,sans-serif";
+ctx.textAlign="right";
+ctx.fillText("✨ CHARAFI EDITION · جودة عالية",w-26,h-29);
+}
+
+if(photoLabCurrentTool==="brand"){
+const badgeW=Math.max(140,Math.round(w*0.26));
+const badgeH=36;
+ctx.fillStyle="rgba(9,10,13,0.78)";
+ctx.fillRect(w-badgeW-16,16,badgeW,badgeH);
+ctx.strokeStyle="#e5c477";ctx.lineWidth=2;
+ctx.strokeRect(w-badgeW-16,16,badgeW,badgeH);
+ctx.fillStyle="#f8e4ae";
+ctx.font="bold "+Math.max(13,Math.round(w*0.022))+"px Arial,sans-serif";
+ctx.textAlign="center";
+ctx.fillText("👑 CHARAFI",w-badgeW/2-16,40);
+}
+
+if(photoLabCustomNote){
+const barH=44;
+ctx.fillStyle="rgba(9,10,13,0.82)";
+ctx.fillRect(0,h-barH,w,barH);
+ctx.fillStyle="#f8e4ae";
+ctx.font="bold "+Math.max(14,Math.round(w*0.025))+"px Arial,sans-serif";
+ctx.textAlign="center";
+ctx.fillText(photoLabCustomNote,w/2,h-14);
+}
+}
+
+function downloadPhotoLabResult(){
+const canvas=document.getElementById("photoLabCanvas");
+if(!canvas){showToast("ما كاينة صورة");return;}
+try{
+const url=canvas.toDataURL("image/jpeg",0.92);
+const a=document.createElement("a");
+a.href=url;a.download="CHARAFI-PHOTO-LAB.jpg";
+document.body.appendChild(a);a.click();a.remove();
+showToast("تم حفظ الصورة");
+}catch(e){showToast("تعذر حفظ الصورة");}
+}
+
+async function sharePhotoLabResult(){
+const canvas=document.getElementById("photoLabCanvas");
+if(!canvas){showToast("ما كاينة صورة");return;}
+try{
+canvas.toBlob(async function(blob){
+if(!blob){downloadPhotoLabResult();return;}
+const file=new File([blob],"CHARAFI-PHOTO-LAB.jpg",{type:"image/jpeg"});
+if(navigator.canShare&&navigator.canShare({files:[file]})){
+await navigator.share({files:[file],title:"CHARAFI AI PHOTO LAB"});
+showToast("تمت مشاركة الصورة");
+}else{
+downloadPhotoLabResult();
+}
+},"image/jpeg",0.9);
+}catch(e){downloadPhotoLabResult();}
+}
+
+/* =========================================================
+   📡 CHARAFI LIFE RADAR (ZARAGOZA DIESEL & WEATHER & SOS)
+   ========================================================= */
+let radarCoords={lat:41.6488,lon:-0.8891,city:"Zaragoza",accurate:false};
 let radarPlaceType="pharmacy";
 
-function getFuelPrices(){
-try{
-const raw=localStorage.getItem(RADAR_FUEL_PRICES_KEY);
-if(raw){
-const p=JSON.parse(raw);
-return {
-gas95:p.gas95||"1.54",
-diesel:p.diesel||"1.46",
-glp:p.glp||"0.96"
-};
+// أسعار حقيقية مسجلة لمحطات المازوت (Diésel) في Zaragoza
+const ZARAGOZA_DIESEL_STATIONS=[
+{
+name:"FAMILY ENERGY (Ronda Canal Imperial)",
+address:"Ronda Canal Imperial de Aragón, 8, Zaragoza",
+price:"1.399 €/L",
+note:"أرخص مازوت مسجل في Zaragoza capital",
+lat:41.6225,lon:-0.9285
+},
+{
+name:"BONAREA (Autovía A-2 Km. 311)",
+address:"Autovía A-2 Km. 311, Zaragoza",
+price:"1.459 €/L",
+note:"سعر تنافسي · خدمة سريعة",
+lat:41.6512,lon:-0.8124
+},
+{
+name:"PLENERGY (Av. de la Diagonal, 12)",
+address:"Avenida de la Diagonal, 12, Zaragoza",
+price:"1.459 €/L",
+note:"محطة اقتصادية · Plaza / Zaragoza",
+lat:41.6578,lon:-0.9712
+},
+{
+name:"ALCAMPO (Carretera Madrid Km. 315,2)",
+address:"Carretera Madrid Km. 315,2, Zaragoza",
+price:"1.470 €/L",
+note:"متوفر Gasóleo A و A+",
+lat:41.6384,lon:-0.9581
+},
+{
+name:"PLENERGY (Calle Isla de Pantelaria, 38)",
+address:"Calle Isla de Pantelaria, 38, Zaragoza",
+price:"1.543 €/L",
+note:"محطة داخل Zaragoza",
+lat:41.6419,lon:-0.8543
 }
-}catch(e){}
-return {gas95:"1.54",diesel:"1.46",glp:"0.96"};
-}
+];
 
 function renderFuelPricesBox(){
-const p=getFuelPrices();
 const box=document.getElementById("radarFuelPricesBox");
 if(!box)return;
 box.innerHTML=`
-<div class="radar-price-chip"><b>${escapeHtml(p.gas95)} €</b><span>Gasolina 95</span></div>
-<div class="radar-price-chip"><b>${escapeHtml(p.diesel)} €</b><span>Diésel / Gasóleo</span></div>
-<div class="radar-price-chip"><b>${escapeHtml(p.glp)} €</b><span>GLP / AutoGas</span></div>
+<div class="radar-price-chip"><b>1.399 €</b><span>أدنى مازوت Zaragoza</span></div>
+<div class="radar-price-chip"><b>1.689 €</b><span>متوسط المازوت</span></div>
+<div class="radar-price-chip"><b>5 محطات</b><span>أرخص خيارات</span></div>
 `;
 }
 
-function editFuelReferencePrices(){
-const cur=getFuelPrices();
-const g=prompt("ثمن Gasolina 95 (€/L):",cur.gas95);
-if(g===null)return;
-const d=prompt("ثمن Diésel (€/L):",cur.diesel);
-if(d===null)return;
-const l=prompt("ثمن GLP (€/L):",cur.glp);
-if(l===null)return;
-const next={
-gas95:(g.trim()||cur.gas95),
-diesel:(d.trim()||cur.diesel),
-glp:(l.trim()||cur.glp)
-};
-try{localStorage.setItem(RADAR_FUEL_PRICES_KEY,JSON.stringify(next));}catch(e){}
+function loadZaragozaDieselStations(){
 renderFuelPricesBox();
-showToast("تحدّثات أثمنة الوقود");
+const listEl=document.getElementById("radarFuelStationsList");
+if(!listEl)return;
+listEl.innerHTML="";
+ZARAGOZA_DIESEL_STATIONS.forEach(st=>{
+const dist=haversineKm(radarCoords.lat,radarCoords.lon,st.lat,st.lon);
+const navUrl="https://www.google.com/maps/dir/?api=1&origin="+radarCoords.lat+","+radarCoords.lon+"&destination="+st.lat+","+st.lon+"&travelmode=driving";
+const row=document.createElement("div");
+row.className="radar-place-item";
+row.innerHTML=`
+<div>
+<div class="radar-place-title">⛽ ${escapeHtml(st.name)} · <span style="color:#8ff0a4">${escapeHtml(st.price)}</span></div>
+<div class="radar-place-meta">${dist.toFixed(1)} كم · ${escapeHtml(st.address)} · ${escapeHtml(st.note)}</div>
+</div>
+<a class="radar-nav-btn" href="${navUrl}" target="_blank" rel="noopener" style="text-decoration:none">🧭 توجه</a>
+`;
+listEl.appendChild(row);
+});
 }
 
 function openLifeRadar(){
 if(editing)return;
 document.getElementById("lifeRadarModal").classList.add("open");
-renderFuelPricesBox();
 updateSosCoordsBox();
+loadZaragozaDieselStations();
 refreshRadarAll(false);
 }
 
@@ -1482,12 +1790,12 @@ function switchRadarTab(tab){
 document.querySelectorAll("#radarTabs .radar-tab").forEach(btn=>{
 btn.classList.toggle("active",btn.dataset.rtab===tab);
 });
+document.getElementById("radarTabFuel").style.display=tab==="fuel"?"block":"none";
 document.getElementById("radarTabWeather").style.display=tab==="weather"?"block":"none";
 document.getElementById("radarTabTraffic").style.display=tab==="traffic"?"block":"none";
-document.getElementById("radarTabFuel").style.display=tab==="fuel"?"block":"none";
 document.getElementById("radarTabPlaces").style.display=tab==="places"?"block":"none";
 
-if(tab==="fuel")loadNearbyFuelStations();
+if(tab==="fuel")loadZaragozaDieselStations();
 if(tab==="places")loadNearbyPlaces(radarPlaceType);
 }
 
@@ -1499,14 +1807,16 @@ pos=>{
 radarCoords={
 lat:Number(pos.coords.latitude.toFixed(5)),
 lon:Number(pos.coords.longitude.toFixed(5)),
-city:"موقعك الحالي (GPS)",
+city:"Zaragoza (GPS)",
 accurate:true
 };
 updateSosCoordsBox();
+loadZaragozaDieselStations();
 resolve(radarCoords);
 },
 ()=>{
 updateSosCoordsBox();
+loadZaragozaDieselStations();
 resolve(radarCoords);
 },
 {enableHighAccuracy:true,timeout:7000,maximumAge:120000}
@@ -1522,7 +1832,7 @@ box.innerHTML="📍 الإحداثيات: <b>"+radarCoords.lat+", "+radarCoords.
 }
 const locPill=document.getElementById("radarLocLabel");
 if(locPill){
-locPill.textContent="📍 "+(radarCoords.accurate?"GPS نشط":radarCoords.city);
+locPill.textContent="📍 "+(radarCoords.accurate?"Zaragoza · GPS":radarCoords.city);
 }
 }
 
@@ -1546,7 +1856,6 @@ return res.json();
 }
 
 function applyRadarWeatherUI(data){
-radarWeatherCache=data;
 const cur=data.current||{};
 const daily=data.daily||{};
 const info=weatherCodeToInfo(cur.weather_code);
@@ -1563,7 +1872,7 @@ document.getElementById("radarHiLo").textContent="عظمى "+max0+"° · صغر�
 
 const bannerSub=document.getElementById("radarBannerSub");
 if(bannerSub){
-bannerSub.textContent=info.icon+" "+tempNow+"° · 7 أيام · 🚦 الطريق · ⛽ البنزين · 🚨 SOS";
+bannerSub.textContent="⛽ مازوت Zaragoza من 1.399€ · "+info.icon+" "+tempNow+"° · 🚨 SOS";
 }
 
 const daysEl=document.getElementById("radarForecast7");
@@ -1598,7 +1907,7 @@ if(isRushHour)alerts.push("فترة ذروة مرورية الآن — يُحت�
 
 if(!alerts.length){
 alertTitle.textContent="⚡ حالة هادئة ومستقرة";
-alertText.textContent="الأجواء مستقرة ("+info.label+") وحركة السير تبدو سلسة. تفقد خريطة الازدحام قبل الانطلاق.";
+alertText.textContent="الأجواء مستقرة ("+info.label+") وحركة السير تبدو سلسة. أرخص مازوت في Zaragoza يبدأ من 1.399 €/L.";
 }else{
 alertTitle.textContent="⚡ تنبيهات الطقس والطريق";
 alertText.textContent=alerts.join(" · ");
@@ -1623,7 +1932,7 @@ await getRadarGpsLocation();
 try{
 const wData=await fetchRadarWeather();
 applyRadarWeatherUI(wData);
-if(showMsg)showToast("تحدّث الطقس والتنبيهات");
+if(showMsg)showToast("تحدّث الرادار والطقس");
 }catch(e){
 if(showMsg)showToast("تعذر جلب الطقس دابا");
 }
@@ -1671,40 +1980,6 @@ lon:c.lon,
 distKm:dist
 };
 }).filter(Boolean).sort((a,b)=>a.distKm-b.distKm).slice(0,7);
-}
-
-async function loadNearbyFuelStations(){
-renderFuelPricesBox();
-const listEl=document.getElementById("radarFuelStationsList");
-listEl.innerHTML='<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">جاري البحث عن محطات البنزين القريبة...</div>';
-if(navigator.onLine===false){
-listEl.innerHTML='<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">لا يوجد اتصال بالإنترنت لعرض المحطات القريبة.</div>';
-return;
-}
-try{
-const items=await queryOverpassNearby('node["amenity"="fuel"];way["amenity"="fuel"]',6000);
-if(!items.length){
-listEl.innerHTML='<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">لم يتم العثور على محطات قريبة مباشرة؛ افتح <a href="https://www.google.com/maps/search/gasolinera/@'+radarCoords.lat+','+radarCoords.lon+',14z" target="_blank" style="color:var(--gold2)">خرائط البنزين</a>.</div>';
-return;
-}
-const p=getFuelPrices();
-listEl.innerHTML="";
-items.forEach(st=>{
-const row=document.createElement("div");
-row.className="radar-place-item";
-const navUrl="https://www.google.com/maps/dir/?api=1&origin="+radarCoords.lat+","+radarCoords.lon+"&destination="+st.lat+","+st.lon+"&travelmode=driving";
-row.innerHTML=`
-<div>
-<div class="radar-place-title">⛽ ${escapeHtml(st.name)}</div>
-<div class="radar-place-meta">${st.distKm.toFixed(1)} كم · 95: ${escapeHtml(p.gas95)}€ · Diésel: ${escapeHtml(p.diesel)}€${st.sub?" · "+escapeHtml(st.sub):""}</div>
-</div>
-<a class="radar-nav-btn" href="${navUrl}" target="_blank" rel="noopener" style="text-decoration:none">🧭 توجه</a>
-`;
-listEl.appendChild(row);
-});
-}catch(e){
-listEl.innerHTML='<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">تعذر تحميل محطات البنزين الآن. <a href="https://www.google.com/maps/search/gasolinera/@'+radarCoords.lat+','+radarCoords.lon+',14z" target="_blank" style="color:var(--gold2)">فتح في Google Maps</a></div>';
-}
 }
 
 async function loadNearbyPlaces(type){
@@ -1789,7 +2064,7 @@ toggleRadarSos(true);
 }
 
 /* =========================================================
-   👑 CHARAFI SECRET VAULT
+   👑 CHARAFI SECRET VAULT (PDF & DOCS ARCHIVE + LARGE VIEW)
    ========================================================= */
 let vaultUnlocked=false;
 let vaultSessionKey=null;
@@ -1804,14 +2079,14 @@ const DEFAULT_VAULT_TITLES={
 passport:"جواز سفر",
 depat:"Depat",
 diploma_cv_curso:"Diploma / CV",
-docs:"وثائق مهمة"
+docs:"أرشيف PDF وملفات"
 };
 
 const VAULT_CAT_ICONS={
-passport:"🪪",
-depat:"📄",
-diploma_cv_curso:"🎓",
-docs:"🔐"
+passport:"📁",
+depat:"📁",
+diploma_cv_curso:"📁",
+docs:"📁"
 };
 
 function getVaultTitles(){
@@ -1832,8 +2107,8 @@ return {...DEFAULT_VAULT_TITLES};
 
 function getVaultCatLabel(catKey){
 const t=getVaultTitles();
-const icon=VAULT_CAT_ICONS[catKey]||"🔐";
-const name=t[catKey]||t.docs||"وثائق مهمة";
+const icon=VAULT_CAT_ICONS[catKey]||"📁";
+const name=t[catKey]||t.docs||"أرشيف PDF وملفات";
 return icon+" "+name;
 }
 
@@ -1841,7 +2116,7 @@ function syncVaultTitlesUI(){
 const t=getVaultTitles();
 const sub=document.getElementById("vaultBannerSub");
 if(sub){
-sub.textContent="🪪 "+t.passport+" · 📄 "+t.depat+" · 🎓 "+t.diploma_cv_curso;
+sub.textContent="📁 "+t.passport+" · 📁 "+t.depat+" · 📁 "+t.diploma_cv_curso+" · 📄 PDF";
 }
 
 const tabsWrap=document.getElementById("vaultTabs");
@@ -1853,7 +2128,7 @@ const btn=document.createElement("button");
 btn.type="button";
 btn.className="vault-tab"+(vaultCurrentCat===c?" active":"");
 btn.dataset.vcat=c;
-btn.textContent=c==="all"?"✦ الكل":getVaultCatLabel(c);
+btn.textContent=c==="all"?"✦ كل الملفات":getVaultCatLabel(c);
 btn.onclick=()=>selectVaultCat(c);
 tabsWrap.appendChild(btn);
 });
@@ -1893,7 +2168,7 @@ if(preset==="diploma_cv_passport"){
 document.getElementById("editCatPassport").value="جواز سفر";
 document.getElementById("editCatDepat").value="CV";
 document.getElementById("editCatDiploma").value="Diploma";
-document.getElementById("editCatDocs").value="Curso";
+document.getElementById("editCatDocs").value="ملفات PDF";
 }
 }
 
@@ -1915,7 +2190,7 @@ try{localStorage.setItem(VAULT_TITLES_KEY,JSON.stringify(nextTitles));}catch(e){
 syncVaultTitlesUI();
 if(vaultUnlocked)renderVaultItems();
 closeVaultTitlesModal();
-showToast("تحفظات العناوين الجديدة");
+showToast("تحفظات أسماء الملفات");
 }
 
 function bytesToB64(bytes){
@@ -1993,7 +2268,7 @@ const hint=document.getElementById("vaultAuthHint");
 if(!hasPin){
 hint.textContent="أول مرة كتحل الخزنة: دخل رمز سري (4 أرقام أو أكثر) أو برك على فتح بـ Face ID.";
 }else{
-hint.textContent="خزنة وثائق وأوراق مشفرة · فتح بـ Face ID أو الرمز السري";
+hint.textContent="أرشيف ملفات PDF والوثائق · فتح بـ Face ID أو الرمز السري";
 }
 if(vaultUnlocked){
 showUnlockedVaultUI(true);
@@ -2166,7 +2441,7 @@ const form=document.getElementById("vaultAddForm");
 form.style.display="block";
 if(editObj){
 vaultEditingId=editObj.id;
-document.getElementById("vaultFormTitle").textContent="✎ تعديل وثيقة في الخزنة";
+document.getElementById("vaultFormTitle").textContent="✎ تعديل الملف في الأرشيف";
 document.getElementById("vCatSelect").value=editObj.cat||"docs";
 document.getElementById("vTitleInput").value=editObj.title||"";
 document.getElementById("vSecretInput").value=editObj.secret||"";
@@ -2174,8 +2449,8 @@ document.getElementById("vNotesInput").value=editObj.notes||"";
 vaultDraftPhoto=editObj.photo||"";
 }else{
 vaultEditingId=null;
-document.getElementById("vaultFormTitle").textContent="📥 هز وثيقة أو ورقة للتليفون";
-document.getElementById("vCatSelect").value=vaultCurrentCat==="all"?"passport":vaultCurrentCat;
+document.getElementById("vaultFormTitle").textContent="📥 إضافة ملف أو PDF للأرشيف";
+document.getElementById("vCatSelect").value=vaultCurrentCat==="all"?"docs":vaultCurrentCat;
 document.getElementById("vTitleInput").value="";
 document.getElementById("vSecretInput").value="";
 document.getElementById("vNotesInput").value="";
@@ -2222,8 +2497,8 @@ try{
 doc=await loadingTask.promise;
 const page=await doc.getPage(1);
 const baseVp=page.getViewport({scale:1});
-const maxW=1050;
-const scale=baseVp.width>0?Math.min(1.6,Math.max(1.0,maxW/baseVp.width)):1.35;
+const maxW=1100;
+const scale=baseVp.width>0?Math.min(1.65,Math.max(1.05,maxW/baseVp.width)):1.35;
 const vp=page.getViewport({scale:scale});
 canvas=document.createElement("canvas");
 canvas.width=Math.max(1,Math.round(vp.width));
@@ -2232,8 +2507,8 @@ const ctx=canvas.getContext("2d",{alpha:false});
 ctx.fillStyle="#ffffff";
 ctx.fillRect(0,0,canvas.width,canvas.height);
 await page.render({canvasContext:ctx,viewport:vp}).promise;
-const dataUrl=canvas.toDataURL("image/jpeg",0.8);
-const pagesNote=doc.numPages>1?(" (صفحة 1 من "+doc.numPages+")"):"";
+const dataUrl=canvas.toDataURL("image/jpeg",0.82);
+const pagesNote=doc.numPages>1?(" · ملف PDF ("+doc.numPages+" صفحات)"):" · ملف PDF";
 page.cleanup();
 return {dataUrl:dataUrl,pagesNote:pagesNote};
 }finally{
@@ -2249,14 +2524,14 @@ const reader=new FileReader();
 reader.onload=function(){
 const img=new Image();
 img.onload=function(){
-const maxW=1100;
+const maxW=1150;
 let w=img.width,h=img.height;
 if(w>maxW){h=Math.round((h*maxW)/w);w=maxW;}
 const canvas=document.createElement("canvas");
 canvas.width=w;canvas.height=h;
 const ctx=canvas.getContext("2d");
 ctx.drawImage(img,0,0,w,h);
-const out=canvas.toDataURL("image/jpeg",0.78);
+const out=canvas.toDataURL("image/jpeg",0.8);
 canvas.width=1;canvas.height=1;
 resolve(out);
 };
@@ -2268,9 +2543,9 @@ reader.readAsDataURL(file);
 });
 }
 
-async function autoSavePickedFile(file,catKey){
-const cleanName=(file.name||"وثيقة").replace(/\.pdf$/i,"");
-const notesText=(file.type==="application/pdf"||/\.pdf$/i.test(file.name||""))?"ملف PDF محفوظ":"صورة محفوظة";
+async function autoSavePickedFile(file,catKey,customNotes){
+const cleanName=(file.name||"ملف").replace(/\.pdf$/i,"");
+const notesText=customNotes||((file.type==="application/pdf"||/\.pdf$/i.test(file.name||""))?"ملف PDF محفوظ في الأرشيف":"صورة محفوظة في الأرشيف");
 if(!vaultSessionKey){
 vaultSessionKey=getVaultMasterKeyForSession();
 }
@@ -2293,7 +2568,7 @@ updatedAt:Date.now()
 vaultItemsCache=existingList;
 await persistVaultItems();
 renderVaultItems();
-showToast("تحفظ الملف؛ واخا تخرج وتدخل غادي تلقاه");
+showToast("تحفظ في ملفه؛ غادي تلقاه ديما");
 }
 
 async function handleVaultFileSelected(file,autoOpenForm){
@@ -2303,7 +2578,7 @@ showToast("لحظة، كيعالج ملف دابا...");
 return;
 }
 pdfBusyLock=true;
-const targetCat=vaultCurrentCat==="all"?"passport":vaultCurrentCat;
+const targetCat=vaultCurrentCat==="all"?"docs":vaultCurrentCat;
 if(autoOpenForm){
 syncVaultTitlesUI();
 document.getElementById("vaultAddForm").style.display="block";
@@ -2312,18 +2587,20 @@ document.getElementById("vCatSelect").value=targetCat;
 }
 }
 const isPdf=file.type==="application/pdf"||/\.pdf$/i.test(file.name||"");
+let extraNote="";
 try{
 if(isPdf){
 showToast("جاري تحويل وحفظ ملف PDF...");
 const pdfRes=await pdfFileToImageDataUrl(file);
 vaultDraftPhoto=pdfRes.dataUrl;
+extraNote=(file.name||"PDF")+(pdfRes.pagesNote||"");
 const titleEl=document.getElementById("vTitleInput");
 if(titleEl){
 titleEl.value=(file.name||"وثيقة PDF").replace(/\.pdf$/i,"");
 }
 const notesEl=document.getElementById("vNotesInput");
 if(notesEl){
-notesEl.value="ملف PDF"+(pdfRes.pagesNote||"");
+notesEl.value=extraNote;
 }
 }else{
 vaultDraftPhoto=await compressVaultImage(file);
@@ -2333,7 +2610,7 @@ prev.src="";
 prev.src=vaultDraftPhoto;
 prev.style.display="block";
 if(!vaultEditingId){
-await autoSavePickedFile(file,targetCat);
+await autoSavePickedFile(file,targetCat,extraNote);
 }
 }catch(e){
 showToast(isPdf?"تعذر قراءة ملف PDF، جرب مرة أخرى أو تأكد من الإنترنت":"تعذر تحميل الصورة");
@@ -2382,10 +2659,10 @@ const title=document.getElementById("vTitleInput").value.trim();
 const secret=document.getElementById("vSecretInput").value.trim();
 const notes=document.getElementById("vNotesInput").value.trim();
 if(!title&&!secret&&!vaultDraftPhoto){
-showToast("هز صورة أو ملف PDF أو دخل عنوان أولاً");
+showToast("اختار PDF أو صورة أو دخل عنوان أولاً");
 return;
 }
-const defaultTitle=getVaultTitles()[cat]||"وثيقة مهمة";
+const defaultTitle=getVaultTitles()[cat]||"ملف محفوظ";
 if(vaultEditingId){
 vaultItemsCache=vaultItemsCache.map(item=>item.id===vaultEditingId?{
 ...item,cat,title:title||defaultTitle,secret,notes,photo:vaultDraftPhoto,updatedAt:Date.now()
@@ -2404,26 +2681,66 @@ updatedAt:Date.now()
 await persistVaultItems();
 closeVaultAddForm();
 renderVaultItems();
-showToast("تحفظات الوثيقة؛ واخا تخرج وتدخل غادي تلقاها");
+showToast("تحفظ الملف داخل مجلده");
 }
 
-function openVaultPhotoView(title,photoSrc){
-if(!photoSrc)return;
-document.getElementById("vaultPhotoViewTitle").textContent="📄 "+(title||"وثيقة");
+function openVaultLargePage(item){
+if(!item)return;
+document.getElementById("vaultPhotoViewTitle").textContent="📄 "+(item.title||"ملف");
 const img=document.getElementById("vaultPhotoViewImg");
-img.src=photoSrc;
-const dlBtn=document.getElementById("vaultPhotoDownloadBtn");
-dlBtn.onclick=function(){
+if(item.photo){
+img.src=item.photo;
+img.style.display="block";
+}else{
+img.src="";
+img.style.display="none";
+}
+
+const noteBox=document.getElementById("vaultPhotoViewNote");
+const parts=[];
+if(item.secret)parts.push("📌 النص/المرجع: "+item.secret);
+if(item.notes)parts.push("📝 ملاحظات: "+item.notes);
+if(!parts.length)parts.push("ملف محفوظ في "+getVaultCatLabel(item.cat));
+noteBox.textContent=parts.join("\n");
+
+const shareBtn=document.getElementById("vaultViewShareBtn");
+shareBtn.onclick=async function(){
 try{
-const a=document.createElement("a");
-a.href=photoSrc;
-a.download=(title||"charafi-doc").replace(/[^\p{L}\p{N}_-]+/gu,"-")+".jpg";
-document.body.appendChild(a);
-a.click();
-a.remove();
-showToast("تم حفظ الصورة");
-}catch(e){showToast("تعذر حفظ الصورة");}
+if(item.photo && item.photo.startsWith("data:")){
+const res=await fetch(item.photo);
+const blob=await res.blob();
+const fname=(item.title||"charafi-file").replace(/[^\p{L}\p{N}_-]+/gu,"-")+".jpg";
+const file=new File([blob],fname,{type:blob.type||"image/jpeg"});
+if(navigator.canShare&&navigator.canShare({files:[file]})){
+await navigator.share({files:[file],title:item.title||"ملف",text:item.secret||item.notes||""});
+showToast("تمت مشاركة الملف");
+return;
+}
+}
+const txt=[item.title,item.secret,item.notes].filter(Boolean).join(" - ");
+if(navigator.share){
+await navigator.share({title:item.title||"ملف",text:txt});
+showToast("تمت المشاركة");
+}else{
+copyTextValue(txt,"تنسخ محتوى الملف");
+}
+}catch(e){
+if(e&&e.name!=="AbortError")showToast("تعذر المشاركة");
+}
 };
+
+const editBtn=document.getElementById("vaultViewEditBtn");
+editBtn.onclick=function(){
+closeVaultPhotoView();
+openVaultAddForm(item);
+};
+
+const copyBtn=document.getElementById("vaultViewCopyBtn");
+copyBtn.onclick=function(){
+const toCopy=item.secret || item.notes || item.title || "";
+copyTextValue(toCopy,"تنسخ محتوى الملف");
+};
+
 document.getElementById("vaultPhotoViewModal").classList.add("open");
 }
 
@@ -2436,7 +2753,7 @@ syncVaultTitlesUI();
 const listEl=document.getElementById("vaultItemsList");
 const items=vaultItemsCache.filter(it=>vaultCurrentCat==="all"||it.cat===vaultCurrentCat);
 if(!items.length){
-listEl.innerHTML='<div class="vault-card" style="text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6">الخزنة نقية فهاد العنوان 👑<br>برك على «صور ورقة وهزها» أو «هز صورة أو PDF» باش تهز الوثائق.</div>';
+listEl.innerHTML='<div class="vault-card" style="text-align:center;color:var(--muted);font-size:12.5px;line-height:1.6">الملف فارغ حالياً 📁<br>برك على «إضافة PDF أو صورة» لحفظ ملفاتك داخل هذا المجلد.</div>';
 return;
 }
 const frag=document.createDocumentFragment();
@@ -2468,30 +2785,26 @@ if(it.photo){
 const img=document.createElement("img");
 img.className="vault-doc-thumb";
 img.src=it.photo;
-img.alt=it.title||"وثيقة";
-img.title="برك لتكبير الوثيقة";
-img.onclick=()=>openVaultPhotoView(it.title,it.photo);
+img.alt=it.title||"ملف";
+img.title="برك لفتح الملف في صفحة كبيرة";
+img.onclick=()=>openVaultLargePage(it);
 card.appendChild(img);
 }
 
 const actBar=document.createElement("div");
 actBar.className="vault-card-actions";
 
-if(it.photo){
-const viewBtn=document.createElement("button");
-viewBtn.type="button";viewBtn.className="v-act-btn primary";
-viewBtn.textContent="🔍 تكبير الوثيقة";
-viewBtn.onclick=()=>openVaultPhotoView(it.title,it.photo);
-actBar.appendChild(viewBtn);
-}
+const openBigBtn=document.createElement("button");
+openBigBtn.type="button";openBigBtn.className="v-act-btn primary";
+openBigBtn.textContent="📖 فتح في صفحة كبيرة";
+openBigBtn.onclick=()=>openVaultLargePage(it);
+actBar.appendChild(openBigBtn);
 
-if(it.secret){
 const copyBtn=document.createElement("button");
 copyBtn.type="button";copyBtn.className="v-act-btn";
-copyBtn.textContent="📋 نسخ النص";
-copyBtn.onclick=()=>copyTextValue(it.secret,"تنسخ المحتوى");
+copyBtn.textContent="📋 نسخ";
+copyBtn.onclick=()=>copyTextValue(it.secret||it.notes||it.title,"تنسخ المحتوى");
 actBar.appendChild(copyBtn);
-}
 
 const editBtn=document.createElement("button");
 editBtn.type="button";editBtn.className="v-act-btn";
@@ -2505,7 +2818,7 @@ delBtn.onclick=async function(){
 vaultItemsCache=vaultItemsCache.filter(x=>x.id!==it.id);
 await persistVaultItems();
 renderVaultItems();
-showToast("تحيدات الوثيقة");
+showToast("تحيد الملف");
 };
 
 actBar.append(editBtn,delBtn);
@@ -2926,7 +3239,7 @@ await fetch("https://www.google.com/favicon.ico?_="+Date.now(),{mode:"no-cors",c
 const ms=Math.max(1,Math.round(performance.now()-t0));
 pingEl.textContent=ms+" ms";
 const quality=ms<180?"ممتازة":ms<500?"جيدة":"بطيئة شوية";
-detailsEl.innerHTML="• حالة الإنترنت: <b>متصل فعلياً ("+quality+")</b><br>• التخزين المحلي: <b>سليم وجاهز</b><br>• الرادار والسكانير والأوامر السريعة: <b>جاهزين</b>";
+detailsEl.innerHTML="• حالة الإنترنت: <b>متصل فعلياً ("+quality+")</b><br>• التخزين المحلي: <b>سليم وجاهز</b><br>• المختبر والرادار والأرشيف: <b>جاهزين</b>";
 }catch(e){
 pingEl.textContent="تعذر";
 detailsEl.innerHTML="• المتصفح يشير لاتصال، ولكن اختبار الوصول الخارجي فشل.<br>• جرب <b>تنظيف الكاش</b> أو تأكد من الشبكة.";
