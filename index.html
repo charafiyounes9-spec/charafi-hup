@@ -89,18 +89,23 @@ background:rgba(21,22,27,.95);color:#fff;font-size:15px;outline:none;margin:6px 
 .search:focus{border-color:var(--gold)}
 
 .quick-feature-row{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 12px}
-.tr-banner-btn,.vault-banner-btn{
+.tr-banner-btn,.vault-banner-btn,.radar-banner-btn{
 width:100%;margin:0;padding:13px 14px;border-radius:18px;
 border:1px solid rgba(248,228,174,.52);
 background:linear-gradient(135deg,rgba(44,36,18,.98),rgba(20,21,28,.98));
 color:var(--gold2);display:flex;align-items:center;justify-content:space-between;gap:10px;
 cursor:pointer;touch-action:manipulation;box-shadow:0 8px 24px rgba(0,0,0,.45)
 }
+.radar-banner-btn{
+background:linear-gradient(135deg,rgba(68,46,12,.98),rgba(24,18,12,.99),rgba(15,17,24,.99));
+border-color:rgba(255,222,135,.8);
+box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 18px rgba(229,196,119,.2)
+}
 .vault-banner-btn{
 background:linear-gradient(135deg,rgba(62,45,14,.98),rgba(17,17,22,.99));
 border-color:rgba(248,228,174,.72)
 }
-.tr-banner-btn:active,.vault-banner-btn:active{transform:scale(.98);border-color:var(--gold2)}
+.tr-banner-btn:active,.vault-banner-btn:active,.radar-banner-btn:active{transform:scale(.98);border-color:var(--gold2)}
 .tr-banner-left{display:flex;align-items:center;gap:10px;text-align:right;min-width:0}
 .tr-banner-badge{
 width:38px;height:38px;border-radius:12px;
@@ -113,6 +118,123 @@ font-size:19px;font-weight:800;flex-shrink:0
 .tr-banner-pill{
 background:rgba(229,196,119,.18);border:1px solid var(--border);
 color:var(--gold2);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;flex-shrink:0
+}
+
+/* CHARAFI LIFE RADAR STYLES */
+#lifeRadarModal{z-index:120;background:rgba(0,0,0,.92);padding:10px}
+.radar-shell{
+width:100%;max-width:500px;min-height:80vh;max-height:94vh;overflow:auto;
+background:linear-gradient(180deg,#18140d 0%,#0d0e13 28%,#08090c 100%);
+border:1.5px solid rgba(248,228,174,.62);border-radius:26px;padding:15px;
+box-shadow:0 24px 64px rgba(0,0,0,.92),0 0 36px rgba(229,196,119,.16)
+}
+.radar-head{
+display:flex;align-items:center;justify-content:space-between;gap:8px;
+margin-bottom:10px;flex-wrap:wrap
+}
+.radar-title-wrap{display:flex;align-items:center;gap:8px}
+.radar-title{font-size:16px;font-weight:900;color:var(--gold2)}
+.radar-loc-pill{
+font-size:11px;color:#d9d4c4;background:rgba(229,196,119,.12);
+border:1px solid rgba(229,196,119,.28);border-radius:999px;padding:4px 10px
+}
+.radar-alert-banner{
+border-radius:15px;padding:10px 12px;margin-bottom:10px;
+background:linear-gradient(135deg,rgba(229,196,119,.16),rgba(184,67,56,.16));
+border:1px solid rgba(248,228,174,.45);
+font-size:12px;line-height:1.5;color:#fff
+}
+.radar-alert-title{font-weight:800;color:var(--gold2);margin-bottom:2px;font-size:12.5px}
+.radar-sos-bar{
+display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin-bottom:12px
+}
+.radar-sos-btn{
+border:1.5px solid #ff9d94;border-radius:16px;padding:12px 10px;
+background:linear-gradient(135deg,#c92a2a,#7a1515);color:#fff;
+font-size:13px;font-weight:900;cursor:pointer;touch-action:manipulation;
+box-shadow:0 6px 22px rgba(201,42,42,.35);display:flex;align-items:center;justify-content:center;gap:6px
+}
+.radar-sos-btn:active{transform:scale(.97)}
+.radar-share-btn{
+border:1px solid rgba(248,228,174,.55);border-radius:16px;padding:12px 10px;
+background:linear-gradient(135deg,rgba(56,42,16,.96),rgba(20,21,28,.98));color:var(--gold2);
+font-size:12px;font-weight:800;cursor:pointer;touch-action:manipulation;
+display:flex;align-items:center;justify-content:center;gap:6px
+}
+.radar-share-btn:active{transform:scale(.97)}
+
+.radar-tabs{
+display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px;
+scrollbar-width:none
+}
+.radar-tabs::-webkit-scrollbar{display:none}
+.radar-tab{
+flex:0 0 auto;border:1px solid var(--border);background:#15161e;color:#d5d6dc;
+border-radius:999px;padding:8px 12px;font-size:11.5px;font-weight:800;cursor:pointer
+}
+.radar-tab.active{
+background:linear-gradient(135deg,#f8e4ae,#c8a352);color:#090a0d;border-color:#fff0bd
+}
+.radar-card{
+background:linear-gradient(145deg,#181922,#101117);
+border:1px solid rgba(229,196,119,.25);border-radius:17px;
+padding:12px;margin-bottom:10px
+}
+.radar-weather-now{
+display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px
+}
+.radar-temp-big{font-size:32px;font-weight:900;color:var(--gold2);line-height:1}
+.radar-forecast-row{
+display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:8px
+}
+.radar-day-box{
+background:#0b0c10;border:1px solid rgba(229,196,119,.18);border-radius:11px;
+padding:7px 3px;text-align:center;font-size:10.5px
+}
+.radar-day-name{color:var(--gold);font-weight:800;margin-bottom:3px}
+.radar-day-ico{font-size:15px;margin:2px 0}
+.radar-day-temp{color:#fff;font-weight:700;font-size:10px}
+
+.radar-fuel-prices{
+display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0 10px
+}
+.radar-price-chip{
+background:#0b0c10;border:1px solid rgba(229,196,119,.22);border-radius:12px;
+padding:8px 6px;text-align:center
+}
+.radar-price-chip b{display:block;font-size:13px;color:var(--gold2)}
+.radar-price-chip span{font-size:10.5px;color:var(--muted)}
+
+.radar-place-item{
+background:#0c0d12;border:1px solid rgba(229,196,119,.18);border-radius:14px;
+padding:10px 11px;margin-bottom:8px;
+display:flex;align-items:center;justify-content:space-between;gap:8px
+}
+.radar-place-title{font-size:13px;font-weight:800;color:#fff}
+.radar-place-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.radar-nav-btn{
+border:1px solid rgba(248,228,174,.45);background:#1c1e28;color:var(--gold2);
+border-radius:10px;padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0
+}
+
+.radar-sos-panel{
+background:linear-gradient(145deg,#241114,#130c10);
+border:1.5px solid rgba(255,120,110,.55);border-radius:18px;
+padding:12px;margin-bottom:10px;display:none
+}
+.radar-sos-panel.open{display:block}
+.radar-sos-grid{
+display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0
+}
+.radar-call-link{
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+text-decoration:none;background:#1a0d10;border:1px solid rgba(255,130,120,.45);
+color:#fff;border-radius:12px;padding:9px 6px;font-size:11.5px;font-weight:800
+}
+.radar-call-link b{font-size:14px;color:#ffb4ad;margin-top:2px}
+.radar-coords-box{
+background:#08090c;border:1px solid rgba(229,196,119,.24);border-radius:12px;
+padding:9px 10px;font-size:11.5px;color:var(--gold2);word-break:break-all;margin:8px 0
 }
 
 .vip-dock{
@@ -639,6 +761,17 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <input class="search" id="search" type="search" placeholder="🔎 قلب على التطبيق..." autocomplete="off">
 
 <div class="quick-feature-row">
+<button class="radar-banner-btn" type="button" onclick="openLifeRadar()">
+<div class="tr-banner-left">
+<div class="tr-banner-badge">📡</div>
+<div>
+<div class="tr-banner-title">CHARAFI LIFE RADAR</div>
+<div class="tr-banner-sub" id="radarBannerSub">🌦️ الطقس 7 أيام · 🚦 الطريق · ⛽ البنزين · 🚨 SOS</div>
+</div>
+</div>
+<span class="tr-banner-pill">رادار الحياة</span>
+</button>
+
 <button class="vault-banner-btn" type="button" onclick="openSecretVault()">
 <div class="tr-banner-left">
 <div class="tr-banner-badge">🔐</div>
@@ -690,6 +823,104 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
 <footer>CHARAFI HUB 👑 · APP MODE</footer>
 <div class="toast" id="toast"></div>
+
+<!-- 📡 CHARAFI LIFE RADAR MODAL -->
+<div class="modal-backdrop" id="lifeRadarModal">
+<div class="radar-shell">
+<div class="radar-head">
+<div class="radar-title-wrap">
+<span class="radar-title">📡 CHARAFI LIFE RADAR</span>
+<span class="radar-loc-pill" id="radarLocLabel">📍 تحديد الموقع...</span>
+</div>
+<div style="display:flex;gap:5px">
+<button class="vault-pill-btn gold" type="button" onclick="refreshRadarAll(true)">↻ تحديث</button>
+<button class="vault-pill-btn" type="button" onclick="closeModals()">✕</button>
+</div>
+</div>
+
+<div class="radar-alert-banner" id="radarAlertBox">
+<div class="radar-alert-title" id="radarAlertTitle">⚡ تنبيهات الطقس والطريق</div>
+<div id="radarAlertText">جاري تحليل حالة الطقس وحركة الطريق حول موقعك...</div>
+</div>
+
+<div class="radar-sos-bar">
+<button class="radar-sos-btn" type="button" onclick="toggleRadarSos(true)">🚨 زر SOS للطوارئ</button>
+<button class="radar-share-btn" type="button" onclick="shareCurrentLocation()">📍 مشاركة موقعي</button>
+</div>
+
+<div class="radar-sos-panel" id="radarSosPanel">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+<div style="font-size:13px;font-weight:900;color:#ffb4ad">🚨 وضع الطوارئ SOS وموقعك المباشر</div>
+<button class="vault-pill-btn" type="button" onclick="toggleRadarSos(false)">إخفاء</button>
+</div>
+
+<div class="radar-coords-box" id="radarCoordsBox">📍 جاري جلب إحداثيات GPS...</div>
+
+<div class="radar-sos-grid">
+<a class="radar-call-link" href="tel:112"><span>🚨 طوارئ</span><b>112</b></a>
+<a class="radar-call-link" href="tel:061"><span>🚑 إسعاف</span><b>061</b></a>
+<a class="radar-call-link" href="tel:091"><span>👮 شرطة</span><b>091</b></a>
+</div>
+
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+<button class="btn-secondary" type="button" style="padding:9px;font-size:11.5px" onclick="copyRadarLocation()">📋 نسخ الموقع</button>
+<button class="btn-primary" type="button" style="padding:9px;font-size:11.5px" onclick="sendRadarLocationWhatsApp()">💬 إرسال واتساب</button>
+</div>
+</div>
+
+<div class="radar-tabs" id="radarTabs">
+<button class="radar-tab active" type="button" data-rtab="weather" onclick="switchRadarTab('weather')">🌦️ الطقس و7 أيام</button>
+<button class="radar-tab" type="button" data-rtab="traffic" onclick="switchRadarTab('traffic')">🚦 الطريق والازدحام</button>
+<button class="radar-tab" type="button" data-rtab="fuel" onclick="switchRadarTab('fuel')">⛽ البنزين وأثمنته</button>
+<button class="radar-tab" type="button" data-rtab="places" onclick="switchRadarTab('places')">📍 أماكن قريبة</button>
+</div>
+
+<div id="radarTabWeather" class="radar-card">
+<div class="radar-weather-now">
+<div>
+<div style="font-size:12px;color:var(--muted)" id="radarWeatherCond">جاري التحميل...</div>
+<div style="font-size:11.5px;color:#d5d6dc;margin-top:4px" id="radarWeatherMeta">الرطوبة · الرياح</div>
+</div>
+<div style="text-align:left">
+<div class="radar-temp-big" id="radarTempNow">--°</div>
+<div style="font-size:10.5px;color:var(--gold)" id="radarHiLo">عظمى --° · صغرى --°</div>
+</div>
+</div>
+<div style="font-size:12px;font-weight:800;color:var(--gold);margin-bottom:4px">📅 توقعات 7 أيام</div>
+<div class="radar-forecast-row" id="radarForecast7"></div>
+</div>
+
+<div id="radarTabTraffic" class="radar-card" style="display:none">
+<div style="font-size:13.5px;font-weight:900;color:var(--gold2);margin-bottom:6px" id="radarTrafficStatus">🚦 حالة الطريق</div>
+<div style="font-size:12px;color:#d5d6dc;line-height:1.55;margin-bottom:10px" id="radarTrafficDesc">جاري تحليل حركة السير والظروف الجوية...</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+<button class="btn-primary" type="button" style="padding:10px;font-size:12px" onclick="openMapsTraffic()">🗺️ خريطة الازدحام</button>
+<button class="btn-secondary" type="button" style="padding:10px;font-size:12px" onclick="openMapsRoutePrompt()">🧭 مسار سريع</button>
+</div>
+</div>
+
+<div id="radarTabFuel" class="radar-card" style="display:none">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px">
+<div style="font-size:13.5px;font-weight:900;color:var(--gold2)">⛽ أثمنة مرجعية للوقود (€/L)</div>
+<button class="vault-pill-btn" type="button" onclick="editFuelReferencePrices()">✎ تعديل الأسعار</button>
+</div>
+<div class="radar-fuel-prices" id="radarFuelPricesBox"></div>
+<div style="font-size:12px;font-weight:800;color:var(--gold);margin-bottom:6px">📍 محطات البنزين القريبة</div>
+<div id="radarFuelStationsList"></div>
+</div>
+
+<div id="radarTabPlaces" class="radar-card" style="display:none">
+<div style="display:flex;gap:6px;margin-bottom:10px">
+<button class="vault-pill-btn gold" id="placeFilterPharmacy" type="button" style="flex:1" onclick="loadNearbyPlaces('pharmacy')">💊 صيدليات</button>
+<button class="vault-pill-btn" id="placeFilterHospital" type="button" style="flex:1" onclick="loadNearbyPlaces('hospital')">🏥 مستشفيات</button>
+<button class="vault-pill-btn" id="placeFilterRestaurant" type="button" style="flex:1" onclick="loadNearbyPlaces('restaurant')">🍽️ مطاعم</button>
+</div>
+<div id="radarPlacesList"></div>
+</div>
+
+<button class="btn-secondary" type="button" style="width:100%;margin-top:6px" onclick="closeModals()">إغلاق الرادار</button>
+</div>
+</div>
 
 <!-- CHARAFI SECRET VAULT MODAL -->
 <div class="modal-backdrop" id="secretVaultModal">
@@ -1083,6 +1314,7 @@ const VAULT_BLOB_KEY = "charafi_secret_docs_vault_blob_v3";
 const VAULT_PIN_HASH_KEY = "charafi_secret_vault_pin_hash_v1";
 const VAULT_PASSKEY_ID_KEY = "charafi_secret_vault_passkey_id_v1";
 const VAULT_TITLES_KEY = "charafi_secret_vault_custom_titles_v1";
+const RADAR_FUEL_PRICES_KEY = "charafi_radar_fuel_prices_v1";
 
 const CATEGORIES = [
 {id:"social",label:"💬 مواقع التواصل"},
@@ -1185,6 +1417,375 @@ return;
 }
 
 window.location.href=target;
+}
+
+/* =========================================================
+   📡 CHARAFI LIFE RADAR
+   ========================================================= */
+let radarCoords={lat:41.6488,lon:-0.8891,city:"سرقسطة / موقعك",accurate:false};
+let radarWeatherCache=null;
+let radarPlaceType="pharmacy";
+
+function getFuelPrices(){
+try{
+const raw=localStorage.getItem(RADAR_FUEL_PRICES_KEY);
+if(raw){
+const p=JSON.parse(raw);
+return {
+gas95:p.gas95||"1.54",
+diesel:p.diesel||"1.46",
+glp:p.glp||"0.96"
+};
+}
+}catch(e){}
+return {gas95:"1.54",diesel:"1.46",glp:"0.96"};
+}
+
+function renderFuelPricesBox(){
+const p=getFuelPrices();
+const box=document.getElementById("radarFuelPricesBox");
+if(!box)return;
+box.innerHTML=`
+<div class="radar-price-chip"><b>${escapeHtml(p.gas95)} €</b><span>Gasolina 95</span></div>
+<div class="radar-price-chip"><b>${escapeHtml(p.diesel)} €</b><span>Diésel / Gasóleo</span></div>
+<div class="radar-price-chip"><b>${escapeHtml(p.glp)} €</b><span>GLP / AutoGas</span></div>
+`;
+}
+
+function editFuelReferencePrices(){
+const cur=getFuelPrices();
+const g=prompt("ثمن Gasolina 95 (€/L):",cur.gas95);
+if(g===null)return;
+const d=prompt("ثمن Diésel (€/L):",cur.diesel);
+if(d===null)return;
+const l=prompt("ثمن GLP (€/L):",cur.glp);
+if(l===null)return;
+const next={
+gas95:(g.trim()||cur.gas95),
+diesel:(d.trim()||cur.diesel),
+glp:(l.trim()||cur.glp)
+};
+try{localStorage.setItem(RADAR_FUEL_PRICES_KEY,JSON.stringify(next));}catch(e){}
+renderFuelPricesBox();
+showToast("تحدّثات أثمنة الوقود");
+}
+
+function openLifeRadar(){
+if(editing)return;
+document.getElementById("lifeRadarModal").classList.add("open");
+renderFuelPricesBox();
+updateSosCoordsBox();
+refreshRadarAll(false);
+}
+
+function switchRadarTab(tab){
+document.querySelectorAll("#radarTabs .radar-tab").forEach(btn=>{
+btn.classList.toggle("active",btn.dataset.rtab===tab);
+});
+document.getElementById("radarTabWeather").style.display=tab==="weather"?"block":"none";
+document.getElementById("radarTabTraffic").style.display=tab==="traffic"?"block":"none";
+document.getElementById("radarTabFuel").style.display=tab==="fuel"?"block":"none";
+document.getElementById("radarTabPlaces").style.display=tab==="places"?"block":"none";
+
+if(tab==="fuel")loadNearbyFuelStations();
+if(tab==="places")loadNearbyPlaces(radarPlaceType);
+}
+
+function getRadarGpsLocation(){
+return new Promise(resolve=>{
+if(!navigator.geolocation){resolve(radarCoords);return;}
+navigator.geolocation.getCurrentPosition(
+pos=>{
+radarCoords={
+lat:Number(pos.coords.latitude.toFixed(5)),
+lon:Number(pos.coords.longitude.toFixed(5)),
+city:"موقعك الحالي (GPS)",
+accurate:true
+};
+updateSosCoordsBox();
+resolve(radarCoords);
+},
+()=>{
+updateSosCoordsBox();
+resolve(radarCoords);
+},
+{enableHighAccuracy:true,timeout:7000,maximumAge:120000}
+);
+});
+}
+
+function updateSosCoordsBox(){
+const mapsLink="https://maps.google.com/?q="+radarCoords.lat+","+radarCoords.lon;
+const box=document.getElementById("radarCoordsBox");
+if(box){
+box.innerHTML="📍 الإحداثيات: <b>"+radarCoords.lat+", "+radarCoords.lon+"</b><br>🔗 "+escapeHtml(mapsLink);
+}
+const locPill=document.getElementById("radarLocLabel");
+if(locPill){
+locPill.textContent="📍 "+(radarCoords.accurate?"GPS نشط":radarCoords.city);
+}
+}
+
+function weatherCodeToInfo(code){
+if(code===0)return {label:"سماء صافية",icon:"☀️",alertLevel:"normal"};
+if([1,2].includes(code))return {label:"غائم جزئياً",icon:"⛅",alertLevel:"normal"};
+if(code===3)return {label:"غائم",icon:"☁️",alertLevel:"normal"};
+if([45,48].includes(code))return {label:"ضباب — خفف السرعة",icon:"🌫️",alertLevel:"warn"};
+if([51,53,55,56,57].includes(code))return {label:"رذاذ / مطر خفيف",icon:"🌦️",alertLevel:"warn"};
+if([61,63,65,66,67,80,81,82].includes(code))return {label:"أمطار — الطريق قد تكون زلقة",icon:"🌧️",alertLevel:"alert"};
+if([71,73,75,77,85,86].includes(code))return {label:"ثلوج — حذر شديد على الطريق",icon:"❄️",alertLevel:"alert"};
+if([95,96,99].includes(code))return {label:"عاصفة رعدية — تنبيه طقس",icon:"⛈️",alertLevel:"alert"};
+return {label:"متقلب",icon:"🌤️",alertLevel:"normal"};
+}
+
+async function fetchRadarWeather(){
+const url="https://api.open-meteo.com/v1/forecast?latitude="+radarCoords.lat+"&longitude="+radarCoords.lon+"&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7";
+const res=await fetch(url);
+if(!res.ok)throw new Error("weather fetch error");
+return res.json();
+}
+
+function applyRadarWeatherUI(data){
+radarWeatherCache=data;
+const cur=data.current||{};
+const daily=data.daily||{};
+const info=weatherCodeToInfo(cur.weather_code);
+const tempNow=cur.temperature_2m!==undefined?Math.round(cur.temperature_2m):"--";
+const max0=daily.temperature_2m_max&&daily.temperature_2m_max[0]!==undefined?Math.round(daily.temperature_2m_max[0]):"--";
+const min0=daily.temperature_2m_min&&daily.temperature_2m_min[0]!==undefined?Math.round(daily.temperature_2m_min[0]):"--";
+const rainProb0=daily.precipitation_probability_max&&daily.precipitation_probability_max[0]!==undefined?daily.precipitation_probability_max[0]:0;
+const wind0=cur.wind_speed_10m!==undefined?Math.round(cur.wind_speed_10m):0;
+
+document.getElementById("radarTempNow").textContent=tempNow+"°";
+document.getElementById("radarWeatherCond").textContent=info.icon+" "+info.label;
+document.getElementById("radarWeatherMeta").textContent="💧 رطوبة: "+(cur.relative_humidity_2m||"--")+"% · 💨 رياح: "+wind0+" km/h · ☔ احتمال مطر: "+rainProb0+"%";
+document.getElementById("radarHiLo").textContent="عظمى "+max0+"° · صغرى "+min0+"°";
+
+const bannerSub=document.getElementById("radarBannerSub");
+if(bannerSub){
+bannerSub.textContent=info.icon+" "+tempNow+"° · 7 أيام · 🚦 الطريق · ⛽ البنزين · 🚨 SOS";
+}
+
+const daysEl=document.getElementById("radarForecast7");
+daysEl.innerHTML="";
+const dates=daily.time||[];
+const dayNamesAr=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+for(let i=0;i<Math.min(7,dates.length);i++){
+const dObj=new Date(dates[i]+"T12:00:00");
+const dLabel=i===0?"اليوم":(dayNamesAr[dObj.getDay()]||dates[i].slice(5));
+const dInfo=weatherCodeToInfo(daily.weather_code&&daily.weather_code[i]);
+const dMax=daily.temperature_2m_max&&daily.temperature_2m_max[i]!==undefined?Math.round(daily.temperature_2m_max[i]):"--";
+const dMin=daily.temperature_2m_min&&daily.temperature_2m_min[i]!==undefined?Math.round(daily.temperature_2m_min[i]):"--";
+const box=document.createElement("div");
+box.className="radar-day-box";
+box.innerHTML=`<div class="radar-day-name">${escapeHtml(dLabel)}</div><div class="radar-day-ico">${dInfo.icon}</div><div class="radar-day-temp">${dMax}°/${dMin}°</div>`;
+daysEl.appendChild(box);
+}
+
+const hour=new Date().getHours();
+const isRushHour=(hour>=7&&hour<=9)||(hour>=17&&hour<=20);
+const alertTitle=document.getElementById("radarAlertTitle");
+const alertText=document.getElementById("radarAlertText");
+const trafficStatus=document.getElementById("radarTrafficStatus");
+const trafficDesc=document.getElementById("radarTrafficDesc");
+
+let alerts=[];
+if(info.alertLevel==="alert")alerts.push("تنبيه جوي: "+info.label+" — يُنصح بزيادة مسافة الأمان.");
+if(info.alertLevel==="warn")alerts.push("انتباه: "+info.label+".");
+if(rainProb0>=60)alerts.push("احتمال تساقطات مطرية "+rainProb0+"% اليوم.");
+if(wind0>=35)alerts.push("رياح نشطة ("+wind0+" km/h) قد تؤثر على القيادة.");
+if(isRushHour)alerts.push("فترة ذروة مرورية الآن — يُحتمل ازدحام في المحاور الرئيسية.");
+
+if(!alerts.length){
+alertTitle.textContent="⚡ حالة هادئة ومستقرة";
+alertText.textContent="الأجواء مستقرة ("+info.label+") وحركة السير تبدو سلسة. تفقد خريطة الازدحام قبل الانطلاق.";
+}else{
+alertTitle.textContent="⚡ تنبيهات الطقس والطريق";
+alertText.textContent=alerts.join(" · ");
+}
+
+if(info.alertLevel==="alert"||isRushHour){
+trafficStatus.textContent="🚦 ازدحام أو ظروف طريق تحتاج انتباه";
+trafficDesc.textContent="بناءً على توقيت الساعة ("+hour+":00) وحالة الطقس الحالية ("+info.label+")، قد تواجه تباطؤاً أو زحمة. افتح خريطة الازدحام لرؤية المسار المباشر.";
+}else{
+trafficStatus.textContent="🚦 حركة السير سلسة بشكل عام";
+trafficDesc.textContent="لا توجد مؤشرات ذروة حالية والطقس ("+info.label+") مناسب للتنقل. يمكنك فتح خريطة Google Maps لمتابعة الحوادث المباشرة.";
+}
+}
+
+async function refreshRadarAll(showMsg){
+if(navigator.onLine===false){
+showToast("الرادار المباشر يحتاج إنترنت");
+return;
+}
+if(showMsg)showToast("جاري تحديث رادار الحياة...");
+await getRadarGpsLocation();
+try{
+const wData=await fetchRadarWeather();
+applyRadarWeatherUI(wData);
+if(showMsg)showToast("تحدّث الطقس والتنبيهات");
+}catch(e){
+if(showMsg)showToast("تعذر جلب الطقس دابا");
+}
+}
+
+function openMapsTraffic(){
+const url="https://www.google.com/maps/@"+radarCoords.lat+","+radarCoords.lon+",14z/data=!5m1!1e1";
+window.open(url,"_blank","noopener");
+}
+
+function openMapsRoutePrompt(){
+const dest=prompt("إلى أين تريد التوجه؟ (اكتب العنوان أو الوجهة):");
+if(!dest||!dest.trim())return;
+const url="https://www.google.com/maps/dir/?api=1&origin="+radarCoords.lat+","+radarCoords.lon+"&destination="+encodeURIComponent(dest.trim())+"&travelmode=driving";
+window.open(url,"_blank","noopener");
+}
+
+function haversineKm(lat1,lon1,lat2,lon2){
+const R=6371;
+const dLat=(lat2-lat1)*Math.PI/180;
+const dLon=(lon2-lon1)*Math.PI/180;
+const a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+
+async function queryOverpassNearby(amenityFilter,radiusMeters){
+const query=`[out:json][timeout:10];(${amenityFilter}(around:${radiusMeters},${radarCoords.lat},${radarCoords.lon}););out center 12;`;
+const res=await fetch("https://overpass-api.de/api/interpreter",{
+method:"POST",
+body:"data="+encodeURIComponent(query)
+});
+if(!res.ok)throw new Error("overpass error");
+const json=await res.json();
+const els=Array.isArray(json.elements)?json.elements:[];
+return els.map(el=>{
+const c=el.center||el;
+if(typeof c.lat!=="number"||typeof c.lon!=="number")return null;
+const dist=haversineKm(radarCoords.lat,radarCoords.lon,c.lat,c.lon);
+const tags=el.tags||{};
+return {
+name:tags.name||tags["name:es"]||tags["name:ar"]||"نقطة قريبة",
+sub:tags.brand||tags.operator||tags["addr:street"]||"",
+lat:c.lat,
+lon:c.lon,
+distKm:dist
+};
+}).filter(Boolean).sort((a,b)=>a.distKm-b.distKm).slice(0,7);
+}
+
+async function loadNearbyFuelStations(){
+renderFuelPricesBox();
+const listEl=document.getElementById("radarFuelStationsList");
+listEl.innerHTML='<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">جاري البحث عن محطات البنزين القريبة...</div>';
+if(navigator.onLine===false){
+listEl.innerHTML='<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">لا يوجد اتصال بالإنترنت لعرض المحطات القريبة.</div>';
+return;
+}
+try{
+const items=await queryOverpassNearby('node["amenity"="fuel"];way["amenity"="fuel"]',6000);
+if(!items.length){
+listEl.innerHTML='<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">لم يتم العثور على محطات قريبة مباشرة؛ افتح <a href="https://www.google.com/maps/search/gasolinera/@'+radarCoords.lat+','+radarCoords.lon+',14z" target="_blank" style="color:var(--gold2)">خرائط البنزين</a>.</div>';
+return;
+}
+const p=getFuelPrices();
+listEl.innerHTML="";
+items.forEach(st=>{
+const row=document.createElement("div");
+row.className="radar-place-item";
+const navUrl="https://www.google.com/maps/dir/?api=1&origin="+radarCoords.lat+","+radarCoords.lon+"&destination="+st.lat+","+st.lon+"&travelmode=driving";
+row.innerHTML=`
+<div>
+<div class="radar-place-title">⛽ ${escapeHtml(st.name)}</div>
+<div class="radar-place-meta">${st.distKm.toFixed(1)} كم · 95: ${escapeHtml(p.gas95)}€ · Diésel: ${escapeHtml(p.diesel)}€${st.sub?" · "+escapeHtml(st.sub):""}</div>
+</div>
+<a class="radar-nav-btn" href="${navUrl}" target="_blank" rel="noopener" style="text-decoration:none">🧭 توجه</a>
+`;
+listEl.appendChild(row);
+});
+}catch(e){
+listEl.innerHTML='<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">تعذر تحميل محطات البنزين الآن. <a href="https://www.google.com/maps/search/gasolinera/@'+radarCoords.lat+','+radarCoords.lon+',14z" target="_blank" style="color:var(--gold2)">فتح في Google Maps</a></div>';
+}
+}
+
+async function loadNearbyPlaces(type){
+radarPlaceType=type||"pharmacy";
+["pharmacy","hospital","restaurant"].forEach(t=>{
+const b=document.getElementById("placeFilter"+t.charAt(0).toUpperCase()+t.slice(1));
+if(b)b.className=t===radarPlaceType?"vault-pill-btn gold":"vault-pill-btn";
+});
+
+const listEl=document.getElementById("radarPlacesList");
+const icons={pharmacy:"💊",hospital:"🏥",restaurant:"🍽️"};
+const labelsAr={pharmacy:"صيدليات",hospital:"مستشفيات",restaurant:"مطاعم"};
+const mapsQuery={pharmacy:"farmacia",hospital:"hospital",restaurant:"restaurante"};
+
+listEl.innerHTML='<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">جاري البحث عن '+labelsAr[radarPlaceType]+' قريبة...</div>';
+if(navigator.onLine===false){
+listEl.innerHTML='<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">لا يوجد اتصال بالإنترنت.</div>';
+return;
+}
+try{
+const filterStr=`node["amenity"="${radarPlaceType}"];way["amenity"="${radarPlaceType}"]`;
+const items=await queryOverpassNearby(filterStr,5000);
+if(!items.length){
+listEl.innerHTML='<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">لا توجد نتائج فورية؛ افتح <a href="https://www.google.com/maps/search/'+mapsQuery[radarPlaceType]+'/@'+radarCoords.lat+','+radarCoords.lon+',14z" target="_blank" style="color:var(--gold2)">البحث في Google Maps</a>.</div>';
+return;
+}
+listEl.innerHTML="";
+items.forEach(pl=>{
+const row=document.createElement("div");
+row.className="radar-place-item";
+const navUrl="https://www.google.com/maps/dir/?api=1&origin="+radarCoords.lat+","+radarCoords.lon+"&destination="+pl.lat+","+pl.lon+"&travelmode=driving";
+row.innerHTML=`
+<div>
+<div class="radar-place-title">${icons[radarPlaceType]} ${escapeHtml(pl.name)}</div>
+<div class="radar-place-meta">${pl.distKm.toFixed(1)} كم${pl.sub?" · "+escapeHtml(pl.sub):""}</div>
+</div>
+<a class="radar-nav-btn" href="${navUrl}" target="_blank" rel="noopener" style="text-decoration:none">🧭 مسار</a>
+`;
+listEl.appendChild(row);
+});
+}catch(e){
+listEl.innerHTML='<div style="color:var(--muted);font-size:12px;text-align:center;padding:10px">تعذر جلب الأماكن الآن. <a href="https://www.google.com/maps/search/'+mapsQuery[radarPlaceType]+'/@'+radarCoords.lat+','+radarCoords.lon+',14z" target="_blank" style="color:var(--gold2)">فتح في Google Maps</a></div>';
+}
+}
+
+function toggleRadarSos(forceOpen){
+const panel=document.getElementById("radarSosPanel");
+if(!panel)return;
+const next=typeof forceOpen==="boolean"?forceOpen:!panel.classList.contains("open");
+panel.classList.toggle("open",next);
+updateSosCoordsBox();
+if(next)getRadarGpsLocation();
+}
+
+function buildLocationShareMessage(){
+const link="https://maps.google.com/?q="+radarCoords.lat+","+radarCoords.lon;
+return "🚨 موقعي الحالي (CHARAFI LIFE RADAR):\nالإحداثيات: "+radarCoords.lat+", "+radarCoords.lon+"\nالرابط: "+link;
+}
+
+function copyRadarLocation(){
+copyTextValue(buildLocationShareMessage(),"تنسخ موقعك الحالي");
+}
+
+function sendRadarLocationWhatsApp(){
+const msg=encodeURIComponent(buildLocationShareMessage());
+window.open("https://wa.me/?text="+msg,"_blank","noopener");
+}
+
+async function shareCurrentLocation(){
+await getRadarGpsLocation();
+const msg=buildLocationShareMessage();
+const url="https://maps.google.com/?q="+radarCoords.lat+","+radarCoords.lon;
+if(navigator.share){
+try{
+await navigator.share({title:"موقعي الحالي · SOS",text:msg,url:url});
+showToast("تمت مشاركة الموقع");
+return;
+}catch(e){if(e&&e.name==="AbortError")return;}
+}
+copyTextValue(msg,"تنسخ رابط وموقعك للمشاركة");
+toggleRadarSos(true);
 }
 
 /* =========================================================
@@ -2325,7 +2926,7 @@ await fetch("https://www.google.com/favicon.ico?_="+Date.now(),{mode:"no-cors",c
 const ms=Math.max(1,Math.round(performance.now()-t0));
 pingEl.textContent=ms+" ms";
 const quality=ms<180?"ممتازة":ms<500?"جيدة":"بطيئة شوية";
-detailsEl.innerHTML="• حالة الإنترنت: <b>متصل فعلياً ("+quality+")</b><br>• التخزين المحلي: <b>سليم وجاهز</b><br>• السكانير والأوامر السريعة: <b>جاهزين</b>";
+detailsEl.innerHTML="• حالة الإنترنت: <b>متصل فعلياً ("+quality+")</b><br>• التخزين المحلي: <b>سليم وجاهز</b><br>• الرادار والسكانير والأوامر السريعة: <b>جاهزين</b>";
 }catch(e){
 pingEl.textContent="تعذر";
 detailsEl.innerHTML="• المتصفح يشير لاتصال، ولكن اختبار الوصول الخارجي فشل.<br>• جرب <b>تنظيف الكاش</b> أو تأكد من الشبكة.";
