@@ -78,78 +78,43 @@ background:#ff5f56;box-shadow:0 0 8px #ff5f56
 }
 .net-pill:active{transform:scale(.96)}
 
-header{text-align:center;padding:8px 0 6px}
-.crown{font-size:34px}
-h1{margin:6px 0;font-size:26px;letter-spacing:2px;color:var(--gold2)}
-.subtitle{font-size:12px;color:var(--muted)}
+header{text-align:center;padding:6px 0 4px}
+.crown{font-size:30px}
+h1{margin:4px 0;font-size:24px;letter-spacing:2px;color:var(--gold2)}
+.subtitle{font-size:11.5px;color:var(--muted)}
 .search{
-width:100%;padding:14px 17px;border-radius:15px;border:1px solid var(--border);
-background:rgba(21,22,27,.95);color:#fff;font-size:15px;outline:none;margin:6px 0 12px
+width:100%;padding:12px 15px;border-radius:14px;border:1px solid var(--border);
+background:rgba(21,22,27,.95);color:#fff;font-size:14.5px;outline:none;margin:6px 0 9px
 }
 .search:focus{border-color:var(--gold)}
 
-.quick-feature-row{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 12px}
-.tr-banner-btn,.vault-banner-btn,.radar-banner-btn,.photolab-banner-btn{
-width:100%;margin:0;padding:13px 14px;border-radius:18px;
-border:1px solid rgba(248,228,174,.52);
+/* COMPACT 3-TILE QUICK FEATURE STRIP */
+.quick-feature-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 10px}
+.tr-banner-btn,.vault-banner-btn,.radar-banner-btn{
+width:100%;margin:0;padding:9px 7px;border-radius:14px;
+border:1px solid rgba(248,228,174,.45);
 background:linear-gradient(135deg,rgba(44,36,18,.98),rgba(20,21,28,.98));
-color:var(--gold2);display:flex;align-items:center;justify-content:space-between;gap:10px;
-cursor:pointer;touch-action:manipulation;box-shadow:0 8px 24px rgba(0,0,0,.45)
+color:var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+cursor:pointer;touch-action:manipulation;box-shadow:0 4px 14px rgba(0,0,0,.38);text-align:center;min-height:60px
 }
 .radar-banner-btn{
-background:linear-gradient(135deg,rgba(68,46,12,.98),rgba(24,18,12,.99),rgba(15,17,24,.99));
-border-color:rgba(255,222,135,.8);
-box-shadow:0 10px 28px rgba(0,0,0,.55),0 0 18px rgba(229,196,119,.2)
-}
-.photolab-banner-btn{
-background:linear-gradient(135deg,rgba(54,34,74,.96),rgba(28,22,14,.98),rgba(15,16,23,.99));
-border-color:rgba(248,228,174,.68)
+background:linear-gradient(135deg,rgba(68,46,12,.98),rgba(18,19,26,.99));
+border-color:rgba(255,222,135,.72)
 }
 .vault-banner-btn{
 background:linear-gradient(135deg,rgba(62,45,14,.98),rgba(17,17,22,.99));
-border-color:rgba(248,228,174,.72)
+border-color:rgba(248,228,174,.65)
 }
-.tr-banner-btn:active,.vault-banner-btn:active,.radar-banner-btn:active,.photolab-banner-btn:active{transform:scale(.98);border-color:var(--gold2)}
-.tr-banner-left{display:flex;align-items:center;gap:10px;text-align:right;min-width:0}
+.tr-banner-btn:active,.vault-banner-btn:active,.radar-banner-btn:active{transform:scale(.97);border-color:var(--gold2)}
+.tr-banner-top{display:flex;align-items:center;gap:5px;max-width:100%}
 .tr-banner-badge{
-width:38px;height:38px;border-radius:12px;
+width:24px;height:24px;border-radius:8px;
 background:linear-gradient(145deg,#f8e4ae,#b88b38);
 color:#090a0d;display:flex;align-items:center;justify-content:center;
-font-size:19px;font-weight:800;flex-shrink:0
+font-size:13px;font-weight:800;flex-shrink:0
 }
-.tr-banner-title{font-size:13.5px;font-weight:800;color:var(--gold2);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tr-banner-sub{font-size:11px;color:#c9c5b8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tr-banner-pill{
-background:rgba(229,196,119,.18);border:1px solid var(--border);
-color:var(--gold2);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:800;flex-shrink:0
-}
-
-/* CHARAFI AI PHOTO LAB STYLES */
-#photoLabModal{z-index:125;background:rgba(0,0,0,.93);padding:10px}
-.photolab-shell{
-width:100%;max-width:500px;min-height:80vh;max-height:94vh;overflow:auto;
-background:linear-gradient(180deg,#1a1522 0%,#0e0f15 30%,#08090c 100%);
-border:1.5px solid rgba(248,228,174,.65);border-radius:26px;padding:15px;
-box-shadow:0 24px 64px rgba(0,0,0,.92),0 0 36px rgba(229,196,119,.18)
-}
-.photolab-tools-grid{
-display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0
-}
-.photolab-tool-btn{
-border:1px solid rgba(229,196,119,.32);background:#151620;color:#f3ebd2;
-border-radius:13px;padding:9px 6px;font-size:11px;font-weight:800;
-cursor:pointer;touch-action:manipulation;text-align:center
-}
-.photolab-tool-btn.active{
-background:linear-gradient(135deg,#f8e4ae,#c8a352);color:#090a0d;border-color:#fff0bd
-}
-.photolab-canvas-wrap{
-background:#090a0e;border:1px solid rgba(229,196,119,.3);border-radius:16px;
-padding:8px;margin:10px 0;text-align:center
-}
-#photoLabCanvas{
-width:100%;max-height:290px;object-fit:contain;border-radius:12px;background:#07080b;display:block;margin:0 auto
-}
+.tr-banner-title{font-size:11.5px;font-weight:800;color:var(--gold2);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tr-banner-sub{font-size:9.5px;color:#c9c5b8;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 
 /* CHARAFI LIFE RADAR STYLES */
 #lifeRadarModal{z-index:120;background:rgba(0,0,0,.92);padding:10px}
@@ -226,6 +191,9 @@ padding:7px 3px;text-align:center;font-size:10.5px
 .radar-day-ico{font-size:15px;margin:2px 0}
 .radar-day-temp{color:#fff;font-weight:700;font-size:10px}
 
+.radar-fuel-filter{
+display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px
+}
 .radar-fuel-prices{
 display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0 10px
 }
@@ -234,15 +202,21 @@ background:#0b0c10;border:1px solid rgba(229,196,119,.22);border-radius:12px;
 padding:8px 6px;text-align:center
 }
 .radar-price-chip b{display:block;font-size:13px;color:var(--gold2)}
-.radar-price-chip span{font-size:10.5px;color:var(--muted)}
+.radar-price-chip span{font-size:10px;color:var(--muted)}
+.fuel-badge-tag{
+display:inline-block;font-size:10px;font-weight:800;padding:2px 6px;border-radius:6px;
+margin-right:4px;vertical-align:middle
+}
+.fuel-tag-diesel{background:rgba(229,196,119,.18);color:var(--gold2);border:1px solid rgba(229,196,119,.35)}
+.fuel-tag-gas{background:rgba(52,199,89,.16);color:#8ff0a4;border:1px solid rgba(52,199,89,.35)}
 
 .radar-place-item{
 background:#0c0d12;border:1px solid rgba(229,196,119,.18);border-radius:14px;
 padding:10px 11px;margin-bottom:8px;
 display:flex;align-items:center;justify-content:space-between;gap:8px
 }
-.radar-place-title{font-size:13px;font-weight:800;color:#fff}
-.radar-place-meta{font-size:11px;color:var(--muted);margin-top:2px}
+.radar-place-title{font-size:12.5px;font-weight:800;color:#fff;line-height:1.35}
+.radar-place-meta{font-size:11px;color:var(--muted);margin-top:3px}
 .radar-nav-btn{
 border:1px solid rgba(248,228,174,.45);background:#1c1e28;color:var(--gold2);
 border-radius:10px;padding:7px 10px;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0
@@ -527,7 +501,6 @@ display:flex;align-items:center;justify-content:center;gap:6px
 }
 .vault-extract-btn:active{transform:scale(.97);border-color:#fff0bd}
 
-/* iPhone Files Style Folders & Compact Rows */
 .vault-breadcrumb{
 display:flex;align-items:center;justify-content:space-between;gap:8px;
 background:#121319;border:1px solid rgba(229,196,119,.24);
@@ -829,49 +802,30 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 
 <input class="search" id="search" type="search" placeholder="🔎 قلب على التطبيق..." autocomplete="off">
 
+<!-- COMPACT 3-TILE QUICK FEATURE STRIP (NO PHOTO LAB) -->
 <div class="quick-feature-row">
-<button class="photolab-banner-btn" type="button" onclick="openPhotoLab()">
-<div class="tr-banner-left">
-<div class="tr-banner-badge">🎨</div>
-<div>
-<div class="tr-banner-title">CHARAFI AI PHOTO LAB</div>
-<div class="tr-banner-sub">🪄 تحسين · 🌃 سينمائي · 🧹 خلفية · ✍️ تعديل بالوصف</div>
-</div>
-</div>
-<span class="tr-banner-pill">مختبر الصور</span>
-</button>
-
 <button class="radar-banner-btn" type="button" onclick="openLifeRadar()">
-<div class="tr-banner-left">
+<div class="tr-banner-top">
 <div class="tr-banner-badge">📡</div>
-<div>
-<div class="tr-banner-title">CHARAFI LIFE RADAR</div>
-<div class="tr-banner-sub" id="radarBannerSub">🌦️ الطقس 7 أيام · 🚦 الطريق · ⛽ مازوت Zaragoza · 🚨 SOS</div>
+<div class="tr-banner-title">LIFE RADAR</div>
 </div>
-</div>
-<span class="tr-banner-pill">رادار الحياة</span>
+<div class="tr-banner-sub" id="radarBannerSub">⛽ مازوت وليصانص · 🌦️ طقس</div>
 </button>
 
 <button class="vault-banner-btn" type="button" onclick="openSecretVault()">
-<div class="tr-banner-left">
+<div class="tr-banner-top">
 <div class="tr-banner-badge">🔐</div>
-<div>
 <div class="tr-banner-title">SECRET VAULT</div>
-<div class="tr-banner-sub" id="vaultBannerSub">📁 أرشيف PDF وملفات · عرض كبير · مشاركة وتعديل</div>
 </div>
-</div>
-<span class="tr-banner-pill">فتح الخزنة</span>
+<div class="tr-banner-sub" id="vaultBannerSub">📁 PDF ووثائق</div>
 </button>
 
 <button class="tr-banner-btn" type="button" onclick="openLiveTranslator()">
-<div class="tr-banner-left">
+<div class="tr-banner-top">
 <div class="tr-banner-badge">🌍</div>
-<div>
-<div class="tr-banner-title">LIVE TRANSLATOR</div>
-<div class="tr-banner-sub">🎤 دارجة · إسبانية · 🔊 نطق</div>
+<div class="tr-banner-title">TRANSLATOR</div>
 </div>
-</div>
-<span class="tr-banner-pill">ترجم</span>
+<div class="tr-banner-sub">🎤 دارجة · إسبانية</div>
 </button>
 </div>
 
@@ -903,50 +857,6 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
 <footer>CHARAFI HUB 👑 · APP MODE</footer>
 <div class="toast" id="toast"></div>
-
-<!-- 🎨 CHARAFI AI PHOTO LAB MODAL -->
-<div class="modal-backdrop" id="photoLabModal">
-<div class="photolab-shell">
-<div class="radar-head">
-<div class="radar-title">🎨 CHARAFI AI PHOTO LAB</div>
-<button class="vault-pill-btn" type="button" onclick="closeModals()">✕</button>
-</div>
-
-<div class="photo-pick-row" style="margin-bottom:8px">
-<label class="photo-pick-btn" for="photoLabCamInput" style="text-align:center">📷 تصوير صورة</label>
-<label class="photo-pick-btn" for="photoLabGalInput" style="text-align:center">🖼️ اختيار من المعرض</label>
-</div>
-<input id="photoLabCamInput" type="file" accept="image/*" capture="environment" style="display:none">
-<input id="photoLabGalInput" type="file" accept="image/*" style="display:none">
-
-<div class="photolab-tools-grid">
-<button class="photolab-tool-btn active" type="button" data-ptool="enhance" onclick="applyPhotoLabTool('enhance')">🪄 تحسين الجودة</button>
-<button class="photolab-tool-btn" type="button" data-ptool="cinema" onclick="applyPhotoLabTool('cinema')">🌃 ستايل سينمائي</button>
-<button class="photolab-tool-btn" type="button" data-ptool="bgclean" onclick="applyPhotoLabTool('bgclean')">🧹 إزالة الخلفية</button>
-<button class="photolab-tool-btn" type="button" data-ptool="brand" onclick="applyPhotoLabTool('brand')">👑 شعار CHARAFI</button>
-<button class="photolab-tool-btn" type="button" data-ptool="occasion" onclick="applyPhotoLabTool('occasion')">🎉 تصميم مناسبة</button>
-<button class="photolab-tool-btn" type="button" data-ptool="product" onclick="applyPhotoLabTool('product')">📸 إعلان منتج</button>
-</div>
-
-<div class="field" style="margin-bottom:8px">
-<label for="photoLabPromptInput">✍️ اكتب شنو بغيتي يتبدل في الصورة (أو نص/عنوان إضافي):</label>
-<div class="input-paste-row">
-<input id="photoLabPromptInput" type="text" placeholder="مثال: إضاءة ذهبية فخمة + عرض خاص أو ألوان دافئة...">
-<button type="button" class="btn-primary" style="padding:10px 14px;font-size:12px" onclick="runCustomPhotoEdit()">✨ تطبيق</button>
-</div>
-</div>
-
-<div class="photolab-canvas-wrap">
-<canvas id="photoLabCanvas" width="800" height="520"></canvas>
-</div>
-
-<div class="modal-btns" style="margin-top:8px">
-<button class="btn-secondary" type="button" onclick="sharePhotoLabResult()">📤 مشاركة</button>
-<button class="btn-primary" type="button" onclick="downloadPhotoLabResult()">⬇️ حفظ الصورة</button>
-</div>
-<button class="btn-secondary" type="button" style="width:100%;margin-top:8px" onclick="closeModals()">إغلاق المختبر</button>
-</div>
-</div>
 
 <!-- 📡 CHARAFI LIFE RADAR MODAL -->
 <div class="modal-backdrop" id="lifeRadarModal">
@@ -993,7 +903,7 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 </div>
 
 <div class="radar-tabs" id="radarTabs">
-<button class="radar-tab active" type="button" data-rtab="fuel" onclick="switchRadarTab('fuel')">⛽ مازوت Zaragoza</button>
+<button class="radar-tab active" type="button" data-rtab="fuel" onclick="switchRadarTab('fuel')">⛽ مازوت وليصانص Zaragoza</button>
 <button class="radar-tab" type="button" data-rtab="weather" onclick="switchRadarTab('weather')">🌦️ الطقس و7 أيام</button>
 <button class="radar-tab" type="button" data-rtab="traffic" onclick="switchRadarTab('traffic')">🚦 الطريق والازدحام</button>
 <button class="radar-tab" type="button" data-rtab="places" onclick="switchRadarTab('places')">📍 أماكن قريبة</button>
@@ -1001,9 +911,16 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 
 <div id="radarTabFuel" class="radar-card">
 <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px">
-<div style="font-size:13.5px;font-weight:900;color:var(--gold2)">⛽ أرخص محطات المازوت في Zaragoza</div>
-<button class="vault-pill-btn" type="button" onclick="loadZaragozaDieselStations()">↻ تحديث الأسعار</button>
+<div style="font-size:13px;font-weight:900;color:var(--gold2)">⛽ أرخص مازوت وليصانص في Zaragoza</div>
+<button class="vault-pill-btn" type="button" onclick="loadZaragozaFuelStations()">↻ تحديث</button>
 </div>
+
+<div class="radar-fuel-filter">
+<button class="vault-pill-btn gold" id="fuelFilterAll" type="button" onclick="setFuelFilter('all')">الكل</button>
+<button class="vault-pill-btn" id="fuelFilterDiesel" type="button" onclick="setFuelFilter('diesel')">⛽ مازوت (Gasóleo)</button>
+<button class="vault-pill-btn" id="fuelFilterGasoline" type="button" onclick="setFuelFilter('gasoline')">🟢 ليصانص (Gasolina 95)</button>
+</div>
+
 <div class="radar-fuel-prices" id="radarFuelPricesBox"></div>
 <div id="radarFuelStationsList"></div>
 </div>
@@ -1545,225 +1462,36 @@ window.location.href=target;
 }
 
 /* =========================================================
-   🎨 CHARAFI AI PHOTO LAB
-   ========================================================= */
-let photoLabOriginalImg=null;
-let photoLabCurrentTool="enhance";
-let photoLabCustomNote="";
-
-function openPhotoLab(){
-if(editing)return;
-document.getElementById("photoLabModal").classList.add("open");
-if(!photoLabOriginalImg){
-drawPhotoLabDefaultDemo();
-}else{
-renderPhotoLabCanvas();
-}
-}
-
-function drawPhotoLabDefaultDemo(){
-const canvas=document.getElementById("photoLabCanvas");
-if(!canvas)return;
-const ctx=canvas.getContext("2d");
-const g=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
-g.addColorStop(0,"#241b0c");
-g.addColorStop(0.5,"#11131a");
-g.addColorStop(1,"#090a0e");
-ctx.fillStyle=g;
-ctx.fillRect(0,0,canvas.width,canvas.height);
-ctx.strokeStyle="rgba(248,228,174,.55)";
-ctx.lineWidth=4;
-ctx.strokeRect(24,24,canvas.width-48,canvas.height-48);
-ctx.fillStyle="#f8e4ae";
-ctx.font="bold 38px Arial,sans-serif";
-ctx.textAlign="center";
-ctx.fillText("👑 CHARAFI AI PHOTO LAB",canvas.width/2,canvas.height/2-20);
-ctx.fillStyle="#d5d6dc";
-ctx.font="22px Arial,sans-serif";
-ctx.fillText("اختار صورة من الكاميرا أو المعرض وبدّلها بلمسة وحدة",canvas.width/2,canvas.height/2+32);
-}
-
-function loadPhotoLabFile(file){
-if(!file)return;
-const reader=new FileReader();
-reader.onload=function(){
-const img=new Image();
-img.onload=function(){
-photoLabOriginalImg=img;
-photoLabCustomNote="";
-renderPhotoLabCanvas();
-showToast("تزادت الصورة في المختبر");
-};
-img.src=reader.result;
-};
-reader.readAsDataURL(file);
-}
-
-document.getElementById("photoLabCamInput").addEventListener("change",function(){
-const f=this.files&&this.files[0];this.value="";loadPhotoLabFile(f);
-});
-document.getElementById("photoLabGalInput").addEventListener("change",function(){
-const f=this.files&&this.files[0];this.value="";loadPhotoLabFile(f);
-});
-
-function applyPhotoLabTool(toolKey){
-photoLabCurrentTool=toolKey;
-document.querySelectorAll("#photoLabModal .photolab-tool-btn").forEach(b=>{
-b.classList.toggle("active",b.dataset.ptool===toolKey);
-});
-renderPhotoLabCanvas();
-}
-
-function runCustomPhotoEdit(){
-const val=(document.getElementById("photoLabPromptInput").value||"").trim();
-photoLabCustomNote=val;
-if(!photoLabOriginalImg){
-showToast("اختار صورة أولاً باش يتطبق عليها التعديل");
-return;
-}
-renderPhotoLabCanvas();
-showToast("تطبق التعديل على الصورة");
-}
-
-function renderPhotoLabCanvas(){
-if(!photoLabOriginalImg)return;
-const canvas=document.getElementById("photoLabCanvas");
-const ctx=canvas.getContext("2d");
-const maxW=900,maxH=650;
-let w=photoLabOriginalImg.width,h=photoLabOriginalImg.height;
-const ratio=Math.min(1,maxW/w,maxH/h);
-w=Math.max(1,Math.round(w*ratio));
-h=Math.max(1,Math.round(h*ratio));
-canvas.width=w;canvas.height=h;
-
-ctx.save();
-if(photoLabCurrentTool==="enhance"){
-ctx.filter="contrast(1.16) saturate(1.22) brightness(1.06)";
-}else if(photoLabCurrentTool==="cinema"){
-ctx.filter="contrast(1.25) saturate(1.15) sepia(0.24) brightness(0.96)";
-}else if(photoLabCurrentTool==="bgclean"){
-ctx.filter="contrast(1.32) brightness(1.12) saturate(1.18)";
-}else if(photoLabCurrentTool==="product"){
-ctx.filter="contrast(1.2) saturate(1.3) brightness(1.08)";
-}else if(photoLabCurrentTool==="occasion"){
-ctx.filter="contrast(1.15) saturate(1.28) brightness(1.05)";
-}else if(photoLabCurrentTool==="brand"){
-ctx.filter="contrast(1.12) saturate(1.15)";
-}
-
-const noteLower=(photoLabCustomNote||"").toLowerCase();
-if(/ليل|ليلي|night|dark|مظلم/.test(noteLower))ctx.filter+=" brightness(0.75) contrast(1.25)";
-if(/ذهبي|gold|فاخر|luxury|ملكي/.test(noteLower))ctx.filter+=" sepia(0.25) saturate(1.35)";
-if(/أبيض وأسود|noir|bw|كلاسيك/.test(noteLower))ctx.filter+=" grayscale(1) contrast(1.25)";
-
-ctx.drawImage(photoLabOriginalImg,0,0,w,h);
-ctx.restore();
-
-if(photoLabCurrentTool==="cinema"){
-const vig=ctx.createRadialGradient(w/2,h/2,Math.min(w,h)*0.22,w/2,h/2,Math.max(w,h)*0.72);
-vig.addColorStop(0,"rgba(0,0,0,0)");
-vig.addColorStop(1,"rgba(0,0,0,0.58)");
-ctx.fillStyle=vig;ctx.fillRect(0,0,w,h);
-}
-
-if(photoLabCurrentTool==="bgclean"){
-ctx.strokeStyle="rgba(0,212,170,.75)";
-ctx.lineWidth=4;
-ctx.strokeRect(8,8,w-16,h-16);
-}
-
-if(photoLabCurrentTool==="occasion"){
-ctx.strokeStyle="#e5c477";
-ctx.lineWidth=6;
-ctx.strokeRect(12,12,w-24,h-24);
-}
-
-if(photoLabCurrentTool==="product"){
-ctx.fillStyle="rgba(9,10,13,0.72)";
-ctx.fillRect(14,h-56,w-28,42);
-ctx.fillStyle="#f8e4ae";
-ctx.font="bold "+Math.max(15,Math.round(w*0.028))+"px Arial,sans-serif";
-ctx.textAlign="right";
-ctx.fillText("✨ CHARAFI EDITION · جودة عالية",w-26,h-29);
-}
-
-if(photoLabCurrentTool==="brand"){
-const badgeW=Math.max(140,Math.round(w*0.26));
-const badgeH=36;
-ctx.fillStyle="rgba(9,10,13,0.78)";
-ctx.fillRect(w-badgeW-16,16,badgeW,badgeH);
-ctx.strokeStyle="#e5c477";ctx.lineWidth=2;
-ctx.strokeRect(w-badgeW-16,16,badgeW,badgeH);
-ctx.fillStyle="#f8e4ae";
-ctx.font="bold "+Math.max(13,Math.round(w*0.022))+"px Arial,sans-serif";
-ctx.textAlign="center";
-ctx.fillText("👑 CHARAFI",w-badgeW/2-16,40);
-}
-
-if(photoLabCustomNote){
-const barH=44;
-ctx.fillStyle="rgba(9,10,13,0.82)";
-ctx.fillRect(0,h-barH,w,barH);
-ctx.fillStyle="#f8e4ae";
-ctx.font="bold "+Math.max(14,Math.round(w*0.025))+"px Arial,sans-serif";
-ctx.textAlign="center";
-ctx.fillText(photoLabCustomNote,w/2,h-14);
-}
-}
-
-function downloadPhotoLabResult(){
-const canvas=document.getElementById("photoLabCanvas");
-if(!canvas){showToast("ما كاينة صورة");return;}
-try{
-const url=canvas.toDataURL("image/jpeg",0.92);
-const a=document.createElement("a");
-a.href=url;a.download="CHARAFI-PHOTO-LAB.jpg";
-document.body.appendChild(a);a.click();a.remove();
-showToast("تم حفظ الصورة");
-}catch(e){showToast("تعذر حفظ الصورة");}
-}
-
-async function sharePhotoLabResult(){
-const canvas=document.getElementById("photoLabCanvas");
-if(!canvas){showToast("ما كاينة صورة");return;}
-try{
-canvas.toBlob(async function(blob){
-if(!blob){downloadPhotoLabResult();return;}
-const file=new File([blob],"CHARAFI-PHOTO-LAB.jpg",{type:"image/jpeg"});
-if(navigator.canShare&&navigator.canShare({files:[file]})){
-await navigator.share({files:[file],title:"CHARAFI AI PHOTO LAB"});
-showToast("تمت مشاركة الصورة");
-}else{
-downloadPhotoLabResult();
-}
-},"image/jpeg",0.9);
-}catch(e){downloadPhotoLabResult();}
-}
-
-/* =========================================================
-   📡 CHARAFI LIFE RADAR (ZARAGOZA DIESEL & WEATHER & SOS)
+   📡 CHARAFI LIFE RADAR (ZARAGOZA DIESEL & GASOLINE + WEATHER + SOS)
    ========================================================= */
 let radarCoords={lat:41.6488,lon:-0.8891,city:"Zaragoza",accurate:false};
 let radarPlaceType="pharmacy";
+let radarFuelFilter="all";
 
-const ZARAGOZA_DIESEL_STATIONS=[
+const ZARAGOZA_FUEL_STATIONS=[
 {
 name:"FAMILY ENERGY (Ronda Canal Imperial)",
 address:"Ronda Canal Imperial de Aragón, 8, Zaragoza",
+fuelType:"diesel",
+fuelLabel:"مازوت Gasóleo A",
 price:"1.399 €/L",
-note:"أرخص مازوت مسجل في Zaragoza capital",
+note:"أرخص مازوت في Zaragoza capital",
 lat:41.6225,lon:-0.9285
 },
 {
 name:"BONAREA (Autovía A-2 Km. 311)",
 address:"Autovía A-2 Km. 311, Zaragoza",
+fuelType:"diesel",
+fuelLabel:"مازوت Gasóleo A",
 price:"1.459 €/L",
-note:"سعر تنافسي · خدمة سريعة",
+note:"سعر اقتصادي · خدمة سريعة",
 lat:41.6512,lon:-0.8124
 },
 {
 name:"PLENERGY (Av. de la Diagonal, 12)",
 address:"Avenida de la Diagonal, 12, Zaragoza",
+fuelType:"diesel",
+fuelLabel:"مازوت Gasóleo A",
 price:"1.459 €/L",
 note:"محطة اقتصادية · Plaza / Zaragoza",
 lat:41.6578,lon:-0.9712
@@ -1771,42 +1499,79 @@ lat:41.6578,lon:-0.9712
 {
 name:"ALCAMPO (Carretera Madrid Km. 315,2)",
 address:"Carretera Madrid Km. 315,2, Zaragoza",
+fuelType:"diesel",
+fuelLabel:"مازوت Gasóleo A",
 price:"1.470 €/L",
 note:"متوفر Gasóleo A و A+",
 lat:41.6384,lon:-0.9581
 },
 {
-name:"PLENERGY (Calle Isla de Pantelaria, 38)",
-address:"Calle Isla de Pantelaria, 38, Zaragoza",
-price:"1.543 €/L",
-note:"محطة داخل Zaragoza",
-lat:41.6419,lon:-0.8543
+name:"PLENERGY (Av. de la Diagonal, 12)",
+address:"Avenida de la Diagonal, 12, Zaragoza",
+fuelType:"gasoline",
+fuelLabel:"ليصانص Gasolina 95",
+price:"1.429 €/L",
+note:"أرخص ليصانص في Zaragoza",
+lat:41.6578,lon:-0.9712
+},
+{
+name:"BONAREA (Autovía A-2 Km. 311)",
+address:"Autovía A-2 Km. 311, Zaragoza",
+fuelType:"gasoline",
+fuelLabel:"ليصانص Gasolina 95",
+price:"1.439 €/L",
+note:"ليصانص 95 بسعر منخفض",
+lat:41.6512,lon:-0.8124
+},
+{
+name:"FAMILY ENERGY (Ronda Canal Imperial)",
+address:"Ronda Canal Imperial de Aragón, 8, Zaragoza",
+fuelType:"gasoline",
+fuelLabel:"ليصانص Gasolina 95",
+price:"1.449 €/L",
+note:"محطة اقتصادية · Zaragoza",
+lat:41.6225,lon:-0.9285
 }
 ];
+
+function setFuelFilter(mode){
+radarFuelFilter=mode||"all";
+["all","diesel","gasoline"].forEach(m=>{
+const cap=m.charAt(0).toUpperCase()+m.slice(1);
+const btn=document.getElementById("fuelFilter"+cap);
+if(btn)btn.className=m===radarFuelFilter?"vault-pill-btn gold":"vault-pill-btn";
+});
+loadZaragozaFuelStations();
+}
 
 function renderFuelPricesBox(){
 const box=document.getElementById("radarFuelPricesBox");
 if(!box)return;
 box.innerHTML=`
-<div class="radar-price-chip"><b>1.399 €</b><span>أدنى مازوت Zaragoza</span></div>
-<div class="radar-price-chip"><b>1.689 €</b><span>متوسط المازوت</span></div>
-<div class="radar-price-chip"><b>5 محطات</b><span>أرخص خيارات</span></div>
+<div class="radar-price-chip"><b>1.399 €</b><span>أرخص مازوت</span></div>
+<div class="radar-price-chip"><b>1.429 €</b><span>أرخص ليصانص 95</span></div>
+<div class="radar-price-chip"><b>Zaragoza</b><span>محطات رخيصة</span></div>
 `;
 }
 
-function loadZaragozaDieselStations(){
+function loadZaragozaFuelStations(){
 renderFuelPricesBox();
 const listEl=document.getElementById("radarFuelStationsList");
 if(!listEl)return;
+const filtered=radarFuelFilter==="all"
+?ZARAGOZA_FUEL_STATIONS
+:ZARAGOZA_FUEL_STATIONS.filter(s=>s.fuelType===radarFuelFilter);
+
 listEl.innerHTML="";
-ZARAGOZA_DIESEL_STATIONS.forEach(st=>{
+filtered.forEach(st=>{
 const dist=haversineKm(radarCoords.lat,radarCoords.lon,st.lat,st.lon);
 const navUrl="https://www.google.com/maps/dir/?api=1&origin="+radarCoords.lat+","+radarCoords.lon+"&destination="+st.lat+","+st.lon+"&travelmode=driving";
+const badgeClass=st.fuelType==="gasoline"?"fuel-tag-gas":"fuel-tag-diesel";
 const row=document.createElement("div");
 row.className="radar-place-item";
 row.innerHTML=`
 <div>
-<div class="radar-place-title">⛽ ${escapeHtml(st.name)} · <span style="color:#8ff0a4">${escapeHtml(st.price)}</span></div>
+<div class="radar-place-title">${escapeHtml(st.name)} · <span style="color:#8ff0a4">${escapeHtml(st.price)}</span> <span class="fuel-badge-tag ${badgeClass}">${escapeHtml(st.fuelLabel)}</span></div>
 <div class="radar-place-meta">${dist.toFixed(1)} كم · ${escapeHtml(st.address)} · ${escapeHtml(st.note)}</div>
 </div>
 <a class="radar-nav-btn" href="${navUrl}" target="_blank" rel="noopener" style="text-decoration:none">🧭 توجه</a>
@@ -1819,7 +1584,7 @@ function openLifeRadar(){
 if(editing)return;
 document.getElementById("lifeRadarModal").classList.add("open");
 updateSosCoordsBox();
-loadZaragozaDieselStations();
+loadZaragozaFuelStations();
 refreshRadarAll(false);
 }
 
@@ -1832,7 +1597,7 @@ document.getElementById("radarTabWeather").style.display=tab==="weather"?"block"
 document.getElementById("radarTabTraffic").style.display=tab==="traffic"?"block":"none";
 document.getElementById("radarTabPlaces").style.display=tab==="places"?"block":"none";
 
-if(tab==="fuel")loadZaragozaDieselStations();
+if(tab==="fuel")loadZaragozaFuelStations();
 if(tab==="places")loadNearbyPlaces(radarPlaceType);
 }
 
@@ -1848,12 +1613,12 @@ city:"Zaragoza (GPS)",
 accurate:true
 };
 updateSosCoordsBox();
-loadZaragozaDieselStations();
+loadZaragozaFuelStations();
 resolve(radarCoords);
 },
 ()=>{
 updateSosCoordsBox();
-loadZaragozaDieselStations();
+loadZaragozaFuelStations();
 resolve(radarCoords);
 },
 {enableHighAccuracy:true,timeout:7000,maximumAge:120000}
@@ -1909,7 +1674,7 @@ document.getElementById("radarHiLo").textContent="عظمى "+max0+"° · صغر�
 
 const bannerSub=document.getElementById("radarBannerSub");
 if(bannerSub){
-bannerSub.textContent="⛽ مازوت Zaragoza من 1.399€ · "+info.icon+" "+tempNow+"° · 🚨 SOS";
+bannerSub.textContent="⛽ 1.399€ · 🟢 1.429€ · "+info.icon+" "+tempNow+"°";
 }
 
 const daysEl=document.getElementById("radarForecast7");
@@ -1944,7 +1709,7 @@ if(isRushHour)alerts.push("فترة ذروة مرورية الآن — يُحت�
 
 if(!alerts.length){
 alertTitle.textContent="⚡ حالة هادئة ومستقرة";
-alertText.textContent="الأجواء مستقرة ("+info.label+") وحركة السير تبدو سلسة. أرخص مازوت في Zaragoza يبدأ من 1.399 €/L.";
+alertText.textContent="الأجواء مستقرة ("+info.label+") وحركة السير تبدو سلسة. أرخص مازوت في Zaragoza من 1.399 €/L وأرخص ليصانص من 1.429 €/L.";
 }else{
 alertTitle.textContent="⚡ تنبيهات الطقس والطريق";
 alertText.textContent=alerts.join(" · ");
@@ -2154,7 +1919,7 @@ function syncVaultTitlesUI(){
 const t=getVaultTitles();
 const sub=document.getElementById("vaultBannerSub");
 if(sub){
-sub.textContent="📁 "+t.passport+" · 📁 "+t.depat+" · 📁 "+t.diploma_cv_curso+" · 📁 "+t.docs;
+sub.textContent="📁 "+t.passport+" · "+t.depat+" · "+t.diploma_cv_curso;
 }
 
 const tabsWrap=document.getElementById("vaultTabs");
@@ -3375,7 +3140,7 @@ await fetch("https://www.google.com/favicon.ico?_="+Date.now(),{mode:"no-cors",c
 const ms=Math.max(1,Math.round(performance.now()-t0));
 pingEl.textContent=ms+" ms";
 const quality=ms<180?"ممتازة":ms<500?"جيدة":"بطيئة شوية";
-detailsEl.innerHTML="• حالة الإنترنت: <b>متصل فعلياً ("+quality+")</b><br>• التخزين المحلي: <b>سليم وجاهز</b><br>• المختبر والرادار والأرشيف: <b>جاهزين</b>";
+detailsEl.innerHTML="• حالة الإنترنت: <b>متصل فعلياً ("+quality+")</b><br>• التخزين المحلي: <b>سليم وجاهز</b><br>• الرادار والترجمة والأرشيف: <b>جاهزين</b>";
 }catch(e){
 pingEl.textContent="تعذر";
 detailsEl.innerHTML="• المتصفح يشير لاتصال، ولكن اختبار الوصول الخارجي فشل.<br>• جرب <b>تنظيف الكاش</b> أو تأكد من الشبكة.";
