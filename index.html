@@ -1641,6 +1641,43 @@ try{
 }finally{clearTimeout(timer);}
 }
 
+// Convert ESPN scoreboard events into the compact format used by CHARAFI SCORES.
+// This normalizer is required for both fresh API responses and locally cached events.
+function normalizeMatchEvent(event,leagueCode,leagueLabel){
+ try{
+  if(!event||!event.id)return null;
+  const competition=(event.competitions&&event.competitions[0])||{};
+  const competitors=Array.isArray(competition.competitors)?competition.competitors:[];
+  const home=competitors.find(c=>c.homeAway==="home")||competitors[0];
+  const away=competitors.find(c=>c.homeAway==="away")||competitors[1];
+  if(!home||!away)return null;
+  const homeTeam=home.team||{};
+  const awayTeam=away.team||{};
+  const status=(event.status&&event.status.type)||(competition.status&&competition.status.type)||{};
+  const rawState=String(status.state||"").toLowerCase();
+  const state=rawState==="in"?"in":(rawState==="post"?"post":"pre");
+  const pickLogo=team=>team.logo||(Array.isArray(team.logos)&&team.logos[0]&&team.logos[0].href)||"";
+  const date=event.date||competition.date||"";
+  if(!date||!homeTeam.displayName&&!homeTeam.name||!awayTeam.displayName&&!awayTeam.name)return null;
+  return {
+   eventId:String(event.id),
+   leagueCode:String(leagueCode||""),
+   league:String(leagueLabel||event.season?.name||event.name||"مباريات أخرى"),
+   date:date,
+   home:homeTeam.displayName||homeTeam.name||home.team?.shortDisplayName||"الفريق الأول",
+   away:awayTeam.displayName||awayTeam.name||away.team?.shortDisplayName||"الفريق الثاني",
+   homeId:String(homeTeam.id||home.id||""),
+   awayId:String(awayTeam.id||away.id||""),
+   homeLogo:pickLogo(homeTeam),
+   awayLogo:pickLogo(awayTeam),
+   hs:home.score??"-",
+   as:away.score??"-",
+   state:state,
+   detail:status.shortDetail||status.detail||status.name||""
+  };
+ }catch(error){return null;}
+}
+
 function mcReadCachedBucket(tab){
  const offsets=tab==="yesterday"?[-1]:(tab==="upcoming"?[1,2]:[0]);
  const cached=[];
@@ -1702,7 +1739,10 @@ async function loadMatchCenterData(forceRefresh){
   }
   renderMatchCenterList();
  }catch(e){
-  if(!cached.length)listEl.innerHTML='<div class="mc-status">تعذر جلب النتائج. جرّب التحديث من بعد.</div>';
+  if(!cached.length){
+   listEl.innerHTML='<div class="mc-status">وقع مشكل فقراءة بيانات المباريات. ضغط على تحديث أو عاود المحاولة من بعد.</div>';
+   if(note)note.textContent="تعذر تحميل النتائج";
+  }
  }finally{mcLoading=false;}
 }
 
