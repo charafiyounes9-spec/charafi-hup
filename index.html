@@ -127,48 +127,51 @@ font-size:13px;font-weight:800;flex-shrink:0
 .tr-banner-sub{font-size:10px;color:#c9c5b8;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 
 
-/* CHARAFI MATCH CENTER — compact live-score app skin */
-#matchCenterModal{background:rgba(3,7,13,.96);padding:7px}
-#matchCenterModal .mc-shell{
- width:100%;max-width:560px;min-height:0;height:calc(100dvh - 14px);max-height:none;
- overflow:auto;padding:12px 11px 22px;border:1px solid #263747;border-radius:20px;
- background:#08131d;box-shadow:0 18px 55px #000
-}
-#matchCenterModal .mc-head{position:sticky;top:-12px;z-index:5;margin:-12px -11px 10px;padding:13px 11px 10px;
- background:rgba(8,19,29,.97);border-bottom:1px solid #1d3040;backdrop-filter:blur(14px)}
-#matchCenterModal .mc-title{font-size:15px;letter-spacing:.2px;color:#f4f7fa}
-#matchCenterModal .mc-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:9px}
-#matchCenterModal .mc-tab{border:1px solid #243b4b;background:#102231;color:#bdcbd5;border-radius:10px;padding:10px 3px;font-size:11px}
-#matchCenterModal .mc-tab.active{background:#087e69;color:white;border-color:#16b99b;box-shadow:0 3px 12px #087e6944}
-#matchCenterModal .mc-search{background:#102231;border:1px solid #263e4e;border-radius:12px;margin-bottom:8px;padding:12px;color:#fff}
-#matchCenterModal .mc-count{color:#8fa4b2;font-size:11px;margin:2px 3px 9px}
-#matchCenterModal .mc-game{
- position:relative;background:#10202d;border:1px solid #203544;border-radius:13px;
- padding:10px 11px;margin-bottom:7px;cursor:pointer;transition:background .15s,border-color .15s
-}
-#matchCenterModal .mc-game:active{transform:scale(.99);background:#152c3a;border-color:#20a88e}
-#matchCenterModal .mc-game.live-card{background:linear-gradient(100deg,#241a20,#10202d 70%);border-color:#a8444b}
-#matchCenterModal .mc-league{font-size:10px;color:#9eb1bf;margin-bottom:9px;gap:8px}
-#matchCenterModal .mc-league span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#matchCenterModal .mc-tap-hint{font-size:9px;color:#6f8998;white-space:nowrap}
-#matchCenterModal .mc-teams{grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);gap:6px;font-size:12px;line-height:1.35}
-#matchCenterModal .mc-teams>div:first-child{text-align:right}
-#matchCenterModal .mc-teams>div:last-child{text-align:left}
-#matchCenterModal .mc-score{font-size:17px;color:#f2f6f8;font-weight:900}
-#matchCenterModal .mc-meta{margin-top:8px;padding-top:7px;border-top:1px solid #203544;color:#9db0bd;font-size:10px}
-#matchCenterModal .mc-status{color:#a9bdc9;padding:30px 12px}
-#matchCenterModal .mc-game:not(.live-card) .mc-meta{color:#8fa5b2}
-#matchCenterModal .mc-game.live-card .mc-meta{color:#ff9b9f}
-#matchDetailModal .mc-shell{background:#08131d;border:1px solid #263747}
-#matchDetailModal .mc-title{color:#f4f7fa}
-#matchDetailModal .md-scoreboard{background:#102231;border:1px solid #294454}
-#matchDetailModal .md-score-big{color:#fff}
-#matchDetailModal .md-card{background:#10202d;border-color:#263e4e}
-#matchDetailModal .md-event-row,#matchDetailModal .md-team-col{background:#0a1823;border-color:#203544}
-#matchDetailModal .md-card-title,#matchDetailModal .md-team-col h4{color:#62d4b8}
-#matchDetailModal .vault-pill-btn{background:#142b38;color:#dce8ee;border-color:#315061}
-#matchDetailModal .vault-pill-btn.gold{background:#087e69;color:#fff;border:0}
-@media(min-width:600px){#matchCenterModal .mc-shell{height:92vh;margin:auto}}
+/* CHARAFI MATCH CENTER — lightweight Flashscore-inspired layout */
+#matchCenterModal{background:#101318;padding:0}
+#matchCenterModal .mc-shell{width:100%;max-width:680px;height:100dvh;min-height:0;max-height:none;overflow:auto;padding:0 0 18px;border:0;border-radius:0;background:#f4f5f7;color:#222;box-shadow:none}
+#matchCenterModal .mc-head{position:sticky;top:0;z-index:8;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;background:#1b2028;border:0;border-bottom:1px solid #303741;backdrop-filter:none}
+#matchCenterModal .mc-title{font-size:17px;font-weight:900;letter-spacing:0;color:#fff}
+#matchCenterModal .mc-head .vault-pill-btn{min-height:32px;padding:6px 10px;border-radius:4px;background:#303844;color:#fff;border:0;font-size:12px;box-shadow:none}
+#matchCenterModal .mc-tabs{display:flex;gap:0;overflow-x:auto;white-space:nowrap;margin:0;padding:0 8px;background:#252c35;border-bottom:1px solid #39424d;scrollbar-width:none}
+#matchCenterModal .mc-tabs::-webkit-scrollbar{display:none}
+#matchCenterModal .mc-tab{flex:1 0 auto;min-width:72px;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent;color:#cbd1d8;padding:12px 10px;font-size:13px;font-weight:700}
+#matchCenterModal .mc-tab.active{background:#303945;color:#fff;border-bottom-color:#f5c400;box-shadow:none}
+#matchCenterModal .mc-search{display:block;width:calc(100% - 20px);margin:10px auto 5px;padding:10px 12px;border:1px solid #d5d9de;border-radius:4px;background:#fff;color:#20242a;font-size:14px;box-shadow:none}
+#matchCenterModal .mc-count{margin:4px 11px 8px;color:#737b85;font-size:11px}
+#matchCenterModal #mcGamesList{padding:0 8px}
+#matchCenterModal .mc-league-group{margin:8px 0 10px;background:#fff;border:1px solid #dce0e5;border-radius:3px;overflow:hidden}
+#matchCenterModal .mc-league{display:flex;align-items:center;gap:8px;margin:0;padding:10px 11px;background:#e9edf1;border-bottom:1px solid #d9dee4;color:#313943;font-size:12px;font-weight:800}
+#matchCenterModal .mc-league .mc-league-star{color:#8a929b;font-size:16px;line-height:1}
+#matchCenterModal .mc-game{display:grid;grid-template-columns:52px minmax(0,1fr) 58px;align-items:center;gap:8px;min-height:66px;margin:0;padding:8px 9px;border:0;border-bottom:1px solid #edf0f2;border-radius:0;background:#fff;color:#252a31;cursor:pointer;transition:none}
+#matchCenterModal .mc-game:last-child{border-bottom:0}
+#matchCenterModal .mc-game:active{transform:none;background:#f3f6f8;border-color:#edf0f2}
+#matchCenterModal .mc-game.live-card{background:#fff;border-left:3px solid #e34d59}
+#matchCenterModal .mc-time{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#626b76;font-size:11px;text-align:center;line-height:1.2}
+#matchCenterModal .mc-time.live{color:#df3f4b;font-weight:900}
+#matchCenterModal .mc-time .mc-minute{font-size:10px;color:#df3f4b;font-weight:800}
+#matchCenterModal .mc-team-stack{display:flex;flex-direction:column;gap:6px;min-width:0}
+#matchCenterModal .mc-team-line{display:flex;align-items:center;gap:7px;min-width:0;font-size:13px;line-height:1.2;font-weight:600;color:#252a31}
+#matchCenterModal .mc-team-line img{width:17px;height:17px;object-fit:contain;flex:0 0 17px}
+#matchCenterModal .mc-team-line .mc-team-fallback{width:17px;height:17px;flex:0 0 17px;border-radius:50%;background:#e8ebef;color:#66717c;display:inline-flex;align-items:center;justify-content:center;font-size:8px;font-weight:900}
+#matchCenterModal .mc-team-line span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#matchCenterModal .mc-team-line.winner{font-weight:900;color:#111820}
+#matchCenterModal .mc-result{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;font-size:14px;font-weight:900;color:#252a31;font-variant-numeric:tabular-nums}
+#matchCenterModal .mc-result .mc-score{font-size:14px;font-weight:900;color:#222}
+#matchCenterModal .mc-result .mc-score.live{color:#df3f4b}
+#matchCenterModal .mc-result .mc-state{font-size:9px;color:#9299a1;font-weight:700}
+#matchCenterModal .mc-status{padding:32px 12px;color:#68717c;text-align:center;background:#fff;border-radius:3px;font-size:13px}
+#matchDetailModal .mc-shell{background:#f4f5f7;color:#222;border:0;border-radius:0}
+#matchDetailModal .mc-head{background:#1b2028;color:#fff}
+#matchDetailModal .mc-title{color:#fff}
+#matchDetailModal .md-scoreboard{background:#fff;border:1px solid #dce0e5}
+#matchDetailModal .md-score-big{color:#222}
+#matchDetailModal .md-card{background:#fff;border-color:#dce0e5}
+#matchDetailModal .md-event-row,#matchDetailModal .md-team-col{background:#f7f8fa;border-color:#dce0e5}
+#matchDetailModal .md-card-title,#matchDetailModal .md-team-col h4{color:#333}
+#matchDetailModal .vault-pill-btn{background:#303844;color:#fff;border-color:#303844}
+#matchDetailModal .vault-pill-btn.gold{background:#e6b900;color:#20242a;border:0}
+@media(min-width:600px){#matchCenterModal .mc-shell{height:94vh;margin:auto;border-radius:5px}}
 
 /* CHARAFI LIFE RADAR STYLES */
 #lifeRadarModal{z-index:120;background:rgba(0,0,0,.92);padding:10px}
@@ -1659,6 +1662,8 @@ home:(home.team&&(home.team.displayName||home.team.name))||"الفريق الأ�
 away:(away.team&&(away.team.displayName||away.team.name))||"الفريق الثاني",
 homeId:String(home.team?.id||home.id||""),
 awayId:String(away.team?.id||away.id||""),
+homeLogo:home.team?.logo||home.team?.logos?.[0]?.href||"",
+awayLogo:away.team?.logo||away.team?.logos?.[0]?.href||"",
 hs:home.score??"-",
 as:away.score??"-",
 state:stType.state||"",
@@ -1735,63 +1740,46 @@ const listEl=document.getElementById("mcGamesList");
 const countEl=document.getElementById("mcCountText");
 const searchEl=document.getElementById("mcSearchInput");
 if(!listEl)return;
-
-if(!mcLoaded){
-if(countEl)countEl.textContent="";
-return;
-}
-
+if(!mcLoaded){if(countEl)countEl.textContent="";return;}
 const term=(searchEl?searchEl.value:"").trim().toLocaleLowerCase();
 let sourceGames=[];
 if(mcSelectedTab==="live"){
 sourceGames=[...mcData.today,...mcData.yesterday,...mcData.upcoming].filter(g=>g.state==="in");
-}else{
-sourceGames=mcData[mcSelectedTab]||[];
-}
-
-const filtered=term
-?sourceGames.filter(g=>(g.league+" "+g.home+" "+g.away).toLocaleLowerCase().includes(term))
-:sourceGames;
-
-if(countEl){
-countEl.textContent=term
-?(filtered.length+" مباراة مطابقة للبحث")
-:(filtered.length+" مباراة معروضة · برك على أي مباراة للتفاصيل");
-}
-
+}else{sourceGames=mcData[mcSelectedTab]||[];}
+const filtered=term?sourceGames.filter(g=>(g.league+" "+g.home+" "+g.away).toLocaleLowerCase().includes(term)):sourceGames;
+if(countEl)countEl.textContent=term?(filtered.length+" مباراة مطابقة للبحث"):(filtered.length+" مباراة");
 if(!filtered.length){
 listEl.innerHTML='<div class="mc-status">'+(mcSelectedTab==="live"?"ما كاين حتى ماتش مباشر دابا.":"ما كايناش مباريات مسجلة فهاد القسم.")+'</div>';
 return;
 }
-
+const groups=new Map();
+filtered.forEach(g=>{const key=g.league||"مباريات أخرى";if(!groups.has(key))groups.set(key,[]);groups.get(key).push(g);});
 const frag=document.createDocumentFragment();
-filtered.forEach(g=>{
-const isLive=g.state==="in";
-const isFinished=g.state==="post";
-const scoreText=(isLive||isFinished)?(g.hs+" - "+g.as):"VS";
-const statusText=isLive?"🔴 مباشر":(isFinished?"انتهت":mcFormatTime(g.date));
- const statusLabel=isLive?"LIVE":(isFinished?"FT":mcFormatTime(g.date));
-
-const card=document.createElement("div");
-card.className="mc-game"+(isLive?" live-card":"");
-card.innerHTML=`
-<div class="mc-league">
-<span>${escapeHtml(g.league)}</span>
-<span class="mc-tap-hint">${isLive?"● LIVE":(isFinished?"FULL TIME":"MATCH")}</span>
+groups.forEach((games,league)=>{
+const group=document.createElement("section");group.className="mc-league-group";
+const head=document.createElement("div");head.className="mc-league";
+head.innerHTML='<span class="mc-league-star">☆</span><span>'+escapeHtml(league)+'</span><span style="margin-right:auto;color:#89929c;font-weight:500">'+games.length+'</span>';
+group.appendChild(head);
+games.forEach(g=>{
+const isLive=g.state==="in";const isFinished=g.state==="post";
+const timeText=isLive?"مباشر":(isFinished?"انتهت":mcFormatTime(g.date));
+const scoreHome=(isLive||isFinished)?String(g.hs):"";
+const scoreAway=(isLive||isFinished)?String(g.as):"";
+const row=document.createElement("div");row.className="mc-game"+(isLive?" live-card":"");
+const logo=(src,name)=>src?'<img src="'+escapeHtml(src)+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'<span class="mc-team-fallback">'+escapeHtml((name||"?").slice(0,1))+'</span>';
+row.innerHTML=`
+<div class="mc-time ${isLive?'live':''}"><span>${escapeHtml(timeText)}</span>${isLive?'<span class="mc-minute">'+escapeHtml(g.detail||'LIVE')+'</span>':(isFinished?'<span class="mc-minute" style="color:#9299a1">FT</span>':'')}</div>
+<div class="mc-team-stack">
+<div class="mc-team-line ${isFinished&&Number(g.hs)>Number(g.as)?'winner':''}">${logo(g.homeLogo,g.home)}<span>${escapeHtml(g.home)}</span></div>
+<div class="mc-team-line ${isFinished&&Number(g.as)>Number(g.hs)?'winner':''}">${logo(g.awayLogo,g.away)}<span>${escapeHtml(g.away)}</span></div>
 </div>
-<div class="mc-teams">
-<div>${escapeHtml(g.home)}</div>
-<div class="mc-score">${escapeHtml(scoreText)}</div>
-<div>${escapeHtml(g.away)}</div>
-</div>
-<div class="mc-meta">${escapeHtml(statusText)}${g.detail?" · "+escapeHtml(g.detail):""} <span style="float:left;opacity:.72">${escapeHtml(statusLabel)}</span></div>
-`;
-card.onclick=()=>openMatchDetailModal(g);
-frag.appendChild(card);
+<div class="mc-result"><span class="mc-score ${isLive?'live':''}">${scoreHome||'–'}</span><span class="mc-score ${isLive?'live':''}">${scoreAway||'–'}</span></div>`;
+row.onclick=()=>openMatchDetailModal(g);group.appendChild(row);
+});
+frag.appendChild(group);
 });
 listEl.replaceChildren(frag);
 }
-
 function stopLiveMatchPolling(){
 if(liveMatchPollTimer){
 clearInterval(liveMatchPollTimer);
