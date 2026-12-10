@@ -954,6 +954,73 @@ color:#f8e4ae;font-weight:bold;margin:0;cursor:pointer;touch-action:manipulation
 #charafiVoicePanel .voice-action-btn.primary{
 background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 }
+
+
+/* CHARAFI HUB — lightweight royal refresh (keeps all existing app links and sections) */
+:root{
+ --bg:#080b12;--panel:#111722;--gold:#e8c879;--gold2:#ffe8ad;
+ --muted:#a3adba;--border:rgba(232,200,121,.20);
+ --wallpaper:radial-gradient(ellipse at 50% -18%,#26364b 0%,#111a28 34%,#080b12 78%);
+}
+body{background:var(--wallpaper);background-attachment:fixed;padding-left:13px;padding-right:13px}
+.topbar{padding:7px 0 3px}
+.mini-btn,.net-pill{border-radius:11px;background:rgba(17,25,38,.88);border-color:rgba(232,200,121,.18);backdrop-filter:blur(8px)}
+header{padding:11px 0 8px}
+.crown{font-size:27px;filter:drop-shadow(0 3px 8px rgba(232,200,121,.22))}
+h1{font-size:23px;letter-spacing:2.5px;text-shadow:0 3px 18px rgba(232,200,121,.16)}
+.subtitle{color:#aab5c3}
+.search{border-radius:13px;background:rgba(17,25,38,.92);border-color:rgba(232,200,121,.18);box-shadow:0 5px 18px rgba(0,0,0,.14)}
+.quick-feature-row{gap:7px;margin-bottom:12px}
+.tr-banner-btn,.vault-banner-btn,.radar-banner-btn,.match-banner-btn,.timemachine-banner-btn{
+ min-height:61px;border-radius:14px;padding:9px 8px;
+ background:linear-gradient(145deg,rgba(31,43,59,.96),rgba(14,20,30,.98));
+ border:1px solid rgba(232,200,121,.23);box-shadow:0 4px 12px rgba(0,0,0,.20)
+}
+.radar-banner-btn,.vault-banner-btn,.match-banner-btn{background:linear-gradient(145deg,rgba(35,44,57,.98),rgba(13,19,29,.99))}
+.timemachine-banner-btn{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--gold2);touch-action:manipulation}
+.timemachine-banner-btn:active{transform:scale(.97)}
+.vip-chip{background:linear-gradient(145deg,rgba(29,40,55,.98),rgba(14,20,29,.98));border-color:rgba(232,200,121,.18);box-shadow:0 3px 10px rgba(0,0,0,.20);border-radius:15px}
+.vip-icon{background:#202b3a}
+.cat-tabs{gap:7px}
+.cat-tab{background:rgba(17,25,38,.92);border-color:rgba(232,200,121,.17);padding:8px 13px}
+.cat-tab.active{background:linear-gradient(135deg,#f5dda0,#c59a4c);box-shadow:0 3px 9px rgba(197,154,76,.17)}
+.section-title{color:#f0d38f;margin:10px 3px 9px}
+.grid{gap:9px}
+.app{
+ min-height:108px;padding:13px 6px 11px;gap:7px;border-radius:17px;
+ background:linear-gradient(150deg,rgba(28,39,54,.98),rgba(14,20,29,.99));
+ border:1px solid rgba(232,200,121,.17);box-shadow:0 5px 14px rgba(0,0,0,.18)
+}
+.logo{width:49px;height:49px;border-radius:14px;background:#253246}
+.logo img{width:44px;height:44px}
+.app-name{font-size:11.5px}
+.actions{gap:8px;margin:17px 0 9px}
+.action{border-radius:12px;background:rgba(18,27,40,.94);border-color:rgba(232,200,121,.18);padding:12px 8px}
+footer{color:#8290a1}
+.modal-backdrop{backdrop-filter:blur(5px)}
+/* Time Machine */
+#timeMachineModal{z-index:145;background:rgba(3,7,13,.91);padding:12px}
+.tm-shell{width:100%;max-width:470px;max-height:92dvh;overflow:auto;background:linear-gradient(165deg,#172437,#0b111b 62%,#090d14);border:1px solid rgba(248,228,174,.42);border-radius:23px;padding:16px;box-shadow:0 18px 48px rgba(0,0,0,.6);color:#fff}
+.tm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.tm-kicker{font-size:9px;letter-spacing:1.6px;color:#b9a16d;font-weight:800}
+.tm-head h2{font-size:17px;color:#ffe8ad;margin:5px 0}
+.tm-head p{font-size:11px;color:#b7c1ce;line-height:1.5;margin:0}
+.tm-close{border:1px solid rgba(255,232,173,.22);background:#202d40;color:#ffe8ad;border-radius:10px;padding:7px 10px}
+.tm-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 9px}
+.tm-main-btn,.tm-secondary-btn{border-radius:11px;padding:11px 8px;font-size:11.5px;font-weight:800;cursor:pointer;touch-action:manipulation}
+.tm-main-btn{border:0;background:linear-gradient(135deg,#ffe8ad,#c99b4d);color:#101722}
+.tm-secondary-btn{border:1px solid rgba(255,232,173,.24);background:#1b293b;color:#f6dfaa}
+.tm-full{width:100%;margin-top:10px}
+.tm-info{font-size:10.5px;color:#9eacbd;line-height:1.5;padding:9px 10px;background:rgba(5,10,18,.55);border:1px solid rgba(255,232,173,.10);border-radius:10px;margin-bottom:10px}
+.tm-snapshot-list{display:flex;flex-direction:column;gap:8px}
+.tm-snapshot{background:linear-gradient(145deg,#1b2a3e,#121c2b);border:1px solid rgba(255,232,173,.16);border-radius:13px;padding:10px}
+.tm-snapshot-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tm-snapshot-date{font-size:11.5px;font-weight:800;color:#ffe8ad}
+.tm-snapshot-meta{font-size:10px;color:#aab7c7;margin-top:4px}
+.tm-snapshot-actions{display:flex;gap:6px;margin-top:9px}
+.tm-snapshot-actions button{flex:1;border-radius:8px;padding:7px 5px;font-size:10.5px;font-weight:800;border:1px solid rgba(255,232,173,.18);background:#25364c;color:#ffe8ad}
+.tm-snapshot-actions .restore{background:linear-gradient(135deg,#f4d995,#bd9144);color:#101722;border:0}
+.tm-empty{text-align:center;color:#aab7c7;font-size:12px;padding:24px 10px;background:rgba(5,10,18,.4);border-radius:12px}
 </style>
 </head>
 <body>
@@ -1013,6 +1080,14 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <div class="tr-banner-title">MATCH CENTER</div>
 </div>
 <div class="tr-banner-sub" id="matchBannerSub">🔴 النتائج · المباريات · مباشر</div>
+</button>
+
+<button class="timemachine-banner-btn" type="button" onclick="openTimeMachine()">
+<div class="tr-banner-top">
+<div class="tr-banner-badge">⏳</div>
+<div class="tr-banner-title">TIME MACHINE</div>
+</div>
+<div class="tr-banner-sub" id="tmBannerSub">↶ نسخ سابقة · استرجاع آمن</div>
 </button>
 
 <button class="tr-banner-btn" type="button" onclick="openLiveTranslator()">
@@ -1519,6 +1594,26 @@ background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d
 <p id="ioModalDesc"></p>
 <div class="field"><textarea id="ioTextarea" placeholder="لصق كود النسخة الاحتياطية هنا..."></textarea></div>
 <div class="modal-btns" id="ioModalBtns"></div>
+</div>
+</div>
+
+<div class="modal-backdrop" id="timeMachineModal">
+<div class="tm-shell">
+<div class="tm-head">
+<div>
+<div class="tm-kicker">CHARAFI ROYAL SYSTEM</div>
+<h2>⏳ CHARAFI TIME MACHINE</h2>
+<p>نسخ سابقة من تطبيقات HUB — تقدر ترجع لأي نسخة محفوظة.</p>
+</div>
+<button class="tm-close" type="button" onclick="closeModals()">✕</button>
+</div>
+<div class="tm-actions">
+<button class="tm-main-btn" type="button" onclick="tmCreateManualSnapshot()">＋ حفظ نسخة دابا</button>
+<button class="tm-secondary-btn" type="button" onclick="tmExportHistory()">⇧ تصدير السجل</button>
+</div>
+<div class="tm-info" id="tmInfo">النسخ كتتحفظ فهاد الجهاز فقط. الخزنة والملفات الشخصية ما كيدخلوش فهاد النسخ.</div>
+<div id="tmSnapshotList" class="tm-snapshot-list"></div>
+<button class="tm-secondary-btn tm-full" type="button" onclick="closeModals()">إغلاق</button>
 </div>
 </div>
 
@@ -4695,7 +4790,14 @@ return cloneDefaults();
 }
 
 function save(){
-try{localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));}catch(e){}
+try{
+ const previous=localStorage.getItem(STORAGE_KEY);
+ if(previous){
+  const oldApps=JSON.parse(previous);
+  if(Array.isArray(oldApps)&&oldApps.length&&!tmSame(oldApps,apps))tmStoreSnapshot(oldApps,"حفظ تلقائي قبل التغيير");
+ }
+ localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));
+}catch(e){}
 }
 
 function showToast(msg){
@@ -5480,10 +5582,80 @@ return;
 document.getElementById("charafiVoiceStatus").textContent="ما فهمتش الأمر: «"+rawText+"»";
 }
 
+/* CHARAFI TIME MACHINE — compact local snapshots of app configuration only */
+const TM_STORAGE_KEY="charafi_hub_time_machine_v1";
+const TM_MAX_SNAPSHOTS=12;
+function tmRead(){
+ try{const x=JSON.parse(localStorage.getItem(TM_STORAGE_KEY)||"[]");return Array.isArray(x)?x:[];}catch(e){return [];}
+}
+function tmWrite(list){
+ try{localStorage.setItem(TM_STORAGE_KEY,JSON.stringify(list.slice(0,TM_MAX_SNAPSHOTS)));return true;}catch(e){showToast("مساحة التخزين عامرة؛ ما قدرناش نحفظو النسخة");return false;}
+}
+function tmSame(a,b){
+ try{return JSON.stringify(a)===JSON.stringify(b);}catch(e){return false;}
+}
+function tmStoreSnapshot(list,label){
+ if(!Array.isArray(list)||!list.length)return false;
+ const history=tmRead();
+ const latest=history[0];
+ if(latest&&tmSame(latest.apps,list))return false;
+ history.unshift({id:"tm_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),time:new Date().toISOString(),label:label||"حفظ تلقائي",apps:JSON.parse(JSON.stringify(list))});
+ return tmWrite(history);
+}
+function tmCreateManualSnapshot(){
+ const history=tmRead();
+ if(history[0]&&tmSame(history[0].apps,apps)){showToast("آخر نسخة مطابقة للحالة الحالية");return;}
+ if(tmStoreSnapshot(apps,"نسخة يدوية")){tmRenderSnapshots();showToast("تحفظات نسخة جديدة بنجاح");}
+}
+function openTimeMachine(){
+ tmRenderSnapshots();
+ document.getElementById("timeMachineModal").classList.add("open");
+}
+function tmRenderSnapshots(){
+ const list=tmRead(),box=document.getElementById("tmSnapshotList");
+ const sub=document.getElementById("tmBannerSub");
+ if(sub)sub.textContent="⏳ "+list.length+" نسخ محفوظة · استرجاع آمن";
+ box.innerHTML="";
+ if(!list.length){box.innerHTML='<div class="tm-empty">مازال ما كايناش نسخ محفوظة.<br>أي تغيير جاي فالتطبيقات غادي يحفظ الحالة السابقة تلقائياً.</div>';return;}
+ list.forEach((snap,index)=>{
+  const card=document.createElement("div");card.className="tm-snapshot";
+  const top=document.createElement("div");top.className="tm-snapshot-top";
+  const date=document.createElement("div");date.className="tm-snapshot-date";
+  let when="تاريخ غير معروف";try{when=new Date(snap.time).toLocaleString("ar-MA",{dateStyle:"medium",timeStyle:"short"});}catch(e){}
+  date.textContent=when;
+  const tag=document.createElement("span");tag.style.cssText="font-size:9px;color:#c6b17e";tag.textContent=snap.label||"نسخة محفوظة";
+  top.append(date,tag);
+  const meta=document.createElement("div");meta.className="tm-snapshot-meta";meta.textContent=(Array.isArray(snap.apps)?snap.apps.length:0)+" تطبيق وموقع";
+  const actions=document.createElement("div");actions.className="tm-snapshot-actions";
+  const restore=document.createElement("button");restore.className="restore";restore.type="button";restore.textContent="↶ استرجاع هاد النسخة";
+  restore.onclick=()=>tmRestoreSnapshot(snap.id);
+  const del=document.createElement("button");del.type="button";del.textContent="حذف النسخة";
+  del.onclick=()=>tmDeleteSnapshot(snap.id);
+  actions.append(restore,del);card.append(top,meta,actions);box.appendChild(card);
+ });
+}
+function tmRestoreSnapshot(id){
+ const snap=tmRead().find(x=>x.id===id);
+ if(!snap||!Array.isArray(snap.apps)||!snap.apps.length){showToast("هاد النسخة ما بقاتش صالحة");return;}
+ if(!confirm("واش متأكد؟ غادي نرجعو لائحة التطبيقات للحالة ديال هاد النسخة. غادي نحفظو الحالة الحالية قبل الاسترجاع."))return;
+ tmStoreSnapshot(apps,"قبل الاسترجاع");
+ apps=mergeWithDefaults(JSON.parse(JSON.stringify(snap.apps)));
+ save();render();closeModals();showToast("ترجعات النسخة بنجاح");
+}
+function tmDeleteSnapshot(id){
+ const next=tmRead().filter(x=>x.id!==id);
+ tmWrite(next);tmRenderSnapshots();showToast("تحيدات النسخة");
+}
+function tmExportHistory(){
+ const data=JSON.stringify(tmRead(),null,2);
+ copyTextValue(data,"تنسخ سجل Time Machine");
+}
+
 try{if(localStorage.getItem(FOCUS_KEY)==="1")applyFocusMode(true);}catch(e){}
 updateNetworkUI(false);
 syncVaultTitlesUI();
 render();
+try{tmRenderSnapshots();}catch(e){}
 </script>
 </body>
 </html>
