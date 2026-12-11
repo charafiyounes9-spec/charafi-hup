@@ -5608,5 +5608,180 @@ updateNetworkUI(false);
 syncVaultTitlesUI();
 render();
 </script>
+   
+<!-- CHARAFI MATCH TV GUIDE -->
+<section id="charafi-tv">
+<style>
+#charafi-tv{background:#080d16;color:#fff;padding:15px;border-radius:18px;font-family:Arial;overflow:hidden}
+#charafi-tv *{box-sizing:border-box}
+#charafi-tv .tvhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+#charafi-tv .tvtitle{font-size:20px;font-weight:900;color:#e8c477}
+#charafi-tv .tvsub{font-size:11px;color:#9daabd;margin-top:5px}
+#charafi-tv .tvdays{display:flex;gap:8px;overflow-x:auto;margin-bottom:15px}
+#charafi-tv button{background:#172234;color:white;border:1px solid #344258;padding:10px 13px;border-radius:10px;white-space:nowrap}
+#charafi-tv button.active{background:#bd964b;color:#080d16;font-weight:bold}
+#charafi-tv .tvcard{background:#121d2c;border:1px solid #344258;border-radius:15px;padding:14px;margin-bottom:12px}
+#charafi-tv .league{font-size:11px;color:#e7bd69;margin-bottom:13px}
+#charafi-tv .teams{display:flex;justify-content:space-between;align-items:center;text-align:center;gap:8px}
+#charafi-tv .team{font-weight:bold;font-size:13px;flex:1}
+#charafi-tv .versus{font-size:17px;color:#e7bd69}
+#charafi-tv .kick{font-size:12px;color:#aab7ca;text-align:center;margin-top:12px}
+#charafi-tv .tvline{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #29394e;padding-top:11px;margin-top:11px;font-size:12px}
+#charafi-tv .tvvalue{color:#f0cd83;text-align:right;font-weight:bold}
+#charafi-tv .tvtag{background:#26364b;padding:5px 8px;border-radius:7px;font-size:10px}
+#charafi-tv .tvlink{display:block;text-align:center;text-decoration:none;background:#bd964b;color:#080d16;padding:12px;border-radius:10px;font-weight:bold;margin-top:12px}
+#charafi-tv .tvempty{text-align:center;padding:30px 8px;color:#aab7ca}
+#charafi-tv .tvfoot{font-size:10px;color:#8492a7;text-align:center;margin-top:14px}
+</style>
+
+<div class="tvhead">
+ <div>
+  <div class="tvtitle">👑 CHARAFI TV GUIDE</div>
+  <div class="tvsub">القنوات الناقلة والمعلقون العرب</div>
+ </div>
+ <span style="color:#e8c477;font-size:12px">● LIVE GUIDE</span>
+</div>
+
+<div class="tvdays" id="ctv-days"></div>
+<div id="ctv-list" class="tvempty">جاري تحميل المباريات...</div>
+
+<a class="tvlink" href="https://www.beinsports.com/en-mena/tv-guide" target="_blank">
+ 📺 البرنامج الرسمي لقنوات beIN SPORTS
+</a>
+
+<div class="tvfoot">
+ توقيت المباريات: Europe/Madrid · النقل: MENA
+</div>
+
+<script>
+(function(){
+const root=document.getElementById('charafi-tv');
+if(root.dataset.init)return;
+root.dataset.init='1';
+
+const API_KEY='PUT_YOUR_API_KEY_HERE';
+const API='https://v3.football.api-sports.io';
+const days=root.querySelector('#ctv-days');
+const list=root.querySelector('#ctv-list');
+
+let selected=0;
+let fixtures=[];
+
+/*
+أضف هنا معلومات النقل المؤكدة لكل مباراة.
+استعمل رقم المباراة من API-Football.
+لا تضع معلّقاً أو قناة إلا بعد التأكد.
+*/
+const tvInfo={
+ // مثال:
+ // "123456":{
+ //   channel:"beIN SPORTS 1",
+ //   commentator:"اسم المعلق",
+ //   confirmed:true
+ // }
+};
+
+function dateAt(offset){
+ const d=new Date();
+ d.setDate(d.getDate()+offset);
+ const y=d.getFullYear();
+ const m=String(d.getMonth()+1).padStart(2,'0');
+ const day=String(d.getDate()).padStart(2,'0');
+ return `${y}-${m}-${day}`;
+}
+
+function buildDays(){
+ days.innerHTML='';
+ for(let i=0;i<7;i++){
+  const d=new Date();
+  d.setDate(d.getDate()+i);
+  const b=document.createElement('button');
+  b.textContent=i===0?'اليوم':i===1?'غدا':
+   d.toLocaleDateString('ar',{weekday:'short',day:'numeric',month:'short'});
+  if(i===0)b.classList.add('active');
+  b.onclick=()=>{
+   selected=i;
+   days.querySelectorAll('button').forEach(x=>x.classList.remove('active'));
+   b.classList.add('active');
+   render();
+  };
+  days.appendChild(b);
+ }
+}
+
+async function load(){
+ if(!API_KEY||API_KEY==='PUT_YOUR_API_KEY_HERE'){
+  list.innerHTML='🔑 خاصك تضيف API KEY ديالك باش تظهر المباريات الحقيقية.';
+  return;
+ }
+ try{
+  list.textContent='جاري تحديث البرنامج...';
+  const date=dateAt(selected);
+  const r=await fetch(API+'/fixtures?date='+date+'&timezone=Europe/Madrid',{
+   headers:{'x-apisports-key':API_KEY}
+  });
+  if(!r.ok)throw Error('API error');
+  const data=await r.json();
+  fixtures=data.response||[];
+  render();
+ }catch(e){
+  list.textContent='تعذر تحميل المباريات. تحقق من API KEY والاتصال.';
+ }
+}
+
+function render(){
+ const date=dateAt(selected);
+ const matches=fixtures.filter(m=>m.fixture.date.startsWith(date));
+
+ if(!matches.length){
+  list.innerHTML='<div class="tvempty">لا توجد مباريات متاحة لهذا اليوم ⚽</div>';
+  return;
+ }
+
+ list.innerHTML=matches.map(m=>{
+  const id=m.fixture.id;
+  const info=tvInfo[id]||{};
+  const time=new Date(m.fixture.date).toLocaleTimeString('es-ES',{
+   timeZone:'Europe/Madrid',hour:'2-digit',minute:'2-digit'
+  });
+  const channel=info.confirmed?info.channel:'لم يُعلن بعد';
+  const commentator=info.confirmed?info.commentator:'لم يُعلن بعد';
+
+  return `
+  <article class="tvcard">
+   <div class="league">🏆 ${m.league.name} · ${m.league.country}</div>
+   <div class="teams">
+    <div class="team">${m.teams.home.name}</div>
+    <div class="versus">VS</div>
+    <div class="team">${m.teams.away.name}</div>
+   </div>
+   <div class="kick">🕒 ${time} بتوقيت إسبانيا</div>
+   <div class="tvline">
+    <span>📺 القناة الناقلة</span>
+    <span class="tvvalue">${channel}</span>
+   </div>
+   <div class="tvline">
+    <span>🎙️ المعلق العربي</span>
+    <span class="tvvalue">${commentator}</span>
+   </div>
+   <div class="tvline">
+    <span>🌍 البث</span>
+    <span class="tvtag">beIN SPORTS MENA</span>
+   </div>
+   <div style="font-size:10px;color:#8e9bb0;margin-top:12px">
+    ${info.confirmed?'✓ معلومات النقل مؤكدة':'في انتظار الإعلان الرسمي عن النقل والتعليق'}
+   </div>
+  </article>`;
+ }).join('');
+}
+
+buildDays();
+load();
+setInterval(load,300000);
+})();
+</script>
+</section>
+<!-- END CHARAFI TV GUIDE -->
+
 </body>
 </html>
