@@ -5657,5 +5657,68 @@ syncVaultTitlesUI();
 render();
 try{tmRenderSnapshots();}catch(e){}
 </script>
+   
+<!-- CHARAFI WIFI ROYAL -->
+<div id="wifiRoyal" style="text-align:center">
+  <button onclick="openWifiRoyal()" style="
+    background:linear-gradient(145deg,#292929,#090909);
+    border:1px solid #D4AF37;border-radius:20px;
+    padding:15px;color:#D4AF37;width:100%;
+    font-size:15px;font-weight:bold;">
+    👑 📶 WIFI ROYAL
+  </button>
+</div>
+
+<div id="wifiRoyalModal" style="
+ display:none;position:fixed;inset:0;z-index:999999;
+ background:rgba(0,0,0,.94);align-items:center;
+ justify-content:center;padding:20px;">
+ <div style="
+  background:#151515;border:1px solid #D4AF37;
+  border-radius:25px;padding:25px;width:100%;
+  max-width:340px;text-align:center;color:#D4AF37;
+  font-family:Arial;">
+  <div style="font-size:38px">👑</div>
+  <h2>CHARAFI WIFI</h2>
+  <p style="color:white">DIGIFIBRA-PLUS-9buU</p>
+  <div id="wifiRoyalQR" style="
+   background:white;padding:12px;border-radius:15px;
+   margin:20px auto;width:230px;height:230px;
+   display:flex;align-items:center;justify-content:center">
+   <img id="wifiRoyalImage" style="width:100%;height:100%">
+  </div>
+  <button onclick="downloadWifiRoyal()" style="
+   background:#D4AF37;color:black;padding:13px;
+   border:0;border-radius:12px;width:100%;font-weight:bold">
+   تحميل QR
+  </button>
+  <button onclick="closeWifiRoyal()" style="
+   margin-top:12px;background:#333;color:white;
+   padding:12px;border:0;border-radius:12px;width:100%">
+   إغلاق ✕
+  </button>
+ </div>
+</div>
+
+<script>
+function openWifiRoyal(){
+ const data="WIFI:T:WPA;S:DIGIFIBRA-PLUS-9buU;P:YyDxRyud2dGx;;";
+ const img=document.getElementById("wifiRoyalImage");
+ img.src="https://quickchart.io/qr?text="+encodeURIComponent(data)+"&size=500&margin=2";
+ document.getElementById("wifiRoyalModal").style.display="flex";
+}
+function closeWifiRoyal(){
+ document.getElementById("wifiRoyalModal").style.display="none";
+}
+function downloadWifiRoyal(){
+ const img=document.getElementById("wifiRoyalImage");
+ const a=document.createElement("a");
+ a.href=img.src;
+ a.download="CHARAFI-WIFI-QR.png";
+ a.click();
+}
+</script>
+<!-- END CHARAFI WIFI ROYAL -->
+
 </body>
 </html>
