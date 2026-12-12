@@ -5657,5 +5657,102 @@ syncVaultTitlesUI();
 render();
 try{tmRenderSnapshots();}catch(e){}
 </script>
+   
+<!-- CHARAFI WIFI QR -->
+<style>
+#charafiWifiBtn{
+  position:fixed;right:18px;bottom:95px;z-index:9998;
+  background:linear-gradient(135deg,#f7d879,#b88624);
+  color:#17120a;border:0;border-radius:30px;padding:13px 18px;
+  font-weight:900;box-shadow:0 4px 20px #d5a52b66;
+}
+#charafiWifiModal{
+  display:none;position:fixed;inset:0;z-index:9999;
+  background:#000d;align-items:center;justify-content:center;padding:20px;
+}
+#charafiWifiCard{
+  background:#171717;color:#f5d477;border:1px solid #c99b35;
+  border-radius:20px;padding:24px;width:100%;max-width:330px;
+  text-align:center;
+}
+#charafiWifiCard input{
+  box-sizing:border-box;width:100%;padding:12px;margin:8px 0;
+  border-radius:10px;border:1px solid #b88a2e;background:#292929;
+  color:white;
+}
+#charafiWifiQR{background:white;padding:14px;margin:18px auto;width:max-content;border-radius:12px}
+#charafiWifiCard button{
+  padding:11px 15px;margin:5px;border:0;border-radius:10px;
+  background:#d9ad4b;color:#17120a;font-weight:bold;
+}
+</style>
+
+<button id="charafiWifiBtn" onclick="charafiOpenWifi()">
+  📶 CHARAFI WIFI QR
+</button>
+
+<div id="charafiWifiModal">
+  <div id="charafiWifiCard">
+    <h2>👑 CHARAFI WIFI</h2>
+    <p id="charafiWifiStatus">Wi-Fi QR Code</p>
+    <div id="charafiWifiQR"></div>
+    <button onclick="charafiDownloadWifi()">⬇️ تحميل QR</button>
+    <button onclick="charafiCloseWifi()">إغلاق</button>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const CHARAFI_WIFI_NAME = "DIGIFIBRA-PLUS-9buU";
+
+function charafiOpenWifi(){
+  document.getElementById("charafiWifiModal").style.display="flex";
+  const savedPassword=localStorage.getItem("charafi_wifi_password");
+
+  if(savedPassword){
+    charafiMakeWifiQR(savedPassword);
+  }else{
+    const password=prompt("دخل كلمة سر الويفي مرة واحدة:");
+    if(password===null || !password.trim()){
+      document.getElementById("charafiWifiStatus").textContent="خاصك تدخل كلمة السر";
+      return;
+    }
+    localStorage.setItem("charafi_wifi_password",password);
+    charafiMakeWifiQR(password);
+  }
+}
+
+function charafiMakeWifiQR(password){
+  const area=document.getElementById("charafiWifiQR");
+  area.innerHTML="";
+  const wifiText="WIFI:T:WPA;S:"+CHARAFI_WIFI_NAME+";P:"+password.replace(/([\\;,:"])/g,"\\$1")+";;";
+
+  if(typeof QRCode==="undefined"){
+    document.getElementById("charafiWifiStatus").textContent="تعذر تحميل QR، تحقق من الإنترنت";
+    return;
+  }
+
+  new QRCode(area,{
+    text:wifiText,width:210,height:210,
+    correctLevel:QRCode.CorrectLevel.H
+  });
+  document.getElementById("charafiWifiStatus").textContent="امسح الرمز للاتصال بالويفي 📶";
+}
+
+function charafiDownloadWifi(){
+  const qr=document.querySelector("#charafiWifiQR canvas");
+  if(!qr){alert("QR مازال ما تولدش");return;}
+  const link=document.createElement("a");
+  link.download="CHARAFI-WIFI-QR.png";
+  link.href=qr.toDataURL("image/png");
+  link.click();
+}
+
+function charafiCloseWifi(){
+  document.getElementById("charafiWifiModal").style.display="none";
+}
+</script>
+</body>
+
 </body>
 </html>
