@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -9,863 +10,777 @@
 <meta name="apple-mobile-web-app-title" content="CHARAFI HUB">
 <meta name="theme-color" content="#080b12">
 <link rel="apple-touch-icon" href="./f423d5ec-0e47-f299-e186-449b0c802214.jpeg">
-<link rel="icon" type="image/jpeg" href="./f423d5ec-0e47-f299-e186-449b0c802214.jpeg">
 <title>CHARAFI HUB</title>
-<script>
-(function injectAppManifest(){
-try{
-const manifest={
-name:"CHARAFI HUB",
-short_name:"CHARAFI HUB",
-start_url:"./",
-display:"standalone",
-background_color:"#080b12",
-theme_color:"#080b12",
-icons:[{src:"./f423d5ec-0e47-f299-e186-449b0c802214.jpeg",sizes:"192x192",type:"image/jpeg"}]
-};
-const blob=new Blob([JSON.stringify(manifest)],{type:"application/json"});
-const link=document.createElement("link");
-link.rel="manifest";
-link.href=URL.createObjectURL(blob);
-document.head.appendChild(link);
-}catch(e){}
-})();
-</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
 :root{
---bg:#080b12;--panel:#111722;--gold:#e8c879;--gold2:#ffe8ad;
---muted:#a3adba;--border:rgba(232,200,121,.22);--danger:#b84338;
---wallpaper:radial-gradient(ellipse at 50% -18%,#26364b 0%,#111a28 36%,#080b12 80%);
+--bg:#080b12;--panel:#111722;--gold:#e8c879;
+--gold2:#ffe8ad;--muted:#a3adba;
+--border:rgba(232,200,121,.22);
+--wallpaper:radial-gradient(ellipse at 50% -18%,#26364b,#111a28 36%,#080b12 80%);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overscroll-behavior-y:none}
 body{
-margin:0;
-background:var(--wallpaper);
-color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-min-height:100dvh;padding:calc(env(safe-area-inset-top) + 6px) 13px calc(env(safe-area-inset-bottom) + 92px);
+margin:0;background:var(--wallpaper);color:#fff;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+min-height:100dvh;
+padding:calc(env(safe-area-inset-top) + 6px) 13px calc(env(safe-area-inset-bottom) + 92px);
 }
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px}
-.topbar-group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.mini-btn{
-display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);
-background:#111926;color:var(--gold2);border-radius:11px;
-padding:8px 10px;font-size:11.5px;font-weight:700;cursor:pointer;touch-action:manipulation
+button{font-family:inherit;cursor:pointer;touch-action:manipulation}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.topbar-group{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.mini-btn,.net-pill{
+border:1px solid var(--border);background:#111926;color:var(--gold2);
+border-radius:11px;padding:8px 9px;font-size:11px;font-weight:700;
 }
-.mini-btn:active{transform:scale(.97);border-color:var(--gold)}
-.mini-btn.active{background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d;border-color:#f8e4ae}
-.mini-btn.vault-gold{
-border-color:rgba(248,228,174,.5);
-background:linear-gradient(135deg,#2f2511,#151822)
-}
-
-.net-pill{
-display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(52,199,89,.4);
-background:#102218;color:#8ff0a4;border-radius:11px;
-padding:8px 9px;font-size:11px;font-weight:700;cursor:pointer;touch-action:manipulation
-}
-.net-pill .net-dot{width:7px;height:7px;border-radius:50%;background:#34c759;flex-shrink:0}
-.net-pill.offline{border-color:rgba(255,95,86,.5);background:#2a1212;color:#ff9b94}
-.net-pill.offline .net-dot{background:#ff5f56}
-
-header{text-align:center;padding:8px 0 6px}
-.crown{font-size:28px}
-h1{margin:4px 0;font-size:23px;letter-spacing:2px;color:var(--gold2)}
-.subtitle{font-size:11.5px;color:var(--muted)}
+.net-pill{color:#8ff0a4;background:#102218}
+.net-pill.offline{color:#ff9b94;background:#2a1212}
+header{text-align:center;padding:12px 0 7px}
+.crown{font-size:30px}
+h1{margin:4px 0;font-size:24px;letter-spacing:2px;color:var(--gold2)}
+.subtitle{font-size:11px;color:var(--muted)}
 .search{
-width:100%;padding:12px 14px;border-radius:13px;border:1px solid var(--border);
-background:#111926;color:#fff;font-size:14.5px;outline:none;margin:6px 0 9px
+width:100%;padding:12px 14px;border-radius:13px;
+border:1px solid var(--border);background:#111926;color:#fff;
+font-size:14px;outline:none;margin:8px 0;
 }
-.search:focus{border-color:var(--gold)}
-
-.quick-feature-row{
-display:grid;
-grid-template-columns:repeat(2,minmax(0,1fr));
-gap:7px;
-margin:0 0 11px
-}
-.tr-banner-btn,.vault-banner-btn,.radar-banner-btn,.match-banner-btn,.timemachine-banner-btn{
-width:100%;margin:0;padding:9px 8px;border-radius:14px;
-border:1px solid rgba(232,200,121,.28);
+.quick-feature-row{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}
+.feature{
+border:1px solid var(--border);border-radius:14px;
 background:linear-gradient(145deg,#1f2b3b,#0e141e);
-color:var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-cursor:pointer;touch-action:manipulation;text-align:center;min-height:61px
+color:var(--gold2);padding:11px 5px;text-align:center;font-size:12px;font-weight:800;
 }
-.tr-banner-btn:active,.vault-banner-btn:active,.radar-banner-btn:active,.match-banner-btn:active,.timemachine-banner-btn:active{
-transform:scale(.97);border-color:var(--gold2)
-}
-.tr-banner-top{display:flex;align-items:center;gap:6px;max-width:100%}
-.tr-banner-badge{
-width:24px;height:24px;border-radius:8px;
-background:linear-gradient(145deg,#f8e4ae,#b88b38);
-color:#090a0d;display:flex;align-items:center;justify-content:center;
-font-size:13px;font-weight:800;flex-shrink:0
-}
-.tr-banner-title{font-size:12px;font-weight:800;color:var(--gold2);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tr-banner-sub{font-size:10px;color:#c9c5b8;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-
-.match-icon-app{
-position:relative;width:28px;height:28px;border-radius:9px;
-background:#131a26;border:1.5px solid rgba(255,216,118,.8);
-display:flex;align-items:center;justify-content:center;flex-shrink:0
-}
-.match-icon-app .ball-svg{width:17px;height:17px}
-.match-icon-app .live-dot-badge{
-position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;
-background:#ff3b30;border:1.5px solid #12151e
-}
-
-.vip-dock{
-display:flex;gap:9px;overflow-x:auto;padding:2px 2px 11px;
-scrollbar-width:none;-ms-overflow-style:none
-}
-.vip-dock::-webkit-scrollbar{display:none}
+.vip-dock{display:flex;gap:9px;overflow-x:auto;padding:3px 2px 11px;scrollbar-width:none}
 .vip-chip{
-flex:0 0 auto;min-width:94px;
-display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-padding:10px 11px;border-radius:15px;
+flex:0 0 auto;min-width:90px;padding:10px;border-radius:15px;
 background:linear-gradient(145deg,#1d2837,#0e141d);
-border:1px solid var(--border);
-color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;touch-action:manipulation
+border:1px solid var(--border);color:white;
+display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;
 }
-.vip-chip:active{transform:scale(.97);border-color:var(--gold)}
-.vip-icon{
-width:42px;height:42px;border-radius:12px;
-background:#202b3a;display:flex;align-items:center;justify-content:center;
-overflow:hidden;flex-shrink:0
-}
-.vip-icon img{width:36px;height:36px;object-fit:contain;border-radius:8px;display:block}
-.vip-icon .vip-emoji{font-size:24px;line-height:1}
-.vip-label{max-width:90px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
-
-.cat-tabs{
-display:flex;gap:7px;overflow-x:auto;padding:4px 2px 10px;
-scrollbar-width:none;-ms-overflow-style:none
-}
-.cat-tabs::-webkit-scrollbar{display:none}
+.vip-icon{width:40px;height:40px;display:grid;place-items:center}
+.vip-icon img{width:36px;height:36px;object-fit:contain}
+.cat-tabs{display:flex;gap:7px;overflow-x:auto;padding:5px 2px 11px;scrollbar-width:none}
 .cat-tab{
-flex:0 0 auto;border:1px solid var(--border);
-background:#111926;color:#d5d6dc;
-border-radius:999px;padding:8px 13px;font-size:12.5px;font-weight:700;
-cursor:pointer;touch-action:manipulation
+flex:0 0 auto;border:1px solid var(--border);background:#111926;
+color:#d5d6dc;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:700;
 }
-.cat-tab.active{
-background:linear-gradient(135deg,#f5dda0,#c59a4c);
-color:#090a0d;border-color:#f8e4ae
-}
-.swipe-hint{text-align:center;font-size:11px;color:var(--muted);margin:0 0 8px}
-body.focus-mode .swipe-hint,
-body.focus-mode #charafiVoiceBtn,
-body.focus-mode #charafiVoicePanel{display:none !important}
-
-.section-title{
-color:#f0d38f;font-size:14px;margin:10px 3px 9px;font-weight:700;
-display:flex;align-items:center;justify-content:space-between
-}
-.edit-hint{font-size:11px;color:var(--gold2);font-weight:400;display:none}
-.editing-mode .edit-hint{display:inline}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;touch-action:pan-y}
+.cat-tab.active{background:linear-gradient(135deg,#f5dda0,#c59a4c);color:#090a0d}
+.swipe-hint{text-align:center;font-size:11px;color:var(--muted);margin-bottom:8px}
+.section-title{color:#f0d38f;font-size:14px;margin:10px 3px 9px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 .app{
 position:relative;min-width:0;background:linear-gradient(150deg,#1c2736,#0e141d);
 border:1px solid var(--border);border-radius:17px;padding:15px 6px 11px;
-text-align:center;color:#fff;min-height:110px;
-display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
-cursor:pointer;touch-action:manipulation
+text-align:center;min-height:110px;display:flex;flex-direction:column;
+align-items:center;justify-content:center;gap:7px;
 }
-.app:active{transform:scale(.97);border-color:var(--gold)}
-.editing .app{border-style:dashed;border-color:rgba(229,196,119,.45)}
-.logo{
-width:50px;height:50px;border-radius:14px;display:flex;align-items:center;
-justify-content:center;background:#253246;overflow:hidden;flex-shrink:0
+.logo{width:50px;height:50px;border-radius:14px;background:#253246;display:grid;place-items:center;overflow:hidden}
+.logo img{width:40px;height:40px;object-fit:contain}
+.app-name{font-size:11px;font-weight:700;word-break:break-word}
+.fav-btn,.remove,.edit-item-btn,.vip-toggle-btn{
+position:absolute;border:0;background:none;color:#aaa;padding:3px;
 }
-.logo img{width:44px;height:44px;max-width:100%;max-height:100%;object-fit:contain;border-radius:9px;display:block}
-.logo .fallback{font-size:30px;line-height:1}
-.app-name{font-size:11.5px;font-weight:650;line-height:1.3;word-break:break-word}
-.fav-btn{
-position:absolute;top:6px;right:7px;border:0;background:none;color:#6c6d75;
-font-size:14px;line-height:1;padding:2px;cursor:pointer
-}
-.fav-btn.active{color:var(--gold)}
-.vip-toggle-btn{
-position:absolute;bottom:6px;right:7px;border:0;background:none;color:#6c6d75;
-font-size:11px;line-height:1;padding:2px;cursor:pointer;display:none
-}
-.editing .vip-toggle-btn{display:block}
-.vip-toggle-btn.active{color:var(--gold2);font-weight:700}
-.remove{
-position:absolute;top:5px;left:6px;width:22px;height:22px;border:0;
-border-radius:50%;background:var(--danger);color:#fff;font-size:15px;
-line-height:1;display:none;cursor:pointer
-}
-.editing .remove{display:block}
-.edit-item-btn{
-position:absolute;top:5px;left:32px;width:22px;height:22px;
-border:1px solid var(--border);border-radius:50%;background:#23242c;
-color:var(--gold2);font-size:11px;line-height:1;display:none;cursor:pointer
-}
-.editing .edit-item-btn{display:block}
-.move-controls{display:none;gap:6px;margin-top:2px}
+.fav-btn{top:5px;right:7px;font-size:15px}
+.fav-btn.active,.vip-toggle-btn.active{color:var(--gold)}
+.remove{top:4px;left:6px;background:#b84338;color:white;border-radius:50%;width:22px;height:22px;display:none}
+.edit-item-btn{top:5px;left:32px;display:none}
+.vip-toggle-btn{bottom:4px;right:7px;display:none;font-size:10px}
+.editing .remove,.editing .edit-item-btn,.editing .vip-toggle-btn{display:block}
+.move-controls{display:none;gap:5px}
 .editing .move-controls{display:flex}
-.move-btn{
-border:1px solid var(--border);background:#22232a;color:var(--gold2);
-border-radius:8px;padding:2px 8px;font-size:11px;cursor:pointer
-}
-.empty{color:var(--muted);text-align:center;padding:25px;grid-column:1/-1;font-size:13px}
+.move-btn{background:#22232a;color:var(--gold2);border:1px solid var(--border);border-radius:7px;padding:3px 8px}
+.empty{color:var(--muted);text-align:center;padding:25px;grid-column:1/-1}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:17px 0 9px}
-.action{
-border:1px solid var(--border);background:#121b28;color:var(--gold2);
-padding:12px 8px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;touch-action:manipulation
-}
-.reset-wrap{text-align:center;margin:4px 0 8px}
-.reset-btn{background:none;border:none;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:6px 10px}
-footer{text-align:center;color:#8290a1;font-size:10px;padding:14px 0 25px}
+.action{border:1px solid var(--border);background:#121b28;color:var(--gold2);padding:12px 7px;border-radius:12px;font-size:12px;font-weight:700}
+.reset-wrap{text-align:center}
+.reset-btn{background:none;border:0;color:var(--muted);font-size:12px;text-decoration:underline;padding:8px}
+footer{text-align:center;color:#8290a1;font-size:10px;padding:15px 0 25px}
 .toast{
 position:fixed;bottom:98px;left:50%;transform:translateX(-50%);
-background:#25251f;color:var(--gold2);padding:11px 16px;border-radius:12px;
-font-size:13px;display:none;border:1px solid var(--border);z-index:170;
-white-space:nowrap;pointer-events:none
+background:#25251f;color:var(--gold2);padding:11px 16px;
+border-radius:12px;font-size:12px;display:none;border:1px solid var(--border);
+z-index:170;white-space:nowrap;
 }
 .modal-backdrop{
 position:fixed;inset:0;background:rgba(0,0,0,.85);
-display:none;align-items:center;justify-content:center;padding:14px;z-index:50
+display:none;align-items:center;justify-content:center;padding:14px;z-index:100;
 }
 .modal-backdrop.open{display:flex}
 .modal{
-width:100%;max-width:390px;background:#14151a;border:1px solid var(--border);
-border-radius:20px;padding:18px;max-height:90vh;overflow:auto
+width:100%;max-width:390px;background:#14151a;
+border:1px solid var(--border);border-radius:20px;padding:18px;
+max-height:90vh;overflow:auto;
 }
-.modal h2{margin:0 0 12px;font-size:17px;color:var(--gold2);text-align:center}
-.modal p{margin:0 0 14px;font-size:13px;color:#d5d6dc;line-height:1.5;text-align:center}
+.modal h2{text-align:center;color:var(--gold2);font-size:17px;margin:0 0 12px}
+.modal p{text-align:center;color:#d5d6dc;font-size:12px;line-height:1.6}
 .field{margin-bottom:11px}
-.field label{display:block;font-size:12px;color:var(--gold);margin-bottom:5px}
+.field label{display:block;color:var(--gold);font-size:12px;margin-bottom:5px}
 .field input,.field textarea,.field select{
-width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--border);
-background:#0c0d11;color:#fff;font-size:14px;outline:none
+width:100%;padding:11px;border-radius:11px;border:1px solid var(--border);
+background:#0c0d11;color:white;font-size:14px;outline:none;
 }
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.field textarea{min-height:95px;font-size:13px}
-.modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
-.btn-primary{
-border:none;background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d;
-font-weight:700;padding:11px;border-radius:12px;font-size:13px;cursor:pointer
+.field textarea{min-height:95px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.modal-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.btn-primary,.btn-secondary,.btn-danger{
+padding:11px;border-radius:11px;font-size:12px;font-weight:700;
 }
-.btn-secondary{
-border:1px solid var(--border);background:#1d1e25;color:#e5e6ec;
-font-weight:600;padding:11px;border-radius:12px;font-size:13px;cursor:pointer
+.btn-primary{background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d;border:0}
+.btn-secondary{background:#1d1e25;color:#fff;border:1px solid var(--border)}
+.btn-danger{background:#b84338;color:#fff;border:0}
+.wifi-qr-box{
+background:#fff;border-radius:16px;padding:15px;
+display:flex;align-items:center;justify-content:center;
+min-height:235px;max-width:255px;margin:14px auto;
 }
-.btn-danger{border:none;background:var(--danger);color:#fff;font-weight:700;padding:11px;border-radius:12px;font-size:13px;cursor:pointer}
-
+#wifiQRCode img,#wifiQRCode canvas{max-width:100%;height:auto}
+.wifi-info{text-align:center;color:var(--gold);font-size:11px}
 #charafiVoiceBtn{
 position:fixed;bottom:22px;left:50%;transform:translateX(-50%);
-z-index:999;width:62px;height:62px;border-radius:50%;
+z-index:99;width:62px;height:62px;border-radius:50%;
 border:2px solid #f8e4ae;background:linear-gradient(145deg,#f8e4ae,#b88b38);
-color:#111;font-size:27px;cursor:pointer;touch-action:manipulation
+color:#111;font-size:27px;
 }
 #charafiVoicePanel{
-position:fixed;bottom:96px;left:14px;right:14px;z-index:998;
+position:fixed;bottom:96px;left:14px;right:14px;z-index:98;
 background:#171820;border:1px solid #e5c477;border-radius:18px;
-padding:15px;display:none;text-align:center
+padding:15px;display:none;text-align:center;
 }
-#charafiVoiceInput{
-width:100%;padding:11px;border-radius:11px;background:#090a0d;
-color:#fff;border:1px solid #8e713d;font-size:14px;margin:6px 0 9px
-}
-.quick-cmd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:10px}
-.quick-cmd-btn{
-padding:8px 6px;border-radius:10px;border:1px solid rgba(229,196,119,.3);
-background:#20232e;color:#f8e4ae;font-size:11.5px;font-weight:700;cursor:pointer
-}
-.voice-main-actions{display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
-.voice-action-btn{
-padding:10px 14px;border-radius:10px;border:1px solid #e5c477;
-background:#292a30;color:#f8e4ae;font-weight:bold;cursor:pointer
-}
-.voice-action-btn.primary{background:linear-gradient(135deg,#e5c477,#c8a352);color:#090a0d}
+#charafiVoiceInput{width:100%;padding:11px;border-radius:11px;background:#090a0d;color:white;border:1px solid #8e713d}
+.quick-cmd-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.quick-cmd-btn{padding:9px 4px;border-radius:9px;border:1px solid var(--border);background:#20232e;color:var(--gold2);font-size:11px}
+body.focus-mode .swipe-hint,body.focus-mode #charafiVoiceBtn,body.focus-mode #charafiVoicePanel{display:none!important}
 </style>
 </head>
+
 <body>
 
 <div class="topbar">
-<div class="topbar-group">
-<button class="mini-btn" id="refreshBtn" type="button" onclick="location.reload()">↻ تحديث</button>
-<button class="net-pill" id="netStatusBtn" type="button" onclick="checkNetworkNow()">
-<span class="net-dot"></span><span id="netStatusText">متصل</span>
-</button>
-</div>
-<div class="topbar-group">
-<button class="mini-btn" id="focusBtn" type="button" onclick="toggleFocusMode()">👁️ تركيز</button>
-<button class="mini-btn" type="button" onclick="openBackupModal()">💾 حفظ</button>
-<button class="mini-btn" type="button" onclick="openRestoreModal()">📥 استرجاع</button>
-</div>
+ <div class="topbar-group">
+  <button class="mini-btn" onclick="location.reload()">↻ تحديث</button>
+  <button class="net-pill" id="netStatusBtn" onclick="checkNetworkNow()">● <span id="netStatusText">متصل</span></button>
+ </div>
+ <div class="topbar-group">
+  <button class="mini-btn" id="focusBtn" onclick="toggleFocusMode()">👁️ تركيز</button>
+  <button class="mini-btn" onclick="openBackupModal()">💾 حفظ</button>
+  <button class="mini-btn" onclick="openRestoreModal()">📥 استرجاع</button>
+ </div>
 </div>
 
 <header>
-<div class="crown">👑</div>
-<h1>CHARAFI HUB</h1>
-<div class="subtitle">نسخة سريعة وخفيفة · لوغوات فورية</div>
+ <div class="crown">👑</div>
+ <h1>CHARAFI HUB</h1>
+ <div class="subtitle">ROYAL EDITION · FAST MODE</div>
 </header>
 
 <input class="search" id="search" type="search" placeholder="🔎 قلب على التطبيق..." autocomplete="off">
 
+<div class="quick-feature-row">
+ <button class="feature" onclick="openWifiQR()">📶 CHARAFI WIFI QR</button>
+ <button class="feature" onclick="toggleVoicePanel()">⚡ QUICK COMMAND</button>
+</div>
+
 <div class="vip-dock" id="vipDock"></div>
 
 <div class="cat-tabs" id="catTabs">
-<button class="cat-tab active" type="button" data-cat="social" onclick="selectCategory('social')">💬 مواقع التواصل</button>
-<button class="cat-tab" type="button" data-cat="banks" onclick="selectCategory('banks')">🏦 البنكات</button>
-<button class="cat-tab" type="button" data-cat="google" onclick="selectCategory('google')">🔍 Google</button>
-<button class="cat-tab" type="button" data-cat="tools" onclick="selectCategory('tools')">🛠️ أدوات وخدمات</button>
-<button class="cat-tab" type="button" data-cat="all" onclick="selectCategory('all')">✦ الكل</button>
+ <button class="cat-tab active" data-cat="social" onclick="selectCategory('social')">💬 التواصل</button>
+ <button class="cat-tab" data-cat="banks" onclick="selectCategory('banks')">🏦 البنكات</button>
+ <button class="cat-tab" data-cat="google" onclick="selectCategory('google')">🔍 Google</button>
+ <button class="cat-tab" data-cat="tools" onclick="selectCategory('tools')">🛠️ الأدوات</button>
+ <button class="cat-tab" data-cat="all" onclick="selectCategory('all')">✦ الكل</button>
 </div>
-<div class="swipe-hint">اسحب لليمين أو اليسار للتنقل بين الأقسام</div>
+
+<div class="swipe-hint">اسحب بين الأقسام</div>
 
 <div id="favSection" style="display:none">
-<div class="section-title"><span>★ المفضلة</span></div>
-<div class="grid" id="favApps"></div>
+ <div class="section-title">★ المفضلة</div>
+ <div class="grid" id="favApps"></div>
 </div>
 
-<div class="section-title" id="sectionTitle">
-<span id="currentCatTitle">💬 مواقع التواصل</span><span class="edit-hint">وضع التعديل مفعّل</span>
-</div>
+<div class="section-title" id="currentCatTitle">💬 التواصل</div>
 <div class="grid" id="apps"></div>
 
 <div class="actions">
-<button class="action" type="button" onclick="openAddModal()">＋ زيد موقع</button>
-<button class="action" type="button" onclick="toggleEdit()" id="editBtn">✎ تعديل التطبيقات</button>
+ <button class="action" onclick="openAddModal()">＋ زيد موقع</button>
+ <button class="action" id="editBtn" onclick="toggleEdit()">✎ تعديل التطبيقات</button>
 </div>
-<div class="reset-wrap"><button class="reset-btn" type="button" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button></div>
-<footer>CHARAFI HUB 👑 · FAST MODE</footer>
+<div class="reset-wrap">
+ <button class="reset-btn" onclick="openResetModal()">↺ إرجاع التطبيقات الأصلية</button>
+</div>
+
+<footer>CHARAFI HUB 👑 · ROYAL EDITION</footer>
 <div class="toast" id="toast"></div>
 
+<!-- APP MODAL -->
 <div class="modal-backdrop" id="appModal">
-<div class="modal">
-<h2 id="appModalTitle">＋ إضافة موقع جديد</h2>
-<div class="field"><label for="appNameInput">الاسم</label><input id="appNameInput" type="text"></div>
-<div class="field">
-<label for="appCatInput">القسم</label>
-<select id="appCatInput">
-<option value="social">مواقع التواصل</option>
-<option value="banks">البنكات</option>
-<option value="google">Google</option>
-<option value="tools">أدوات وخدمات</option>
-</select>
-</div>
-<div class="field field-row">
-<div><label for="appEmojiInput">إيموجي / لوغو</label><input id="appEmojiInput" type="text" maxlength="4" value="⚡"></div>
-<div>
-<label for="appColorInput">اللون</label>
-<select id="appColorInput">
-<option value="#e8c879">ذهبي</option>
-<option value="#00d4aa">فيروزي</option>
-<option value="#25d366">أخضر</option>
-<option value="#4285f4">أزرق</option>
-<option value="#e4405f">وردي</option>
-</select>
-</div>
-</div>
-<div class="field"><label for="appUrlInput">الرابط (URL)</label><input id="appUrlInput" type="text"></div>
-<div class="field"><label for="appSchemeInput">رابط التطبيق (Scheme)</label><input id="appSchemeInput" type="text"></div>
-<div class="modal-btns">
-<button class="btn-secondary" type="button" onclick="closeModals()">إلغاء</button>
-<button class="btn-primary" type="button" onclick="saveAppModal()">حفظ</button>
-</div>
-</div>
+ <div class="modal">
+  <h2 id="appModalTitle">إضافة موقع</h2>
+  <div class="field"><label>الاسم</label><input id="appNameInput"></div>
+  <div class="field">
+   <label>القسم</label>
+   <select id="appCatInput">
+    <option value="social">مواقع التواصل</option>
+    <option value="banks">البنكات</option>
+    <option value="google">Google</option>
+    <option value="tools">أدوات وخدمات</option>
+   </select>
+  </div>
+  <div class="field field-row">
+   <div><label>إيموجي</label><input id="appEmojiInput" value="⚡"></div>
+   <div><label>لون اللوغو</label><input id="appColorInput" type="color" value="#e8c879"></div>
+  </div>
+  <div class="field"><label>الرابط URL</label><input id="appUrlInput" placeholder="https://..."></div>
+  <div class="field"><label>رابط التطبيق Scheme (اختياري)</label><input id="appSchemeInput"></div>
+  <div class="modal-btns">
+   <button class="btn-secondary" onclick="closeModals()">إلغاء</button>
+   <button class="btn-primary" onclick="saveAppModal()">حفظ</button>
+  </div>
+ </div>
 </div>
 
+<!-- BACKUP MODAL -->
 <div class="modal-backdrop" id="ioModal">
-<div class="modal">
-<h2 id="ioModalTitle">نسخة احتياطية</h2>
-<p id="ioModalDesc"></p>
-<div class="field"><textarea id="ioTextarea"></textarea></div>
-<div class="modal-btns" id="ioModalBtns"></div>
-</div>
+ <div class="modal">
+  <h2 id="ioModalTitle">نسخة احتياطية</h2>
+  <p id="ioModalDesc"></p>
+  <div class="field"><textarea id="ioTextarea"></textarea></div>
+  <div class="modal-btns" id="ioModalBtns"></div>
+ </div>
 </div>
 
+<!-- CONFIRM MODAL -->
 <div class="modal-backdrop" id="confirmModal">
-<div class="modal">
-<h2 id="confirmTitle">تأكيد</h2><p id="confirmText"></p>
-<div class="modal-btns">
-<button class="btn-secondary" type="button" onclick="closeModals()">إلغاء</button>
-<button class="btn-danger" id="confirmActionBtn" type="button">تأكيد</button>
+ <div class="modal">
+  <h2 id="confirmTitle">تأكيد</h2>
+  <p id="confirmText"></p>
+  <div class="modal-btns">
+   <button class="btn-secondary" onclick="closeModals()">إلغاء</button>
+   <button class="btn-danger" id="confirmActionBtn">تأكيد</button>
+  </div>
+ </div>
 </div>
-</div>
+
+<!-- WIFI QR MODAL -->
+<div class="modal-backdrop" id="wifiModal">
+ <div class="modal">
+  <h2>👑 CHARAFI WIFI QR</h2>
+  <p>دخل معلومات الشبكة باش تصاوب QR Code للاتصال بالويفي.</p>
+  <div class="field">
+   <label>اسم الشبكة WIFI</label>
+   <input id="wifiName" value="DIGIFIBRA-PLUS-9buU">
+  </div>
+  <div class="field">
+   <label>كلمة السر WIFI</label>
+   <input id="wifiPassword" type="password" placeholder="دخل كلمة السر">
+  </div>
+  <div class="field">
+   <label>نوع الحماية</label>
+   <select id="wifiSecurity">
+    <option value="WPA">WPA / WPA2</option>
+    <option value="WEP">WEP</option>
+    <option value="nopass">بدون كلمة سر</option>
+   </select>
+  </div>
+  <button class="btn-primary" style="width:100%" onclick="generateWifiQR()">إنشاء QR CODE</button>
+  <div class="wifi-qr-box"><div id="wifiQRCode"></div></div>
+  <div class="wifi-info">CHARAFI HUB 👑 · WIFI CONNECT</div>
+  <div class="modal-btns">
+   <button class="btn-secondary" onclick="closeWifiQR()">إغلاق</button>
+   <button class="btn-primary" onclick="downloadWifiQR()">تحميل QR</button>
+  </div>
+ </div>
 </div>
 
 <div id="charafiVoicePanel">
-<h3 style="color:#f8e4ae;margin:0 0 6px">👑 CHARAFI QUICK COMMAND</h3>
-<input id="charafiVoiceInput" type="text" placeholder="كتب اسم التطبيق أو الأمر...">
-<div class="quick-cmd-grid" id="quickCmdGrid"></div>
-<div class="voice-main-actions">
-<button class="voice-action-btn primary" type="button" onclick="runQuickCmdInput()">⚡ تنفيذ</button>
-<button class="voice-action-btn" type="button" onclick="closeVoicePanel()">إغلاق</button>
+ <h3 style="color:#f8e4ae;margin:0 0 8px">👑 CHARAFI QUICK COMMAND</h3>
+ <input id="charafiVoiceInput" placeholder="كتب اسم التطبيق...">
+ <div class="quick-cmd-grid" id="quickCmdGrid"></div>
+ <button class="btn-primary" onclick="runQuickCmdInput()">⚡ تنفيذ</button>
+ <button class="btn-secondary" onclick="closeVoicePanel()">إغلاق</button>
 </div>
-</div>
-<button id="charafiVoiceBtn" type="button" onclick="toggleVoicePanel()">⚡</button>
+
+<button id="charafiVoiceBtn" onclick="toggleVoicePanel()">⚡</button>
 
 <script>
-const STORAGE_KEY = "charafi_hub_fast_v1";
-const FOCUS_KEY = "charafi_hub_focus_mode";
-const CHARAFI_ONE = "https://charafi-iptv-new.charafi.workers.dev/";
-const CHARAFI_TRABAJO_URL = "https://charafiiptv-beep.github.io/index.html/";
+"use strict";
 
-function svgBadge(text, bg, fg){
-  const safe = String(text || "APP").slice(0, 6);
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="${bg}"/><text x="60" y="70" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="28" fill="${fg}">${safe}</text></svg>`;
-  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+const STORAGE_KEY="charafi_hub_fast_v1";
+const FOCUS_KEY="charafi_hub_focus_mode";
+const CHARAFI_ONE="https://charafi-iptv-new.charafi.workers.dev/";
+const CHARAFI_TRABAJO_URL="https://charafiiptv-beep.github.io/index.html/";
+
+function svgBadge(text,bg,fg){
+ const safe=String(text||"APP").replace(/[<>&]/g,"").slice(0,8);
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="${bg}"/><text x="60" y="70" text-anchor="middle" font-family="Arial" font-weight="900" font-size="27" fill="${fg}">${safe}</text></svg>`;
+ return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
 }
 
-const DEFAULT_APPS = [
-  {name:"wa.me",cat:"social",url:"https://wa.me/",fav:true,vip:false,badgeImg:svgBadge("WA","#124e2d","#8ff0a4"),emoji:"💬"},
-  {name:"Messenger",cat:"social",appScheme:"fb-messenger://",url:"https://m.me/",fav:false,vip:false,badgeImg:svgBadge("MSG","#0b3a66","#7cc4ff"),emoji:"💬"},
-  {name:"Instagram",cat:"social",appScheme:"instagram://app",url:"https://www.instagram.com/",fav:false,vip:false,badgeImg:svgBadge("IG","#5b1838","#ff9ec7"),emoji:"📸"},
-  {name:"TikTok",cat:"social",appScheme:"tiktok://",url:"https://www.tiktok.com/",fav:false,vip:false,badgeImg:svgBadge("TT","#1b1d24","#ffffff"),emoji:"🎵"},
-  {name:"Facebook",cat:"social",appScheme:"fb://",url:"https://www.facebook.com/",fav:false,vip:false,badgeImg:svgBadge("FB","#133873","#8bb8ff"),emoji:"📘"},
-  {name:"Telegram",cat:"social",appScheme:"tg://",url:"https://t.me/",fav:false,vip:false,badgeImg:svgBadge("TG","#11425e","#88dcff"),emoji:"✈️"},
-  {name:"Snapchat",cat:"social",appScheme:"snapchat://",url:"https://www.snapchat.com/",fav:false,vip:false,badgeImg:svgBadge("SC","#575314","#fff875"),emoji:"👻"},
+const DEFAULT_APPS=[
+{name:"WhatsApp",cat:"social",url:"https://web.whatsapp.com/",appScheme:"whatsapp://",fav:true,vip:true,emoji:"💬"},
+{name:"Messenger",cat:"social",url:"https://m.me/",appScheme:"fb-messenger://",emoji:"💬"},
+{name:"Instagram",cat:"social",url:"https://www.instagram.com/",appScheme:"instagram://app",emoji:"📸"},
+{name:"TikTok",cat:"social",url:"https://www.tiktok.com/",appScheme:"tiktok://",emoji:"🎵"},
+{name:"Facebook",cat:"social",url:"https://www.facebook.com/",appScheme:"fb://",emoji:"📘"},
+{name:"Telegram",cat:"social",url:"https://t.me/",appScheme:"tg://",emoji:"✈️"},
+{name:"Snapchat",cat:"social",url:"https://www.snapchat.com/",appScheme:"snapchat://",emoji:"👻"},
 
-  {name:"Imagin",cat:"banks",appScheme:"imaginbank://",url:"https://www.imagin.com/",fav:true,vip:true,badgeImg:svgBadge("IMAGIN","#083b36","#00f0c8"),emoji:"💳"},
-  {name:"PayPal",cat:"banks",appScheme:"paypal://",url:"https://www.paypal.com/",fav:false,vip:false,badgeImg:svgBadge("PAYPAL","#102f63","#7eb3ff"),emoji:"💳"},
+{name:"Imagin",cat:"banks",url:"https://www.imagin.com/",appScheme:"imaginbank://",fav:true,vip:true,emoji:"💳"},
+{name:"PayPal",cat:"banks",url:"https://www.paypal.com/",emoji:"💳"},
 
-  {name:"Google بحث",cat:"google",appScheme:"googleapp://",url:"https://www.google.com/",fav:false,vip:false,badgeImg:svgBadge("G","#192d4d","#8ab4f8"),emoji:"🔎"},
-  {name:"Google ترجمة",cat:"google",appScheme:"googletranslate://",url:"https://translate.google.com/",fav:false,vip:false,badgeImg:svgBadge("TR","#192d4d","#8ab4f8"),emoji:"🌐"},
-  {name:"Google Drive",cat:"google",appScheme:"googledrive://",url:"https://drive.google.com/",fav:false,vip:false,badgeImg:svgBadge("DRIVE","#1a3629","#81c995"),emoji:"📁"},
-  {name:"Google Photos",cat:"google",appScheme:"googlephotos://",url:"https://photos.google.com/",fav:false,vip:false,badgeImg:svgBadge("PHOTOS","#3b2618","#f6ad55"),emoji:"🖼️"},
-  {name:"Google Maps",cat:"google",appScheme:"comgooglemaps://",url:"https://maps.google.com/",fav:false,vip:false,badgeImg:svgBadge("MAPS","#163526","#68d391"),emoji:"🗺️"},
-  {name:"Gmail",cat:"google",appScheme:"googlegmail://",url:"https://mail.google.com/",fav:false,vip:false,badgeImg:svgBadge("MAIL","#471919","#feb2b2"),emoji:"✉️"},
-  {name:"YouTube",cat:"google",appScheme:"youtube://",url:"https://www.youtube.com/",fav:false,vip:false,badgeImg:svgBadge("YT","#4d1118","#ff7b89"),emoji:"▶️"},
-  {name:"Gemini",cat:"google",appScheme:"googleapp://",url:"https://gemini.google.com/",fav:false,vip:false,badgeImg:svgBadge("AI","#281e4f","#c4b5fd"),emoji:"✨"},
+{name:"Google بحث",cat:"google",url:"https://www.google.com/",emoji:"🔎"},
+{name:"Google ترجمة",cat:"google",url:"https://translate.google.com/",emoji:"🌐"},
+{name:"Google Drive",cat:"google",url:"https://drive.google.com/",emoji:"📁"},
+{name:"Google Photos",cat:"google",url:"https://photos.google.com/",emoji:"🖼️"},
+{name:"Google Maps",cat:"google",url:"https://maps.google.com/",emoji:"🗺️"},
+{name:"Gmail",cat:"google",url:"https://mail.google.com/",emoji:"✉️"},
+{name:"YouTube",cat:"google",url:"https://www.youtube.com/",appScheme:"youtube://",emoji:"▶️"},
+{name:"Gemini",cat:"google",url:"https://gemini.google.com/",emoji:"✨"},
 
-  {name:"CHARAFI IPTV 1",cat:"tools",url:CHARAFI_ONE,fav:true,vip:false,badgeImg:svgBadge("IPTV 1","#3b2c10","#ffe8ad"),emoji:"📺"},
-  {name:"CHARAFI IPTV 2",cat:"tools",url:CHARAFI_ONE,fav:true,vip:false,badgeImg:svgBadge("IPTV 2","#3b2c10","#ffe8ad"),emoji:"📺"},
-  {name:"PANEL IPTV",cat:"tools",url:"https://newpanel.cx/login",fav:true,vip:true,badgeImg:svgBadge("PANEL","#3b2c10","#ffe8ad"),emoji:"🎛️"},
-  {name:"CHARAFI TRABAJO",cat:"tools",url:CHARAFI_TRABAJO_URL,fav:true,vip:true,badgeImg:svgBadge("WORK","#3b2c10","#ffe8ad"),emoji:"🕒"},
-  {name:"Spotify",cat:"tools",appScheme:"spotify://",url:"https://open.spotify.com/",fav:false,vip:false,badgeImg:svgBadge("SPOT","#123b22","#68d391"),emoji:"🎧"},
-  {name:"Notas",cat:"tools",appScheme:"mobilenotes://",url:"mobilenotes://",fav:false,vip:false,badgeImg:svgBadge("NOTES","#3b2c10","#ffe8ad"),emoji:"🗒️"}
+{name:"CHARAFI IPTV 1",cat:"tools",url:CHARAFI_ONE,fav:true,emoji:"📺"},
+{name:"CHARAFI IPTV 2",cat:"tools",url:CHARAFI_ONE,fav:true,emoji:"📺"},
+{name:"PANEL IPTV",cat:"tools",url:"https://newpanel.cx/login",fav:true,vip:true,emoji:"🎛️"},
+{name:"CHARAFI TRABAJO",cat:"tools",url:CHARAFI_TRABAJO_URL,fav:true,vip:true,emoji:"🕒"},
+{name:"Spotify",cat:"tools",url:"https://open.spotify.com/",appScheme:"spotify://",emoji:"🎧"},
+{name:"Notas",cat:"tools",url:"mobilenotes://",emoji:"🗒️"}
 ];
 
-const CATEGORIES = [
-  {id:"social",label:"💬 مواقع التواصل"},
-  {id:"banks",label:"🏦 البنكات"},
-  {id:"google",label:"🔍 Google"},
-  {id:"tools",label:"🛠️ أدوات وخدمات"},
-  {id:"all",label:"✦ الكل"}
+const ICONS={
+"whatsapp":"whatsapp","messenger":"messenger",
+"instagram":"instagram","tiktok":"tiktok",
+"facebook":"facebook","telegram":"telegram",
+"snapchat":"snapchat","imagin":"caixabank",
+"paypal":"paypal","google بحث":"google",
+"google ترجمة":"googletranslate","google drive":"googledrive",
+"google photos":"googlephotos","google maps":"googlemaps",
+"gmail":"gmail","youtube":"youtube","gemini":"googlegemini",
+"spotify":"spotify"
+};
+
+const CATEGORIES=[
+{id:"social",label:"💬 مواقع التواصل"},
+{id:"banks",label:"🏦 البنكات"},
+{id:"google",label:"🔍 Google"},
+{id:"tools",label:"🛠️ أدوات وخدمات"},
+{id:"all",label:"✦ الكل"}
 ];
 
-let apps = loadApps();
-let editing = false;
-let currentCat = "social";
-let editingIndex = null;
-let pendingAction = null;
-let toastTimer;
-
-function cloneDefaults(){
-  return JSON.parse(JSON.stringify(DEFAULT_APPS));
-}
+function cloneDefaults(){return JSON.parse(JSON.stringify(DEFAULT_APPS));}
 
 function loadApps(){
-  try{
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if(raw){
-      const parsed = JSON.parse(raw);
-      if(Array.isArray(parsed) && parsed.length) return parsed;
-    }
-  }catch(e){}
-  return cloneDefaults();
+ try{
+  const raw=localStorage.getItem(STORAGE_KEY);
+  if(raw){
+   const data=JSON.parse(raw);
+   if(Array.isArray(data)&&data.length)return data;
+  }
+ }catch(e){}
+ return cloneDefaults();
 }
 
+let apps=loadApps();
+let editing=false;
+let currentCat="social";
+let editingIndex=null;
+let pendingAction=null;
+let toastTimer=null;
+
 function save(){
-  try{
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));
-  }catch(e){}
+ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));}
+ catch(e){showToast("تعذر الحفظ في الهاتف");}
 }
 
 function showToast(msg){
-  const t = document.getElementById("toast");
-  t.textContent = msg;
-  t.style.display = "block";
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(()=>{ t.style.display = "none"; }, 1800);
+ const t=document.getElementById("toast");
+ t.textContent=msg;t.style.display="block";
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>t.style.display="none",2000);
 }
 
 function updateNetworkUI(){
-  const pill = document.getElementById("netStatusBtn");
-  const text = document.getElementById("netStatusText");
-  const online = navigator.onLine !== false;
-  pill.classList.toggle("offline", !online);
-  text.textContent = online ? "متصل" : "أوفلاين";
+ const online=navigator.onLine!==false;
+ document.getElementById("netStatusBtn").classList.toggle("offline",!online);
+ document.getElementById("netStatusText").textContent=online?"متصل":"أوفلاين";
 }
-
 function checkNetworkNow(){
-  updateNetworkUI();
-  showToast(navigator.onLine !== false ? "الاتصال بالإنترنت شغال" : "لا يوجد اتصال بالإنترنت");
+ updateNetworkUI();
+ showToast(navigator.onLine!==false?"الاتصال بالإنترنت شغال":"لا يوجد اتصال");
 }
+window.addEventListener("online",updateNetworkUI);
+window.addEventListener("offline",updateNetworkUI);
 
-window.addEventListener("online", updateNetworkUI);
-window.addEventListener("offline", updateNetworkUI);
+function createLogoElement(app,sizeClass){
+ const wrap=document.createElement("div");
+ wrap.className=sizeClass==="vip"?"vip-icon":"logo";
+ const key=(app.name||"").toLowerCase();
+ const icon=ICONS[key];
+ const img=document.createElement("img");
+ img.alt=app.name||"";
+ img.loading="lazy";
+ img.decoding="async";
 
-function createLogoElement(app, sizeClass){
-  const isChip = sizeClass === "vip";
-  const wrap = document.createElement("div");
-  wrap.className = isChip ? "vip-icon" : "logo";
-
-  if(app.badgeImg){
-    const img = document.createElement("img");
-    img.src = app.badgeImg;
-    img.alt = app.name || "";
-    img.onerror = ()=>{
-      wrap.innerHTML = '<span class="'+(isChip?"vip-emoji":"fallback")+'">'+(app.emoji||"🌐")+'</span>';
-    };
-    wrap.appendChild(img);
-    return wrap;
-  }
-
-  wrap.innerHTML = '<span class="'+(isChip?"vip-emoji":"fallback")+'">'+(app.emoji||"🌐")+'</span>';
+ if(icon){
+  img.src="https://cdn.simpleicons.org/"+icon;
+ }else if(app.url&&/^https?:\/\//i.test(app.url)){
+  try{
+   img.src="https://www.google.com/s2/favicons?domain="+encodeURIComponent(new URL(app.url).hostname)+"&sz=128";
+  }catch(e){}
+ }else{
+  wrap.textContent=app.emoji||"🌐";
   return wrap;
+ }
+
+ img.onerror=()=>{
+  wrap.innerHTML="";
+  const span=document.createElement("span");
+  span.textContent=app.emoji||"🌐";
+  span.style.fontSize="27px";
+  wrap.appendChild(span);
+ };
+ wrap.appendChild(img);
+ return wrap;
 }
 
 function launchApp(app){
-  if(!app)return;
-  const target = (app.appScheme || app.url || "").trim();
-  if(!target)return;
-  window.location.href = target;
+ if(!app)return;
+ const target=(app.appScheme||app.url||"").trim();
+ if(!target)return;
+ if(target.startsWith("http://")||target.startsWith("https://")){
+  window.open(target,"_blank","noopener");
+ }else{
+  window.location.href=target;
+ }
 }
 
 function renderVipDock(){
-  const dock = document.getElementById("vipDock");
-  dock.innerHTML = "";
-  const vipList = apps.filter(a => a && a.vip);
-  if(!vipList.length){ dock.style.display = "none"; return; }
-  dock.style.display = "flex";
-  vipList.forEach(app=>{
-    const chip = document.createElement("button");
-    chip.type = "button";
-    chip.className = "vip-chip";
-    chip.appendChild(createLogoElement(app, "vip"));
-    const lbl = document.createElement("span");
-    lbl.className = "vip-label";
-    lbl.textContent = app.name;
-    chip.appendChild(lbl);
-    chip.onclick = ()=>{
-      if(editing){ showToast("طفي وضع التعديل أولاً"); return; }
-      launchApp(app);
-    };
-    dock.appendChild(chip);
+ const dock=document.getElementById("vipDock");
+ dock.innerHTML="";
+ const list=apps.filter(a=>a&&a.vip);
+ dock.style.display=list.length?"flex":"none";
+ list.forEach(app=>{
+  const btn=document.createElement("button");
+  btn.className="vip-chip";
+  btn.type="button";
+  btn.appendChild(createLogoElement(app,"vip"));
+  const label=document.createElement("span");
+  label.textContent=app.name;
+  btn.appendChild(label);
+  btn.onclick=()=>editing?showToast("طفي وضع التعديل أولاً"):launchApp(app);
+  dock.appendChild(btn);
+ });
+}
+
+function createAppCard(app,idx,isFav){
+ const card=document.createElement("div");
+ card.className="app";
+
+ const del=document.createElement("button");
+ del.className="remove";del.textContent="×";
+ del.onclick=e=>{
+  e.stopPropagation();
+  openConfirmModal("حذف التطبيق","واش متأكد بغيتي تحيد "+app.name+"؟",()=>{
+   apps.splice(idx,1);save();render();showToast("تحيد التطبيق");
   });
-}
+ };
+ card.appendChild(del);
 
-function createAppCard(app, idx, isFavSection){
-  const card = document.createElement("div");
-  card.className = "app";
+ const edit=document.createElement("button");
+ edit.className="edit-item-btn";edit.textContent="✎";
+ edit.onclick=e=>{e.stopPropagation();openEditModal(idx);};
+ card.appendChild(edit);
 
-  const del = document.createElement("button");
-  del.className = "remove";
-  del.type = "button";
-  del.textContent = "×";
-  del.onclick = e=>{
-    e.stopPropagation();
-    openConfirmModal("حذف التطبيق", "واش متأكد بغيتي تحيد «"+app.name+"»؟", ()=>{
-      apps.splice(idx, 1);
-      save();
-      render();
-      showToast("تحيد التطبيق");
-    });
-  };
-  card.appendChild(del);
+ const fav=document.createElement("button");
+ fav.className="fav-btn"+(app.fav?" active":"");
+ fav.textContent=app.fav?"★":"☆";
+ fav.onclick=e=>{
+  e.stopPropagation();app.fav=!app.fav;save();render();
+ };
+ card.appendChild(fav);
+ card.appendChild(createLogoElement(app,"grid"));
 
-  const editBtn = document.createElement("button");
-  editBtn.className = "edit-item-btn";
-  editBtn.type = "button";
-  editBtn.textContent = "✎";
-  editBtn.onclick = e=>{ e.stopPropagation(); openEditModal(idx); };
-  card.appendChild(editBtn);
+ const name=document.createElement("div");
+ name.className="app-name";name.textContent=app.name;
+ card.appendChild(name);
 
-  const fav = document.createElement("button");
-  fav.className = "fav-btn" + (app.fav ? " active" : "");
-  fav.type = "button";
-  fav.textContent = app.fav ? "★" : "☆";
-  fav.onclick = e=>{
-    e.stopPropagation();
-    app.fav = !app.fav;
-    save();
-    render();
-  };
-  card.appendChild(fav);
-
-  card.appendChild(createLogoElement(app, "grid"));
-
-  const nameEl = document.createElement("div");
-  nameEl.className = "app-name";
-  nameEl.textContent = app.name;
-  card.appendChild(nameEl);
-
-  if(!isFavSection){
-    const moves = document.createElement("div");
-    moves.className = "move-controls";
-    const leftBtn = document.createElement("button");
-    leftBtn.type = "button"; leftBtn.className = "move-btn"; leftBtn.textContent = "◀";
-    leftBtn.onclick = e=>{ e.stopPropagation(); moveApp(idx, -1); };
-    const rightBtn = document.createElement("button");
-    rightBtn.type = "button"; rightBtn.className = "move-btn"; rightBtn.textContent = "▶";
-    rightBtn.onclick = e=>{ e.stopPropagation(); moveApp(idx, 1); };
-    moves.append(leftBtn, rightBtn);
-    card.appendChild(moves);
-  }
-
-  const vipBtn = document.createElement("button");
-  vipBtn.className = "vip-toggle-btn" + (app.vip ? " active" : "");
-  vipBtn.type = "button";
-  vipBtn.textContent = app.vip ? "👑 VIP" : "+VIP";
-  vipBtn.onclick = e=>{
-    e.stopPropagation();
-    app.vip = !app.vip;
-    save();
-    render();
-  };
-  card.appendChild(vipBtn);
-
-  card.onclick = ()=>{
-    if(editing){ showToast("طفي وضع التعديل أولاً"); return; }
-    launchApp(app);
-  };
-  return card;
-}
-
-function moveApp(idx, dir){
-  const target = idx + dir;
-  if(target < 0 || target >= apps.length)return;
-  const tmp = apps[idx];
-  apps[idx] = apps[target];
-  apps[target] = tmp;
-  save();
-  render();
-}
-
-function selectCategory(catId){
-  currentCat = catId;
-  document.querySelectorAll("#catTabs .cat-tab").forEach(btn=>{
-    btn.classList.toggle("active", btn.dataset.cat === catId);
+ if(!isFav){
+  const moves=document.createElement("div");
+  moves.className="move-controls";
+  [-1,1].forEach(dir=>{
+   const b=document.createElement("button");
+   b.className="move-btn";b.textContent=dir<0?"◀":"▶";
+   b.onclick=e=>{e.stopPropagation();moveApp(idx,dir);};
+   moves.appendChild(b);
   });
-  const catObj = CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
-  document.getElementById("currentCatTitle").textContent = catObj.label;
-  render();
+  card.appendChild(moves);
+ }
+
+ const vip=document.createElement("button");
+ vip.className="vip-toggle-btn"+(app.vip?" active":"");
+ vip.textContent=app.vip?"👑 VIP":"+VIP";
+ vip.onclick=e=>{e.stopPropagation();app.vip=!app.vip;save();render();};
+ card.appendChild(vip);
+
+ card.onclick=()=>editing?showToast("طفي وضع التعديل أولاً"):launchApp(app);
+ return card;
+}
+
+function moveApp(idx,dir){
+ const next=idx+dir;
+ if(next<0||next>=apps.length)return;
+ [apps[idx],apps[next]]=[apps[next],apps[idx]];
+ save();render();
+}
+
+function selectCategory(id){
+ currentCat=id;
+ document.querySelectorAll(".cat-tab").forEach(b=>b.classList.toggle("active",b.dataset.cat===id));
+ document.getElementById("currentCatTitle").textContent=(CATEGORIES.find(c=>c.id===id)||CATEGORIES[0]).label;
+ render();
 }
 
 function render(){
-  renderVipDock();
-  const q = (document.getElementById("search").value || "").trim().toLowerCase();
-  const favWrap = document.getElementById("favSection");
-  const favGrid = document.getElementById("favApps");
-  const grid = document.getElementById("apps");
+ renderVipDock();
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const favGrid=document.getElementById("favApps");
+ const grid=document.getElementById("apps");
+ favGrid.innerHTML="";grid.innerHTML="";
 
-  favGrid.innerHTML = "";
-  grid.innerHTML = "";
+ const favs=[];
+ apps.forEach((a,i)=>{
+  if(a&&a.fav&&(!q||(a.name||"").toLowerCase().includes(q)))favs.push({a,i});
+ });
+ document.getElementById("favSection").style.display=favs.length?"block":"none";
+ favs.forEach(x=>favGrid.appendChild(createAppCard(x.a,x.i,true)));
 
-  const favEntries = [];
-  apps.forEach((app, idx)=>{
-    if(app && app.fav && (!q || (app.name||"").toLowerCase().includes(q))){
-      favEntries.push({app, idx});
-    }
-  });
-
-  if(favEntries.length){
-    favWrap.style.display = "block";
-    favEntries.forEach(({app, idx})=>favGrid.appendChild(createAppCard(app, idx, true)));
-  }else{
-    favWrap.style.display = "none";
-  }
-
-  let count = 0;
-  apps.forEach((app, idx)=>{
-    if(!app)return;
-    const matchQ = !q || (app.name||"").toLowerCase().includes(q) || (app.url||"").toLowerCase().includes(q);
-    const matchCat = q ? true : (currentCat === "all" || app.cat === currentCat);
-    if(matchQ && matchCat){
-      grid.appendChild(createAppCard(app, idx, false));
-      count++;
-    }
-  });
-
-  if(!count){
-    grid.innerHTML = '<div class="empty">ما كاين حتى تطبيق فهاد القسم.</div>';
-  }
+ let count=0;
+ apps.forEach((a,i)=>{
+  if(!a)return;
+  const matchQ=!q||(a.name||"").toLowerCase().includes(q)||(a.url||"").toLowerCase().includes(q);
+  const matchCat=q||currentCat==="all"||a.cat===currentCat;
+  if(matchQ&&matchCat){grid.appendChild(createAppCard(a,i,false));count++;}
+ });
+ if(!count){
+  const empty=document.createElement("div");
+  empty.className="empty";empty.textContent="ما كاين حتى تطبيق فهاد القسم.";
+  grid.appendChild(empty);
+ }
+ document.getElementById("apps").classList.toggle("editing",editing);
+ document.getElementById("favApps").classList.toggle("editing",editing);
 }
 
 function toggleEdit(){
-  editing = !editing;
-  document.body.classList.toggle("editing-mode", editing);
-  document.getElementById("apps").classList.toggle("editing", editing);
-  document.getElementById("favApps").classList.toggle("editing", editing);
-  const btn = document.getElementById("editBtn");
-  btn.textContent = editing ? "✓ تم الحفظ" : "✎ تعديل التطبيقات";
-  btn.classList.toggle("active", editing);
+ editing=!editing;
+ document.getElementById("editBtn").textContent=editing?"✓ تم الحفظ":"✎ تعديل التطبيقات";
+ render();
 }
 
 function toggleFocusMode(){
-  const enabled = !document.body.classList.contains("focus-mode");
-  document.body.classList.toggle("focus-mode", enabled);
-  document.getElementById("focusBtn").classList.toggle("active", enabled);
-  try{ localStorage.setItem(FOCUS_KEY, enabled ? "1" : "0"); }catch(e){}
+ const enabled=!document.body.classList.contains("focus-mode");
+ document.body.classList.toggle("focus-mode",enabled);
+ document.getElementById("focusBtn").classList.toggle("active",enabled);
+ try{localStorage.setItem(FOCUS_KEY,enabled?"1":"0");}catch(e){}
 }
 
 function openAddModal(){
-  editingIndex = null;
-  document.getElementById("appModalTitle").textContent = "＋ إضافة موقع جديد";
-  document.getElementById("appNameInput").value = "";
-  document.getElementById("appCatInput").value = currentCat === "all" ? "tools" : currentCat;
-  document.getElementById("appEmojiInput").value = "⚡";
-  document.getElementById("appColorInput").value = "#e8c879";
-  document.getElementById("appUrlInput").value = "";
-  document.getElementById("appSchemeInput").value = "";
-  document.getElementById("appModal").classList.add("open");
+ editingIndex=null;
+ document.getElementById("appModalTitle").textContent="＋ إضافة موقع جديد";
+ document.getElementById("appNameInput").value="";
+ document.getElementById("appCatInput").value=currentCat==="all"?"tools":currentCat;
+ document.getElementById("appEmojiInput").value="⚡";
+ document.getElementById("appUrlInput").value="";
+ document.getElementById("appSchemeInput").value="";
+ document.getElementById("appModal").classList.add("open");
 }
 
 function openEditModal(idx){
-  const app = apps[idx];
-  if(!app)return;
-  editingIndex = idx;
-  document.getElementById("appModalTitle").textContent = "✎ تعديل: " + app.name;
-  document.getElementById("appNameInput").value = app.name || "";
-  document.getElementById("appCatInput").value = app.cat || "tools";
-  document.getElementById("appEmojiInput").value = app.emoji || "⚡";
-  document.getElementById("appColorInput").value = "#e8c879";
-  document.getElementById("appUrlInput").value = app.url || "";
-  document.getElementById("appSchemeInput").value = app.appScheme || "";
-  document.getElementById("appModal").classList.add("open");
+ const a=apps[idx];if(!a)return;
+ editingIndex=idx;
+ document.getElementById("appModalTitle").textContent="✎ تعديل "+a.name;
+ document.getElementById("appNameInput").value=a.name||"";
+ document.getElementById("appCatInput").value=a.cat||"tools";
+ document.getElementById("appEmojiInput").value=a.emoji||"⚡";
+ document.getElementById("appUrlInput").value=a.url||"";
+ document.getElementById("appSchemeInput").value=a.appScheme||"";
+ document.getElementById("appModal").classList.add("open");
 }
 
 function saveAppModal(){
-  const name = document.getElementById("appNameInput").value.trim();
-  const cat = document.getElementById("appCatInput").value || "tools";
-  const emoji = document.getElementById("appEmojiInput").value.trim() || "⚡";
-  const color = document.getElementById("appColorInput").value || "#e8c879";
-  let url = document.getElementById("appUrlInput").value.trim();
-  const scheme = document.getElementById("appSchemeInput").value.trim();
-  if(!name){ showToast("كتب الاسم أولاً"); return; }
-  if(!url && scheme) url = scheme;
-  if(!url){ showToast("كتب الرابط"); return; }
-  if(!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(url)) url = "https://" + url;
-
-  const existing = editingIndex !== null ? apps[editingIndex] : null;
-  const obj = {
-    name, cat, emoji, url,
-    appScheme: scheme || (existing && existing.appScheme) || "",
-    fav: existing ? Boolean(existing.fav) : false,
-    vip: existing ? Boolean(existing.vip) : false,
-    badgeImg: svgBadge(name, "#1b2636", color)
-  };
-  if(editingIndex !== null) apps[editingIndex] = obj;
-  else apps.push(obj);
-  save(); render(); closeModals();
-  showToast("تحفظ التطبيق");
+ const name=document.getElementById("appNameInput").value.trim();
+ const cat=document.getElementById("appCatInput").value;
+ const emoji=document.getElementById("appEmojiInput").value.trim()||"⚡";
+ let url=document.getElementById("appUrlInput").value.trim();
+ const scheme=document.getElementById("appSchemeInput").value.trim();
+ if(!name){showToast("كتب الاسم أولاً");return;}
+ if(!url&&!scheme){showToast("كتب الرابط");return;}
+ if(url&&!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(url))url="https://"+url;
+ const old=editingIndex!==null?apps[editingIndex]:null;
+ const obj={
+  name,cat,emoji,url,
+  appScheme:scheme,
+  fav:old?!!old.fav:false,
+  vip:old?!!old.vip:false
+ };
+ if(editingIndex!==null)apps[editingIndex]=obj;
+ else apps.push(obj);
+ save();render();closeModals();showToast("تحفظ التطبيق");
 }
 
 function openBackupModal(){
-  document.getElementById("ioModalTitle").textContent = "💾 نسخة احتياطية";
-  document.getElementById("ioModalDesc").textContent = "نسخ الكود واحتفظ به في مكان آمن.";
-  const ta = document.getElementById("ioTextarea");
-  ta.readOnly = true;
-  ta.value = JSON.stringify(apps);
-  document.getElementById("ioModalBtns").innerHTML = `
-    <button class="btn-secondary" type="button" onclick="closeModals()">إغلاق</button>
-    <button class="btn-primary" type="button" onclick="copyBackup()">نسخ</button>
-  `;
-  document.getElementById("ioModal").classList.add("open");
+ document.getElementById("ioModalTitle").textContent="💾 نسخة احتياطية";
+ document.getElementById("ioModalDesc").textContent="نسخ الكود واحتفظ به في مكان آمن.";
+ const ta=document.getElementById("ioTextarea");
+ ta.readOnly=true;ta.value=JSON.stringify(apps);
+ document.getElementById("ioModalBtns").innerHTML=
+ '<button class="btn-secondary" onclick="closeModals()">إغلاق</button><button class="btn-primary" onclick="copyBackup()">نسخ</button>';
+ document.getElementById("ioModal").classList.add("open");
 }
 
-function copyBackup(){
-  const txt = document.getElementById("ioTextarea").value;
-  if(navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
+async function copyBackup(){
+ const txt=document.getElementById("ioTextarea").value;
+ try{
+  await navigator.clipboard.writeText(txt);
   showToast("تنسخ الكود");
+ }catch(e){
+  const ta=document.getElementById("ioTextarea");
+  ta.readOnly=false;ta.select();
+  showToast("حدد النص ونسخو");
+ }
 }
 
 function openRestoreModal(){
-  document.getElementById("ioModalTitle").textContent = "📥 استرجاع نسخة";
-  document.getElementById("ioModalDesc").textContent = "لصق الكود هنا ثم اضغط استرجاع.";
-  const ta = document.getElementById("ioTextarea");
-  ta.readOnly = false;
-  ta.value = "";
-  document.getElementById("ioModalBtns").innerHTML = `
-    <button class="btn-secondary" type="button" onclick="closeModals()">إلغاء</button>
-    <button class="btn-primary" type="button" onclick="applyRestore()">استرجاع</button>
-  `;
-  document.getElementById("ioModal").classList.add("open");
+ document.getElementById("ioModalTitle").textContent="📥 استرجاع نسخة";
+ document.getElementById("ioModalDesc").textContent="لصق الكود هنا ثم اضغط استرجاع.";
+ const ta=document.getElementById("ioTextarea");
+ ta.readOnly=false;ta.value="";
+ document.getElementById("ioModalBtns").innerHTML=
+ '<button class="btn-secondary" onclick="closeModals()">إلغاء</button><button class="btn-primary" onclick="applyRestore()">استرجاع</button>';
+ document.getElementById("ioModal").classList.add("open");
 }
 
 function applyRestore(){
-  try{
-    const parsed = JSON.parse(document.getElementById("ioTextarea").value.trim());
-    if(!Array.isArray(parsed) || !parsed.length){ showToast("كود غير صالح"); return; }
-    apps = parsed; save(); render(); closeModals();
-    showToast("تم الاسترجاع");
-  }catch(e){ showToast("خطأ في الكود"); }
+ try{
+  const parsed=JSON.parse(document.getElementById("ioTextarea").value.trim());
+  if(!Array.isArray(parsed)||!parsed.length){showToast("كود غير صالح");return;}
+  if(!parsed.every(a=>a&&typeof a.name==="string"&&typeof a.url==="string")){
+   showToast("بيانات غير صالحة");return;
+  }
+  apps=parsed;save();render();closeModals();showToast("تم الاسترجاع");
+ }catch(e){showToast("خطأ في الكود");}
 }
 
 function openResetModal(){
-  openConfirmModal("إرجاع الأصل", "واش بغيتي ترجع التطبيقات الأصلية؟", ()=>{
-    apps = cloneDefaults(); save(); render(); showToast("تم الإرجاع");
-  });
+ openConfirmModal("إرجاع الأصل","واش بغيتي ترجع التطبيقات الأصلية؟",()=>{
+  apps=cloneDefaults();save();render();showToast("تم الإرجاع");
+ });
 }
 
-function openConfirmModal(title, text, onConfirm){
-  document.getElementById("confirmTitle").textContent = title;
-  document.getElementById("confirmText").textContent = text;
-  pendingAction = onConfirm;
-  document.getElementById("confirmModal").classList.add("open");
+function openConfirmModal(title,msg,fn){
+ document.getElementById("confirmTitle").textContent=title;
+ document.getElementById("confirmText").textContent=msg;
+ pendingAction=fn;
+ document.getElementById("confirmModal").classList.add("open");
 }
 
-document.getElementById("confirmActionBtn").onclick = ()=>{
-  const fn = pendingAction; pendingAction = null; closeModals();
-  if(typeof fn === "function") fn();
+document.getElementById("confirmActionBtn").onclick=()=>{
+ const fn=pendingAction;pendingAction=null;closeModals();
+ if(typeof fn==="function")fn();
 };
 
 function closeModals(){
-  document.querySelectorAll(".modal-backdrop").forEach(m=>m.classList.remove("open"));
+ document.querySelectorAll(".modal-backdrop").forEach(m=>m.classList.remove("open"));
 }
 
-document.querySelectorAll(".modal-backdrop").forEach(b=>{
-  b.addEventListener("click", e=>{ if(e.target === b) closeModals(); });
+document.querySelectorAll(".modal-backdrop").forEach(m=>{
+ m.addEventListener("click",e=>{if(e.target===m)closeModals();});
 });
 
-document.getElementById("search").addEventListener("input", render);
+document.getElementById("search").addEventListener("input",render);
 
+/* WIFI QR */
+function openWifiQR(){
+ document.getElementById("wifiModal").classList.add("open");
+}
+function closeWifiQR(){
+ document.getElementById("wifiModal").classList.remove("open");
+}
+
+function escapeWifi(value){
+ return String(value).replace(/([\\;,:"])/g,"\\$1");
+}
+
+function generateWifiQR(){
+ const ssid=document.getElementById("wifiName").value.trim();
+ const password=document.getElementById("wifiPassword").value;
+ const security=document.getElementById("wifiSecurity").value;
+ if(!ssid){showToast("دخل اسم الشبكة");return;}
+ if(security!=="nopass"&&!password){showToast("دخل كلمة السر");return;}
+ if(typeof QRCode==="undefined"){showToast("خاصك الإنترنت لتحميل مولد QR");return;}
+
+ const data=security==="nopass"
+  ?`WIFI:T:nopass;S:${escapeWifi(ssid)};;`
+  :`WIFI:T:${security};S:${escapeWifi(ssid)};P:${escapeWifi(password)};;`;
+
+ const box=document.getElementById("wifiQRCode");
+ box.innerHTML="";
+ new QRCode(box,{
+  text:data,width:210,height:210,
+  colorDark:"#000000",colorLight:"#ffffff",
+  correctLevel:QRCode.CorrectLevel.H
+ });
+ showToast("تصاوب QR ديال الويفي");
+}
+
+function downloadWifiQR(){
+ const box=document.getElementById("wifiQRCode");
+ const canvas=box.querySelector("canvas");
+ const img=box.querySelector("img");
+ const src=canvas?canvas.toDataURL("image/png"):img?img.src:null;
+ if(!src){showToast("صاوب QR أولاً");return;}
+ const a=document.createElement("a");
+ a.href=src;a.download="CHARAFI-WIFI-QR.png";
+ a.click();
+}
+
+/* QUICK COMMAND */
 function toggleVoicePanel(){
-  const p = document.getElementById("charafiVoicePanel");
-  p.style.display = p.style.display === "block" ? "none" : "block";
+ const p=document.getElementById("charafiVoicePanel");
+ p.style.display=p.style.display==="block"?"none":"block";
 }
 function closeVoicePanel(){
-  document.getElementById("charafiVoicePanel").style.display = "none";
+ document.getElementById("charafiVoicePanel").style.display="none";
 }
 function runQuickCmdInput(){
-  const q = document.getElementById("charafiVoiceInput").value.trim().toLowerCase();
-  if(!q)return;
-  const hit = apps.find(a => (a.name||"").toLowerCase().includes(q));
-  if(hit){ closeVoicePanel(); launchApp(hit); }
-  else showToast("ما لقيتش تطبيق بهاد الاسم");
+ const q=document.getElementById("charafiVoiceInput").value.trim().toLowerCase();
+ if(!q)return;
+ const hit=apps.find(a=>(a.name||"").toLowerCase().includes(q));
+ if(hit){closeVoicePanel();launchApp(hit);}
+ else showToast("ما لقيتش التطبيق");
 }
 
 (function initQuickButtons(){
-  const grid = document.getElementById("quickCmdGrid");
-  const list = ["Imagin","Trabajo","IPTV","WhatsApp","Instagram","YouTube"];
-  list.forEach(name=>{
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "quick-cmd-btn";
-    btn.textContent = name;
-    btn.onclick = ()=>{
-      const hit = apps.find(a => (a.name||"").toLowerCase().includes(name.toLowerCase()));
-      closeVoicePanel();
-      if(hit) launchApp(hit);
-    };
-    grid.appendChild(btn);
-  });
+ const grid=document.getElementById("quickCmdGrid");
+ ["WhatsApp","Instagram","IPTV","Trabajo","YouTube","Google"].forEach(name=>{
+  const b=document.createElement("button");
+  b.className="quick-cmd-btn";b.textContent=name;
+  b.onclick=()=>{
+   const q=name.toLowerCase();
+   const hit=apps.find(a=>(a.name||"").toLowerCase().includes(q));
+   if(hit){closeVoicePanel();launchApp(hit);}
+   else showToast("ما لقيتش التطبيق");
+  };
+  grid.appendChild(b);
+ });
 })();
 
 try{
-  if(localStorage.getItem(FOCUS_KEY) === "1"){
-    document.body.classList.add("focus-mode");
-    document.getElementById("focusBtn").classList.add("active");
-  }
+ if(localStorage.getItem(FOCUS_KEY)==="1"){
+  document.body.classList.add("focus-mode");
+  document.getElementById("focusBtn").classList.add("active");
+ }
 }catch(e){}
+
 updateNetworkUI();
 render();
 </script>
