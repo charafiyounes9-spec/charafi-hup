@@ -4478,291 +4478,145 @@ const file=this.files&&this.files[0];
 this.value="";
 if(!file)return;
 if(navigator.onLine===false){
-showToast("قراءة النص من الصورة كتحتاج إنترنت لتحميل الأداة");
+showToast("قراءة النص من الصورة كتحتاج إنترنت أول مرة");
 return;
 }
-showToast("جاري قراءة النص من الورقة...");
+showToast("جاري قراءة النص من الصورة...");
 try{
+const imgData=await compressVaultImage(file);
 const Tess=await ensureTesseract();
-const ret=await Tess.recognize(file,"spa");
-const extracted=(ret&&ret.data&&ret.data.text?ret.data.text:"").replace(/\s+/g," ").trim();
-if(!extracted){showToast("ما بانش نص واضح فالصورة");return;}
+const res=await Tess.recognize(imgData,"spa+ara+eng");
+const extracted=(res&&res.data&&res.data.text?res.data.text:"").trim();
+if(!extracted){
+showToast("ما بانش نص واضح فالصورة");
+return;
+}
 document.getElementById("trSourceInput").value=extracted;
-translateNow(extracted);
+await translateNow(extracted);
 }catch(e){
 showToast("تعذر قراءة النص من الصورة");
 }
 });
 
+/* =========================================================
+   🩺 QUICK HUB DIAGNOSTICS & MAINTENANCE
+   ========================================================= */
 function openDiagModal(){
+if(editing)return;
 document.getElementById("diagModal").classList.add("open");
 runDiagnosticCheck();
 }
 
 async function runDiagnosticCheck(){
-const visibleApps=apps.filter(a=>a&&!isFilteredApp(a));
-const vipCount=visibleApps.filter(a=>a.vip).length;
-const favCount=visibleApps.filter(a=>a.fav).length;
-document.getElementById("diagAppsCount").textContent=String(visibleApps.length);
-document.getElementById("diagVipCount").textContent=String(vipCount);
-document.getElementById("diagFavCount").textContent=String(favCount);
+const vipCnt=apps.filter(a=>a.vip).length;
+const favCnt=apps.filter(a=>a.fav).length;
+document.getElementById("diagAppsCount").textContent=String(apps.length);
+document.getElementById("diagVipCount").textContent=String(vipCnt);
+document.getElementById("diagFavCount").textContent=String(favCnt);
 
 const pingEl=document.getElementById("diagPingVal");
-const detailsEl=document.getElementById("diagDetails");
-pingEl.textContent="...";
+const detEl=document.getElementById("diagDetails");
+const online=navigator.onLine!==false;
+const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
 
-if(navigator.onLine===false){
-pingEl.textContent="أوفلاين";
-detailsEl.innerHTML="• حالة الشبكة: <b>مقطوعة (Offline)</b><br>• الأدوات المحلية: <b>CHARAFI SCANNER و Notas خدامين</b><br>• نصيحة: تأكد من Wi-Fi أو بيانات الهاتف.";
+if(!online){
+pingEl.textContent="OFFLINE";
+detEl.innerHTML="• حالة الشبكة: غير متصل بالإنترنت<br>• وضع العرض: "+(isStandalone?"تطبيق مستقل PWA":"متصفح")+"<br>• التخزين المحلي: يعمل بشكل كامل";
 return;
 }
 
+pingEl.textContent="جاري القياس...";
 const t0=performance.now();
 try{
-await fetch("https://www.google.com/favicon.ico?_="+Date.now(),{mode:"no-cors",cache:"no-store"});
-const ms=Math.max(1,Math.round(performance.now()-t0));
+await fetch("https://api.open-meteo.com/v1/forecast?latitude=41.6488&longitude=-0.8891&current=temperature_2m",{cache:"no-store"});
+const ms=Math.round(performance.now()-t0);
 pingEl.textContent=ms+" ms";
-const quality=ms<180?"ممتازة":ms<500?"جيدة":"بطيئة شوية";
-detailsEl.innerHTML="• حالة الإنترنت: <b>متصل فعلياً ("+quality+")</b><br>• التخزين المحلي: <b>سليم وجاهز</b><br>• الرادار والمباريات والترجمة والأرشيف: <b>جاهزين</b>";
+detEl.innerHTML="• حالة الشبكة: متصل ومستقر ("+ms+" ms)<br>• وضع العرض: "+(isStandalone?"تطبيق مستقل PWA":"متصفح")+"<br>• جميع أدوات CHARAFI HUB جاهزة";
 }catch(e){
-pingEl.textContent="تعذر";
-detailsEl.innerHTML="• المتصفح يشير لاتصال، ولكن اختبار الوصول الخارجي فشل.<br>• جرب <b>تنظيف الكاش</b> أو تأكد من الشبكة.";
+pingEl.textContent="بطيء/محدود";
+detEl.innerHTML="• حالة الشبكة: متصل لكن الاستجابة الخارجية بطيئة<br>• وضع العرض: "+(isStandalone?"تطبيق مستقل PWA":"متصفح");
 }
 }
 
-async function clearHubCaches(){
-try{
+function clearHubCaches(){
 if("caches" in window){
-const keys=await caches.keys();
-await Promise.all(keys.map(k=>caches.delete(k)));
+caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).catch(()=>{});
 }
-showToast("تم تنظيف الكاش بنجاح");
+showToast("تم تنظيف كاش المتصفح");
 runDiagnosticCheck();
-}catch(e){
-showToast("تمت محاولة التنظيف");
-}
 }
 
-const DEFAULT_APPS = [
-{name:"wa.me",cat:"social",url:"https://wa.me/",sameTab:true,fav:true,vip:false,icon:"whatsapp",color:"25D366",emoji:"💬"},
-{name:"Messenger",cat:"social",appScheme:"fb-messenger://",url:"https://m.me/",sameTab:true,fav:false,vip:false,icon:"messenger",color:"00B2FF",emoji:"💬"},
-{name:"Instagram",cat:"social",appScheme:"instagram://app",url:"https://www.instagram.com/",sameTab:true,fav:false,vip:false,icon:"instagram",color:"E4405F",emoji:"📸"},
-{name:"TikTok",cat:"social",appScheme:"tiktok://",url:"https://www.tiktok.com/",sameTab:true,fav:false,vip:false,icon:"tiktok",color:"FFFFFF",emoji:"🎵"},
-{name:"Facebook",cat:"social",appScheme:"fb://",url:"https://www.facebook.com/",sameTab:true,fav:false,vip:false,icon:"facebook",color:"0866FF",emoji:"📘"},
-{name:"Telegram",cat:"social",appScheme:"tg://",url:"https://t.me/",sameTab:true,fav:false,vip:false,icon:"telegram",color:"26A5E4",emoji:"✈️"},
-{name:"Snapchat",cat:"social",appScheme:"snapchat://",url:"https://www.snapchat.com/",sameTab:true,fav:false,vip:false,icon:"snapchat",color:"FFFC00",emoji:"👻"},
+/* =========================================================
+   👑 CHARAFI HUB MAIN ENGINE
+   ========================================================= */
+const DEFAULT_APPS=[
+{name:"CHARAFI WORK",cat:"tools",url:CHARAFI_TRABAJO_URL,fav:true,vip:true,icon:WORK_ICON,color:"E5C477",emoji:"⏱️"},
+{name:"CHARAFI ONE",cat:"tools",url:CHARAFI_ONE,fav:true,vip:true,icon:null,color:"E5C477",emoji:"👑"},
+{name:"WhatsApp",cat:"social",url:"https://web.whatsapp.com",appScheme:"whatsapp://",fav:true,vip:true,icon:"whatsapp",color:"25D366",emoji:"💬"},
+{name:"YouTube",cat:"social",url:"https://www.youtube.com",appScheme:"youtube://",fav:true,vip:true,icon:"youtube",color:"FF0000",emoji:"▶️"},
+{name:"Messenger",cat:"social",url:"https://www.messenger.com",appScheme:"fb-messenger://",fav:false,vip:false,icon:"messenger",color:"0084FF",emoji:"💙"},
+{name:"Facebook",cat:"social",url:"https://www.facebook.com",appScheme:"fb://",fav:false,vip:false,icon:"facebook",color:"1877F2",emoji:"📘"},
+{name:"Instagram",cat:"social",url:"https://www.instagram.com",appScheme:"instagram://",fav:false,vip:false,icon:"instagram",color:"E4405F",emoji:"📸"},
+{name:"TikTok",cat:"social",url:"https://www.tiktok.com",appScheme:"tiktok://",fav:false,vip:false,icon:"tiktok",color:"FFFFFF",emoji:"🎵"},
+{name:"Telegram",cat:"social",url:"https://web.telegram.org",appScheme:"tg://",fav:false,vip:false,icon:"telegram",color:"26A5E4",emoji:"✈️"},
+{name:"X / Twitter",cat:"social",url:"https://x.com",appScheme:"twitter://",fav:false,vip:false,icon:"x",color:"FFFFFF",emoji:"𝕏"},
+{name:"Snapchat",cat:"social",url:"https://www.snapchat.com",appScheme:"snapchat://",fav:false,vip:false,icon:"snapchat",color:"FFFC00",emoji:"👻"},
+{name:"Pinterest",cat:"social",url:"https://www.pinterest.com",appScheme:"pinterest://",fav:false,vip:false,icon:"pinterest",color:"BD081C",emoji:"📌"},
+{name:"LinkedIn",cat:"social",url:"https://www.linkedin.com",appScheme:"linkedin://",fav:false,vip:false,icon:"linkedin",color:"0A66C2",emoji:"💼"},
+{name:"Discord",cat:"social",url:"https://discord.com/app",appScheme:"discord://",fav:false,vip:false,icon:"discord",color:"5865F2",emoji:"🎮"},
 
-{name:"Imagin",cat:"banks",appScheme:"imaginbank://",url:"https://www.imagin.com/",sameTab:true,fav:true,vip:true,icon:null,customFavicon:IMAGIN_ICON,color:"00D4AA",emoji:"💳"},
-{name:"PayPal",cat:"banks",appScheme:"paypal://",url:"https://www.paypal.com/",sameTab:true,fav:false,vip:false,icon:"paypal",color:"0079C1",emoji:"💳"},
+{name:"ING",cat:"banks",url:"https://ing.es",appScheme:"ingdirect://",fav:true,vip:true,icon:null,color:"FF6200",emoji:"🧡"},
+{name:"CaixaBank",cat:"banks",url:"https://www.caixabank.es",appScheme:"caixabanknow://",fav:false,vip:false,icon:null,color:"007EAE",emoji:"🏦"},
+{name:"Santander",cat:"banks",url:"https://www.bancosantander.es",appScheme:"santander://",fav:false,vip:false,icon:null,color:"EC0000",emoji:"🏛️"},
+{name:"BBVA",cat:"banks",url:"https://www.bbva.es",appScheme:"bbva://",fav:false,vip:false,icon:null,color:"004481",emoji:"💳"},
+{name:"Imagin",cat:"banks",url:"https://www.imagin.com",appScheme:"imaginbank://",fav:false,vip:false,icon:IMAGIN_ICON,color:"00D4AA",emoji:"⚡"},
+{name:"Revolut",cat:"banks",url:"https://www.revolut.com",appScheme:"revolut://",fav:false,vip:false,icon:"revolut",color:"FFFFFF",emoji:"💎"},
+{name:"Wise",cat:"banks",url:"https://wise.com",appScheme:"wise://",fav:false,vip:false,icon:"wise",color:"9FE870",emoji:"🌍"},
+{name:"PayPal",cat:"banks",url:"https://www.paypal.com",appScheme:"paypal://",fav:false,vip:false,icon:"paypal",color:"00457C",emoji:"🅿️"},
 
-{name:"Google بحث",cat:"google",appScheme:"googleapp://",url:"https://www.google.com/",sameTab:true,fav:false,vip:false,icon:"google",color:"4285F4",emoji:"🔎"},
-{name:"Google ترجمة",cat:"google",appScheme:"googletranslate://",url:"https://translate.google.com/",sameTab:true,fav:false,vip:false,icon:"googletranslate",color:"4285F4",emoji:"🌐"},
-{name:"Google Drive",cat:"google",appScheme:"googledrive://",url:"https://drive.google.com/",sameTab:true,fav:false,vip:false,icon:"googledrive",color:"4285F4",emoji:"📁"},
-{name:"Google Photos",cat:"google",appScheme:"googlephotos://",url:"https://photos.google.com/",sameTab:true,fav:false,vip:false,icon:"googlephotos",color:"4285F4",emoji:"🖼️"},
-{name:"Google Maps",cat:"google",appScheme:"comgooglemaps://",url:"https://maps.google.com/",sameTab:true,fav:false,vip:false,icon:"googlemaps",color:"34A853",emoji:"🗺️"},
-{name:"Gmail",cat:"google",appScheme:"googlegmail://",url:"https://mail.google.com/",sameTab:true,fav:false,vip:false,icon:"gmail",color:"EA4335",emoji:"✉️"},
-{name:"Google Calendar",cat:"google",appScheme:"googlecalendar://",url:"https://calendar.google.com/",sameTab:true,fav:false,vip:false,icon:"googlecalendar",color:"4285F4",emoji:"📅"},
-{name:"Google Docs",cat:"google",appScheme:"googledocs://",url:"https://docs.google.com/",sameTab:true,fav:false,vip:false,icon:"googledocs",color:"4285F4",emoji:"📄"},
-{name:"YouTube",cat:"google",appScheme:"youtube://",url:"https://www.youtube.com/",sameTab:true,fav:false,vip:false,icon:"youtube",color:"FF0033",emoji:"▶️"},
-{name:"Gemini",cat:"google",appScheme:"googleapp://",url:"https://gemini.google.com/",sameTab:true,fav:false,vip:false,icon:"googlegemini",color:"8E75FF",emoji:"✨"},
+{name:"Google",cat:"google",url:"https://www.google.com",appScheme:"google://",fav:true,vip:false,icon:"google",color:"4285F4",emoji:"🔍"},
+{name:"Gmail",cat:"google",url:"https://mail.google.com",appScheme:"googlegmail://",fav:true,vip:false,icon:"gmail",color:"EA4335",emoji:"✉️"},
+{name:"Google Maps",cat:"google",url:"https://maps.google.com",appScheme:"comgooglemaps://",fav:false,vip:false,icon:"googlemaps",color:"34A853",emoji:"🗺️"},
+{name:"Google Drive",cat:"google",url:"https://drive.google.com",appScheme:"googledrive://",fav:false,vip:false,icon:"googledrive",color:"FBBC05",emoji:"📁"},
+{name:"Google Photos",cat:"google",url:"https://photos.google.com",appScheme:"googlephotos://",fav:false,vip:false,icon:"googlephotos",color:"4285F4",emoji:"🖼️"},
+{name:"Translate",cat:"google",url:"https://translate.google.com",appScheme:"googletranslate://",fav:false,vip:false,icon:"googletranslate",color:"4285F4",emoji:"🌐"},
+{name:"Gemini",cat:"google",url:"https://gemini.google.com",appScheme:"googleapp://",fav:false,vip:false,icon:"googlegemini",color:"8E75B2",emoji:"✨"},
 
-{name:"CHARAFI IPTV 1",cat:"tools",url:CHARAFI_ONE,sameTab:true,fav:true,vip:false,icon:null,color:"E5C477",emoji:"📺"},
-{name:"CHARAFI IPTV 2",cat:"tools",url:CHARAFI_ONE,sameTab:true,fav:true,vip:false,icon:null,color:"E5C477",emoji:"📺"},
-{name:"PANEL IPTV",cat:"tools",url:"https://newpanel.cx/login",sameTab:true,fav:true,vip:true,icon:null,color:"E5C477",emoji:"🎛️"},
-
-{name:"Calendria",cat:"tools",appScheme:"calshow://",url:"calshow://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"🗓️"},
-{name:"Calculatris",cat:"tools",appScheme:"calcshow://",url:"calcshow://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"🧮"},
-{name:"Spotify",cat:"tools",appScheme:"spotify://",url:"https://open.spotify.com/",sameTab:true,fav:false,vip:false,icon:"spotify",color:"1DB954",emoji:"🎧"},
-{name:"Notas",cat:"tools",appScheme:"mobilenotes://",url:"mobilenotes://",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"🗒️"},
-
-{name:"CHARAFI TRABAJO",cat:"tools",url:CHARAFI_TRABAJO_URL,sameTab:true,fav:true,vip:true,icon:null,customFavicon:WORK_ICON,color:"E5C477",emoji:"🕒"},
-{name:"SIMO SMART BOX",cat:"tools",url:"https://example.com/",sameTab:true,fav:false,vip:false,icon:null,color:"E5C477",emoji:"📦"},
-SCANNER_APP
+{name:"ChatGPT",cat:"tools",url:"https://chatgpt.com",appScheme:"chatgpt://",fav:false,vip:false,icon:null,color:"10A37F",emoji:"🤖"},
+{name:"Spotify",cat:"tools",url:"https://open.spotify.com",appScheme:"spotify://",fav:false,vip:false,icon:"spotify",color:"1DB954",emoji:"🎧"},
+{name:"Netflix",cat:"tools",url:"https://www.netflix.com",appScheme:"nflx://",fav:false,vip:false,icon:"netflix",color:"E50914",emoji:"🎬"},
+{name:"Amazon",cat:"tools",url:"https://www.amazon.es",appScheme:"com.amazon.mobile.shopping://",fav:false,vip:false,icon:"amazon",color:"FF9900",emoji:"📦"},
+{name:"GitHub",cat:"tools",url:"https://github.com",appScheme:"github://",fav:false,vip:false,icon:"github",color:"FFFFFF",emoji:"🐙"},
+{name:"Canva",cat:"tools",url:"https://www.canva.com",appScheme:"canva://",fav:false,vip:false,icon:"canva",color:"00C4CC",emoji:"🎨"},
+{name:"Speedtest",cat:"tools",url:"https://www.speedtest.net",appScheme:"speedtest://",fav:false,vip:false,icon:"speedtest",color:"141526",emoji:"🚀"},
+{name:"المفكرة",cat:"tools",url:"mobilenotes://",appScheme:"mobilenotes://",fav:false,vip:false,icon:null,color:"E5C477",emoji:"📝"},
+{name:"التقويم",cat:"tools",url:"calshow://",appScheme:"calshow://",fav:false,vip:false,icon:null,color:"E5C477",emoji:"📅"},
+{name:"المنبه",cat:"tools",url:"clock-alarm://",appScheme:"clock-alarm://",fav:false,vip:false,icon:null,color:"E5C477",emoji:"⏰"},
+{name:"الآلة الحاسبة",cat:"tools",url:"calcshow://",appScheme:"calcshow://",fav:false,vip:false,icon:null,color:"E5C477",emoji:"🧮"}
 ];
 
-const STORAGE_KEY = "charafi_hub_royal_v26";
-const LEGACY_KEYS = [
-"charafi_hub_royal_v25","charafi_hub_royal_v24","charafi_hub_royal_v23","charafi_hub_royal_v22",
-"charafi_hub_royal_v21","charafi_hub_royal_v20","charafi_hub_royal_v19","charafi_hub_royal_v18",
-"charafi_hub_royal_v17","charafi_hub_royal_v16","charafi_hub_royal_v15","charafi_hub_royal_v14",
-"charafi_hub_royal_v13","charafi_hub_royal_v12","charafi_hub_royal_v11","charafi_hub_royal_v10",
-"charafi_hub_royal_v9","charafi_hub_royal_v8","charafi_hub_royal_v7","charafi_hub_royal_v6",
-"charafi_hub_royal_v5","charafi_hub_royal_v4","charafi_hub_royal_v3","charafi_hub_royal_v2","charafi_hub_royal_v1"
-];
+const STORAGE_KEY="charafi_hub_apps_v4";
+let apps=loadApps();
+let editing=false;
+let activeCategory="social";
+let confirmCallback=null;
+let editingAppIndex=null;
 
-let apps = loadApps();
-let editing = false;
-let currentCat = "social";
-let editingIndex = null;
-let pendingAction = null;
-let toastTimer;
-
-function isFilteredApp(app){
-if(!app)return true;
-const n=(app.name||"").trim().toUpperCase();
-const u=(app.url||"").trim().toLowerCase();
-const s=(app.appScheme||"").trim().toLowerCase();
-if(n==="SIMO SMART BOX")return true;
-if(n==="CHATGPT"||n==="CHAT GPT"||u.includes("chatgpt.com")||u.includes("openai.com"))return true;
-if(n==="CAIXABANK"||u.includes("caixabank"))return true;
-if(n==="REVOLUT"||u.includes("revolut"))return true;
-if(n==="ING"||u.includes("ing.es"))return true;
-if(n==="FLASHSCORE"||u.includes("flashscore"))return true;
-if(u.includes("charafiiptv-beep.github.io/CHARAFI-APP"))return true;
-if(n==="CHARAFI LIVE TRANSLATOR"||n==="CHARAFI SECRET VAULT"||n==="CHARAFI LIFE RADAR"||n==="CHARAFI MATCH CENTER")return true;
-if(s.includes("smartbox"))return true;
-return false;
-}
-
-function getSmartCat(app){
-const n=(app.name||"").toLowerCase();
-const u=(app.url||"").toLowerCase();
-if(n.includes("imagin")||n.includes("paypal")||n.includes("بنك")||u.includes("imagin.com")||u.includes("paypal.com"))return "banks";
-if(n.includes("google")||n.includes("gmail")||n.includes("youtube")||n.includes("gemini")||u.includes("google.")||u.includes("youtube.com")||u.includes("gemini.google.com"))return "google";
-if(n.includes("wa.me")||n.includes("whatsapp")||n.includes("messenger")||n.includes("instagram")||n.includes("tiktok")||n.includes("facebook")||n.includes("telegram")||n.includes("snapchat")||u.includes("wa.me")||u.includes("instagram.com")||u.includes("tiktok.com")||u.includes("facebook.com")||u.includes("t.me")||u.includes("snapchat.com"))return "social";
-return "tools";
-}
-
-function cloneDefaults(){
-return JSON.parse(JSON.stringify(DEFAULT_APPS));
-}
-
-function normalizeAppItem(item){
+function normalizeApp(item){
 if(!item||typeof item!=="object")return null;
-if(isFilteredApp(item))return null;
-const copy={...item};
-if((copy.name||"").trim().toUpperCase()==="CHARAFI SCANNER"){
-return {...SCANNER_APP,fav:Boolean(copy.fav),vip:copy.vip!==undefined?Boolean(copy.vip):true};
-}
-if(!copy.cat||!["social","banks","google","tools"].includes(copy.cat)){
-copy.cat=getSmartCat(copy);
-}
-if(copy.vip===undefined)copy.vip=Boolean(copy.fav);
-if(copy.name==="CHARAFI TRABAJO"){
-copy.url=CHARAFI_TRABAJO_URL;
-copy.sameTab=true;
-copy.customFavicon=WORK_ICON;
-copy.vip=true;
-}
-if(copy.name==="Imagin"){
-copy.customFavicon=IMAGIN_ICON;
-copy.color="00D4AA";
-copy.vip=true;
-}
-if(copy.name==="PANEL IPTV"){
-copy.url="https://newpanel.cx/login";
-copy.sameTab=true;
-copy.vip=true;
-}
-if(copy.name==="CHARAFI IPTV 1"||copy.name==="CHARAFI IPTV 2"){
-copy.url=CHARAFI_ONE;
-copy.sameTab=true;
-}
-if(copy.name==="Calendria"||copy.name==="Calculatris"||copy.name==="Notas"){
-copy.sameTab=true;
-}
-if(copy.name==="Notas"&&!copy.appScheme){
-copy.appScheme="mobilenotes://";
-}
-if(copy.name==="Calendria"&&!copy.appScheme){
-copy.appScheme="calshow://";
-}
-if(copy.name==="Calculatris"&&!copy.appScheme){
-copy.appScheme="calcshow://";
-}
-if(copy.name==="YouTube"){
-copy.appScheme="youtube://";
-copy.url="https://www.youtube.com/";
-}
-if(copy.name==="Spotify"){
-copy.appScheme="spotify://";
-copy.url="https://open.spotify.com/";
-}
-if(copy.name==="Instagram"){
-copy.appScheme="instagram://app";
-copy.url="https://www.instagram.com/";
-}
-if(copy.name==="TikTok"){
-copy.appScheme="tiktok://";
-copy.url="https://www.tiktok.com/";
-}
-if(copy.name==="Facebook"){
-copy.appScheme="fb://";
-copy.url="https://www.facebook.com/";
-}
-if(copy.name==="Telegram"){
-copy.appScheme="tg://";
-copy.url="https://t.me/";
-}
-if(copy.name==="Snapchat"){
-copy.appScheme="snapchat://";
-copy.url="https://www.snapchat.com/";
-}
-if(copy.name==="Messenger"){
-copy.appScheme="fb-messenger://";
-copy.url="https://m.me/";
-}
-if(copy.name==="Google Maps"){
-copy.appScheme="comgooglemaps://";
-copy.url="https://maps.google.com/";
-}
-if(copy.name==="Google Drive"){
-copy.appScheme="googledrive://";
-copy.url="https://drive.google.com/";
-}
-if(copy.name==="Google Photos"){
-copy.appScheme="googlephotos://";
-copy.url="https://photos.google.com/";
-}
-if(copy.name==="Gmail"){
-copy.appScheme="googlegmail://";
-copy.url="https://mail.google.com/";
-}
-if(copy.name==="Google Calendar"){
-copy.appScheme="googlecalendar://";
-copy.url="https://calendar.google.com/";
-}
-if(copy.name==="Google Docs"){
-copy.appScheme="googledocs://";
-copy.url="https://docs.google.com/";
-}
-if(copy.name==="Google ترجمة"){
-copy.appScheme="googletranslate://";
-copy.url="https://translate.google.com/";
-}
-if(copy.name==="Google بحث"||copy.name==="Gemini"){
-copy.appScheme="googleapp://";
-}
-if(copy.name==="PayPal"){
-copy.appScheme="paypal://";
-copy.url="https://www.paypal.com/";
-}
-return copy;
-}
-
-function mergeWithDefaults(list){
-const base=cloneDefaults();
-const cleaned=(Array.isArray(list)?list:[]).map(normalizeAppItem).filter(Boolean);
-const mapByName=new Map();
-cleaned.forEach(item=>{
-const key=(item.name||"").trim().toLowerCase();
-if(key && !mapByName.has(key))mapByName.set(key,item);
-});
-const merged=[];
-base.forEach(defItem=>{
-const key=(defItem.name||"").trim().toLowerCase();
-if(mapByName.has(key)){
-merged.push({...defItem,...mapByName.get(key)});
-mapByName.delete(key);
-}else{
-merged.push(defItem);
-}
-});
-mapByName.forEach(extraItem=>merged.push(extraItem));
-if(!merged.some(a=>(a.name||"").trim().toUpperCase()==="CHARAFI SCANNER")){
-merged.push({...SCANNER_APP});
-}
-return merged;
+if(item.scanner)return {...SCANNER_APP,fav:item.fav!==false,vip:item.vip!==false};
+return {
+name:String(item.name||"").trim()||"تطبيق",
+cat:["social","banks","google","tools"].includes(item.cat)?item.cat:"tools",
+url:String(item.url||"").trim(),
+appScheme:String(item.appScheme||"").trim(),
+fav:Boolean(item.fav),
+vip:Boolean(item.vip),
+icon:item.icon||null,
+color:String(item.color||"E5C477").replace(/^#/,"")||"E5C477",
+emoji:String(item.emoji||"⚡").trim()||"⚡",
+scanner:false
+};
 }
 
 function loadApps(){
@@ -4771,358 +4625,297 @@ const raw=localStorage.getItem(STORAGE_KEY);
 if(raw){
 const parsed=JSON.parse(raw);
 if(Array.isArray(parsed)&&parsed.length){
-return mergeWithDefaults(parsed);
-}
-}
-for(const k of LEGACY_KEYS){
-const oldRaw=localStorage.getItem(k);
-if(oldRaw){
-const parsed=JSON.parse(oldRaw);
-if(Array.isArray(parsed)&&parsed.length){
-const merged=mergeWithDefaults(parsed);
-localStorage.setItem(STORAGE_KEY,JSON.stringify(merged));
-return merged;
-}
+return parsed.map(normalizeApp).filter(Boolean);
 }
 }
 }catch(e){}
-return cloneDefaults();
+return DEFAULT_APPS.map(normalizeApp);
 }
 
-function save(){
+function saveApps(options={}){
+const { skipSnapshot=false, actionLabel="تحديث التطبيقات" } = options;
 try{
- const previous=localStorage.getItem(STORAGE_KEY);
- if(previous){
-  const oldApps=JSON.parse(previous);
-  if(Array.isArray(oldApps)&&oldApps.length&&!tmSame(oldApps,apps))tmStoreSnapshot(oldApps,"حفظ تلقائي قبل التغيير");
- }
- localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));
+localStorage.setItem(STORAGE_KEY,JSON.stringify(apps));
+if(!skipSnapshot && typeof tmRecordAutoSnapshot === "function"){
+tmRecordAutoSnapshot(actionLabel);
+}
 }catch(e){}
 }
 
-function showToast(msg){
-const t=document.getElementById("toast");
-t.textContent=msg;
-t.style.display="block";
-clearTimeout(toastTimer);
-toastTimer=setTimeout(()=>t.style.display="none",2100);
+function isFocusMode(){
+try{return localStorage.getItem(FOCUS_KEY)==="1";}catch(e){return false;}
+}
+
+function applyFocusModeUI(){
+const on=isFocusMode();
+document.body.classList.toggle("focus-mode",on);
+const btn=document.getElementById("focusBtn");
+if(btn)btn.classList.toggle("active",on);
+}
+
+function toggleFocusMode(){
+const next=!isFocusMode();
+try{localStorage.setItem(FOCUS_KEY,next?"1":"0");}catch(e){}
+applyFocusModeUI();
+showToast(next?"وضع التركيز مفعّل":"رجع الوضع الكامل");
 }
 
 function getDomain(url){
 try{
-if(!url||!url.startsWith("http"))return "";
-return new URL(url).hostname.replace(/^www\./,"");
+const u=new URL(url);
+return u.hostname.replace(/^www\./,"");
 }catch(e){return "";}
 }
 
 function iconSources(app){
-if(app.customFavicon)return [app.customFavicon];
-const list=[];
-if(app.icon){
-const col=(app.color||"E5C477").replace(/^#/,"");
-list.push("https://cdn.simpleicons.org/"+app.icon+"/"+col);
-list.push("https://cdn.simpleicons.org/"+app.icon);
-}
-const domain=getDomain(app.url);
-if(domain){
-list.push("https://www.google.com/s2/favicons?domain="+domain+"&sz=128");
-list.push("https://icon.horse/icon/"+domain);
-list.push("https://"+domain+"/favicon.ico");
-}
-return list;
+  if(app.customFavicon)return [app.customFavicon];
+
+  const domain=getDomain(app.url);
+  if(app.icon){
+    const col=(app.color||"E5C477").replace(/^#/,"");
+    return ["https://cdn.simpleicons.org/"+app.icon+"/"+col];
+  }
+  if(domain){
+    return ["https://www.google.com/s2/favicons?domain="+domain+"&sz=64"];
+  }
+  return [];
 }
 
-function createLogoElement(app,sizeClass){
-const isChip=sizeClass==="vip";
+function createLogoElement(app,isVip){
 const wrap=document.createElement("div");
-wrap.className=isChip?"vip-icon":"logo";
+wrap.className=isVip?"vip-icon":"logo";
 
-function showEmojiFallback(){
-wrap.innerHTML='<span class="'+(isChip?"vip-emoji":"fallback")+'">'+(app.emoji||"🌐")+'</span>';
+const emojiSpan=document.createElement("span");
+emojiSpan.className=isVip?"vip-emoji":"fallback";
+emojiSpan.textContent=app.emoji||"⚡";
+
+if(app.scanner){
+wrap.appendChild(emojiSpan);
+return wrap;
+}
+
+if(typeof app.icon==="string" && (app.icon.startsWith("data:image/")||app.icon.startsWith("http"))){
+const img=document.createElement("img");
+img.loading="lazy";
+img.decoding="async";
+img.src=app.icon;
+img.alt=app.name;
+img.onerror=function(){
+img.remove();
+wrap.appendChild(emojiSpan);
+};
+wrap.appendChild(img);
+return wrap;
 }
 
 const sources=iconSources(app);
-if(!sources.length){showEmojiFallback();return wrap;}
+if(!sources.length){
+wrap.appendChild(emojiSpan);
+return wrap;
+}
 
 const img=document.createElement("img");
-img.alt=app.name||"";
+img.loading="lazy";
+img.decoding="async";
 let idx=0;
-function tryNext(){
-if(idx>=sources.length){showEmojiFallback();return;}
-img.src=sources[idx++];
-}
-img.onerror=tryNext;
-tryNext();
+img.alt=app.name;
+img.src=sources[0];
+img.onerror=function(){
+idx++;
+if(idx<sources.length){img.src=sources[idx];}
+else{img.remove();wrap.appendChild(emojiSpan);}
+};
 wrap.appendChild(img);
 return wrap;
 }
 
 function renderVipDock(){
 const dock=document.getElementById("vipDock");
-dock.innerHTML="";
-const vipList=apps.filter(a=>a&&!isFilteredApp(a)&&a.vip);
-if(!vipList.length){
-dock.style.display="none";
-return;
-}
-dock.style.display="flex";
-vipList.forEach(app=>{
+if(!dock)return;
+const vipApps=apps.filter(a=>a.vip);
+const frag=document.createDocumentFragment();
+vipApps.forEach(app=>{
 const chip=document.createElement("button");
 chip.type="button";
 chip.className="vip-chip";
-chip.title=app.name;
-chip.appendChild(createLogoElement(app,"vip"));
-
+chip.appendChild(createLogoElement(app,true));
 const lbl=document.createElement("span");
 lbl.className="vip-label";
 lbl.textContent=app.name;
 chip.appendChild(lbl);
-
-chip.onclick=()=>{
-if(editing){showToast("طفي وضع التعديل باش تفتح التطبيق");return;}
-launchApp(app);
-};
-dock.appendChild(chip);
-});
-}
-
-function launchApp(app){
-if(!app)return;
-if(app.scanner||(app.name||"").trim().toUpperCase()==="CHARAFI SCANNER"){
-openScanner();
-return;
-}
-if(app.url==="charafi-live-translator://"){openLiveTranslator();return;}
-if(app.url==="charafi-secret-vault://"){openSecretVault();return;}
-if(app.url==="charafi-life-radar://"){openLifeRadar();return;}
-if(app.url==="charafi-match-center://"){openMatchCenter();return;}
+chip.onclick=function(){
+if(editing){showToast("خرج من وضع التعديل أولاً");return;}
+if(app.scanner){openScanner();return;}
 openNativeOrDirectApp(app);
+};
+frag.appendChild(chip);
+});
+dock.replaceChildren(frag);
 }
 
-function createAppCard(app,realIdx,isFavSection){
+function selectCategory(catId){
+activeCategory=catId;
+document.querySelectorAll("#catTabs .cat-tab").forEach(btn=>{
+btn.classList.toggle("active",btn.dataset.cat===catId);
+});
+const found=CATEGORIES.find(c=>c.id===catId);
+const titleEl=document.getElementById("currentCatTitle");
+if(titleEl&&found)titleEl.textContent=found.label;
+render();
+}
+
+function buildAppCard(app,realIdx,isFavSection){
 const card=document.createElement("div");
 card.className="app";
-card.title=app.name;
 
+if(editing && !isFavSection){
 const del=document.createElement("button");
-del.className="remove";
 del.type="button";
+del.className="remove";
 del.textContent="×";
 del.title="حذف";
-del.onclick=e=>{
+del.onclick=function(e){
 e.stopPropagation();
-openConfirmModal("حذف التطبيق","واش متأكد بغيتي تحيد «"+app.name+"» من القائمة؟",()=>{
 apps.splice(realIdx,1);
-save();
+saveApps({actionLabel:"حذف تطبيق"});
 render();
-showToast("تحيد التطبيق");
-});
+showToast("تحيد "+app.name);
 };
 card.appendChild(del);
 
 const editBtn=document.createElement("button");
-editBtn.className="edit-item-btn";
 editBtn.type="button";
+editBtn.className="edit-item-btn";
 editBtn.textContent="✎";
 editBtn.title="تعديل";
-editBtn.onclick=e=>{e.stopPropagation();openEditModal(realIdx);};
-card.appendChild(editBtn);
-
-const fav=document.createElement("button");
-fav.className="fav-btn"+(app.fav?" active":"");
-fav.type="button";
-fav.textContent=app.fav?"★":"☆";
-fav.title="مفضلة";
-fav.onclick=e=>{
+editBtn.onclick=function(e){
 e.stopPropagation();
-app.fav=!app.fav;
-save();
-render();
-showToast(app.fav?"تزاد فالمفضلة ★":"تحيد من المفضلة");
+openEditAppModal(realIdx);
 };
-card.appendChild(fav);
-
-card.appendChild(createLogoElement(app,"grid"));
-
-const nameEl=document.createElement("div");
-nameEl.className="app-name";
-nameEl.textContent=app.name;
-card.appendChild(nameEl);
-
-if(!isFavSection){
-const moves=document.createElement("div");
-moves.className="move-controls";
-
-const leftBtn=document.createElement("button");
-leftBtn.type="button";
-leftBtn.className="move-btn";
-leftBtn.textContent="◀";
-leftBtn.onclick=e=>{e.stopPropagation();moveApp(realIdx,-1);};
-
-const rightBtn=document.createElement("button");
-rightBtn.type="button";
-rightBtn.className="move-btn";
-rightBtn.textContent="▶";
-rightBtn.onclick=e=>{e.stopPropagation();moveApp(realIdx,1);};
-
-moves.append(leftBtn,rightBtn);
-card.appendChild(moves);
+card.appendChild(editBtn);
 }
 
+const favBtn=document.createElement("button");
+favBtn.type="button";
+favBtn.className="fav-btn"+(app.fav?" active":"");
+favBtn.textContent=app.fav?"★":"☆";
+favBtn.title="المفضلة";
+favBtn.onclick=function(e){
+e.stopPropagation();
+app.fav=!app.fav;
+saveApps({actionLabel:"تحديث المفضلة"});
+render();
+};
+card.appendChild(favBtn);
+
+card.appendChild(createLogoElement(app,false));
+
+const nameDiv=document.createElement("div");
+nameDiv.className="app-name";
+nameDiv.textContent=app.name;
+card.appendChild(nameDiv);
+
+if(editing && !isFavSection){
 const vipBtn=document.createElement("button");
-vipBtn.className="vip-toggle-btn"+(app.vip?" active":"");
 vipBtn.type="button";
-vipBtn.textContent=app.vip?"👑 VIP":"+VIP";
-vipBtn.title="وصول سريع VIP";
-vipBtn.onclick=e=>{
+vipBtn.className="vip-toggle-btn"+(app.vip?" active":"");
+vipBtn.textContent=app.vip?"★ VIP":"☆ VIP";
+vipBtn.onclick=function(e){
 e.stopPropagation();
 app.vip=!app.vip;
-save();
+saveApps({actionLabel:"تحديث VIP"});
 render();
-showToast(app.vip?"تزاد فـ VIP 👑":"تحيد من VIP");
 };
 card.appendChild(vipBtn);
 
-card.onclick=()=>{
-if(editing){showToast("طفي وضع التعديل باش تفتح التطبيق");return;}
-launchApp(app);
+const moves=document.createElement("div");
+moves.className="move-controls";
+const upBtn=document.createElement("button");
+upBtn.type="button";upBtn.className="move-btn";upBtn.textContent="◀";
+upBtn.onclick=function(e){
+e.stopPropagation();
+if(realIdx>0){
+const tmp=apps[realIdx-1];
+apps[realIdx-1]=apps[realIdx];
+apps[realIdx]=tmp;
+saveApps({actionLabel:"ترتيب التطبيقات"});render();
+}
 };
+const dnBtn=document.createElement("button");
+dnBtn.type="button";dnBtn.className="move-btn";dnBtn.textContent="▶";
+dnBtn.onclick=function(e){
+e.stopPropagation();
+if(realIdx<apps.length-1){
+const tmp=apps[realIdx+1];
+apps[realIdx+1]=apps[realIdx];
+apps[realIdx]=tmp;
+saveApps({actionLabel:"ترتيب التطبيقات"});render();
+}
+};
+moves.append(upBtn,dnBtn);
+card.appendChild(moves);
+}
+
+card.onclick=function(){
+if(editing)return;
+if(app.scanner){openScanner();return;}
+openNativeOrDirectApp(app);
+};
+
 return card;
-}
-
-function moveApp(idx,dir){
-const target=idx+dir;
-if(target<0||target>=apps.length)return;
-const temp=apps[idx];
-apps[idx]=apps[target];
-apps[target]=temp;
-save();
-render();
-}
-
-function updateCategoryUI(){
-document.querySelectorAll("#catTabs .cat-tab").forEach(btn=>{
-btn.classList.toggle("active",btn.dataset.cat===currentCat);
-});
-const catObj=CATEGORIES.find(c=>c.id===currentCat)||CATEGORIES[0];
-document.getElementById("currentCatTitle").textContent=catObj.label;
-}
-
-function selectCategory(catId){
-if(!CATEGORIES.some(c=>c.id===catId))return;
-currentCat=catId;
-updateCategoryUI();
-render();
 }
 
 function render(){
 renderVipDock();
-updateCategoryUI();
-
 const q=(document.getElementById("search").value||"").trim().toLowerCase();
-const favWrap=document.getElementById("favSection");
+const favSec=document.getElementById("favSection");
 const favGrid=document.getElementById("favApps");
-const grid=document.getElementById("apps");
+const appsGrid=document.getElementById("apps");
 
-favGrid.innerHTML="";
-grid.innerHTML="";
+const favEntries=apps
+.map((app,idx)=>({app,idx}))
+.filter(x=>x.app.fav && (!q || x.app.name.toLowerCase().includes(q)));
 
-const favEntries=[];
-apps.forEach((app,idx)=>{
-if(!app||isFilteredApp(app))return;
-if(app.fav && (!q || (app.name||"").toLowerCase().includes(q) || (app.url||"").toLowerCase().includes(q))){
-favEntries.push({app,idx});
-}
-});
-
-if(favEntries.length){
-favWrap.style.display="block";
-favEntries.forEach(({app,idx})=>favGrid.appendChild(createAppCard(app,idx,true)));
+if(favEntries.length && !q){
+favSec.style.display="block";
+const fFrag=document.createDocumentFragment();
+favEntries.forEach(x=>fFrag.appendChild(buildAppCard(x.app,x.idx,true)));
+favGrid.replaceChildren(fFrag);
 }else{
-favWrap.style.display="none";
+favSec.style.display="none";
 }
 
-let count=0;
-apps.forEach((app,idx)=>{
-if(!app||isFilteredApp(app))return;
-const matchesQuery=!q || (app.name||"").toLowerCase().includes(q) || (app.url||"").toLowerCase().includes(q);
-const matchesCat=q ? true : (currentCat==="all" || (app.cat||getSmartCat(app))===currentCat);
-if(matchesQuery && matchesCat){
-grid.appendChild(createAppCard(app,idx,false));
-count++;
-}
+const catEntries=apps
+.map((app,idx)=>({app,idx}))
+.filter(x=>{
+const matchCat=q || activeCategory==="all" || x.app.cat===activeCategory;
+const matchQuery=!q || x.app.name.toLowerCase().includes(q);
+return matchCat && matchQuery;
 });
 
-if(!count){
-grid.innerHTML='<div class="empty">ما كاين حتى تطبيق فهاد القسم دابا.</div>';
-}
+if(!catEntries.length){
+appsGrid.innerHTML='<div class="empty">ما كاين حتى تطبيق مطابق</div>';
+return;
 }
 
-(function attachSwipeBetweenCategories(){
-const swipeArea=document.body;
-let startX=0,startY=0,tracking=false;
-const order=CATEGORIES.map(c=>c.id);
-
-swipeArea.addEventListener("touchstart",e=>{
-if(document.querySelector(".modal-backdrop.open"))return;
-if(document.getElementById("charafiVoicePanel").style.display==="block")return;
-if(!e.touches||e.touches.length!==1)return;
-if(e.target.closest(".vip-dock, .cat-tabs, .search, input, textarea, select, button"))return;
-startX=e.touches[0].clientX;
-startY=e.touches[0].clientY;
-tracking=true;
-},{passive:true});
-
-swipeArea.addEventListener("touchend",e=>{
-if(!tracking||!e.changedTouches||e.changedTouches.length!==1)return;
-tracking=false;
-const dx=e.changedTouches[0].clientX-startX;
-const dy=e.changedTouches[0].clientY-startY;
-if(Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.35)return;
-const curIdx=order.indexOf(currentCat);
-if(curIdx===-1)return;
-if(dx<0 && curIdx<order.length-1){
-selectCategory(order[curIdx+1]);
-}else if(dx>0 && curIdx>0){
-selectCategory(order[curIdx-1]);
+const aFrag=document.createDocumentFragment();
+catEntries.forEach(x=>aFrag.appendChild(buildAppCard(x.app,x.idx,false)));
+appsGrid.replaceChildren(aFrag);
 }
-},{passive:true});
-})();
 
 function toggleEdit(){
 editing=!editing;
 document.body.classList.toggle("editing-mode",editing);
 document.getElementById("apps").classList.toggle("editing",editing);
-document.getElementById("favApps").classList.toggle("editing",editing);
-const btn=document.getElementById("editBtn");
-btn.textContent=editing?"✓ تم الحفظ":"✎ تعديل التطبيقات";
-btn.classList.toggle("active",editing);
-showToast(editing?"وضع التعديل مفعّل":"تحفظات التعديلات");
-}
-
-function toggleFocusMode(){
-const enabled=!document.body.classList.contains("focus-mode");
-applyFocusMode(enabled);
-try{localStorage.setItem(FOCUS_KEY,enabled?"1":"0");}catch(e){}
-showToast(enabled?"وضع التركيز مفعّل":"رجع الوضع الكامل");
-}
-
-function applyFocusMode(enabled){
-document.body.classList.toggle("focus-mode",Boolean(enabled));
-const btn=document.getElementById("focusBtn");
-if(btn)btn.classList.toggle("active",Boolean(enabled));
-}
-
-function forceRefreshPage(){
-showToast("جاري التحديث...");
-setTimeout(()=>location.reload(),180);
+document.getElementById("editBtn").textContent=editing?"✓ تم الانتهاء":"✎ تعديل التطبيقات";
+render();
 }
 
 function openAddModal(){
-editingIndex=null;
+editingAppIndex=null;
 document.getElementById("appModalTitle").textContent="＋ إضافة موقع جديد";
 document.getElementById("appNameInput").value="";
-document.getElementById("appCatInput").value=(currentCat==="all"?"tools":currentCat);
+document.getElementById("appCatInput").value=(activeCategory==="all"?"tools":activeCategory);
 document.getElementById("appEmojiInput").value="⚡";
 document.getElementById("appColorInput").value="E5C477";
 document.getElementById("appUrlInput").value="";
@@ -5130,15 +4923,15 @@ document.getElementById("appSchemeInput").value="";
 document.getElementById("appModal").classList.add("open");
 }
 
-function openEditModal(idx){
+function openEditAppModal(idx){
 const app=apps[idx];
 if(!app)return;
-editingIndex=idx;
-document.getElementById("appModalTitle").textContent="✎ تعديل: "+app.name;
+editingAppIndex=idx;
+document.getElementById("appModalTitle").textContent="✎ تعديل التطبيق";
 document.getElementById("appNameInput").value=app.name||"";
-document.getElementById("appCatInput").value=app.cat||getSmartCat(app);
+document.getElementById("appCatInput").value=app.cat||"tools";
 document.getElementById("appEmojiInput").value=app.emoji||"⚡";
-document.getElementById("appColorInput").value=(app.color||"E5C477").replace(/^#/,"");
+document.getElementById("appColorInput").value=app.color||"E5C477";
 document.getElementById("appUrlInput").value=app.url||"";
 document.getElementById("appSchemeInput").value=app.appScheme||"";
 document.getElementById("appModal").classList.add("open");
@@ -5146,132 +4939,254 @@ document.getElementById("appModal").classList.add("open");
 
 function saveAppModal(){
 const name=document.getElementById("appNameInput").value.trim();
-const cat=document.getElementById("appCatInput").value||"tools";
+const cat=document.getElementById("appCatInput").value;
 const emoji=document.getElementById("appEmojiInput").value.trim()||"⚡";
 const color=document.getElementById("appColorInput").value||"E5C477";
 let url=document.getElementById("appUrlInput").value.trim();
 const scheme=document.getElementById("appSchemeInput").value.trim();
+if(!name){showToast("دخل اسم التطبيق");return;}
+if(!url && !scheme){showToast("دخل رابط الموقع أو رابط التطبيق");return;}
+if(url && !/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(url)){
+url="https://"+url;
+}
 
-if(!name){showToast("كتب الاسم أولاً");return;}
-if(!url && scheme)url=scheme;
-if(!url){showToast("كتب الرابط أو رابط التطبيق");return;}
-if(!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(url))url="https://"+url;
-
-const existing=editingIndex!==null?apps[editingIndex]:null;
-const newObj={
-name,cat,emoji,color,url,
-appScheme:scheme||(existing&&existing.appScheme)||"",
-sameTab:true,
-fav:existing?Boolean(existing.fav):false,
-vip:existing?Boolean(existing.vip):false,
-icon:existing?existing.icon:null,
-customFavicon:existing?existing.customFavicon:undefined
+if(editingAppIndex!==null && apps[editingAppIndex]){
+const prev=apps[editingAppIndex];
+apps[editingAppIndex]={
+...prev,
+name,cat,emoji,color,
+url:url||scheme,
+appScheme:scheme
 };
-
-if(editingIndex!==null)apps[editingIndex]=newObj;
-else apps.push(newObj);
-
-save();
+showToast("تحدّث التطبيق");
+}else{
+apps.push({
+name,cat,emoji,color,
+url:url||scheme,
+appScheme:scheme,
+fav:false,vip:false,icon:null
+});
+showToast("تزاد التطبيق بنجاح");
+}
+saveApps({actionLabel:editingAppIndex!==null?"تعديل تطبيق":"إضافة تطبيق"});
 render();
 closeModals();
-showToast(editingIndex!==null?"تحدّث التطبيق":"تزاد التطبيق");
 }
 
 function openBackupModal(){
 document.getElementById("ioModalTitle").textContent="💾 حفظ نسخة احتياطية";
-document.getElementById("ioModalDesc").textContent="نسخ هاد الكود واحتفظ بيه فـ Notas أو WhatsApp باش ترجع تطبيقاتك فـ أي وقت.";
+document.getElementById("ioModalDesc").textContent="نسخ الكود التالي واحتفظ به في مكان آمن:";
 const ta=document.getElementById("ioTextarea");
-ta.readOnly=true;
-ta.value=JSON.stringify(apps);
-document.getElementById("ioModalBtns").innerHTML=`
-<button class="btn-secondary" type="button" onclick="closeModals()">إغلاق</button>
-<button class="btn-primary" type="button" onclick="copyBackupText()">نسخ الكود</button>
-`;
+ta.value=JSON.stringify(apps,null,2);
+const btns=document.getElementById("ioModalBtns");
+btns.innerHTML='<button class="btn-secondary" type="button" onclick="closeModals()">إغلاق</button><button class="btn-primary" type="button" onclick="copyBackupText()">📋 نسخ الكود</button>';
 document.getElementById("ioModal").classList.add("open");
 }
 
 function copyBackupText(){
-const ta=document.getElementById("ioTextarea");
-copyTextValue(ta.value,"تنسخ كود النسخة الاحتياطية");
+copyTextValue(document.getElementById("ioTextarea").value,"تنسخت النسخة الاحتياطية");
 }
 
 function openRestoreModal(){
 document.getElementById("ioModalTitle").textContent="📥 استرجاع نسخة احتياطية";
-document.getElementById("ioModalDesc").textContent="لصق كود النسخة الاحتياطية هنا ثم برك على استرجاع.";
+document.getElementById("ioModalDesc").textContent="الصق كود النسخة الاحتياطية هنا ثم اضغط على استرجاع:";
 const ta=document.getElementById("ioTextarea");
-ta.readOnly=false;
 ta.value="";
-document.getElementById("ioModalBtns").innerHTML=`
-<button class="btn-secondary" type="button" onclick="closeModals()">إلغاء</button>
-<button class="btn-primary" type="button" onclick="applyRestoreText()">استرجاع</button>
-`;
+const btns=document.getElementById("ioModalBtns");
+btns.innerHTML='<button class="btn-secondary" type="button" onclick="closeModals()">إلغاء</button><button class="btn-primary" type="button" onclick="applyRestoreText()">استرجاع</button>';
 document.getElementById("ioModal").classList.add("open");
 }
 
 function applyRestoreText(){
-const raw=document.getElementById("ioTextarea").value.trim();
-if(!raw){showToast("لصق الكود أولاً");return;}
 try{
-const parsed=JSON.parse(raw);
-if(!Array.isArray(parsed)||!parsed.length){showToast("الكود ماشي صحيح");return;}
-apps=mergeWithDefaults(parsed);
-save();
+const parsed=JSON.parse(document.getElementById("ioTextarea").value);
+if(!Array.isArray(parsed)||!parsed.length){showToast("الكود غير صالح");return;}
+apps=parsed.map(normalizeApp).filter(Boolean);
+saveApps({actionLabel:"استرجاع نسخة احتياطية"});
 render();
 closeModals();
-showToast("ترجعات التطبيقات بنجاح");
-}catch(e){showToast("وقع خطأ فقراءة الكود");}
+showToast("تم استرجاع التطبيقات");
+}catch(e){showToast("خطأ في صيغة الكود");}
 }
 
 function openResetModal(){
-openConfirmModal("إرجاع التطبيقات الأصلية","واش بغيتي ترجع القائمة الأصلية ديال CHARAFI HUB؟",()=>{
-apps=cloneDefaults();
-save();
+document.getElementById("confirmTitle").textContent="↺ إرجاع التطبيقات الأصلية";
+document.getElementById("confirmText").textContent="هل تريد إرجاع قائمة التطبيقات إلى الوضع الأصلي؟";
+confirmCallback=function(){
+apps=DEFAULT_APPS.map(normalizeApp);
+saveApps({actionLabel:"إرجاع التطبيقات الأصلية"});
 render();
-showToast("ترجعات القائمة الأصلية");
-});
-}
-
-function openConfirmModal(title,text,onConfirm){
-document.getElementById("confirmTitle").textContent=title;
-document.getElementById("confirmText").textContent=text;
-pendingAction=onConfirm;
+showToast("تم إرجاع التطبيقات الأصلية");
+};
 document.getElementById("confirmModal").classList.add("open");
 }
 
-document.getElementById("confirmActionBtn").onclick=()=>{
-const fn=pendingAction;
-pendingAction=null;
+document.getElementById("confirmActionBtn").onclick=function(){
+if(typeof confirmCallback==="function")confirmCallback();
+confirmCallback=null;
 closeModals();
-if(typeof fn==="function")fn();
 };
 
 function closeModals(){
 stopLiveMatchPolling();
+openedMatchInfo=null;
+lastKnownLiveGoalsSig="";
 document.querySelectorAll(".modal-backdrop").forEach(m=>m.classList.remove("open"));
 }
 
-document.querySelectorAll(".modal-backdrop").forEach(backdrop=>{
-backdrop.addEventListener("click",e=>{
-if(e.target===backdrop)closeModals();
-});
-});
+function forceRefreshPage(){
+showToast("جاري التحديث...");
+setTimeout(()=>window.location.reload(),200);
+}
 
-document.getElementById("search").addEventListener("input",render);
+let toastTimer=null;
+function showToast(msg){
+const t=document.getElementById("toast");
+if(!t)return;
+t.textContent=msg;
+t.style.display="block";
+clearTimeout(toastTimer);
+toastTimer=setTimeout(()=>{t.style.display="none";},2400);
+}
 
+/* =========================================================
+   ⏳ CHARAFI TIME MACHINE (SNAPSHOT HISTORY FOR HUB APPS)
+   ========================================================= */
+const TM_HISTORY_KEY = "charafi_tm_snapshots_v1";
+const TM_MAX_SNAPSHOTS = 15;
+let tmLastAutoTime = 0;
+
+function tmGetSnapshots(){
+try{
+const raw = localStorage.getItem(TM_HISTORY_KEY);
+const arr = JSON.parse(raw || "[]");
+return Array.isArray(arr) ? arr : [];
+}catch(e){return [];}
+}
+
+function tmSaveSnapshots(list){
+try{
+localStorage.setItem(TM_HISTORY_KEY, JSON.stringify(list.slice(0, TM_MAX_SNAPSHOTS)));
+}catch(e){}
+tmUpdateBanner();
+}
+
+function tmFormatDate(ts){
+try{
+return new Date(ts).toLocaleString("ar-MA", {
+day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"
+});
+}catch(e){return "";}
+}
+
+function tmRecordAutoSnapshot(label){
+const now = Date.now();
+if(now - tmLastAutoTime < 45000 && label !== "نسخة يدوية") return;
+tmLastAutoTime = now;
+
+const snaps = tmGetSnapshots();
+const currentJson = JSON.stringify(apps);
+if(snaps.length && JSON.stringify(snaps[0].apps) === currentJson) return;
+
+snaps.unshift({
+id: "tm_" + now + "_" + Math.random().toString(36).slice(2,6),
+createdAt: now,
+label: label || "تعديل تلقائي",
+appsCount: Array.isArray(apps) ? apps.length : 0,
+apps: JSON.parse(currentJson)
+});
+tmSaveSnapshots(snaps);
+}
+
+function tmCreateManualSnapshot(){
+tmLastAutoTime = 0;
+tmRecordAutoSnapshot("نسخة يدوية");
+renderTimeMachineList();
+showToast("تحفظات نسخة فـ Time Machine");
+}
+
+function tmRestoreSnapshot(snapId){
+const snaps = tmGetSnapshots();
+const target = snaps.find(s => s.id === snapId);
+if(!target || !Array.isArray(target.apps)) return;
+
+tmRecordAutoSnapshot("قبل الاسترجاع");
+apps = target.apps.map(normalizeApp).filter(Boolean);
+saveApps({skipSnapshot:true});
+try{localStorage.setItem(STORAGE_KEY, JSON.stringify(apps));}catch(e){}
+render();
+renderTimeMachineList();
+showToast("رجعنا للنسخة: " + tmFormatDate(target.createdAt));
+}
+
+function tmDeleteSnapshot(snapId){
+const snaps = tmGetSnapshots().filter(s => s.id !== snapId);
+tmSaveSnapshots(snaps);
+renderTimeMachineList();
+showToast("تحيدات النسخة");
+}
+
+function tmExportHistory(){
+const snaps = tmGetSnapshots();
+if(!snaps.length){showToast("ما كاين حتى سجل للتصدير");return;}
+const payload = JSON.stringify({
+exportedAt: new Date().toISOString(),
+count: snaps.length,
+snapshots: snaps
+}, null, 2);
+copyTextValue(payload, "تنسخ سجل Time Machine");
+}
+
+function tmUpdateBanner(){
+const sub = document.getElementById("tmBannerSub");
+if(!sub) return;
+const count = tmGetSnapshots().length;
+sub.textContent = count > 0 ? ("↶ " + count + " نسخ محفوظة") : "↶ نسخ سابقة · استرجاع آمن";
+}
+
+function renderTimeMachineList(){
+const listEl = document.getElementById("tmSnapshotList");
+if(!listEl) return;
+const snaps = tmGetSnapshots();
+if(!snaps.length){
+listEl.innerHTML = '<div class="tm-empty">مازال ما كايناش نسخ سابقة فـ Time Machine.<br>أي تعديل كديرو على التطبيقات كيتسجل هنا أوتوماتيكياً.</div>';
+return;
+}
+listEl.innerHTML = "";
+snaps.forEach((s, idx) => {
+const card = document.createElement("div");
+card.className = "tm-snapshot";
+card.innerHTML = `
+<div class="tm-snapshot-top">
+<span class="tm-snapshot-date">${idx === 0 ? "★ أحدث نسخة · " : ""}${escapeHtml(tmFormatDate(s.createdAt))}</span>
+<span style="font-size:10px;color:#e8c879">${escapeHtml(s.label || "")}</span>
+</div>
+<div class="tm-snapshot-meta">${s.appsCount || (s.apps ? s.apps.length : 0)} تطبيق محفوظ</div>
+<div class="tm-snapshot-actions">
+<button type="button" class="restore" onclick="tmRestoreSnapshot('${s.id}')">↶ استرجاع</button>
+<button type="button" onclick="tmDeleteSnapshot('${s.id}')">حذف</button>
+</div>
+`;
+listEl.appendChild(card);
+});
+}
+
+function openTimeMachine(){
+if(editing) return;
+if(!tmGetSnapshots().length){
+tmRecordAutoSnapshot("نسخة أولية");
+}
+renderTimeMachineList();
+document.getElementById("timeMachineModal").classList.add("open");
+}
+
+/* =========================================================
+   📄 CHARAFI SCANNER
+   ========================================================= */
 let scanPages=[];
 let jspdfLoadPromise=null;
 
-function openScanner(){
-if(editing)return;
-document.getElementById("scannerModal").classList.add("open");
-ensureJsPdf().catch(()=>{});
-}
-
-function closeScanner(){
-document.getElementById("scannerModal").classList.remove("open");
-}
-
-function ensureJsPdf(){
+function ensureJsPDF(){
 if(window.jspdf&&window.jspdf.jsPDF)return Promise.resolve(window.jspdf.jsPDF);
 if(jspdfLoadPromise)return jspdfLoadPromise;
 jspdfLoadPromise=new Promise((resolve,reject)=>{
@@ -5282,43 +5197,25 @@ s.onload=function(){
 if(window.jspdf&&window.jspdf.jsPDF)resolve(window.jspdf.jsPDF);
 else reject(new Error("jsPDF unavailable"));
 };
-s.onerror=function(){
-jspdfLoadPromise=null;
-reject(new Error("jsPDF load failed"));
-};
+s.onerror=function(){jspdfLoadPromise=null;reject(new Error("Failed to load jsPDF"));};
 document.head.appendChild(s);
 });
 return jspdfLoadPromise;
 }
 
-function renderScanPages(){
-const box=document.getElementById("scanPages");
-const empty=document.getElementById("scanEmpty");
-box.innerHTML="";
-empty.style.display=scanPages.length?"none":"block";
-scanPages.forEach((p,idx)=>{
-const div=document.createElement("div");
-div.className="scan-page";
-
-const img=document.createElement("img");
-img.src=p.dataUrl;
-img.alt="صفحة "+(idx+1);
-
-const btn=document.createElement("button");
-btn.type="button";
-btn.textContent="×";
-btn.title="حذف الصفحة";
-btn.onclick=()=>{scanPages.splice(idx,1);renderScanPages();};
-
-div.append(img,btn);
-box.appendChild(div);
-});
+function openScanner(){
+if(editing)return;
+document.getElementById("scannerModal").classList.add("open");
+renderScanPages();
 }
+function closeScanner(){document.getElementById("scannerModal").classList.remove("open");}
 
-function compressScanImage(file){
-return new Promise((resolve,reject)=>{
+function addScanFiles(files){
+if(!files||!files.length)return;
+Array.from(files).forEach(file=>{
+if(!file.type||!file.type.startsWith("image/"))return;
 const reader=new FileReader();
-reader.onload=function(){
+reader.onload=function(e){
 const img=new Image();
 img.onload=function(){
 const maxW=1400;
@@ -5326,399 +5223,208 @@ let w=img.width,h=img.height;
 if(w>maxW){h=Math.round((h*maxW)/w);w=maxW;}
 const canvas=document.createElement("canvas");
 canvas.width=w;canvas.height=h;
-const ctx=canvas.getContext("2d");
-ctx.drawImage(img,0,0,w,h);
-const dataUrl=canvas.toDataURL("image/jpeg",0.82);
-resolve({dataUrl,w,h});
+canvas.getContext("2d").drawImage(img,0,0,w,h);
+scanPages.push({src:canvas.toDataURL("image/jpeg",0.85),width:w,height:h});
+renderScanPages();
 };
-img.onerror=reject;
-img.src=reader.result;
+img.src=e.target.result;
 };
-reader.onerror=reject;
 reader.readAsDataURL(file);
 });
 }
 
-async function handleScanFiles(fileList){
-const files=Array.from(fileList||[]);
-if(!files.length)return;
-for(const f of files){
-try{
-const page=await compressScanImage(f);
-scanPages.push(page);
-}catch(e){showToast("تعذر قراءة إحدى الصور");}
-}
-renderScanPages();
-}
+document.getElementById("cameraInput").addEventListener("change",function(){addScanFiles(this.files);this.value="";});
+document.getElementById("galleryInput").addEventListener("change",function(){addScanFiles(this.files);this.value="";});
 
-document.getElementById("cameraInput").addEventListener("change",function(){handleScanFiles(this.files);this.value="";});
-document.getElementById("galleryInput").addEventListener("change",function(){handleScanFiles(this.files);this.value="";});
+function renderScanPages(){
+const container=document.getElementById("scanPages");
+const empty=document.getElementById("scanEmpty");
+container.innerHTML="";
+if(!scanPages.length){empty.style.display="block";return;}
+empty.style.display="none";
+scanPages.forEach((p,idx)=>{
+const div=document.createElement("div");
+div.className="scan-page";
+const img=document.createElement("img");img.src=p.src;
+const btn=document.createElement("button");
+btn.type="button";btn.textContent="×";
+btn.onclick=function(){scanPages.splice(idx,1);renderScanPages();};
+div.append(img,btn);container.appendChild(div);
+});
+}
 
 function clearScanPages(){scanPages=[];renderScanPages();}
 
 async function makePDF(){
-if(!scanPages.length){showToast("صور ولا اختار صورة أولاً");return;}
-const prog=document.getElementById("scanProgress");
+if(!scanPages.length){showToast("زيد صورة ولا صور على الأقل");return;}
 const btn=document.getElementById("makePdfBtn");
-prog.style.display="block";
-prog.textContent="جاري تحميل أداة PDF...";
-btn.disabled=true;
-
+const prog=document.getElementById("scanProgress");
+btn.disabled=true;prog.style.display="block";prog.textContent="جاري تحميل أداة PDF...";
 try{
-const JsPDF=await ensureJsPdf();
-prog.textContent="جاري تجهيز ملف PDF...";
-const rawName=(document.getElementById("pdfName").value||"CHARAFI-DOCUMENT").trim();
-const safeName=(rawName.replace(/[^\p{L}\p{N}_-]+/gu,"-")||"CHARAFI-DOCUMENT")+".pdf";
-
+const jsPDF=await ensureJsPDF();
+prog.textContent="جاري تجميع الصفحات في PDF...";
 const first=scanPages[0];
-const doc=new JsPDF({
-orientation:first.w>first.h?"l":"p",
-unit:"px",
-format:[first.w,first.h],
-hotfixes:["px_scaling"]
+const doc=new jsPDF({
+orientation:first.width>first.height?"landscape":"portrait",
+unit:"pt",
+format:[first.width,first.height]
 });
-doc.addImage(first.dataUrl,"JPEG",0,0,first.w,first.h);
-
-for(let i=1;i<scanPages.length;i++){
-const pg=scanPages[i];
-doc.addPage([pg.w,pg.h],pg.w>pg.h?"l":"p");
-doc.addImage(pg.dataUrl,"JPEG",0,0,pg.w,pg.h);
+for(let i=0;i<scanPages.length;i++){
+const p=scanPages[i];
+if(i>0)doc.addPage([p.width,p.height],p.width>p.height?"landscape":"portrait");
+doc.addImage(p.src,"JPEG",0,0,p.width,p.height);
+}
+const rawName=(document.getElementById("pdfName").value||"CHARAFI-DOCUMENT").trim().replace(/[^\p{L}\p{N}_-]+/gu,"-")||"CHARAFI-DOCUMENT";
+const fileName=rawName.toLowerCase().endsWith(".pdf")?rawName:rawName+".pdf";
+doc.save(fileName);
+showToast("تم إنشاء "+fileName);
+}catch(e){showToast("تعذر إنشاء ملف PDF، تأكد من الاتصال بالإنترنت");}
+finally{btn.disabled=false;prog.style.display="none";}
 }
 
-const blob=doc.output("blob");
-const file=new File([blob],safeName,{type:"application/pdf"});
-if(navigator.canShare&&navigator.canShare({files:[file]})){
-await navigator.share({files:[file],title:safeName});
-showToast("تمت مشاركة ملف PDF");
-}else{
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");
-a.href=url;a.download=safeName;
-document.body.appendChild(a);a.click();a.remove();
-setTimeout(()=>URL.revokeObjectURL(url),4000);
-showToast("تم إنشاء ملف PDF");
-}
-}catch(e){
-showToast("تعذر إنشاء PDF؛ جرب مرة أخرى أو تأكد من الإنترنت");
-}finally{
-prog.style.display="none";
-btn.disabled=false;
-}
-}
-
-const QUICK_VOICE_COMMANDS = [
+/* =========================================================
+   🎙️ CHARAFI VOICE COMMAND
+   ========================================================= */
+let charafiRec=null,charafiListening=false;
+const QUICK_VOICE_COMMANDS=[
 {label:"📡 الرادار",cmd:"رادار"},
-{label:"⚽ المباريات",cmd:"مباريات"},
 {label:"🔐 الخزنة",cmd:"خزنة"},
+{label:"⚽ المباريات",cmd:"مباريات"},
+{label:"⏳ Time Machine",cmd:"time machine"},
 {label:"🌍 المترجم",cmd:"مترجم"},
-{label:"📄 سكانير",cmd:"سكانير"},
-{label:"🕒 العمل",cmd:"العمل"},
-{label:"📺 IPTV",cmd:"iptv"},
-{label:"🏦 Imagin",cmd:"imagin"},
-{label:"💬 واتساب",cmd:"واتساب"}
+{label:"📄 السكانير",cmd:"سكانير"},
+{label:"🩺 الفحص",cmd:"فحص"},
+{label:"👁️ التركيز",cmd:"تركيز"},
+{label:"💬 مواقع التواصل",cmd:"تواصل"}
 ];
 
-(function initQuickVoiceButtons(){
+function renderQuickCommandButtons(){
 const grid=document.getElementById("quickCmdGrid");
-if(!grid)return;
-grid.innerHTML="";
+if(!grid||grid.children.length)return;
+const frag=document.createDocumentFragment();
 QUICK_VOICE_COMMANDS.forEach(item=>{
-const b=document.createElement("button");
-b.type="button";
-b.className="quick-cmd-btn";
-b.textContent=item.label;
-b.onclick=()=>charafiRunCommand(item.cmd);
-grid.appendChild(b);
+const btn=document.createElement("button");
+btn.type="button";
+btn.className="quick-cmd-btn";
+btn.textContent=item.label;
+btn.onclick=function(){
+document.getElementById("charafiVoiceInput").value=item.cmd;
+charafiRunCommand(item.cmd);
+};
+frag.appendChild(btn);
 });
-})();
-
-let charafiRec=null,charafiListening=false;
+grid.appendChild(frag);
+}
 
 function charafiToggleVoice(){
 const panel=document.getElementById("charafiVoicePanel");
 if(panel.style.display==="block"){charafiCloseVoice();}
-else{panel.style.display="block";charafiStartVoice();}
+else{
+renderQuickCommandButtons();
+panel.style.display="block";
+document.getElementById("charafiVoiceInput").value="";
+document.getElementById("charafiVoiceStatus").textContent="قول الأمر أو برك على زر سريع بلا ميكروفون";
 }
-
+}
 function charafiCloseVoice(){
 document.getElementById("charafiVoicePanel").style.display="none";
-try{if(charafiRec)charafiRec.stop();}catch(e){}
-charafiStopUi();
-}
-
-function charafiStopUi(){
+if(charafiRec&&charafiListening){try{charafiRec.stop();}catch(e){}}
 charafiListening=false;
 document.getElementById("charafiVoiceBtn").classList.remove("listening");
 }
-
 function charafiStartVoice(){
-const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SpeechRecognition){
-document.getElementById("charafiVoiceStatus").textContent="برك على زر سريع لتحت أو كتب الأمر";
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){
+document.getElementById("charafiVoiceStatus").textContent="الميكروفون غير متاح هنا — برك على زر سريع أو كتب الأمر";
 return;
 }
-if(charafiListening)return;
-charafiRec=new SpeechRecognition();
+charafiRec=new SR();
 charafiRec.lang="ar-MA";
-charafiRec.continuous=false;
-charafiRec.interimResults=false;
+charafiRec.continuous=false;charafiRec.interimResults=false;
 charafiRec.onstart=function(){
 charafiListening=true;
 document.getElementById("charafiVoiceBtn").classList.add("listening");
 document.getElementById("charafiVoiceStatus").textContent="كنسمع ليك... قول الأمر";
 };
-charafiRec.onresult=function(event){
-const spoken=event.results[0][0].transcript;
-document.getElementById("charafiVoiceInput").value=spoken;
-charafiRunCommand(spoken);
+charafiRec.onresult=function(e){
+const txt=e.results[0][0].transcript;
+document.getElementById("charafiVoiceInput").value=txt;
+charafiRunCommand(txt);
 };
 charafiRec.onerror=function(){
-document.getElementById("charafiVoiceStatus").textContent="ما قدرش يفتح الميكروفون؛ برك على زر سريع لتحت";
-charafiStopUi();
+document.getElementById("charafiVoiceStatus").textContent="ما قدرش يخدم الميكروفون — استعمل الأزرار السريعة أو كتب الأمر";
 };
-charafiRec.onend=charafiStopUi;
-try{charafiRec.start();}catch(e){charafiStopUi();}
+charafiRec.onend=function(){
+charafiListening=false;
+document.getElementById("charafiVoiceBtn").classList.remove("listening");
+};
+try{charafiRec.start();}catch(e){
+document.getElementById("charafiVoiceStatus").textContent="استعمل الأزرار السريعة أو كتب الأمر لتحت";
 }
-
+}
 function charafiRunTypedCommand(){
 charafiRunCommand(document.getElementById("charafiVoiceInput").value);
 }
 
-function normalizeVoiceText(t){
-return (t||"").toLowerCase()
-.replace(/[أإآ]/g,"ا").replace(/[ة]/g,"ه").replace(/[ى]/g,"ي")
-.replace(/[^\p{L}\p{N}\s]+/gu," ").replace(/\s+/g," ").trim();
-}
-
-function charafiRunCommand(rawText){
-const t=normalizeVoiceText(rawText);
+function charafiRunCommand(cmd){
+const t=(cmd||"").toLowerCase().trim();
 if(!t)return;
-document.getElementById("charafiVoiceStatus").textContent="الأمر: "+rawText;
-
-if(t.includes("رادار")||t.includes("مازوت")||t.includes("ليصانص")||t.includes("طقس")||t.includes("طوارئ")||t.includes("sos")||t.includes("radar")){
-charafiCloseVoice();openLifeRadar();return;
-}
-if(t.includes("مبار")||t.includes("ماتش")||t.includes("نتائج")||t.includes("كورة")||t.includes("football")||t.includes("match")){
-charafiCloseVoice();openMatchCenter();return;
-}
-if(t.includes("خزن")||t.includes("وثائق")||t.includes("مجلد")||t.includes("باسبور")||t.includes("vault")){
-charafiCloseVoice();openSecretVault();return;
-}
-if(t.includes("مترجم")||t.includes("ترجم")||t.includes("اسباني")||t.includes("دارج")||t.includes("translator")){
-charafiCloseVoice();openLiveTranslator();return;
-}
-if(t.includes("سكانير")||t.includes("مسح")||t.includes("وثيقه")||t.includes("pdf")||t.includes("scanner")){
-charafiCloseVoice();openScanner();return;
-}
-if(t.includes("العمل")||t.includes("خدمه")||t.includes("دوام")||t.includes("trabajo")){
-charafiCloseVoice();window.location.href=CHARAFI_TRABAJO_URL;return;
-}
-if(t.includes("iptv")||t.includes("اي بي تي في")){
-charafiCloseVoice();window.location.href=CHARAFI_ONE;return;
-}
-if(t.includes("بانل")||t.includes("panel")){
-charafiCloseVoice();window.location.href="https://newpanel.cx/login";return;
-}
-if(t.includes("ايماجين")||t.includes("imagin")||t.includes("بنك")){
-charafiCloseVoice();window.location.href="imaginbank://";return;
-}
-if(t.includes("واتساب")||t.includes("whatsapp")){
-charafiCloseVoice();window.location.href="https://wa.me/";return;
-}
-if(t.includes("انستا")||t.includes("instagram")){
-charafiCloseVoice();window.location.href="instagram://app";return;
-}
-if(t.includes("فيسبوك")||t.includes("facebook")){
-charafiCloseVoice();window.location.href="fb://";return;
-}
-if(t.includes("يوتيوب")||t.includes("youtube")){
-charafiCloseVoice();window.location.href="youtube://";return;
-}
-if(t.includes("سبوتيفاي")||t.includes("spotify")){
-charafiCloseVoice();window.location.href="spotify://";return;
-}
-if(t.includes("ملاحظ")||t.includes("notas")||t.includes("نوط")){
-charafiCloseVoice();window.location.href="mobilenotes://";return;
-}
-if(t.includes("تقويم")||t.includes("calendria")||t.includes("calendar")){
-charafiCloseVoice();window.location.href="calshow://";return;
-}
-if(t.includes("حساب")||t.includes("calculatris")||t.includes("calculator")){
-charafiCloseVoice();window.location.href="calcshow://";return;
-}
-if(t.includes("تركيز")||t.includes("focus")){
-charafiCloseVoice();toggleFocusMode();return;
-}
-if(t.includes("تحديث")||t.includes("refresh")){
-charafiCloseVoice();forceRefreshPage();return;
-}
-if(t.includes("تواصل")||t.includes("social")){
-charafiCloseVoice();selectCategory("social");return;
-}
-if(t.includes("البنك")||t.includes("banks")){
-charafiCloseVoice();selectCategory("banks");return;
-}
-if(t.includes("قوقل")||t.includes("google")){
-charafiCloseVoice();selectCategory("google");return;
-}
-if(t.includes("ادوات")||t.includes("tools")){
-charafiCloseVoice();selectCategory("tools");return;
-}
-if(t.includes("الكل")||t.includes("all")){
-charafiCloseVoice();selectCategory("all");return;
-}
-
-const found=apps.find(a=>{
-if(!a||isFilteredApp(a))return false;
-const an=normalizeVoiceText(a.name);
-return an.includes(t)||t.includes(an);
-});
-if(found){
 charafiCloseVoice();
-launchApp(found);
+if(t.includes("رادار")||t.includes("مازوت")||t.includes("ليصانص")||t.includes("طقس")||t.includes("radar")||t.includes("sos")){openLifeRadar();return;}
+if(t.includes("خزنة")||t.includes("vault")||t.includes("سري")){openSecretVault();return;}
+if(t.includes("مباريات")||t.includes("ماتش")||t.includes("كورة")||t.includes("match")){openMatchCenter();return;}
+if(t.includes("time")||t.includes("ماضي")||t.includes("نسخ")||t.includes("سابق")){openTimeMachine();return;}
+if(t.includes("مترجم")||t.includes("ترجم")||t.includes("اسبانية")||t.includes("إسبانية")||t.includes("translator")){openLiveTranslator();return;}
+if(t.includes("سكانير")||t.includes("pdf")||t.includes("مسح")||t.includes("scan")){openScanner();return;}
+if(t.includes("فحص")||t.includes("تشخيص")||t.includes("diag")){openDiagModal();return;}
+if(t.includes("تركيز")||t.includes("focus")){toggleFocusMode();return;}
+if(t.includes("تواصل")||t.includes("social")){selectCategory("social");return;}
+if(t.includes("بنك")||t.includes("bank")){selectCategory("banks");return;}
+if(t.includes("google")||t.includes("غوغل")){selectCategory("google");return;}
+if(t.includes("أدوات")||t.includes("tools")){selectCategory("tools");return;}
+if(t.includes("الكل")||t.includes("all")){selectCategory("all");return;}
+
+const found=apps.find(a=>a.name.toLowerCase().includes(t));
+if(found){
+if(found.scanner){openScanner();return;}
+openNativeOrDirectApp(found);
 return;
 }
-
-document.getElementById("charafiVoiceStatus").textContent="ما فهمتش الأمر: «"+rawText+"»";
+document.getElementById("search").value=t;render();
 }
 
-/* CHARAFI TIME MACHINE — compact local snapshots of app configuration only */
-const TM_STORAGE_KEY="charafi_hub_time_machine_v1";
-const TM_MAX_SNAPSHOTS=12;
-function tmRead(){
- try{const x=JSON.parse(localStorage.getItem(TM_STORAGE_KEY)||"[]");return Array.isArray(x)?x:[];}catch(e){return [];}
+(function enableSwipeCategories(){
+let startX=0,startY=0,tracking=false;
+document.addEventListener("touchstart",function(e){
+if(e.target.closest(".modal-backdrop.open,.vip-dock,.cat-tabs,#charafiVoicePanel"))return;
+if(e.touches.length!==1)return;
+startX=e.touches[0].clientX;startY=e.touches[0].clientY;tracking=true;
+},{passive:true});
+document.addEventListener("touchend",function(e){
+if(!tracking||!e.changedTouches.length)return;
+tracking=false;
+const dx=e.changedTouches[0].clientX-startX;
+const dy=e.changedTouches[0].clientY-startY;
+if(Math.abs(dx)>65 && Math.abs(dx)>Math.abs(dy)*1.5){
+const order=CATEGORIES.map(c=>c.id);
+const cur=order.indexOf(activeCategory);
+if(dx<0 && cur<order.length-1)selectCategory(order[cur+1]);
+else if(dx>0 && cur>0)selectCategory(order[cur-1]);
 }
-function tmWrite(list){
- try{localStorage.setItem(TM_STORAGE_KEY,JSON.stringify(list.slice(0,TM_MAX_SNAPSHOTS)));return true;}catch(e){showToast("مساحة التخزين عامرة؛ ما قدرناش نحفظو النسخة");return false;}
-}
-function tmSame(a,b){
- try{return JSON.stringify(a)===JSON.stringify(b);}catch(e){return false;}
-}
-function tmStoreSnapshot(list,label){
- if(!Array.isArray(list)||!list.length)return false;
- const history=tmRead();
- const latest=history[0];
- if(latest&&tmSame(latest.apps,list))return false;
- history.unshift({id:"tm_"+Date.now()+"_"+Math.random().toString(36).slice(2,7),time:new Date().toISOString(),label:label||"حفظ تلقائي",apps:JSON.parse(JSON.stringify(list))});
- return tmWrite(history);
-}
-function tmCreateManualSnapshot(){
- const history=tmRead();
- if(history[0]&&tmSame(history[0].apps,apps)){showToast("آخر نسخة مطابقة للحالة الحالية");return;}
- if(tmStoreSnapshot(apps,"نسخة يدوية")){tmRenderSnapshots();showToast("تحفظات نسخة جديدة بنجاح");}
-}
-function openTimeMachine(){
- tmRenderSnapshots();
- document.getElementById("timeMachineModal").classList.add("open");
-}
-function tmRenderSnapshots(){
- const list=tmRead(),box=document.getElementById("tmSnapshotList");
- const sub=document.getElementById("tmBannerSub");
- if(sub)sub.textContent="⏳ "+list.length+" نسخ محفوظة · استرجاع آمن";
- box.innerHTML="";
- if(!list.length){box.innerHTML='<div class="tm-empty">مازال ما كايناش نسخ محفوظة.<br>أي تغيير جاي فالتطبيقات غادي يحفظ الحالة السابقة تلقائياً.</div>';return;}
- list.forEach((snap,index)=>{
-  const card=document.createElement("div");card.className="tm-snapshot";
-  const top=document.createElement("div");top.className="tm-snapshot-top";
-  const date=document.createElement("div");date.className="tm-snapshot-date";
-  let when="تاريخ غير معروف";try{when=new Date(snap.time).toLocaleString("ar-MA",{dateStyle:"medium",timeStyle:"short"});}catch(e){}
-  date.textContent=when;
-  const tag=document.createElement("span");tag.style.cssText="font-size:9px;color:#c6b17e";tag.textContent=snap.label||"نسخة محفوظة";
-  top.append(date,tag);
-  const meta=document.createElement("div");meta.className="tm-snapshot-meta";meta.textContent=(Array.isArray(snap.apps)?snap.apps.length:0)+" تطبيق وموقع";
-  const actions=document.createElement("div");actions.className="tm-snapshot-actions";
-  const restore=document.createElement("button");restore.className="restore";restore.type="button";restore.textContent="↶ استرجاع هاد النسخة";
-  restore.onclick=()=>tmRestoreSnapshot(snap.id);
-  const del=document.createElement("button");del.type="button";del.textContent="حذف النسخة";
-  del.onclick=()=>tmDeleteSnapshot(snap.id);
-  actions.append(restore,del);card.append(top,meta,actions);box.appendChild(card);
- });
-}
-function tmRestoreSnapshot(id){
- const snap=tmRead().find(x=>x.id===id);
- if(!snap||!Array.isArray(snap.apps)||!snap.apps.length){showToast("هاد النسخة ما بقاتش صالحة");return;}
- if(!confirm("واش متأكد؟ غادي نرجعو لائحة التطبيقات للحالة ديال هاد النسخة. غادي نحفظو الحالة الحالية قبل الاسترجاع."))return;
- tmStoreSnapshot(apps,"قبل الاسترجاع");
- apps=mergeWithDefaults(JSON.parse(JSON.stringify(snap.apps)));
- save();render();closeModals();showToast("ترجعات النسخة بنجاح");
-}
-function tmDeleteSnapshot(id){
- const next=tmRead().filter(x=>x.id!==id);
- tmWrite(next);tmRenderSnapshots();showToast("تحيدات النسخة");
-}
-function tmExportHistory(){
- const data=JSON.stringify(tmRead(),null,2);
- copyTextValue(data,"تنسخ سجل Time Machine");
-}
+},{passive:true});
+})();
 
-try{if(localStorage.getItem(FOCUS_KEY)==="1")applyFocusMode(true);}catch(e){}
+document.getElementById("search").addEventListener("input",render);
+document.querySelectorAll(".modal-backdrop").forEach(bd=>{
+if(["secretVaultModal","vaultPhotoViewModal","vaultTitlesModal","matchCenterModal","matchDetailModal"].includes(bd.id))return;
+bd.addEventListener("click",e=>{if(e.target===bd)closeModals();});
+});
+
+applyFocusModeUI();
 updateNetworkUI(false);
 syncVaultTitlesUI();
 render();
-try{tmRenderSnapshots();}catch(e){}
+tmUpdateBanner();
 </script>
-   
-<!-- CHARAFI WIFI ROYAL -->
-<div id="wifiRoyal" style="text-align:center">
-  <button onclick="openWifiRoyal()" style="
-    background:linear-gradient(145deg,#292929,#090909);
-    border:1px solid #D4AF37;border-radius:20px;
-    padding:15px;color:#D4AF37;width:100%;
-    font-size:15px;font-weight:bold;">
-    👑 📶 WIFI ROYAL
-  </button>
-</div>
-
-<div id="wifiRoyalModal" style="
- display:none;position:fixed;inset:0;z-index:999999;
- background:rgba(0,0,0,.94);align-items:center;
- justify-content:center;padding:20px;">
- <div style="
-  background:#151515;border:1px solid #D4AF37;
-  border-radius:25px;padding:25px;width:100%;
-  max-width:340px;text-align:center;color:#D4AF37;
-  font-family:Arial;">
-  <div style="font-size:38px">👑</div>
-  <h2>CHARAFI WIFI</h2>
-  <p style="color:white">DIGIFIBRA-PLUS-9buU</p>
-  <div id="wifiRoyalQR" style="
-   background:white;padding:12px;border-radius:15px;
-   margin:20px auto;width:230px;height:230px;
-   display:flex;align-items:center;justify-content:center">
-   <img id="wifiRoyalImage" style="width:100%;height:100%">
-  </div>
-  <button onclick="downloadWifiRoyal()" style="
-   background:#D4AF37;color:black;padding:13px;
-   border:0;border-radius:12px;width:100%;font-weight:bold">
-   تحميل QR
-  </button>
-  <button onclick="closeWifiRoyal()" style="
-   margin-top:12px;background:#333;color:white;
-   padding:12px;border:0;border-radius:12px;width:100%">
-   إغلاق ✕
-  </button>
- </div>
-</div>
-
-<script>
-function openWifiRoyal(){
- const data="WIFI:T:WPA;S:DIGIFIBRA-PLUS-9buU;P:YyDxRyud2dGx;;";
- const img=document.getElementById("wifiRoyalImage");
- img.src="https://quickchart.io/qr?text="+encodeURIComponent(data)+"&size=500&margin=2";
- document.getElementById("wifiRoyalModal").style.display="flex";
-}
-function closeWifiRoyal(){
- document.getElementById("wifiRoyalModal").style.display="none";
-}
-function downloadWifiRoyal(){
- const img=document.getElementById("wifiRoyalImage");
- const a=document.createElement("a");
- a.href=img.src;
- a.download="CHARAFI-WIFI-QR.png";
- a.click();
-}
-</script>
-<!-- END CHARAFI WIFI ROYAL -->
-
 </body>
 </html>
