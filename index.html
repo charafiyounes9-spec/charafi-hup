@@ -153,12 +153,14 @@
       overflow: hidden;
     }
 
-    .g-grid .app-icon {
+    .g-grid .app-icon,
+    .shop-grid .app-icon {
       background: #141419;
       border-color: rgba(255, 255, 255, 0.12);
     }
 
-    .g-grid .app-icon svg {
+    .g-grid .app-icon svg,
+    .shop-grid .app-icon svg {
       width: 38px;
       height: 38px;
       display: block;
@@ -181,10 +183,9 @@
       gap: 0;
     }
 
-    .icon-archive {
-      background: linear-gradient(145deg, #2d2612, #13110b);
-      border-color: var(--gold);
-      color: var(--gold-light);
+    .icon-archivos {
+      background: linear-gradient(145deg, #1b88ff, #0b57c9);
+      color: #fff;
     }
 
     .cal-icon-month {
@@ -210,6 +211,19 @@
       text-align: center;
       line-height: 1.2;
       white-space: nowrap;
+    }
+
+    .toast {
+      max-width: 480px;
+      margin: 0 auto 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      display: none;
+      text-align: center;
     }
 
     /* Full-Screen App Modal */
@@ -325,7 +339,7 @@
     .list-item {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
       background: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -333,30 +347,6 @@
       padding: 12px 14px;
       margin-top: 10px;
       font-size: 0.88rem;
-    }
-
-    .file-thumb {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-      background: #0c0c10;
-    }
-
-    .file-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 10px;
-      background: var(--gold-dim);
-      border: 1px solid var(--border);
-      color: var(--gold-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      flex-shrink: 0;
     }
 
     .empty {
@@ -389,46 +379,6 @@
       font-size: 0.72rem;
       color: var(--muted);
       margin-top: 4px;
-    }
-
-    .upload-box {
-      background: var(--bg-card);
-      border: 1px dashed var(--gold);
-      border-radius: 16px;
-      padding: 16px;
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .preview-modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.92);
-      z-index: 200;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      gap: 14px;
-    }
-
-    .preview-modal.open {
-      display: flex;
-    }
-
-    .preview-modal img,
-    .preview-modal iframe {
-      max-width: 100%;
-      max-height: 75vh;
-      border-radius: 14px;
-      background: #fff;
-      border: 1px solid var(--border);
-    }
-
-    .preview-modal iframe {
-      width: 100%;
-      height: 72vh;
     }
 
     /* Calculator */
@@ -578,7 +528,9 @@
       <button class="refresh-btn" onclick="location.reload()" title="تحديث الصفحة" aria-label="تحديث الصفحة">🔄</button>
     </header>
 
-    <!-- القسم الأول: تطبيقاتك الأساسية + أرشيف iPhone -->
+    <div class="toast" id="toast"></div>
+
+    <!-- القسم الأول: تطبيقاتك الأساسية + Archivos -->
     <section class="section-box">
       <div class="section-title">
         <span>📱 تطبيقاتك الأساسية</span>
@@ -603,14 +555,14 @@
           <span class="app-label">Calendario</span>
         </button>
 
-        <button class="app-icon-wrap" onclick="openApp('archive')">
-          <div class="app-icon icon-archive">📁</div>
-          <span class="app-label">Archivo</span>
+        <button class="app-icon-wrap" onclick="openArchivosApp()">
+          <div class="app-icon icon-archivos">📁</div>
+          <span class="app-label">Archivos</span>
         </button>
       </div>
     </section>
 
-    <!-- القسم الثاني: Google Apps (بدون Meet, Keep, Sheets, Docs, Drive) -->
+    <!-- القسم الثاني: Google Apps -->
     <section class="section-box">
       <div class="section-title">
         <span>🌐 Google Apps</span>
@@ -699,6 +651,60 @@
         </a>
       </div>
     </section>
+
+    <!-- القسم الثالث: تطبيقات التسوق (Compras) -->
+    <section class="section-box">
+      <div class="section-title">
+        <span>🛒 Compras</span>
+        <span class="section-count">4 تطبيقات</span>
+      </div>
+      <div class="icons-grid shop-grid">
+        <a class="app-icon-wrap" href="wallapop://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <rect x="4" y="4" width="40" height="40" rx="12" fill="#13C1AC"/>
+              <circle cx="24" cy="24" r="13" fill="#fff"/>
+              <circle cx="20" cy="22" r="2.2" fill="#13C1AC"/>
+              <circle cx="28" cy="22" r="2.2" fill="#13C1AC"/>
+              <path d="M19 28.5c1.4 1.6 8.6 1.6 10 0" fill="none" stroke="#13C1AC" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="app-label">Wallapop</span>
+        </a>
+
+        <a class="app-icon-wrap" href="shein://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <rect x="4" y="4" width="40" height="40" rx="12" fill="#0d0d10"/>
+              <text x="24" y="29" text-anchor="middle" font-size="11" font-weight="900" letter-spacing="0.8" fill="#fff">SHEIN</text>
+            </svg>
+          </div>
+          <span class="app-label">SHEIN</span>
+        </a>
+
+        <a class="app-icon-wrap" href="aliexpress://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <rect x="4" y="4" width="40" height="40" rx="12" fill="#FF4747"/>
+              <path d="M15 26c0 5.5 4 9 9 9s9-3.5 9-9" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
+              <circle cx="19" cy="18" r="2.4" fill="#FFD60A"/>
+              <circle cx="29" cy="18" r="2.4" fill="#FFD60A"/>
+            </svg>
+          </div>
+          <span class="app-label">AliExpress</span>
+        </a>
+
+        <a class="app-icon-wrap" href="temu://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <rect x="4" y="4" width="40" height="40" rx="12" fill="#FB7701"/>
+              <text x="24" y="29" text-anchor="middle" font-size="11.5" font-weight="900" letter-spacing="0.6" fill="#fff">TEMU</text>
+            </svg>
+          </div>
+          <span class="app-label">Temu</span>
+        </a>
+      </div>
+    </section>
   </div>
 
   <!-- شاشة التطبيقات الكاملة -->
@@ -711,17 +717,9 @@
     <div class="app-body" id="appBody"></div>
   </section>
 
-  <!-- معاينة الملفات -->
-  <div class="preview-modal" id="previewModal">
-    <div id="previewContent" style="width:100%;display:flex;justify-content:center;"></div>
-    <button class="back-btn" onclick="closePreview()">إغلاق المعاينة</button>
-  </div>
-
   <script>
     const STORAGE_KEY = "CHARAFI_HUB_IPHONE_V1";
-    const DB_NAME = "CHARAFI_ARCHIVE_DB";
-    const DB_STORE = "files";
-
+    const SHORTCUT_KEY = "CHARAFI_ARCHIVOS_SHORTCUT";
     const todayObj = new Date();
     const shortMonths = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
@@ -730,6 +728,29 @@
 
     const formatDateKey = (y, m, d) =>
       `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.style.display = "block";
+    }
+
+    function openArchivosApp() {
+      const shortcutName = (localStorage.getItem(SHORTCUT_KEY) || "").trim();
+      if (shortcutName) {
+        window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(shortcutName)}`;
+        return;
+      }
+      showToast('iOS ما كيعطيش رابط مباشر لتطبيق Archivos. صاوب Atajo سميتو "Abrir Archivos" وديرو في الإعدادات هنا.');
+      openApp("archivosSetup");
+    }
+
+    function saveShortcutName() {
+      const val = document.getElementById("shortcutInput").value.trim();
+      localStorage.setItem(SHORTCUT_KEY, val);
+      const msg = document.getElementById("msg");
+      if (msg) msg.textContent = val ? "تم حفظ اسم الاختصار." : "تم مسح اسم الاختصار.";
+    }
 
     function loadState() {
       try {
@@ -747,9 +768,6 @@
 
     let state = loadState();
     let currentApp = null;
-    let archiveFiles = [];
-    let archiveFilter = "all";
-    let dbInstance = null;
 
     let calYear = todayObj.getFullYear();
     let calMonth = todayObj.getMonth();
@@ -766,79 +784,18 @@
       } catch {}
     }
 
-    /* IndexedDB for iPhone Archive */
-    function openArchiveDB() {
-      return new Promise((resolve, reject) => {
-        if (dbInstance) return resolve(dbInstance);
-        if (!("indexedDB" in window)) return reject(new Error("IndexedDB غير مدعوم"));
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(DB_STORE)) {
-            db.createObjectStore(DB_STORE, { keyPath: "id" });
-          }
-        };
-        req.onsuccess = () => {
-          dbInstance = req.result;
-          resolve(dbInstance);
-        };
-        req.onerror = () => reject(req.error);
-      });
-    }
-
-    async function loadArchiveFiles() {
-      try {
-        const db = await openArchiveDB();
-        return await new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, "readonly");
-          const store = tx.objectStore(DB_STORE);
-          const req = store.getAll();
-          req.onsuccess = () => {
-            const items = (req.result || []).sort((a, b) => b.id - a.id);
-            resolve(items);
-          };
-          req.onerror = () => reject(req.error);
-        });
-      } catch {
-        return [];
-      }
-    }
-
-    async function saveArchiveFile(record) {
-      const db = await openArchiveDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, "readwrite");
-        tx.objectStore(DB_STORE).put(record);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    async function deleteArchiveFile(id) {
-      const db = await openArchiveDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(DB_STORE, "readwrite");
-        tx.objectStore(DB_STORE).delete(id);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
-    async function openApp(appName) {
+    function openApp(appName) {
       currentApp = appName;
       const titles = {
         notes: "📝 Notas",
         calc: "🧮 Calculadora",
         calendar: "📅 Calendario",
-        archive: "📁 Archivo iPhone"
+        archivosSetup: "📁 ربط Archivos (Atajos)"
       };
       document.getElementById("appTitle").textContent = titles[appName] || "";
       const fullApp = document.getElementById("fullApp");
       fullApp.classList.add("open");
       fullApp.setAttribute("aria-hidden", "false");
-      if (appName === "archive") {
-        archiveFiles = await loadArchiveFiles();
-      }
       renderCurrentApp();
     }
 
@@ -849,62 +806,24 @@
       fullApp.setAttribute("aria-hidden", "true");
     }
 
-    function formatSize(bytes) {
-      if (!bytes) return "0 KB";
-      if (bytes < 1024) return `${bytes} B`;
-      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-    }
-
     function renderCurrentApp() {
       const body = document.getElementById("appBody");
 
-      if (currentApp === "archive") {
-        const filtered = archiveFiles.filter((f) => {
-          if (archiveFilter === "images") return (f.type || "").startsWith("image/");
-          if (archiveFilter === "docs") return !(f.type || "").startsWith("image/");
-          return true;
-        });
-
-        const totalBytes = archiveFiles.reduce((acc, f) => acc + (f.size || 0), 0);
-
-        const listHtml = filtered.length
-          ? filtered.map((f) => {
-              const isImg = (f.type || "").startsWith("image/");
-              const thumb = isImg
-                ? `<img class="file-thumb" src="${f.dataUrl}" alt="${esc(f.name)}" />`
-                : `<div class="file-badge">${(f.type || "").includes("pdf") ? "📕" : "📄"}</div>`;
-              return `
-                <div class="list-item">
-                  ${thumb}
-                  <div style="flex:1;min-width:0;">
-                    <div style="font-weight:800;color:var(--gold-light);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(f.name)}</div>
-                    <div class="note-date">${formatSize(f.size)} · ${esc(f.date)}</div>
-                  </div>
-                  <div style="display:flex;gap:6px;flex-shrink:0;">
-                    <button class="btn-ghost" onclick="previewArchiveFile(${f.id})">عرض</button>
-                    <a class="btn-ghost" href="${f.dataUrl}" download="${esc(f.name)}">حفظ</a>
-                    <button class="btn-ghost btn-danger" onclick="removeArchiveItem(${f.id})">حذف</button>
-                  </div>
-                </div>
-              `;
-            }).join("")
-          : `<div class="empty">الأرشيف فارغ حالياً</div>`;
-
+      if (currentApp === "archivosSetup") {
+        const currentName = localStorage.getItem(SHORTCUT_KEY) || "";
         body.innerHTML = `
-          <div class="upload-box">
-            <div style="font-weight:800;color:var(--gold-light);margin-bottom:6px;">إضافة ملف أو صورة من iPhone</div>
-            <div class="note-date" style="margin-bottom:12px;">${archiveFiles.length} ملف · ${formatSize(totalBytes)} محفوظ محلياً</div>
-            <input type="file" id="archiveInput" multiple style="display:none;" onchange="handleArchiveUpload(event)" />
-            <button class="btn" onclick="document.getElementById('archiveInput').click()">+ اختر ملفات أو صور</button>
+          <div class="list-item" style="flex-direction:column;">
+            <div style="font-weight:800;color:var(--gold-light);">كيفاش تفتح Archivos من CHARAFI HUB:</div>
+            <div class="note-text">1. حل تطبيق <b>Atajos</b> في iPhone ودير اختصار جديد فيه <b>Abrir app → Archivos</b>.
+2. سمّيه مثلاً: <b>Abrir Archivos</b>.
+3. اكتب نفس الاسم لتحت باش الأيقونة تفتحو مباشرة.</div>
           </div>
-          <div style="display:flex;gap:8px;margin-bottom:6px;">
-            <button class="btn-ghost" style="flex:1;${archiveFilter === "all" ? "border-color:var(--gold-light);" : ""}" onclick="setArchiveFilter('all')">الكل (${archiveFiles.length})</button>
-            <button class="btn-ghost" style="flex:1;${archiveFilter === "images" ? "border-color:var(--gold-light);" : ""}" onclick="setArchiveFilter('images')">صور</button>
-            <button class="btn-ghost" style="flex:1;${archiveFilter === "docs" ? "border-color:var(--gold-light);" : ""}" onclick="setArchiveFilter('docs')">وثائق</button>
+          <input id="shortcutInput" placeholder="اسم الاختصار (مثال: Abrir Archivos)" value="${esc(currentName)}" />
+          <div style="display:flex;gap:8px;">
+            <button class="btn" onclick="saveShortcutName()">حفظ</button>
+            <button class="btn-ghost" onclick="openArchivosApp()">تجربة الفتح</button>
           </div>
           <div class="status-msg" id="msg"></div>
-          ${listHtml}
         `;
       } else if (currentApp === "notes") {
         const list = state.notes.length
@@ -1026,70 +945,6 @@
       }
     }
 
-    /* Archive Actions */
-    function setArchiveFilter(filter) {
-      archiveFilter = filter;
-      renderCurrentApp();
-    }
-
-    async function handleArchiveUpload(event) {
-      const files = Array.from(event.target.files || []);
-      if (!files.length) return;
-      const msg = document.getElementById("msg");
-
-      for (const file of files) {
-        if (file.size > 15 * 1024 * 1024) {
-          if (msg) msg.textContent = `الملف ${file.name} كبير جداً (الحد 15MB).`;
-          continue;
-        }
-        const dataUrl = await new Promise((resolve, reject) => {
-          const reader = new FileReader();
-          reader.onload = () => resolve(reader.result);
-          reader.onerror = reject;
-          reader.readAsDataURL(file);
-        });
-        await saveArchiveFile({
-          id: Date.now() + Math.floor(Math.random() * 1000),
-          name: file.name,
-          type: file.type || "application/octet-stream",
-          size: file.size,
-          date: new Date().toLocaleDateString("ar-MA"),
-          dataUrl
-        });
-      }
-
-      archiveFiles = await loadArchiveFiles();
-      renderCurrentApp();
-      const updatedMsg = document.getElementById("msg");
-      if (updatedMsg) updatedMsg.textContent = "تم حفظ الملفات في الأرشيف.";
-    }
-
-    function previewArchiveFile(id) {
-      const file = archiveFiles.find((f) => f.id === id);
-      if (!file) return;
-      const container = document.getElementById("previewContent");
-      if ((file.type || "").startsWith("image/")) {
-        container.innerHTML = `<img src="${file.dataUrl}" alt="${esc(file.name)}" />`;
-      } else if ((file.type || "").includes("pdf")) {
-        container.innerHTML = `<iframe src="${file.dataUrl}" title="${esc(file.name)}"></iframe>`;
-      } else {
-        container.innerHTML = `<div class="empty" style="width:100%;">المعاينة المباشرة غير متاحة لهذا النوع، استعمل زر "حفظ".</div>`;
-      }
-      document.getElementById("previewModal").classList.add("open");
-    }
-
-    function closePreview() {
-      document.getElementById("previewModal").classList.remove("open");
-      document.getElementById("previewContent").innerHTML = "";
-    }
-
-    async function removeArchiveItem(id) {
-      await deleteArchiveFile(id);
-      archiveFiles = await loadArchiveFiles();
-      renderCurrentApp();
-    }
-
-    /* Notes */
     function addNote() {
       const title = document.getElementById("noteTitle").value.trim();
       const body = document.getElementById("noteBody").value.trim();
@@ -1111,7 +966,6 @@
       renderCurrentApp();
     }
 
-    /* Calculator */
     function calcNum(d) {
       if (calcDisplay === "خطأ" || calcResetNext) {
         calcDisplay = d;
@@ -1201,7 +1055,6 @@
       renderCurrentApp();
     }
 
-    /* Calendar */
     function changeMonth(delta) {
       calMonth += delta;
       if (calMonth < 0) {
