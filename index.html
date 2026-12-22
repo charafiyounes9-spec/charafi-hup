@@ -31,7 +31,7 @@
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Tahoma, sans-serif;
       min-height: 100vh;
-      padding: env(safe-area-inset-top, 16px) 16px env(safe-area-inset-bottom, 24px);
+      padding: env(safe-area-inset-top, 16px) 16px env(safe-area-inset-bottom, 30px);
     }
 
     .home-screen {
@@ -48,7 +48,7 @@
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 14px 16px;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
     }
 
@@ -86,23 +86,56 @@
       transform: rotate(180deg) scale(0.92);
     }
 
+    /* Section Containers */
+    .section-box {
+      background: rgba(18, 18, 22, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 22px;
+      padding: 16px 12px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+      padding: 0 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .section-count {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
     .icons-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px 14px;
+      gap: 20px 10px;
       justify-items: center;
-      padding: 8px 4px;
+    }
+
+    .icons-grid.g-grid {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px 8px;
     }
 
     .app-icon-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       cursor: pointer;
       background: none;
       border: none;
       color: var(--text);
+      text-decoration: none;
       width: 100%;
     }
 
@@ -112,18 +145,26 @@
     }
 
     .app-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
+      width: 68px;
+      height: 68px;
+      border-radius: 17px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
+      font-size: 1.9rem;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
+    .g-grid .app-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      font-size: 1.55rem;
+    }
+
+    /* Core App Icons */
     .icon-notas {
       background: linear-gradient(145deg, #f3d678, #b88a18);
       color: #141108;
@@ -142,7 +183,7 @@
     }
 
     .cal-icon-month {
-      font-size: 0.62rem;
+      font-size: 0.6rem;
       font-weight: 800;
       color: var(--gold-light);
       letter-spacing: 0.5px;
@@ -151,18 +192,36 @@
     }
 
     .cal-icon-day {
-      font-size: 1.85rem;
+      font-size: 1.75rem;
       font-weight: 800;
       color: #fff;
       line-height: 1;
     }
 
+    /* Google App Icons */
+    .g-chrome    { background: linear-gradient(145deg, #1e2a38, #11161d); }
+    .g-photos    { background: linear-gradient(145deg, #2a2232, #141118); }
+    .g-translate { background: linear-gradient(145deg, #1f54b8, #13367a); }
+    .g-gmail     { background: linear-gradient(145deg, #2c1616, #180c0c); }
+    .g-maps      { background: linear-gradient(145deg, #193122, #0d1a12); }
+    .g-youtube   { background: linear-gradient(145deg, #c62828, #7b1111); }
+    .g-drive     { background: linear-gradient(145deg, #1f2a22, #111813); }
+    .g-docs      { background: linear-gradient(145deg, #2660c4, #173c7d); }
+    .g-sheets    { background: linear-gradient(145deg, #1b8048, #0f4c2a); }
+    .g-keep      { background: linear-gradient(145deg, #d99f18, #9c6e0a); }
+    .g-meet      { background: linear-gradient(145deg, #19433d, #0d2622); }
+    .g-search    { background: linear-gradient(145deg, #23232c, #121216); border-color: var(--border); }
+
     .app-label {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--text);
+      text-align: center;
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
+    /* Full-Screen App Modal */
     .fullscreen-app {
       position: fixed;
       inset: 0;
@@ -180,14 +239,8 @@
     }
 
     @keyframes appOpen {
-      from {
-        opacity: 0;
-        transform: scale(0.95);
-      }
-      to {
-        opacity: 1;
-        transform: scale(1);
-      }
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
     }
 
     .app-header {
@@ -313,6 +366,7 @@
       margin-top: 6px;
     }
 
+    /* Fullscreen Calculator */
     .calc-wrap {
       flex: 1;
       display: flex;
@@ -383,6 +437,7 @@
       padding-left: 30px;
     }
 
+    /* Fullscreen Calendar */
     .cal-head {
       display: flex;
       justify-content: space-between;
@@ -453,32 +508,109 @@
     <header class="top-bar">
       <div>
         <div class="brand-title">CHARAFI HUB</div>
-        <div class="brand-sub">اضغط على أي تطبيق لفتحه فالشاشة كاملة</div>
+        <div class="brand-sub">أدواتك وتطبيقاتك في مكان واحد</div>
       </div>
       <button class="refresh-btn" onclick="location.reload()" title="تحديث الصفحة" aria-label="تحديث الصفحة">🔄</button>
     </header>
 
-    <main class="icons-grid">
-      <button class="app-icon-wrap" onclick="openApp('notes')">
-        <div class="app-icon icon-notas">📝</div>
-        <span class="app-label">Notas</span>
-      </button>
+    <!-- القسم الأول: تطبيقات الهاتف الأساسية -->
+    <section class="section-box">
+      <div class="section-title">
+        <span>📱 تطبيقاتك الأساسية</span>
+        <span class="section-count">3 تطبيقات</span>
+      </div>
+      <div class="icons-grid">
+        <button class="app-icon-wrap" onclick="openApp('notes')">
+          <div class="app-icon icon-notas">📝</div>
+          <span class="app-label">Notas</span>
+        </button>
 
-      <button class="app-icon-wrap" onclick="openApp('calc')">
-        <div class="app-icon icon-calc">🧮</div>
-        <span class="app-label">Calculadora</span>
-      </button>
+        <button class="app-icon-wrap" onclick="openApp('calc')">
+          <div class="app-icon icon-calc">🧮</div>
+          <span class="app-label">Calculadora</span>
+        </button>
 
-      <button class="app-icon-wrap" onclick="openApp('calendar')">
-        <div class="app-icon icon-cal">
-          <span class="cal-icon-month" id="iconMonth">DEC</span>
-          <span class="cal-icon-day" id="iconDay">22</span>
-        </div>
-        <span class="app-label">Calendario</span>
-      </button>
-    </main>
+        <button class="app-icon-wrap" onclick="openApp('calendar')">
+          <div class="app-icon icon-cal">
+            <span class="cal-icon-month" id="iconMonth">DEC</span>
+            <span class="cal-icon-day" id="iconDay">22</span>
+          </div>
+          <span class="app-label">Calendario</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- القسم الثاني: تطبيقات Google بوحدهم -->
+    <section class="section-box">
+      <div class="section-title">
+        <span>🌐 Google Apps</span>
+        <span class="section-count">12 تطبيق</span>
+      </div>
+      <div class="icons-grid g-grid">
+        <a class="app-icon-wrap" href="googlechrome://" onclick="fallbackOpen(event, 'googlechrome://', 'https://www.google.com/chrome/')">
+          <div class="app-icon g-chrome">🌐</div>
+          <span class="app-label">Chrome</span>
+        </a>
+
+        <a class="app-icon-wrap" href="googlephotos://" onclick="fallbackOpen(event, 'googlephotos://', 'https://photos.google.com/')">
+          <div class="app-icon g-photos">🖼️</div>
+          <span class="app-label">Photos</span>
+        </a>
+
+        <a class="app-icon-wrap" href="googletranslate://" onclick="fallbackOpen(event, 'googletranslate://', 'https://translate.google.com/')">
+          <div class="app-icon g-translate">文</div>
+          <span class="app-label">Translate</span>
+        </a>
+
+        <a class="app-icon-wrap" href="googlegmail://" onclick="fallbackOpen(event, 'googlegmail://', 'https://mail.google.com/')">
+          <div class="app-icon g-gmail">✉️</div>
+          <span class="app-label">Gmail</span>
+        </a>
+
+        <a class="app-icon-wrap" href="comgooglemaps://" onclick="fallbackOpen(event, 'comgooglemaps://', 'https://maps.google.com/')">
+          <div class="app-icon g-maps">📍</div>
+          <span class="app-label">Maps</span>
+        </a>
+
+        <a class="app-icon-wrap" href="youtube://" onclick="fallbackOpen(event, 'youtube://', 'https://www.youtube.com/')">
+          <div class="app-icon g-youtube">▶️</div>
+          <span class="app-label">YouTube</span>
+        </a>
+
+        <a class="app-icon-wrap" href="googledrive://" onclick="fallbackOpen(event, 'googledrive://', 'https://drive.google.com/')">
+          <div class="app-icon g-drive">△</div>
+          <span class="app-label">Drive</span>
+        </a>
+
+        <a class="app-icon-wrap" href="googledocs://" onclick="fallbackOpen(event, 'googledocs://', 'https://docs.google.com/')">
+          <div class="app-icon g-docs">📄</div>
+          <span class="app-label">Docs</span>
+        </a>
+
+        <a class="app-icon-wrap" href="googlesheets://" onclick="fallbackOpen(event, 'googlesheets://', 'https://sheets.google.com/')">
+          <div class="app-icon g-sheets">📊</div>
+          <span class="app-label">Sheets</span>
+        </a>
+
+        <a class="app-icon-wrap" href="comgooglekeep://" onclick="fallbackOpen(event, 'comgooglekeep://', 'https://keep.google.com/')">
+          <div class="app-icon g-keep">💡</div>
+          <span class="app-label">Keep</span>
+        </a>
+
+        <a class="app-icon-wrap" href="gmeet://" onclick="fallbackOpen(event, 'gmeet://', 'https://meet.google.com/')">
+          <div class="app-icon g-meet">📹</div>
+          <span class="app-label">Meet</span>
+        </a>
+
+        <a class="app-icon-wrap" href="googleapp://" onclick="fallbackOpen(event, 'googleapp://', 'https://www.google.com/')">
+          <div class="app-icon g-search">🔍</div>
+          <span class="app-label">Google</span>
+        </a>
+      </div>
+    </section>
   </div>
 
+  <!-- شاشة التطبيقات الكاملة -->
   <section class="fullscreen-app" id="fullApp" aria-hidden="true">
     <div class="app-header">
       <button class="back-btn" onclick="closeApp()">‹ الرئيسية</button>
@@ -498,6 +630,17 @@
 
     const formatDateKey = (y, m, d) =>
       `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+
+    function fallbackOpen(e, appUrl, webUrl) {
+      e.preventDefault();
+      const start = Date.now();
+      window.location.href = appUrl;
+      setTimeout(() => {
+        if (Date.now() - start < 1500 && !document.hidden) {
+          window.location.href = webUrl;
+        }
+      }, 900);
+    }
 
     function loadState() {
       try {
