@@ -86,7 +86,7 @@
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 16px;
     }
 
@@ -94,13 +94,13 @@
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 15px 14px;
+      padding: 13px 12px;
       text-align: right;
       cursor: pointer;
       transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5px;
     }
 
     .tile:active {
@@ -116,16 +116,16 @@
     .tile-top {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       font-weight: 800;
-      font-size: 0.98rem;
+      font-size: 0.92rem;
       color: var(--gold-light);
     }
 
     .tile-sub {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--muted);
-      line-height: 1.4;
+      line-height: 1.35;
     }
 
     .panel {
@@ -143,10 +143,11 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
       padding-bottom: 12px;
       margin-bottom: 14px;
+      gap: 8px;
     }
 
     .panel-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: var(--gold-light);
     }
@@ -174,6 +175,7 @@
 
     .label {
       color: var(--muted);
+      font-size: 0.84rem;
     }
 
     .val {
@@ -201,6 +203,7 @@
       font-size: 0.9rem;
       margin-bottom: 10px;
       outline: none;
+      font-family: inherit;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -232,7 +235,7 @@
     .list-item {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
       background: #0d0d11;
       border: 1px solid rgba(255, 255, 255, 0.06);
@@ -265,6 +268,148 @@
       grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
+
+    /* Calculator */
+    .calc-display {
+      background: #09090d;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+      direction: ltr;
+      margin-bottom: 12px;
+    }
+
+    .calc-expr {
+      font-size: 0.82rem;
+      color: var(--muted);
+      min-height: 18px;
+      word-break: break-all;
+    }
+
+    .calc-val {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
+      direction: ltr;
+    }
+
+    .calc-btn {
+      background: #1b1b22;
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 15px 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .calc-btn:active {
+      transform: scale(0.95);
+    }
+
+    .calc-btn.op {
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      border-color: var(--border);
+    }
+
+    .calc-btn.eq {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #111;
+      border: none;
+    }
+
+    .calc-btn.fn {
+      background: #25252e;
+      color: #fff;
+    }
+
+    .calc-btn.zero {
+      grid-column: span 2;
+    }
+
+    /* Calendar */
+    .cal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .cal-month {
+      font-weight: 800;
+      color: var(--gold-light);
+      font-size: 0.98rem;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 5px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .cal-dow {
+      font-size: 0.72rem;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+
+    .cal-day {
+      background: #0d0d11;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 8px 0;
+      font-size: 0.84rem;
+      cursor: pointer;
+      position: relative;
+      color: var(--text);
+    }
+
+    .cal-day.empty-day {
+      background: transparent;
+      border: none;
+      cursor: default;
+    }
+
+    .cal-day.today {
+      border-color: var(--gold);
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+
+    .cal-day.selected {
+      background: var(--gold-dim);
+      border-color: var(--gold-light);
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .cal-dot {
+      width: 5px;
+      height: 5px;
+      background: var(--gold);
+      border-radius: 50%;
+      margin: 2px auto 0;
+    }
+
+    .note-text {
+      white-space: pre-wrap;
+      line-height: 1.45;
+      color: var(--text);
+      margin-top: 3px;
+    }
   </style>
 </head>
 <body>
@@ -274,11 +419,26 @@
         <div class="brand-title">CHARAFI HUB</div>
         <span class="badge" id="tmBadge">⏳ 0 نسخ محفوظة</span>
       </div>
-      <p class="subtitle">نسخة فارغة جاهزة لإدخال بياناتك الحقيقية</p>
+      <p class="subtitle">كل أدواتك وتطبيقاتك الأساسية في مكان واحد</p>
     </header>
 
-    <section class="grid" aria-label="الوحدات الرئيسية">
-      <button class="tile active" data-tab="radar" onclick="switchTab('radar')">
+    <section class="grid" aria-label="الوحدات والتطبيقات">
+      <button class="tile active" data-tab="notes" onclick="switchTab('notes')">
+        <div class="tile-top"><span>📝</span><span>NOTAS</span></div>
+        <div class="tile-sub">ملاحظات سريعة محفوظة</div>
+      </button>
+
+      <button class="tile" data-tab="calc" onclick="switchTab('calc')">
+        <div class="tile-top"><span>🧮</span><span>CALCULADORA</span></div>
+        <div class="tile-sub">حاسبة دقيقة 100%</div>
+      </button>
+
+      <button class="tile" data-tab="calendar" onclick="switchTab('calendar')">
+        <div class="tile-top"><span>📅</span><span>CALENDARIO</span></div>
+        <div class="tile-sub">التقويم والمواعيد</div>
+      </button>
+
+      <button class="tile" data-tab="radar" onclick="switchTab('radar')">
         <div class="tile-top"><span>📡</span><span>LIFE RADAR</span></div>
         <div class="tile-sub">⛽ مازوت وليصانص · 🌦️ طقس</div>
       </button>
@@ -298,7 +458,7 @@
         <div class="tile-sub" id="tmSub">0 نسخ محفوظة · استرجاع آمن</div>
       </button>
 
-      <button class="tile" data-tab="translator" onclick="switchTab('translator')" style="grid-column: span 2;">
+      <button class="tile" data-tab="translator" onclick="switchTab('translator')">
         <div class="tile-top"><span>🌍</span><span>TRANSLATOR</span></div>
         <div class="tile-sub">🎤 دارجة · إسبانية</div>
       </button>
@@ -308,21 +468,20 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "CHARAFI_HUB_EMPTY_V1";
+    const STORAGE_KEY = "CHARAFI_HUB_APPS_V2";
+
+    const todayObj = new Date();
+    const formatDateKey = (y, m, d) =>
+      `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
     const defaultState = {
-      activeTab: "radar",
-      radar: {
-        gasoil: "",
-        gasolina: "",
-        weather: ""
-      },
+      activeTab: "notes",
+      notes: [],
+      events: {}, // { "YYYY-MM-DD": [ { id, text } ] }
+      radar: { gasoil: "", gasolina: "", weather: "" },
       vault: [],
       matches: [],
-      translator: {
-        darija: "",
-        spanish: ""
-      },
+      translator: { darija: "", spanish: "" },
       snapshots: []
     };
 
@@ -340,6 +499,8 @@
           ...parsed,
           radar: { ...defaultState.radar, ...(parsed.radar || {}) },
           translator: { ...defaultState.translator, ...(parsed.translator || {}) },
+          notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+          events: parsed.events && typeof parsed.events === "object" ? parsed.events : {},
           vault: Array.isArray(parsed.vault) ? parsed.vault : [],
           matches: Array.isArray(parsed.matches) ? parsed.matches : [],
           snapshots: Array.isArray(parsed.snapshots) ? parsed.snapshots : []
@@ -351,13 +512,25 @@
 
     let state = loadState();
 
-    function saveState(createSnapshot = false, note = "لقطة يدوية") {
+    // Runtime state for Calendar & Calculator
+    let calYear = todayObj.getFullYear();
+    let calMonth = todayObj.getMonth();
+    let selectedDateKey = formatDateKey(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+
+    let calcDisplay = "0";
+    let calcPrev = null;
+    let calcOp = null;
+    let calcResetNext = false;
+
+    function saveState(createSnapshot = false, note = "نسخة يدوية") {
       if (createSnapshot) {
         state.snapshots.unshift({
           id: "snap-" + Date.now(),
           savedAt: new Date().toLocaleString("ar-MA"),
           note,
           data: {
+            notes: JSON.parse(JSON.stringify(state.notes)),
+            events: JSON.parse(JSON.stringify(state.events)),
             radar: { ...state.radar },
             vault: JSON.parse(JSON.stringify(state.vault)),
             matches: JSON.parse(JSON.stringify(state.matches)),
@@ -366,7 +539,11 @@
         });
         state.snapshots = state.snapshots.slice(0, 15);
       }
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore quota errors cleanly
+      }
       updateTimeMachineLabels();
     }
 
@@ -388,7 +565,134 @@
     function renderPanel() {
       const panel = document.getElementById("panel");
 
-      if (state.activeTab === "radar") {
+      if (state.activeTab === "notes") {
+        const list = state.notes.length
+          ? state.notes.map((n) => `
+              <div class="list-item">
+                <div style="flex:1;">
+                  <div style="font-weight:800; color:var(--gold-light);">${esc(n.title || "ملاحظة بدون عنوان")}</div>
+                  <div class="note-text">${esc(n.body)}</div>
+                  <div class="tile-sub" style="margin-top:4px;">${esc(n.date)}</div>
+                </div>
+                <button class="btn-ghost" onclick="deleteNote(${n.id})">حذف</button>
+              </div>
+            `).join("")
+          : `<div class="empty">لا توجد ملاحظات بعد</div>`;
+
+        panel.innerHTML = `
+          <div class="panel-head">
+            <div class="panel-title">📝 NOTAS (الملاحظات)</div>
+            <span class="badge">${state.notes.length} ملاحظات</span>
+          </div>
+          <input id="noteTitle" placeholder="عنوان الملاحظة (اختياري)..." />
+          <textarea id="noteBody" rows="3" placeholder="اكتب ملاحظتك هنا..."></textarea>
+          <button class="btn" onclick="addNote()">حفظ الملاحظة</button>
+          <div class="status-msg" id="msg"></div>
+          ${list}
+        `;
+      } else if (state.activeTab === "calc") {
+        const exprText = calcPrev !== null && calcOp ? `${calcPrev} ${calcOp}` : "";
+        panel.innerHTML = `
+          <div class="panel-head">
+            <div class="panel-title">🧮 CALCULADORA (الحاسبة)</div>
+            <span class="badge">جاهزة للعمل</span>
+          </div>
+          <div class="calc-display">
+            <div class="calc-expr">${esc(exprText)}</div>
+            <div class="calc-val">${esc(calcDisplay)}</div>
+          </div>
+          <div class="calc-grid">
+            <button class="calc-btn fn" onclick="calcClear()">C</button>
+            <button class="calc-btn fn" onclick="calcBack()">⌫</button>
+            <button class="calc-btn fn" onclick="calcPercent()">%</button>
+            <button class="calc-btn op" onclick="calcSetOp('÷')">÷</button>
+
+            <button class="calc-btn" onclick="calcNum('7')">7</button>
+            <button class="calc-btn" onclick="calcNum('8')">8</button>
+            <button class="calc-btn" onclick="calcNum('9')">9</button>
+            <button class="calc-btn op" onclick="calcSetOp('×')">×</button>
+
+            <button class="calc-btn" onclick="calcNum('4')">4</button>
+            <button class="calc-btn" onclick="calcNum('5')">5</button>
+            <button class="calc-btn" onclick="calcNum('6')">6</button>
+            <button class="calc-btn op" onclick="calcSetOp('-')">-</button>
+
+            <button class="calc-btn" onclick="calcNum('1')">1</button>
+            <button class="calc-btn" onclick="calcNum('2')">2</button>
+            <button class="calc-btn" onclick="calcNum('3')">3</button>
+            <button class="calc-btn op" onclick="calcSetOp('+')">+</button>
+
+            <button class="calc-btn zero" onclick="calcNum('0')">0</button>
+            <button class="calc-btn" onclick="calcDot()">.</button>
+            <button class="calc-btn eq" onclick="calcEquals()">=</button>
+          </div>
+        `;
+      } else if (state.activeTab === "calendar") {
+        const monthNames = [
+          "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+          "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+        ];
+        const firstDay = new Date(calYear, calMonth, 1).getDay(); // 0=Sun
+        const startOffset = (firstDay + 6) % 7; // Start week on Monday
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const todayKey = formatDateKey(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+
+        let cells = "";
+        for (let i = 0; i < startOffset; i++) {
+          cells += `<div class="cal-day empty-day"></div>`;
+        }
+        for (let d = 1; d <= daysInMonth; d++) {
+          const key = formatDateKey(calYear, calMonth, d);
+          const hasEvents = Array.isArray(state.events[key]) && state.events[key].length > 0;
+          const cls = [
+            "cal-day",
+            key === todayKey ? "today" : "",
+            key === selectedDateKey ? "selected" : ""
+          ].join(" ");
+          cells += `
+            <div class="${cls}" onclick="selectDate('${key}')">
+              ${d}
+              ${hasEvents ? '<div class="cal-dot"></div>' : ""}
+            </div>
+          `;
+        }
+
+        const dayEvents = state.events[selectedDateKey] || [];
+        const eventsHtml = dayEvents.length
+          ? dayEvents.map((ev) => `
+              <div class="list-item">
+                <div>${esc(ev.text)}</div>
+                <button class="btn-ghost" onclick="deleteEvent('${selectedDateKey}', ${ev.id})">حذف</button>
+              </div>
+            `).join("")
+          : `<div class="empty">لا توجد مواعيد في هذا اليوم</div>`;
+
+        panel.innerHTML = `
+          <div class="panel-head">
+            <div class="panel-title">📅 CALENDARIO (التقويم)</div>
+            <span class="badge">${esc(selectedDateKey)}</span>
+          </div>
+          <div class="cal-head">
+            <button class="btn-ghost" onclick="changeMonth(-1)">◀ السابق</button>
+            <div class="cal-month">${monthNames[calMonth]} ${calYear}</div>
+            <button class="btn-ghost" onclick="changeMonth(1)">التالي ▶</button>
+          </div>
+          <div class="cal-grid">
+            <div class="cal-dow">إثن</div>
+            <div class="cal-dow">ثلا</div>
+            <div class="cal-dow">أرب</div>
+            <div class="cal-dow">خمي</div>
+            <div class="cal-dow">جمع</div>
+            <div class="cal-dow">سبت</div>
+            <div class="cal-dow">أحد</div>
+            ${cells}
+          </div>
+          <input id="evText" placeholder="إضافة موعد ليوم ${esc(selectedDateKey)}..." />
+          <button class="btn" onclick="addEvent()">إضافة موعد</button>
+          <div class="status-msg" id="msg"></div>
+          ${eventsHtml}
+        `;
+      } else if (state.activeTab === "radar") {
         panel.innerHTML = `
           <div class="panel-head">
             <div class="panel-title">📡 LIFE RADAR</div>
@@ -519,6 +823,162 @@
       }
     }
 
+    /* Notes */
+    function addNote() {
+      const title = document.getElementById("noteTitle").value.trim();
+      const body = document.getElementById("noteBody").value.trim();
+      if (!title && !body) return;
+      state.notes.unshift({
+        id: Date.now(),
+        title,
+        body,
+        date: new Date().toLocaleString("ar-MA")
+      });
+      saveState(false);
+      renderPanel();
+      document.getElementById("msg").textContent = "تم حفظ الملاحظة.";
+    }
+
+    function deleteNote(id) {
+      state.notes = state.notes.filter((n) => n.id !== id);
+      saveState(false);
+      renderPanel();
+    }
+
+    /* Calculator (safe arithmetic, zero eval) */
+    function calcNum(d) {
+      if (calcDisplay === "خطأ" || calcResetNext) {
+        calcDisplay = d;
+        calcResetNext = false;
+      } else {
+        calcDisplay = calcDisplay === "0" ? d : calcDisplay + d;
+      }
+      renderPanel();
+    }
+
+    function calcDot() {
+      if (calcDisplay === "خطأ" || calcResetNext) {
+        calcDisplay = "0.";
+        calcResetNext = false;
+      } else if (!calcDisplay.includes(".")) {
+        calcDisplay += ".";
+      }
+      renderPanel();
+    }
+
+    function calcClear() {
+      calcDisplay = "0";
+      calcPrev = null;
+      calcOp = null;
+      calcResetNext = false;
+      renderPanel();
+    }
+
+    function calcBack() {
+      if (calcDisplay === "خطأ" || calcResetNext) {
+        calcDisplay = "0";
+        calcResetNext = false;
+      } else {
+        calcDisplay = calcDisplay.length > 1 ? calcDisplay.slice(0, -1) : "0";
+      }
+      renderPanel();
+    }
+
+    function calcPercent() {
+      const num = parseFloat(calcDisplay);
+      if (!Number.isFinite(num)) return;
+      calcDisplay = String(Number((num / 100).toPrecision(12)));
+      renderPanel();
+    }
+
+    function compute(a, b, op) {
+      if (op === "+") return a + b;
+      if (op === "-") return a - b;
+      if (op === "×") return a * b;
+      if (op === "÷") return b === 0 ? null : a / b;
+      return b;
+    }
+
+    function calcSetOp(op) {
+      const current = parseFloat(calcDisplay);
+      if (!Number.isFinite(current)) return;
+      if (calcPrev !== null && calcOp && !calcResetNext) {
+        const res = compute(calcPrev, current, calcOp);
+        if (res === null) {
+          calcDisplay = "خطأ";
+          calcPrev = null;
+          calcOp = null;
+          calcResetNext = true;
+          renderPanel();
+          return;
+        }
+        const clean = Number(res.toPrecision(12));
+        calcPrev = clean;
+        calcDisplay = String(clean);
+      } else {
+        calcPrev = current;
+      }
+      calcOp = op;
+      calcResetNext = true;
+      renderPanel();
+    }
+
+    function calcEquals() {
+      if (calcPrev === null || !calcOp) return;
+      const current = parseFloat(calcDisplay);
+      if (!Number.isFinite(current)) return;
+      const res = compute(calcPrev, current, calcOp);
+      if (res === null) {
+        calcDisplay = "خطأ";
+      } else {
+        calcDisplay = String(Number(res.toPrecision(12)));
+      }
+      calcPrev = null;
+      calcOp = null;
+      calcResetNext = true;
+      renderPanel();
+    }
+
+    /* Calendar */
+    function changeMonth(delta) {
+      calMonth += delta;
+      if (calMonth < 0) {
+        calMonth = 11;
+        calYear--;
+      } else if (calMonth > 11) {
+        calMonth = 0;
+        calYear++;
+      }
+      renderPanel();
+    }
+
+    function selectDate(key) {
+      selectedDateKey = key;
+      renderPanel();
+    }
+
+    function addEvent() {
+      const input = document.getElementById("evText");
+      const text = input.value.trim();
+      if (!text) return;
+      if (!Array.isArray(state.events[selectedDateKey])) {
+        state.events[selectedDateKey] = [];
+      }
+      state.events[selectedDateKey].unshift({ id: Date.now(), text });
+      saveState(false);
+      renderPanel();
+      document.getElementById("msg").textContent = "تمت إضافة الموعد.";
+    }
+
+    function deleteEvent(dateKey, id) {
+      if (!Array.isArray(state.events[dateKey])) return;
+      state.events[dateKey] = state.events[dateKey].filter((e) => e.id !== id);
+      if (state.events[dateKey].length === 0) delete state.events[dateKey];
+      saveState(false);
+      renderPanel();
+    }
+
+    /* Existing Modules */
     function saveRadar() {
       state.radar.gasoil = document.getElementById("rGasoil").value.trim();
       state.radar.gasolina = document.getElementById("rGasolina").value.trim();
@@ -578,6 +1038,8 @@
     function restoreSnapshot(id) {
       const target = state.snapshots.find((s) => s.id === id);
       if (!target || !target.data) return;
+      state.notes = JSON.parse(JSON.stringify(target.data.notes || []));
+      state.events = JSON.parse(JSON.stringify(target.data.events || {}));
       state.radar = { ...target.data.radar };
       state.vault = JSON.parse(JSON.stringify(target.data.vault || []));
       state.matches = JSON.parse(JSON.stringify(target.data.matches || []));
