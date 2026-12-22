@@ -4,7 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="CHARAFI HUB" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="apple-touch-icon" href="charafi-hub-icon.jpeg">
+  <link rel="icon" type="image/jpeg" href="charafi-hub-icon.jpeg">
   <title>CHARAFI HUB</title>
   <style>
     :root {
@@ -45,37 +48,69 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       background: linear-gradient(145deg, #17150e, #0d0d10);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 14px 16px;
+      padding: 12px 14px;
       margin-bottom: 22px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
     }
 
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .hub-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      border: 1px solid var(--gold);
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
+    }
+
+    .hub-badge img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
     .brand-title {
-      font-size: 1.25rem;
+      font-size: 1.18rem;
       font-weight: 800;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .brand-sub {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
       margin-top: 2px;
     }
 
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
     .refresh-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 12px;
       background: var(--gold-dim);
       border: 1px solid var(--border);
       color: var(--gold-light);
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -381,7 +416,6 @@
       margin-top: 4px;
     }
 
-    /* Calculator */
     .calc-wrap {
       flex: 1;
       display: flex;
@@ -452,7 +486,6 @@
       padding-left: 30px;
     }
 
-    /* Calendar */
     .cal-head {
       display: flex;
       justify-content: space-between;
@@ -521,11 +554,18 @@
 <body>
   <div class="home-screen">
     <header class="top-bar">
-      <div>
-        <div class="brand-title">CHARAFI HUB</div>
-        <div class="brand-sub">فتح مباشر لتطبيقات iPhone و Google</div>
+      <div class="brand-left">
+        <div class="hub-badge">
+          <img src="charafi-hub-icon.jpeg" alt="CHARAFI HUB" />
+        </div>
+        <div>
+          <div class="brand-title">CHARAFI HUB</div>
+          <div class="brand-sub">فتح مباشر لتطبيقات iPhone و Google</div>
+        </div>
       </div>
-      <button class="refresh-btn" onclick="location.reload()" title="تحديث الصفحة" aria-label="تحديث الصفحة">🔄</button>
+      <div class="top-actions">
+        <button class="refresh-btn" onclick="location.reload()" title="تحديث الصفحة" aria-label="تحديث الصفحة">🔄</button>
+      </div>
     </header>
 
     <div class="toast" id="toast"></div>
