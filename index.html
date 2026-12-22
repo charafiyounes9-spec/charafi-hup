@@ -86,7 +86,6 @@
       transform: rotate(180deg) scale(0.92);
     }
 
-    /* Section Containers */
     .section-box {
       background: rgba(18, 18, 22, 0.72);
       border: 1px solid rgba(212, 175, 55, 0.18);
@@ -155,16 +154,23 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       transition: transform 0.15s ease, opacity 0.15s ease;
+      overflow: hidden;
     }
 
     .g-grid .app-icon {
       width: 58px;
       height: 58px;
       border-radius: 15px;
-      font-size: 1.55rem;
+      background: #141419;
+      border-color: rgba(255, 255, 255, 0.12);
     }
 
-    /* Core App Icons */
+    .g-grid .app-icon svg {
+      width: 38px;
+      height: 38px;
+      display: block;
+    }
+
     .icon-notas {
       background: linear-gradient(145deg, #f3d678, #b88a18);
       color: #141108;
@@ -197,20 +203,6 @@
       color: #fff;
       line-height: 1;
     }
-
-    /* Google App Icons */
-    .g-chrome    { background: linear-gradient(145deg, #1e2a38, #11161d); }
-    .g-photos    { background: linear-gradient(145deg, #2a2232, #141118); }
-    .g-translate { background: linear-gradient(145deg, #1f54b8, #13367a); }
-    .g-gmail     { background: linear-gradient(145deg, #2c1616, #180c0c); }
-    .g-maps      { background: linear-gradient(145deg, #193122, #0d1a12); }
-    .g-youtube   { background: linear-gradient(145deg, #c62828, #7b1111); }
-    .g-drive     { background: linear-gradient(145deg, #1f2a22, #111813); }
-    .g-docs      { background: linear-gradient(145deg, #2660c4, #173c7d); }
-    .g-sheets    { background: linear-gradient(145deg, #1b8048, #0f4c2a); }
-    .g-keep      { background: linear-gradient(145deg, #d99f18, #9c6e0a); }
-    .g-meet      { background: linear-gradient(145deg, #19433d, #0d2622); }
-    .g-search    { background: linear-gradient(145deg, #23232c, #121216); border-color: var(--border); }
 
     .app-label {
       font-size: 0.72rem;
@@ -366,7 +358,6 @@
       margin-top: 6px;
     }
 
-    /* Fullscreen Calculator */
     .calc-wrap {
       flex: 1;
       display: flex;
@@ -437,7 +428,6 @@
       padding-left: 30px;
     }
 
-    /* Fullscreen Calendar */
     .cal-head {
       display: flex;
       justify-content: space-between;
@@ -508,12 +498,12 @@
     <header class="top-bar">
       <div>
         <div class="brand-title">CHARAFI HUB</div>
-        <div class="brand-sub">أدواتك وتطبيقاتك في مكان واحد</div>
+        <div class="brand-sub">فتح مباشر لتطبيقات iPhone و Google</div>
       </div>
       <button class="refresh-btn" onclick="location.reload()" title="تحديث الصفحة" aria-label="تحديث الصفحة">🔄</button>
     </header>
 
-    <!-- القسم الأول: تطبيقات الهاتف الأساسية -->
+    <!-- القسم الأول: تطبيقاتك الأساسية -->
     <section class="section-box">
       <div class="section-title">
         <span>📱 تطبيقاتك الأساسية</span>
@@ -540,70 +530,159 @@
       </div>
     </section>
 
-    <!-- القسم الثاني: تطبيقات Google بوحدهم -->
+    <!-- القسم الثاني: Google Apps (فتح مباشر للتطبيق بدون fallback للمتصفح) -->
     <section class="section-box">
       <div class="section-title">
         <span>🌐 Google Apps</span>
-        <span class="section-count">12 تطبيق</span>
+        <span class="section-count">فتح مباشر</span>
       </div>
       <div class="icons-grid g-grid">
-        <a class="app-icon-wrap" href="googlechrome://" onclick="fallbackOpen(event, 'googlechrome://', 'https://www.google.com/chrome/')">
-          <div class="app-icon g-chrome">🌐</div>
+        <!-- Chrome -->
+        <a class="app-icon-wrap" href="googlechrome://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <circle cx="24" cy="24" r="20" fill="#EA4335"/>
+              <path d="M24 4a20 20 0 0 1 17.3 10H24V4z" fill="#FBBC05"/>
+              <path d="M6.7 14A20 20 0 0 0 24 44l8.7-15L24 24 6.7 14z" fill="#34A853"/>
+              <circle cx="24" cy="24" r="8.5" fill="#4285F4"/>
+              <circle cx="24" cy="24" r="6.5" fill="#fff"/>
+            </svg>
+          </div>
           <span class="app-label">Chrome</span>
         </a>
 
-        <a class="app-icon-wrap" href="googlephotos://" onclick="fallbackOpen(event, 'googlephotos://', 'https://photos.google.com/')">
-          <div class="app-icon g-photos">🖼️</div>
+        <!-- Google Photos -->
+        <a class="app-icon-wrap" href="googlephotos://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <path d="M24 6c5.5 0 10 4.5 10 10v8H14v-8c0-5.5 4.5-10 10-10z" fill="#EA4335"/>
+              <path d="M42 24c0 5.5-4.5 10-10 10h-8V14h8c5.5 0 10 4.5 10 10z" fill="#FBBC05"/>
+              <path d="M24 42c-5.5 0-10-4.5-10-10v-8h20v8c0 5.5-4.5 10-10 10z" fill="#34A853"/>
+              <path d="M6 24c0-5.5 4.5-10 10-10h8v20h-8c-5.5 0-10-4.5-10-10z" fill="#4285F4"/>
+            </svg>
+          </div>
           <span class="app-label">Photos</span>
         </a>
 
-        <a class="app-icon-wrap" href="googletranslate://" onclick="fallbackOpen(event, 'googletranslate://', 'https://translate.google.com/')">
-          <div class="app-icon g-translate">文</div>
+        <!-- Google Translate -->
+        <a class="app-icon-wrap" href="googletranslate://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <rect x="6" y="8" width="24" height="24" rx="5" fill="#4285F4"/>
+              <rect x="18" y="16" width="24" height="24" rx="5" fill="#fff"/>
+              <text x="30" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#1a73e8">A</text>
+              <text x="18" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">文</text>
+            </svg>
+          </div>
           <span class="app-label">Translate</span>
         </a>
 
-        <a class="app-icon-wrap" href="googlegmail://" onclick="fallbackOpen(event, 'googlegmail://', 'https://mail.google.com/')">
-          <div class="app-icon g-gmail">✉️</div>
+        <!-- Gmail -->
+        <a class="app-icon-wrap" href="googlegmail://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <rect x="6" y="11" width="36" height="26" rx="4" fill="#fff"/>
+              <path d="M6 15l18 13 18-13" fill="none" stroke="#EA4335" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M6 15v22h6V21l12 9 12-9v16h6V15" fill="#EA4335"/>
+            </svg>
+          </div>
           <span class="app-label">Gmail</span>
         </a>
 
-        <a class="app-icon-wrap" href="comgooglemaps://" onclick="fallbackOpen(event, 'comgooglemaps://', 'https://maps.google.com/')">
-          <div class="app-icon g-maps">📍</div>
+        <!-- Maps -->
+        <a class="app-icon-wrap" href="comgooglemaps://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <path d="M24 6c-7.7 0-14 6.3-14 14 0 10.5 14 22 14 22s14-11.5 14-22c0-7.7-6.3-14-14-14z" fill="#34A853"/>
+              <circle cx="24" cy="20" r="5.5" fill="#fff"/>
+              <path d="M12 14l12 6 12-6" fill="none" stroke="#FBBC05" stroke-width="3"/>
+            </svg>
+          </div>
           <span class="app-label">Maps</span>
         </a>
 
-        <a class="app-icon-wrap" href="youtube://" onclick="fallbackOpen(event, 'youtube://', 'https://www.youtube.com/')">
-          <div class="app-icon g-youtube">▶️</div>
+        <!-- YouTube -->
+        <a class="app-icon-wrap" href="youtube://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <rect x="5" y="12" width="38" height="24" rx="7" fill="#FF0000"/>
+              <polygon points="21,18 31,24 21,30" fill="#fff"/>
+            </svg>
+          </div>
           <span class="app-label">YouTube</span>
         </a>
 
-        <a class="app-icon-wrap" href="googledrive://" onclick="fallbackOpen(event, 'googledrive://', 'https://drive.google.com/')">
-          <div class="app-icon g-drive">△</div>
+        <!-- Drive -->
+        <a class="app-icon-wrap" href="googledrive://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <polygon points="18,9 30,9 42,30 30,30" fill="#FBBC05"/>
+              <polygon points="6,30 18,9 24,19 12,40" fill="#34A853"/>
+              <polygon points="12,40 36,40 42,30 18,30" fill="#4285F4"/>
+            </svg>
+          </div>
           <span class="app-label">Drive</span>
         </a>
 
-        <a class="app-icon-wrap" href="googledocs://" onclick="fallbackOpen(event, 'googledocs://', 'https://docs.google.com/')">
-          <div class="app-icon g-docs">📄</div>
+        <!-- Docs -->
+        <a class="app-icon-wrap" href="googledocs://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <path d="M12 6h18l8 8v28a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#4285F4"/>
+              <rect x="15" y="21" width="18" height="2.5" rx="1" fill="#fff"/>
+              <rect x="15" y="27" width="18" height="2.5" rx="1" fill="#fff"/>
+              <rect x="15" y="33" width="12" height="2.5" rx="1" fill="#fff"/>
+            </svg>
+          </div>
           <span class="app-label">Docs</span>
         </a>
 
-        <a class="app-icon-wrap" href="googlesheets://" onclick="fallbackOpen(event, 'googlesheets://', 'https://sheets.google.com/')">
-          <div class="app-icon g-sheets">📊</div>
+        <!-- Sheets -->
+        <a class="app-icon-wrap" href="googlesheets://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <path d="M12 6h18l8 8v28a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#0F9D58"/>
+              <rect x="15" y="21" width="18" height="14" rx="1.5" fill="none" stroke="#fff" stroke-width="2.2"/>
+              <line x1="24" y1="21" x2="24" y2="35" stroke="#fff" stroke-width="2"/>
+              <line x1="15" y1="28" x2="33" y2="28" stroke="#fff" stroke-width="2"/>
+            </svg>
+          </div>
           <span class="app-label">Sheets</span>
         </a>
 
-        <a class="app-icon-wrap" href="comgooglekeep://" onclick="fallbackOpen(event, 'comgooglekeep://', 'https://keep.google.com/')">
-          <div class="app-icon g-keep">💡</div>
+        <!-- Keep -->
+        <a class="app-icon-wrap" href="comgooglekeep://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <path d="M12 6h18l8 8v28a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#FBBC05"/>
+              <circle cx="24" cy="25" r="6" fill="none" stroke="#fff" stroke-width="2.6"/>
+              <rect x="21.5" y="31.5" width="5" height="3.5" rx="1" fill="#fff"/>
+            </svg>
+          </div>
           <span class="app-label">Keep</span>
         </a>
 
-        <a class="app-icon-wrap" href="gmeet://" onclick="fallbackOpen(event, 'gmeet://', 'https://meet.google.com/')">
-          <div class="app-icon g-meet">📹</div>
+        <!-- Meet -->
+        <a class="app-icon-wrap" href="gmeet://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <rect x="8" y="13" width="22" height="22" rx="4" fill="#00897B"/>
+              <polygon points="30,20 40,14 40,34 30,28" fill="#00ACC1"/>
+            </svg>
+          </div>
           <span class="app-label">Meet</span>
         </a>
 
-        <a class="app-icon-wrap" href="googleapp://" onclick="fallbackOpen(event, 'googleapp://', 'https://www.google.com/')">
-          <div class="app-icon g-search">🔍</div>
+        <!-- Google App -->
+        <a class="app-icon-wrap" href="googleapp://">
+          <div class="app-icon">
+            <svg viewBox="0 0 48 48">
+              <path d="M43 24.5c0-1.5-.1-2.6-.4-3.8H24v7.2h10.9c-.2 1.8-1.4 4.5-4 6.3l6.2 4.8C40.7 35.7 43 30.6 43 24.5z" fill="#4285F4"/>
+              <path d="M24 44c5.4 0 9.9-1.8 13.2-4.9l-6.2-4.8c-1.7 1.2-4 2-7 2-5.3 0-9.8-3.5-11.4-8.4l-6.4 5C9.5 39.8 16.2 44 24 44z" fill="#34A853"/>
+              <path d="M12.6 31.5c-.4-1.2-.6-2.5-.6-3.8s.2-2.6.6-3.8l-6.4-5C4.8 21.1 4 24.2 4 27.7s.8 6.6 2.2 8.8l6.4-5z" fill="#FBBC05"/>
+              <path d="M24 15.8c3.7 0 6.2 1.6 7.7 3l5.7-5.6C33.9 10 29.4 8 24 8 16.2 8 9.5 12.4 6.2 18.9l6.4 5c1.6-4.9 6.1-8.1 11.4-8.1z" fill="#EA4335"/>
+            </svg>
+          </div>
           <span class="app-label">Google</span>
         </a>
       </div>
@@ -630,17 +709,6 @@
 
     const formatDateKey = (y, m, d) =>
       `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-
-    function fallbackOpen(e, appUrl, webUrl) {
-      e.preventDefault();
-      const start = Date.now();
-      window.location.href = appUrl;
-      setTimeout(() => {
-        if (Date.now() - start < 1500 && !document.hidden) {
-          window.location.href = webUrl;
-        }
-      }, 900);
-    }
 
     function loadState() {
       try {
