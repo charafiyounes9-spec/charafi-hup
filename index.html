@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>CHARAFI HUB</title>
@@ -10,16 +10,13 @@
     :root {
       --bg-main: #08080a;
       --bg-card: #121216;
-      --bg-card-2: #19191f;
       --gold: #d4af37;
       --gold-light: #f3d678;
       --gold-dim: rgba(212, 175, 55, 0.16);
-      --border: rgba(212, 175, 55, 0.24);
+      --border: rgba(212, 175, 55, 0.28);
       --text: #f5f5f7;
       --muted: #9e9ea8;
-      --danger: #ff4d4f;
       --success: #2ecc71;
-      --radius: 18px;
     }
 
     * {
@@ -30,36 +27,33 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #1b1608 0%, var(--bg-main) 55%);
+      background: radial-gradient(circle at top, #1b1608 0%, var(--bg-main) 60%);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Tahoma, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Tahoma, sans-serif;
       min-height: 100vh;
-      padding: 18px 14px 40px;
+      padding: env(safe-area-inset-top, 16px) 16px env(safe-area-inset-bottom, 24px);
     }
 
-    .app {
-      max-width: 520px;
+    .home-screen {
+      max-width: 480px;
       margin: 0 auto;
+      padding-top: 14px;
     }
 
-    .header {
-      background: linear-gradient(145deg, #17150e, #0d0d10);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-    }
-
-    .brand-row {
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      background: linear-gradient(145deg, #17150e, #0d0d10);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px 16px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
     }
 
     .brand-title {
-      font-size: 1.35rem;
+      font-size: 1.25rem;
       font-weight: 800;
       letter-spacing: 1px;
       background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
@@ -67,146 +61,186 @@
       -webkit-text-fill-color: transparent;
     }
 
-    .badge {
+    .brand-sub {
       font-size: 0.72rem;
-      color: var(--gold-light);
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .refresh-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: var(--gold-dim);
       border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .subtitle {
-      margin-top: 6px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .tile {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 13px 12px;
-      text-align: right;
+      color: var(--gold-light);
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.2s ease;
+    }
+
+    .refresh-btn:active {
+      transform: rotate(180deg) scale(0.92);
+    }
+
+    .icons-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px 14px;
+      justify-items: center;
+      padding: 8px 4px;
+    }
+
+    .app-icon-wrap {
       display: flex;
       flex-direction: column;
-      gap: 5px;
-    }
-
-    .tile:active {
-      transform: scale(0.98);
-    }
-
-    .tile.active {
-      background: linear-gradient(160deg, rgba(212, 175, 55, 0.18), var(--bg-card-2));
-      border-color: var(--gold);
-      box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.25);
-    }
-
-    .tile-top {
-      display: flex;
       align-items: center;
-      gap: 7px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      color: var(--gold-light);
-    }
-
-    .tile-sub {
-      font-size: 0.75rem;
-      color: var(--muted);
-      line-height: 1.35;
-    }
-
-    .panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
-    }
-
-    .panel-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
       gap: 8px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: var(--text);
+      width: 100%;
     }
 
-    .panel-title {
-      font-size: 1.02rem;
+    .app-icon-wrap:active .app-icon {
+      transform: scale(0.9);
+      opacity: 0.85;
+    }
+
+    .app-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .icon-notas {
+      background: linear-gradient(145deg, #f3d678, #b88a18);
+      color: #141108;
+    }
+
+    .icon-calc {
+      background: linear-gradient(145deg, #2a2a32, #121216);
+      border-color: var(--border);
+    }
+
+    .icon-cal {
+      background: linear-gradient(145deg, #1d1b14, #0f0f12);
+      border-color: var(--border);
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .cal-icon-month {
+      font-size: 0.62rem;
       font-weight: 800;
       color: var(--gold-light);
+      letter-spacing: 0.5px;
+      line-height: 1;
+      margin-bottom: 2px;
     }
 
-    .info-box {
-      background: var(--bg-card-2);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 12px;
-      margin-bottom: 10px;
+    .cal-icon-day {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
     }
 
-    .info-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 6px 0;
-      font-size: 0.88rem;
-    }
-
-    .info-row + .info-row {
-      border-top: 1px dashed rgba(255, 255, 255, 0.07);
-    }
-
-    .label {
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
-    .val {
-      font-weight: 700;
+    .app-label {
+      font-size: 0.78rem;
+      font-weight: 600;
       color: var(--text);
     }
 
-    .live-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--danger);
-      margin-left: 5px;
-      box-shadow: 0 0 8px var(--danger);
+    .fullscreen-app {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #171307 0%, var(--bg-main) 55%);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      padding: env(safe-area-inset-top, 14px) 14px env(safe-area-inset-bottom, 20px);
+      overflow-y: auto;
     }
 
-    input, select, textarea {
+    .fullscreen-app.open {
+      display: flex;
+      animation: appOpen 0.2s ease;
+    }
+
+    @keyframes appOpen {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .app-header {
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 4px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .back-btn {
+      background: var(--gold-dim);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .app-header-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .app-body {
+      max-width: 520px;
+      width: 100%;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    input, textarea {
       width: 100%;
       background: #0c0c10;
       color: var(--text);
       border: 1px solid rgba(212, 175, 55, 0.28);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
       margin-bottom: 10px;
       outline: none;
       font-family: inherit;
     }
 
-    input:focus, select:focus, textarea:focus {
+    input:focus, textarea:focus {
       border-color: var(--gold);
     }
 
@@ -215,10 +249,11 @@
       color: #111;
       font-weight: 800;
       border: none;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 0.88rem;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
       cursor: pointer;
+      width: 100%;
     }
 
     .btn-ghost {
@@ -227,9 +262,10 @@
       border: 1px solid var(--border);
       font-weight: 700;
       border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 0.82rem;
+      padding: 7px 12px;
+      font-size: 0.8rem;
       cursor: pointer;
+      white-space: nowrap;
     }
 
     .list-item {
@@ -237,23 +273,23 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
-      background: #0d0d11;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-top: 8px;
-      font-size: 0.85rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
+      font-size: 0.88rem;
     }
 
     .empty {
       text-align: center;
       color: var(--muted);
-      font-size: 0.85rem;
-      padding: 18px 10px;
-      background: #0d0d11;
-      border: 1px dashed rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      margin-top: 8px;
+      font-size: 0.88rem;
+      padding: 26px 12px;
+      background: var(--bg-card);
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      margin-top: 12px;
     }
 
     .status-msg {
@@ -261,119 +297,126 @@
       font-size: 0.8rem;
       color: var(--success);
       min-height: 18px;
+      text-align: center;
     }
 
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .note-text {
+      white-space: pre-wrap;
+      line-height: 1.5;
+      margin-top: 4px;
+      color: var(--text);
     }
 
-    /* Calculator */
+    .note-date {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .calc-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: 10px;
+    }
+
     .calc-display {
-      background: #09090d;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 16px;
       text-align: left;
       direction: ltr;
-      margin-bottom: 12px;
+      padding: 16px 10px 20px;
+      margin-bottom: 8px;
     }
 
     .calc-expr {
-      font-size: 0.82rem;
+      font-size: 1rem;
       color: var(--muted);
-      min-height: 18px;
-      word-break: break-all;
+      min-height: 22px;
     }
 
     .calc-val {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--gold-light);
+      font-size: 3.4rem;
+      font-weight: 700;
+      color: #fff;
       overflow-x: auto;
       white-space: nowrap;
+      line-height: 1.15;
     }
 
     .calc-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 9px;
+      gap: 12px;
       direction: ltr;
     }
 
     .calc-btn {
-      background: #1b1b22;
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 14px;
-      padding: 15px 0;
-      font-size: 1.15rem;
-      font-weight: 700;
+      background: #1e1e24;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      height: 74px;
+      font-size: 1.65rem;
+      font-weight: 600;
       cursor: pointer;
     }
 
     .calc-btn:active {
-      transform: scale(0.95);
+      filter: brightness(1.3);
+      transform: scale(0.96);
     }
 
     .calc-btn.op {
-      background: var(--gold-dim);
-      color: var(--gold-light);
-      border-color: var(--border);
-    }
-
-    .calc-btn.eq {
-      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      background: linear-gradient(145deg, var(--gold), #b98f1f);
       color: #111;
-      border: none;
+      font-size: 1.85rem;
     }
 
     .calc-btn.fn {
-      background: #25252e;
+      background: #3a3a44;
       color: #fff;
     }
 
     .calc-btn.zero {
       grid-column: span 2;
+      text-align: left;
+      padding-left: 30px;
     }
 
-    /* Calendar */
     .cal-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
 
     .cal-month {
       font-weight: 800;
       color: var(--gold-light);
-      font-size: 0.98rem;
+      font-size: 1.05rem;
     }
 
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 5px;
+      gap: 6px;
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 16px;
     }
 
     .cal-dow {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--muted);
-      padding: 4px 0;
+      padding: 6px 0;
     }
 
     .cal-day {
-      background: #0d0d11;
+      background: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 10px;
-      padding: 8px 0;
-      font-size: 0.84rem;
+      border-radius: 12px;
+      padding: 10px 0;
+      font-size: 0.9rem;
       cursor: pointer;
-      position: relative;
       color: var(--text);
     }
 
@@ -401,118 +444,78 @@
       height: 5px;
       background: var(--gold);
       border-radius: 50%;
-      margin: 2px auto 0;
-    }
-
-    .note-text {
-      white-space: pre-wrap;
-      line-height: 1.45;
-      color: var(--text);
-      margin-top: 3px;
+      margin: 3px auto 0;
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header class="header">
-      <div class="brand-row">
+  <div class="home-screen">
+    <header class="top-bar">
+      <div>
         <div class="brand-title">CHARAFI HUB</div>
-        <span class="badge" id="tmBadge">⏳ 0 نسخ محفوظة</span>
+        <div class="brand-sub">اضغط على أي تطبيق لفتحه فالشاشة كاملة</div>
       </div>
-      <p class="subtitle">كل أدواتك وتطبيقاتك الأساسية في مكان واحد</p>
+      <button class="refresh-btn" onclick="location.reload()" title="تحديث الصفحة" aria-label="تحديث الصفحة">🔄</button>
     </header>
 
-    <section class="grid" aria-label="الوحدات والتطبيقات">
-      <button class="tile active" data-tab="notes" onclick="switchTab('notes')">
-        <div class="tile-top"><span>📝</span><span>NOTAS</span></div>
-        <div class="tile-sub">ملاحظات سريعة محفوظة</div>
+    <main class="icons-grid">
+      <button class="app-icon-wrap" onclick="openApp('notes')">
+        <div class="app-icon icon-notas">📝</div>
+        <span class="app-label">Notas</span>
       </button>
 
-      <button class="tile" data-tab="calc" onclick="switchTab('calc')">
-        <div class="tile-top"><span>🧮</span><span>CALCULADORA</span></div>
-        <div class="tile-sub">حاسبة دقيقة 100%</div>
+      <button class="app-icon-wrap" onclick="openApp('calc')">
+        <div class="app-icon icon-calc">🧮</div>
+        <span class="app-label">Calculadora</span>
       </button>
 
-      <button class="tile" data-tab="calendar" onclick="switchTab('calendar')">
-        <div class="tile-top"><span>📅</span><span>CALENDARIO</span></div>
-        <div class="tile-sub">التقويم والمواعيد</div>
+      <button class="app-icon-wrap" onclick="openApp('calendar')">
+        <div class="app-icon icon-cal">
+          <span class="cal-icon-month" id="iconMonth">DEC</span>
+          <span class="cal-icon-day" id="iconDay">22</span>
+        </div>
+        <span class="app-label">Calendario</span>
       </button>
-
-      <button class="tile" data-tab="radar" onclick="switchTab('radar')">
-        <div class="tile-top"><span>📡</span><span>LIFE RADAR</span></div>
-        <div class="tile-sub">⛽ مازوت وليصانص · 🌦️ طقس</div>
-      </button>
-
-      <button class="tile" data-tab="vault" onclick="switchTab('vault')">
-        <div class="tile-top"><span>🔐</span><span>SECRET VAULT</span></div>
-        <div class="tile-sub">📁 جواز سفر · CV · Diploma</div>
-      </button>
-
-      <button class="tile" data-tab="match" onclick="switchTab('match')">
-        <div class="tile-top"><span>MATCH CENTER</span></div>
-        <div class="tile-sub"><span class="live-dot"></span>النتائج · المباريات · مباشر</div>
-      </button>
-
-      <button class="tile" data-tab="timemachine" onclick="switchTab('timemachine')">
-        <div class="tile-top"><span>⏳</span><span>TIME MACHINE</span></div>
-        <div class="tile-sub" id="tmSub">0 نسخ محفوظة · استرجاع آمن</div>
-      </button>
-
-      <button class="tile" data-tab="translator" onclick="switchTab('translator')">
-        <div class="tile-top"><span>🌍</span><span>TRANSLATOR</span></div>
-        <div class="tile-sub">🎤 دارجة · إسبانية</div>
-      </button>
-    </section>
-
-    <main class="panel" id="panel"></main>
+    </main>
   </div>
 
-  <script>
-    const STORAGE_KEY = "CHARAFI_HUB_APPS_V2";
+  <section class="fullscreen-app" id="fullApp" aria-hidden="true">
+    <div class="app-header">
+      <button class="back-btn" onclick="closeApp()">‹ الرئيسية</button>
+      <div class="app-header-title" id="appTitle"></div>
+      <button class="refresh-btn" onclick="location.reload()" title="تحديث الصفحة" aria-label="تحديث الصفحة" style="width:36px;height:36px;font-size:1rem;">🔄</button>
+    </div>
+    <div class="app-body" id="appBody"></div>
+  </section>
 
+  <script>
+    const STORAGE_KEY = "CHARAFI_HUB_IPHONE_V1";
     const todayObj = new Date();
+    const shortMonths = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+    document.getElementById("iconMonth").textContent = shortMonths[todayObj.getMonth()];
+    document.getElementById("iconDay").textContent = todayObj.getDate();
+
     const formatDateKey = (y, m, d) =>
       `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-
-    const defaultState = {
-      activeTab: "notes",
-      notes: [],
-      events: {}, // { "YYYY-MM-DD": [ { id, text } ] }
-      radar: { gasoil: "", gasolina: "", weather: "" },
-      vault: [],
-      matches: [],
-      translator: { darija: "", spanish: "" },
-      snapshots: []
-    };
-
-    function cloneDefault() {
-      return JSON.parse(JSON.stringify(defaultState));
-    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return cloneDefault();
+        if (!raw) return { notes: [], events: {} };
         const parsed = JSON.parse(raw);
         return {
-          ...cloneDefault(),
-          ...parsed,
-          radar: { ...defaultState.radar, ...(parsed.radar || {}) },
-          translator: { ...defaultState.translator, ...(parsed.translator || {}) },
           notes: Array.isArray(parsed.notes) ? parsed.notes : [],
-          events: parsed.events && typeof parsed.events === "object" ? parsed.events : {},
-          vault: Array.isArray(parsed.vault) ? parsed.vault : [],
-          matches: Array.isArray(parsed.matches) ? parsed.matches : [],
-          snapshots: Array.isArray(parsed.snapshots) ? parsed.snapshots : []
+          events: parsed.events && typeof parsed.events === "object" ? parsed.events : {}
         };
       } catch {
-        return cloneDefault();
+        return { notes: [], events: {} };
       }
     }
 
     let state = loadState();
+    let currentApp = null;
 
-    // Runtime state for Calendar & Calculator
     let calYear = todayObj.getFullYear();
     let calMonth = todayObj.getMonth();
     let selectedDateKey = formatDateKey(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
@@ -522,118 +525,99 @@
     let calcOp = null;
     let calcResetNext = false;
 
-    function saveState(createSnapshot = false, note = "نسخة يدوية") {
-      if (createSnapshot) {
-        state.snapshots.unshift({
-          id: "snap-" + Date.now(),
-          savedAt: new Date().toLocaleString("ar-MA"),
-          note,
-          data: {
-            notes: JSON.parse(JSON.stringify(state.notes)),
-            events: JSON.parse(JSON.stringify(state.events)),
-            radar: { ...state.radar },
-            vault: JSON.parse(JSON.stringify(state.vault)),
-            matches: JSON.parse(JSON.stringify(state.matches)),
-            translator: { ...state.translator }
-          }
-        });
-        state.snapshots = state.snapshots.slice(0, 15);
-      }
+    function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {
-        // Ignore quota errors cleanly
-      }
-      updateTimeMachineLabels();
+      } catch {}
     }
 
-    function updateTimeMachineLabels() {
-      const count = state.snapshots.length;
-      document.getElementById("tmBadge").textContent = `⏳ ${count} نسخ محفوظة`;
-      document.getElementById("tmSub").textContent = `${count} نسخ محفوظة · استرجاع آمن`;
+    function openApp(appName) {
+      currentApp = appName;
+      const titles = {
+        notes: "📝 Notas",
+        calc: "🧮 Calculadora",
+        calendar: "📅 Calendario"
+      };
+      document.getElementById("appTitle").textContent = titles[appName] || "";
+      const fullApp = document.getElementById("fullApp");
+      fullApp.classList.add("open");
+      fullApp.setAttribute("aria-hidden", "false");
+      renderCurrentApp();
     }
 
-    function switchTab(tab) {
-      state.activeTab = tab;
-      saveState(false);
-      document.querySelectorAll(".tile").forEach((el) => {
-        el.classList.toggle("active", el.dataset.tab === tab);
-      });
-      renderPanel();
+    function closeApp() {
+      currentApp = null;
+      const fullApp = document.getElementById("fullApp");
+      fullApp.classList.remove("open");
+      fullApp.setAttribute("aria-hidden", "true");
     }
 
-    function renderPanel() {
-      const panel = document.getElementById("panel");
+    function renderCurrentApp() {
+      const body = document.getElementById("appBody");
 
-      if (state.activeTab === "notes") {
+      if (currentApp === "notes") {
         const list = state.notes.length
           ? state.notes.map((n) => `
               <div class="list-item">
                 <div style="flex:1;">
-                  <div style="font-weight:800; color:var(--gold-light);">${esc(n.title || "ملاحظة بدون عنوان")}</div>
+                  <div style="font-weight:800; color:var(--gold-light);">${esc(n.title || "ملاحظة")}</div>
                   <div class="note-text">${esc(n.body)}</div>
-                  <div class="tile-sub" style="margin-top:4px;">${esc(n.date)}</div>
+                  <div class="note-date">${esc(n.date)}</div>
                 </div>
                 <button class="btn-ghost" onclick="deleteNote(${n.id})">حذف</button>
               </div>
             `).join("")
           : `<div class="empty">لا توجد ملاحظات بعد</div>`;
 
-        panel.innerHTML = `
-          <div class="panel-head">
-            <div class="panel-title">📝 NOTAS (الملاحظات)</div>
-            <span class="badge">${state.notes.length} ملاحظات</span>
-          </div>
-          <input id="noteTitle" placeholder="عنوان الملاحظة (اختياري)..." />
-          <textarea id="noteBody" rows="3" placeholder="اكتب ملاحظتك هنا..."></textarea>
+        body.innerHTML = `
+          <input id="noteTitle" placeholder="عنوان الملاحظة..." />
+          <textarea id="noteBody" rows="4" placeholder="اكتب ملاحظتك هنا..."></textarea>
           <button class="btn" onclick="addNote()">حفظ الملاحظة</button>
           <div class="status-msg" id="msg"></div>
           ${list}
         `;
-      } else if (state.activeTab === "calc") {
+      } else if (currentApp === "calc") {
         const exprText = calcPrev !== null && calcOp ? `${calcPrev} ${calcOp}` : "";
-        panel.innerHTML = `
-          <div class="panel-head">
-            <div class="panel-title">🧮 CALCULADORA (الحاسبة)</div>
-            <span class="badge">جاهزة للعمل</span>
-          </div>
-          <div class="calc-display">
-            <div class="calc-expr">${esc(exprText)}</div>
-            <div class="calc-val">${esc(calcDisplay)}</div>
-          </div>
-          <div class="calc-grid">
-            <button class="calc-btn fn" onclick="calcClear()">C</button>
-            <button class="calc-btn fn" onclick="calcBack()">⌫</button>
-            <button class="calc-btn fn" onclick="calcPercent()">%</button>
-            <button class="calc-btn op" onclick="calcSetOp('÷')">÷</button>
+        body.innerHTML = `
+          <div class="calc-wrap">
+            <div class="calc-display">
+              <div class="calc-expr">${esc(exprText)}</div>
+              <div class="calc-val">${esc(calcDisplay)}</div>
+            </div>
+            <div class="calc-grid">
+              <button class="calc-btn fn" onclick="calcClear()">C</button>
+              <button class="calc-btn fn" onclick="calcBack()">⌫</button>
+              <button class="calc-btn fn" onclick="calcPercent()">%</button>
+              <button class="calc-btn op" onclick="calcSetOp('÷')">÷</button>
 
-            <button class="calc-btn" onclick="calcNum('7')">7</button>
-            <button class="calc-btn" onclick="calcNum('8')">8</button>
-            <button class="calc-btn" onclick="calcNum('9')">9</button>
-            <button class="calc-btn op" onclick="calcSetOp('×')">×</button>
+              <button class="calc-btn" onclick="calcNum('7')">7</button>
+              <button class="calc-btn" onclick="calcNum('8')">8</button>
+              <button class="calc-btn" onclick="calcNum('9')">9</button>
+              <button class="calc-btn op" onclick="calcSetOp('×')">×</button>
 
-            <button class="calc-btn" onclick="calcNum('4')">4</button>
-            <button class="calc-btn" onclick="calcNum('5')">5</button>
-            <button class="calc-btn" onclick="calcNum('6')">6</button>
-            <button class="calc-btn op" onclick="calcSetOp('-')">-</button>
+              <button class="calc-btn" onclick="calcNum('4')">4</button>
+              <button class="calc-btn" onclick="calcNum('5')">5</button>
+              <button class="calc-btn" onclick="calcNum('6')">6</button>
+              <button class="calc-btn op" onclick="calcSetOp('-')">-</button>
 
-            <button class="calc-btn" onclick="calcNum('1')">1</button>
-            <button class="calc-btn" onclick="calcNum('2')">2</button>
-            <button class="calc-btn" onclick="calcNum('3')">3</button>
-            <button class="calc-btn op" onclick="calcSetOp('+')">+</button>
+              <button class="calc-btn" onclick="calcNum('1')">1</button>
+              <button class="calc-btn" onclick="calcNum('2')">2</button>
+              <button class="calc-btn" onclick="calcNum('3')">3</button>
+              <button class="calc-btn op" onclick="calcSetOp('+')">+</button>
 
-            <button class="calc-btn zero" onclick="calcNum('0')">0</button>
-            <button class="calc-btn" onclick="calcDot()">.</button>
-            <button class="calc-btn eq" onclick="calcEquals()">=</button>
+              <button class="calc-btn zero" onclick="calcNum('0')">0</button>
+              <button class="calc-btn" onclick="calcDot()">.</button>
+              <button class="calc-btn op" onclick="calcEquals()">=</button>
+            </div>
           </div>
         `;
-      } else if (state.activeTab === "calendar") {
+      } else if (currentApp === "calendar") {
         const monthNames = [
           "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
           "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
         ];
-        const firstDay = new Date(calYear, calMonth, 1).getDay(); // 0=Sun
-        const startOffset = (firstDay + 6) % 7; // Start week on Monday
+        const firstDay = new Date(calYear, calMonth, 1).getDay();
+        const startOffset = (firstDay + 6) % 7;
         const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
         const todayKey = formatDateKey(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
 
@@ -665,13 +649,9 @@
                 <button class="btn-ghost" onclick="deleteEvent('${selectedDateKey}', ${ev.id})">حذف</button>
               </div>
             `).join("")
-          : `<div class="empty">لا توجد مواعيد في هذا اليوم</div>`;
+          : `<div class="empty">لا توجد مواعيد ليوم ${esc(selectedDateKey)}</div>`;
 
-        panel.innerHTML = `
-          <div class="panel-head">
-            <div class="panel-title">📅 CALENDARIO (التقويم)</div>
-            <span class="badge">${esc(selectedDateKey)}</span>
-          </div>
+        body.innerHTML = `
           <div class="cal-head">
             <button class="btn-ghost" onclick="changeMonth(-1)">◀ السابق</button>
             <div class="cal-month">${monthNames[calMonth]} ${calYear}</div>
@@ -692,138 +672,9 @@
           <div class="status-msg" id="msg"></div>
           ${eventsHtml}
         `;
-      } else if (state.activeTab === "radar") {
-        panel.innerHTML = `
-          <div class="panel-head">
-            <div class="panel-title">📡 LIFE RADAR</div>
-            <span class="badge">⛽ مازوت وليصانص · 🌦️ طقس</span>
-          </div>
-          <div class="info-box">
-            <div class="info-row"><span class="label">⛽ مازوت (Gasoil)</span><span class="val">${esc(state.radar.gasoil || "—")}</span></div>
-            <div class="info-row"><span class="label">⛽ ليصانص (Gasolina)</span><span class="val">${esc(state.radar.gasolina || "—")}</span></div>
-            <div class="info-row"><span class="label">🌦️ الطقس</span><span class="val">${esc(state.radar.weather || "—")}</span></div>
-          </div>
-          <input id="rGasoil" placeholder="أدخل ثمن المازوت..." value="${esc(state.radar.gasoil)}" />
-          <input id="rGasolina" placeholder="أدخل ثمن الليصانص..." value="${esc(state.radar.gasolina)}" />
-          <input id="rWeather" placeholder="أدخل حالة الطقس..." value="${esc(state.radar.weather)}" />
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn" onclick="saveRadar()">حفظ الرادار</button>
-            <button class="btn-ghost" onclick="clearRadar()">تفريغ</button>
-          </div>
-          <div class="status-msg" id="msg"></div>
-        `;
-      } else if (state.activeTab === "vault") {
-        const itemsHtml = state.vault.length
-          ? state.vault.map((doc) => `
-              <div class="list-item">
-                <div><strong>${esc(doc.type)}</strong> — ${esc(doc.title)}</div>
-                <button class="btn-ghost" onclick="removeDoc(${doc.id})">حذف</button>
-              </div>
-            `).join("")
-          : `<div class="empty">الخزنة فارغة حالياً</div>`;
-
-        panel.innerHTML = `
-          <div class="panel-head">
-            <div class="panel-title">🔐 SECRET VAULT</div>
-            <span class="badge">📁 جواز سفر · CV · Diploma</span>
-          </div>
-          <select id="vType">
-            <option value="جواز سفر">جواز سفر</option>
-            <option value="CV">CV</option>
-            <option value="Diploma">Diploma</option>
-          </select>
-          <input id="vTitle" placeholder="اسم أو مرجع الوثيقة..." />
-          <button class="btn" onclick="addDoc()">إضافة للخزنة</button>
-          <div class="status-msg" id="msg"></div>
-          ${itemsHtml}
-        `;
-      } else if (state.activeTab === "match") {
-        const rows = state.matches.length
-          ? state.matches.map((m) => `
-              <div class="info-box">
-                <div class="info-row">
-                  <span class="val">${esc(m.teamA)}</span>
-                  <span class="badge">${esc(m.score || "0 - 0")}</span>
-                  <span class="val">${esc(m.teamB)}</span>
-                </div>
-                <div class="info-row">
-                  <span class="label">الحالة</span>
-                  <span class="val">${m.status === "مباشر" ? '<span class="live-dot"></span>' : ""}${esc(m.status)}</span>
-                </div>
-                <div style="margin-top:8px; text-align:left;">
-                  <button class="btn-ghost" onclick="removeMatch(${m.id})">حذف</button>
-                </div>
-              </div>
-            `).join("")
-          : `<div class="empty">لا توجد مباريات مسجلة</div>`;
-
-        panel.innerHTML = `
-          <div class="panel-head">
-            <div class="panel-title">MATCH CENTER</div>
-            <span class="badge"><span class="live-dot"></span>النتائج · المباريات · مباشر</span>
-          </div>
-          <div class="row-2">
-            <input id="mTeamA" placeholder="الفريق الأول" />
-            <input id="mTeamB" placeholder="الفريق الثاني" />
-          </div>
-          <div class="row-2">
-            <input id="mScore" placeholder="النتيجة (مثال: 1 - 0)" />
-            <select id="mStatus">
-              <option value="مباشر">مباشر</option>
-              <option value="النتيجة">النتيجة</option>
-              <option value="قادمة">قادمة</option>
-            </select>
-          </div>
-          <button class="btn" onclick="addMatch()">إضافة مباراة</button>
-          <div class="status-msg" id="msg"></div>
-          ${rows}
-        `;
-      } else if (state.activeTab === "timemachine") {
-        const snaps = state.snapshots.length
-          ? state.snapshots.map((s, idx) => `
-              <div class="list-item">
-                <div>
-                  <div><strong>نسخة #${state.snapshots.length - idx}</strong> · ${esc(s.note)}</div>
-                  <div class="tile-sub">${esc(s.savedAt)}</div>
-                </div>
-                <button class="btn-ghost" onclick="restoreSnapshot('${s.id}')">استرجاع</button>
-              </div>
-            `).join("")
-          : `<div class="empty">لا توجد نسخ محفوظة بعد</div>`;
-
-        panel.innerHTML = `
-          <div class="panel-head">
-            <div class="panel-title">⏳ TIME MACHINE</div>
-            <span class="badge">${state.snapshots.length} نسخ محفوظة · استرجاع آمن</span>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn" onclick="createManualSnapshot()">حفظ نسخة الآن</button>
-            <button class="btn-ghost" onclick="wipeAllData()">تفريغ كل التطبيق</button>
-          </div>
-          <div class="status-msg" id="msg"></div>
-          ${snaps}
-        `;
-      } else if (state.activeTab === "translator") {
-        panel.innerHTML = `
-          <div class="panel-head">
-            <div class="panel-title">🌍 TRANSLATOR</div>
-            <span class="badge">🎤 دارجة · إسبانية</span>
-          </div>
-          <label class="label">الدارجة / العربية</label>
-          <textarea id="tDarija" rows="2" placeholder="اكتب أو انطق...">${esc(state.translator.darija)}</textarea>
-          <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-            <button class="btn" onclick="saveTranslation()">حفظ النص</button>
-            <button class="btn-ghost" onclick="voiceInput()">🎤 إملاء صوتي</button>
-            <button class="btn-ghost" onclick="clearTranslation()">مسح</button>
-          </div>
-          <label class="label">الترجمة الإسبانية (Español)</label>
-          <textarea id="tSpanish" rows="2" placeholder="اكتب أو الصق الترجمة...">${esc(state.translator.spanish)}</textarea>
-          <div class="status-msg" id="msg"></div>
-        `;
       }
     }
 
-    /* Notes */
     function addNote() {
       const title = document.getElementById("noteTitle").value.trim();
       const body = document.getElementById("noteBody").value.trim();
@@ -834,18 +685,17 @@
         body,
         date: new Date().toLocaleString("ar-MA")
       });
-      saveState(false);
-      renderPanel();
+      saveState();
+      renderCurrentApp();
       document.getElementById("msg").textContent = "تم حفظ الملاحظة.";
     }
 
     function deleteNote(id) {
       state.notes = state.notes.filter((n) => n.id !== id);
-      saveState(false);
-      renderPanel();
+      saveState();
+      renderCurrentApp();
     }
 
-    /* Calculator (safe arithmetic, zero eval) */
     function calcNum(d) {
       if (calcDisplay === "خطأ" || calcResetNext) {
         calcDisplay = d;
@@ -853,7 +703,7 @@
       } else {
         calcDisplay = calcDisplay === "0" ? d : calcDisplay + d;
       }
-      renderPanel();
+      renderCurrentApp();
     }
 
     function calcDot() {
@@ -863,7 +713,7 @@
       } else if (!calcDisplay.includes(".")) {
         calcDisplay += ".";
       }
-      renderPanel();
+      renderCurrentApp();
     }
 
     function calcClear() {
@@ -871,7 +721,7 @@
       calcPrev = null;
       calcOp = null;
       calcResetNext = false;
-      renderPanel();
+      renderCurrentApp();
     }
 
     function calcBack() {
@@ -881,14 +731,14 @@
       } else {
         calcDisplay = calcDisplay.length > 1 ? calcDisplay.slice(0, -1) : "0";
       }
-      renderPanel();
+      renderCurrentApp();
     }
 
     function calcPercent() {
       const num = parseFloat(calcDisplay);
       if (!Number.isFinite(num)) return;
       calcDisplay = String(Number((num / 100).toPrecision(12)));
-      renderPanel();
+      renderCurrentApp();
     }
 
     function compute(a, b, op) {
@@ -909,7 +759,7 @@
           calcPrev = null;
           calcOp = null;
           calcResetNext = true;
-          renderPanel();
+          renderCurrentApp();
           return;
         }
         const clean = Number(res.toPrecision(12));
@@ -920,7 +770,7 @@
       }
       calcOp = op;
       calcResetNext = true;
-      renderPanel();
+      renderCurrentApp();
     }
 
     function calcEquals() {
@@ -928,18 +778,13 @@
       const current = parseFloat(calcDisplay);
       if (!Number.isFinite(current)) return;
       const res = compute(calcPrev, current, calcOp);
-      if (res === null) {
-        calcDisplay = "خطأ";
-      } else {
-        calcDisplay = String(Number(res.toPrecision(12)));
-      }
+      calcDisplay = res === null ? "خطأ" : String(Number(res.toPrecision(12)));
       calcPrev = null;
       calcOp = null;
       calcResetNext = true;
-      renderPanel();
+      renderCurrentApp();
     }
 
-    /* Calendar */
     function changeMonth(delta) {
       calMonth += delta;
       if (calMonth < 0) {
@@ -949,24 +794,23 @@
         calMonth = 0;
         calYear++;
       }
-      renderPanel();
+      renderCurrentApp();
     }
 
     function selectDate(key) {
       selectedDateKey = key;
-      renderPanel();
+      renderCurrentApp();
     }
 
     function addEvent() {
-      const input = document.getElementById("evText");
-      const text = input.value.trim();
+      const text = document.getElementById("evText").value.trim();
       if (!text) return;
       if (!Array.isArray(state.events[selectedDateKey])) {
         state.events[selectedDateKey] = [];
       }
       state.events[selectedDateKey].unshift({ id: Date.now(), text });
-      saveState(false);
-      renderPanel();
+      saveState();
+      renderCurrentApp();
       document.getElementById("msg").textContent = "تمت إضافة الموعد.";
     }
 
@@ -974,123 +818,8 @@
       if (!Array.isArray(state.events[dateKey])) return;
       state.events[dateKey] = state.events[dateKey].filter((e) => e.id !== id);
       if (state.events[dateKey].length === 0) delete state.events[dateKey];
-      saveState(false);
-      renderPanel();
-    }
-
-    /* Existing Modules */
-    function saveRadar() {
-      state.radar.gasoil = document.getElementById("rGasoil").value.trim();
-      state.radar.gasolina = document.getElementById("rGasolina").value.trim();
-      state.radar.weather = document.getElementById("rWeather").value.trim();
-      saveState(true, "تحديث الرادار");
-      renderPanel();
-      document.getElementById("msg").textContent = "تم الحفظ.";
-    }
-
-    function clearRadar() {
-      state.radar = { gasoil: "", gasolina: "", weather: "" };
-      saveState(false);
-      renderPanel();
-      document.getElementById("msg").textContent = "تم تفريغ الرادار.";
-    }
-
-    function addDoc() {
-      const type = document.getElementById("vType").value;
-      const title = document.getElementById("vTitle").value.trim();
-      if (!title) return;
-      state.vault.unshift({ id: Date.now(), type, title });
-      saveState(true, "إضافة وثيقة");
-      renderPanel();
-      document.getElementById("msg").textContent = "تمت الإضافة.";
-    }
-
-    function removeDoc(id) {
-      state.vault = state.vault.filter((d) => d.id !== id);
-      saveState(false);
-      renderPanel();
-    }
-
-    function addMatch() {
-      const teamA = document.getElementById("mTeamA").value.trim();
-      const teamB = document.getElementById("mTeamB").value.trim();
-      const score = document.getElementById("mScore").value.trim();
-      const status = document.getElementById("mStatus").value;
-      if (!teamA || !teamB) return;
-      state.matches.unshift({ id: Date.now(), teamA, teamB, score, status });
-      saveState(true, "إضافة مباراة");
-      renderPanel();
-      document.getElementById("msg").textContent = "تمت إضافة المباراة.";
-    }
-
-    function removeMatch(id) {
-      state.matches = state.matches.filter((m) => m.id !== id);
-      saveState(false);
-      renderPanel();
-    }
-
-    function createManualSnapshot() {
-      saveState(true, "نسخة يدوية");
-      renderPanel();
-      document.getElementById("msg").textContent = "تم حفظ نسخة جديدة.";
-    }
-
-    function restoreSnapshot(id) {
-      const target = state.snapshots.find((s) => s.id === id);
-      if (!target || !target.data) return;
-      state.notes = JSON.parse(JSON.stringify(target.data.notes || []));
-      state.events = JSON.parse(JSON.stringify(target.data.events || {}));
-      state.radar = { ...target.data.radar };
-      state.vault = JSON.parse(JSON.stringify(target.data.vault || []));
-      state.matches = JSON.parse(JSON.stringify(target.data.matches || []));
-      state.translator = { ...target.data.translator };
-      saveState(false);
-      renderPanel();
-      document.getElementById("msg").textContent = `تم استرجاع النسخة (${target.savedAt}).`;
-    }
-
-    function wipeAllData() {
-      const currentTab = state.activeTab;
-      state = cloneDefault();
-      state.activeTab = currentTab;
-      localStorage.removeItem(STORAGE_KEY);
-      saveState(false);
-      renderPanel();
-      document.getElementById("msg").textContent = "تم تفريغ جميع البيانات والنسخ.";
-    }
-
-    function saveTranslation() {
-      state.translator.darija = document.getElementById("tDarija").value;
-      state.translator.spanish = document.getElementById("tSpanish").value;
-      saveState(false);
-      document.getElementById("msg").textContent = "تم حفظ النص.";
-    }
-
-    function clearTranslation() {
-      state.translator = { darija: "", spanish: "" };
-      saveState(false);
-      renderPanel();
-      document.getElementById("msg").textContent = "تم المسح.";
-    }
-
-    function voiceInput() {
-      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-      const msg = document.getElementById("msg");
-      if (!SpeechRec) {
-        msg.textContent = "الإملاء الصوتي غير مدعوم في هذا المتصفح.";
-        return;
-      }
-      const rec = new SpeechRec();
-      rec.lang = "ar-MA";
-      rec.onresult = (e) => {
-        const transcript = e.results[0][0].transcript;
-        const box = document.getElementById("tDarija");
-        box.value = transcript;
-        state.translator.darija = transcript;
-        saveState(false);
-        msg.textContent = "تم تسجيل الصوت.";
-      };
-      rec.start();
+      saveState();
+      renderCurrentApp();
     }
 
     function esc(str) {
@@ -1100,9 +829,6 @@
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;");
     }
-
-    updateTimeMachineLabels();
-    renderPanel();
   </script>
 </body>
 </html>
