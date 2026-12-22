@@ -42,7 +42,6 @@
       margin: 0 auto;
     }
 
-    /* Header */
     .header {
       background: linear-gradient(145deg, #17150e, #0d0d10);
       border: 1px solid var(--border);
@@ -84,7 +83,6 @@
       color: var(--muted);
     }
 
-    /* Modules Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -130,7 +128,6 @@
       line-height: 1.4;
     }
 
-    /* Active Panel */
     .panel {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -245,26 +242,41 @@
       font-size: 0.85rem;
     }
 
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 18px 10px;
+      background: #0d0d11;
+      border: 1px dashed rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      margin-top: 8px;
+    }
+
     .status-msg {
       margin-top: 8px;
       font-size: 0.8rem;
       color: var(--success);
       min-height: 18px;
     }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
   <div class="app">
-    <!-- Header -->
     <header class="header">
       <div class="brand-row">
         <div class="brand-title">CHARAFI HUB</div>
-        <span class="badge" id="tmBadge">⏳ 1 نسخ محفوظة</span>
+        <span class="badge" id="tmBadge">⏳ 0 نسخ محفوظة</span>
       </div>
-      <p class="subtitle">تطبيقك الذكي · كل أدواتك وملفاتك محفوظة</p>
+      <p class="subtitle">نسخة فارغة جاهزة لإدخال بياناتك الحقيقية</p>
     </header>
 
-    <!-- 5 Modules Only -->
     <section class="grid" aria-label="الوحدات الرئيسية">
       <button class="tile active" data-tab="radar" onclick="switchTab('radar')">
         <div class="tile-top"><span>📡</span><span>LIFE RADAR</span></div>
@@ -283,7 +295,7 @@
 
       <button class="tile" data-tab="timemachine" onclick="switchTab('timemachine')">
         <div class="tile-top"><span>⏳</span><span>TIME MACHINE</span></div>
-        <div class="tile-sub" id="tmSub">1 نسخ محفوظة · استرجاع آمن</div>
+        <div class="tile-sub" id="tmSub">0 نسخ محفوظة · استرجاع آمن</div>
       </button>
 
       <button class="tile" data-tab="translator" onclick="switchTab('translator')" style="grid-column: span 2;">
@@ -292,62 +304,67 @@
       </button>
     </section>
 
-    <!-- Active Module Content -->
     <main class="panel" id="panel"></main>
   </div>
 
   <script>
-    const STORAGE_KEY = "CHARAFI_HUB_STATE_V1";
+    const STORAGE_KEY = "CHARAFI_HUB_EMPTY_V1";
 
     const defaultState = {
       activeTab: "radar",
       radar: {
-        gasoil: "1.39 €/L",
-        gasolina: "1.52 €/L",
-        weather: "11°C · صافي"
+        gasoil: "",
+        gasolina: "",
+        weather: ""
       },
-      vault: [
-        { id: 1, type: "جواز سفر", title: "Passeport - رقم الوثيقة محفوظ" },
-        { id: 2, type: "CV", title: "Curriculum Vitae - نسخة محدثة" },
-        { id: 3, type: "Diploma", title: "Diplôme / شهادة مهنية" }
-      ],
-      matches: [
-        { teamA: "Real Madrid", score: "2 - 1", teamB: "Barcelona", status: "مباشر" },
-        { teamA: "Atlético Madrid", score: "1 - 0", teamB: "Sevilla", status: "النتيجة" }
-      ],
+      vault: [],
+      matches: [],
       translator: {
-        darija: "واش كاين شي بوسط قريب هنا؟",
-        spanish: "¿Hay alguna parada o estación cerca de aquí?"
+        darija: "",
+        spanish: ""
       },
-      snapshots: [
-        {
-          id: "snap-init",
-          savedAt: new Date().toLocaleString("ar-MA"),
-          note: "نسخة أساسية محفوظة"
-        }
-      ]
+      snapshots: []
     };
+
+    function cloneDefault() {
+      return JSON.parse(JSON.stringify(defaultState));
+    }
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return structuredClone(defaultState);
-        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+        if (!raw) return cloneDefault();
+        const parsed = JSON.parse(raw);
+        return {
+          ...cloneDefault(),
+          ...parsed,
+          radar: { ...defaultState.radar, ...(parsed.radar || {}) },
+          translator: { ...defaultState.translator, ...(parsed.translator || {}) },
+          vault: Array.isArray(parsed.vault) ? parsed.vault : [],
+          matches: Array.isArray(parsed.matches) ? parsed.matches : [],
+          snapshots: Array.isArray(parsed.snapshots) ? parsed.snapshots : []
+        };
       } catch {
-        return structuredClone(defaultState);
+        return cloneDefault();
       }
     }
 
     let state = loadState();
 
-    function saveState(createSnapshot = false) {
+    function saveState(createSnapshot = false, note = "لقطة يدوية") {
       if (createSnapshot) {
         state.snapshots.unshift({
           id: "snap-" + Date.now(),
           savedAt: new Date().toLocaleString("ar-MA"),
-          note: "حفظ تلقائي آمن"
+          note,
+          data: {
+            radar: { ...state.radar },
+            vault: JSON.parse(JSON.stringify(state.vault)),
+            matches: JSON.parse(JSON.stringify(state.matches)),
+            translator: { ...state.translator }
+          }
         });
-        state.snapshots = state.snapshots.slice(0, 10);
+        state.snapshots = state.snapshots.slice(0, 15);
       }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       updateTimeMachineLabels();
@@ -378,23 +395,28 @@
             <span class="badge">⛽ مازوت وليصانص · 🌦️ طقس</span>
           </div>
           <div class="info-box">
-            <div class="info-row"><span class="label">⛽ مازوت (Gasoil)</span><span class="val">${esc(state.radar.gasoil)}</span></div>
-            <div class="info-row"><span class="label">⛽ ليصانص (Gasolina)</span><span class="val">${esc(state.radar.gasolina)}</span></div>
-            <div class="info-row"><span class="label">🌦️ الطقس</span><span class="val">${esc(state.radar.weather)}</span></div>
+            <div class="info-row"><span class="label">⛽ مازوت (Gasoil)</span><span class="val">${esc(state.radar.gasoil || "—")}</span></div>
+            <div class="info-row"><span class="label">⛽ ليصانص (Gasolina)</span><span class="val">${esc(state.radar.gasolina || "—")}</span></div>
+            <div class="info-row"><span class="label">🌦️ الطقس</span><span class="val">${esc(state.radar.weather || "—")}</span></div>
           </div>
-          <input id="rGasoil" placeholder="ثمن المازوت..." value="${esc(state.radar.gasoil)}" />
-          <input id="rGasolina" placeholder="ثمن الليصانص..." value="${esc(state.radar.gasolina)}" />
-          <input id="rWeather" placeholder="حالة الطقس..." value="${esc(state.radar.weather)}" />
-          <button class="btn" onclick="saveRadar()">تحديث الرادار</button>
+          <input id="rGasoil" placeholder="أدخل ثمن المازوت..." value="${esc(state.radar.gasoil)}" />
+          <input id="rGasolina" placeholder="أدخل ثمن الليصانص..." value="${esc(state.radar.gasolina)}" />
+          <input id="rWeather" placeholder="أدخل حالة الطقس..." value="${esc(state.radar.weather)}" />
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" onclick="saveRadar()">حفظ الرادار</button>
+            <button class="btn-ghost" onclick="clearRadar()">تفريغ</button>
+          </div>
           <div class="status-msg" id="msg"></div>
         `;
       } else if (state.activeTab === "vault") {
-        const itemsHtml = state.vault.map((doc) => `
-          <div class="list-item">
-            <div><strong>${esc(doc.type)}</strong> — ${esc(doc.title)}</div>
-            <button class="btn-ghost" onclick="removeDoc(${doc.id})">حذف</button>
-          </div>
-        `).join("");
+        const itemsHtml = state.vault.length
+          ? state.vault.map((doc) => `
+              <div class="list-item">
+                <div><strong>${esc(doc.type)}</strong> — ${esc(doc.title)}</div>
+                <button class="btn-ghost" onclick="removeDoc(${doc.id})">حذف</button>
+              </div>
+            `).join("")
+          : `<div class="empty">الخزنة فارغة حالياً</div>`;
 
         panel.innerHTML = `
           <div class="panel-head">
@@ -407,49 +429,73 @@
             <option value="Diploma">Diploma</option>
           </select>
           <input id="vTitle" placeholder="اسم أو مرجع الوثيقة..." />
-          <button class="btn" onclick="addDoc()">حفظ في الخزنة</button>
+          <button class="btn" onclick="addDoc()">إضافة للخزنة</button>
           <div class="status-msg" id="msg"></div>
           ${itemsHtml}
         `;
       } else if (state.activeTab === "match") {
-        const rows = state.matches.map((m) => `
-          <div class="info-box">
-            <div class="info-row">
-              <span class="val">${esc(m.teamA)}</span>
-              <span class="badge">${esc(m.score)}</span>
-              <span class="val">${esc(m.teamB)}</span>
-            </div>
-            <div class="info-row">
-              <span class="label">الحالة</span>
-              <span class="val">${m.status === "مباشر" ? '<span class="live-dot"></span>' : ""}${esc(m.status)}</span>
-            </div>
-          </div>
-        `).join("");
+        const rows = state.matches.length
+          ? state.matches.map((m) => `
+              <div class="info-box">
+                <div class="info-row">
+                  <span class="val">${esc(m.teamA)}</span>
+                  <span class="badge">${esc(m.score || "0 - 0")}</span>
+                  <span class="val">${esc(m.teamB)}</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">الحالة</span>
+                  <span class="val">${m.status === "مباشر" ? '<span class="live-dot"></span>' : ""}${esc(m.status)}</span>
+                </div>
+                <div style="margin-top:8px; text-align:left;">
+                  <button class="btn-ghost" onclick="removeMatch(${m.id})">حذف</button>
+                </div>
+              </div>
+            `).join("")
+          : `<div class="empty">لا توجد مباريات مسجلة</div>`;
 
         panel.innerHTML = `
           <div class="panel-head">
             <div class="panel-title">MATCH CENTER</div>
             <span class="badge"><span class="live-dot"></span>النتائج · المباريات · مباشر</span>
           </div>
+          <div class="row-2">
+            <input id="mTeamA" placeholder="الفريق الأول" />
+            <input id="mTeamB" placeholder="الفريق الثاني" />
+          </div>
+          <div class="row-2">
+            <input id="mScore" placeholder="النتيجة (مثال: 1 - 0)" />
+            <select id="mStatus">
+              <option value="مباشر">مباشر</option>
+              <option value="النتيجة">النتيجة</option>
+              <option value="قادمة">قادمة</option>
+            </select>
+          </div>
+          <button class="btn" onclick="addMatch()">إضافة مباراة</button>
+          <div class="status-msg" id="msg"></div>
           ${rows}
         `;
       } else if (state.activeTab === "timemachine") {
-        const snaps = state.snapshots.map((s, idx) => `
-          <div class="list-item">
-            <div>
-              <div><strong>نسخة #${state.snapshots.length - idx}</strong> · ${esc(s.note)}</div>
-              <div class="tile-sub">${esc(s.savedAt)}</div>
-            </div>
-            <button class="btn-ghost" onclick="restoreSnapshot('${s.id}')">استرجاع</button>
-          </div>
-        `).join("");
+        const snaps = state.snapshots.length
+          ? state.snapshots.map((s, idx) => `
+              <div class="list-item">
+                <div>
+                  <div><strong>نسخة #${state.snapshots.length - idx}</strong> · ${esc(s.note)}</div>
+                  <div class="tile-sub">${esc(s.savedAt)}</div>
+                </div>
+                <button class="btn-ghost" onclick="restoreSnapshot('${s.id}')">استرجاع</button>
+              </div>
+            `).join("")
+          : `<div class="empty">لا توجد نسخ محفوظة بعد</div>`;
 
         panel.innerHTML = `
           <div class="panel-head">
             <div class="panel-title">⏳ TIME MACHINE</div>
             <span class="badge">${state.snapshots.length} نسخ محفوظة · استرجاع آمن</span>
           </div>
-          <button class="btn" onclick="createManualSnapshot()">إنشاء نسخة محفوظة الآن</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn" onclick="createManualSnapshot()">حفظ نسخة الآن</button>
+            <button class="btn-ghost" onclick="wipeAllData()">تفريغ كل التطبيق</button>
+          </div>
           <div class="status-msg" id="msg"></div>
           ${snaps}
         `;
@@ -460,24 +506,33 @@
             <span class="badge">🎤 دارجة · إسبانية</span>
           </div>
           <label class="label">الدارجة / العربية</label>
-          <textarea id="tDarija" rows="2" placeholder="اكتب أو انطق بالدارجة...">${esc(state.translator.darija)}</textarea>
+          <textarea id="tDarija" rows="2" placeholder="اكتب أو انطق...">${esc(state.translator.darija)}</textarea>
           <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
-            <button class="btn" onclick="translateDarijaToEs()">ترجمة إلى الإسبانية</button>
+            <button class="btn" onclick="saveTranslation()">حفظ النص</button>
             <button class="btn-ghost" onclick="voiceInput()">🎤 إملاء صوتي</button>
+            <button class="btn-ghost" onclick="clearTranslation()">مسح</button>
           </div>
           <label class="label">الترجمة الإسبانية (Español)</label>
-          <textarea id="tSpanish" rows="2" placeholder="Traducción al español...">${esc(state.translator.spanish)}</textarea>
+          <textarea id="tSpanish" rows="2" placeholder="اكتب أو الصق الترجمة...">${esc(state.translator.spanish)}</textarea>
           <div class="status-msg" id="msg"></div>
         `;
       }
     }
 
     function saveRadar() {
-      state.radar.gasoil = document.getElementById("rGasoil").value.trim() || state.radar.gasoil;
-      state.radar.gasolina = document.getElementById("rGasolina").value.trim() || state.radar.gasolina;
-      state.radar.weather = document.getElementById("rWeather").value.trim() || state.radar.weather;
-      saveState(true);
-      document.getElementById("msg").textContent = "تم التحديث وحفظ نسخة في Time Machine.";
+      state.radar.gasoil = document.getElementById("rGasoil").value.trim();
+      state.radar.gasolina = document.getElementById("rGasolina").value.trim();
+      state.radar.weather = document.getElementById("rWeather").value.trim();
+      saveState(true, "تحديث الرادار");
+      renderPanel();
+      document.getElementById("msg").textContent = "تم الحفظ.";
+    }
+
+    function clearRadar() {
+      state.radar = { gasoil: "", gasolina: "", weather: "" };
+      saveState(false);
+      renderPanel();
+      document.getElementById("msg").textContent = "تم تفريغ الرادار.";
     }
 
     function addDoc() {
@@ -485,73 +540,99 @@
       const title = document.getElementById("vTitle").value.trim();
       if (!title) return;
       state.vault.unshift({ id: Date.now(), type, title });
-      saveState(true);
+      saveState(true, "إضافة وثيقة");
       renderPanel();
-      document.getElementById("msg").textContent = "تمت إضافة الوثيقة بأمان.";
+      document.getElementById("msg").textContent = "تمت الإضافة.";
     }
 
     function removeDoc(id) {
       state.vault = state.vault.filter((d) => d.id !== id);
-      saveState(true);
+      saveState(false);
+      renderPanel();
+    }
+
+    function addMatch() {
+      const teamA = document.getElementById("mTeamA").value.trim();
+      const teamB = document.getElementById("mTeamB").value.trim();
+      const score = document.getElementById("mScore").value.trim();
+      const status = document.getElementById("mStatus").value;
+      if (!teamA || !teamB) return;
+      state.matches.unshift({ id: Date.now(), teamA, teamB, score, status });
+      saveState(true, "إضافة مباراة");
+      renderPanel();
+      document.getElementById("msg").textContent = "تمت إضافة المباراة.";
+    }
+
+    function removeMatch(id) {
+      state.matches = state.matches.filter((m) => m.id !== id);
+      saveState(false);
       renderPanel();
     }
 
     function createManualSnapshot() {
-      saveState(true);
+      saveState(true, "نسخة يدوية");
       renderPanel();
-      document.getElementById("msg").textContent = "تم حفظ نسخة جديدة بنجاح.";
+      document.getElementById("msg").textContent = "تم حفظ نسخة جديدة.";
     }
 
     function restoreSnapshot(id) {
       const target = state.snapshots.find((s) => s.id === id);
-      if (!target) return;
+      if (!target || !target.data) return;
+      state.radar = { ...target.data.radar };
+      state.vault = JSON.parse(JSON.stringify(target.data.vault || []));
+      state.matches = JSON.parse(JSON.stringify(target.data.matches || []));
+      state.translator = { ...target.data.translator };
       saveState(false);
       renderPanel();
       document.getElementById("msg").textContent = `تم استرجاع النسخة (${target.savedAt}).`;
     }
 
-    function translateDarijaToEs() {
-      const text = document.getElementById("tDarija").value.trim();
-      state.translator.darija = text;
-      const dictionary = {
-        "سلام": "¡Hola!",
-        "لاباس": "¿Todo bien?",
-        "شكرا": "Gracias",
-        "فين": "¿Dónde?",
-        "شحال": "¿Cuánto?"
-      };
-      let out = state.translator.spanish;
-      for (const [k, v] of Object.entries(dictionary)) {
-        if (text.includes(k)) out = v;
-      }
-      if (!out || out === state.translator.spanish) {
-        out = text ? `Traducción rápida: ${text}` : "";
-      }
-      state.translator.spanish = out;
+    function wipeAllData() {
+      const currentTab = state.activeTab;
+      state = cloneDefault();
+      state.activeTab = currentTab;
+      localStorage.removeItem(STORAGE_KEY);
       saveState(false);
-      document.getElementById("tSpanish").value = out;
-      document.getElementById("msg").textContent = "تمت الترجمة.";
+      renderPanel();
+      document.getElementById("msg").textContent = "تم تفريغ جميع البيانات والنسخ.";
+    }
+
+    function saveTranslation() {
+      state.translator.darija = document.getElementById("tDarija").value;
+      state.translator.spanish = document.getElementById("tSpanish").value;
+      saveState(false);
+      document.getElementById("msg").textContent = "تم حفظ النص.";
+    }
+
+    function clearTranslation() {
+      state.translator = { darija: "", spanish: "" };
+      saveState(false);
+      renderPanel();
+      document.getElementById("msg").textContent = "تم المسح.";
     }
 
     function voiceInput() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       const msg = document.getElementById("msg");
       if (!SpeechRec) {
-        msg.textContent = "الإملاء الصوتي غير مدعوم في هذا المتصفح، يمكنك الكتابة مباشرة.";
+        msg.textContent = "الإملاء الصوتي غير مدعوم في هذا المتصفح.";
         return;
       }
       const rec = new SpeechRec();
       rec.lang = "ar-MA";
       rec.onresult = (e) => {
         const transcript = e.results[0][0].transcript;
-        document.getElementById("tDarija").value = transcript;
-        translateDarijaToEs();
+        const box = document.getElementById("tDarija");
+        box.value = transcript;
+        state.translator.darija = transcript;
+        saveState(false);
+        msg.textContent = "تم تسجيل الصوت.";
       };
       rec.start();
     }
 
     function esc(str) {
-      return String(str)
+      return String(str ?? "")
         .replaceAll("&", "&amp;")
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;")
