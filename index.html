@@ -1,1144 +1,587 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="CHARAFI HUB" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="apple-touch-icon" href="charafi-hub-icon.jpeg">
-  <link rel="icon" type="image/jpeg" href="charafi-hub-icon.jpeg">
-  <title>CHARAFI HUB</title>
-  <style>
-    :root {
-      --bg-main: #08080a;
-      --bg-card: #121216;
-      --gold: #d4af37;
-      --gold-light: #f3d678;
-      --gold-dim: rgba(212, 175, 55, 0.16);
-      --border: rgba(212, 175, 55, 0.28);
-      --text: #f5f5f7;
-      --muted: #9e9ea8;
-      --success: #2ecc71;
-      --danger: #ff5c5c;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      background: radial-gradient(circle at top, #1b1608 0%, var(--bg-main) 60%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Tahoma, sans-serif;
-      min-height: 100vh;
-      padding: env(safe-area-inset-top, 16px) 16px env(safe-area-inset-bottom, 30px);
-    }
-
-    .home-screen {
-      max-width: 480px;
-      margin: 0 auto;
-      padding-top: 14px;
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: linear-gradient(145deg, #17150e, #0d0d10);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 12px 14px;
-      margin-bottom: 22px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
-    }
-
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      min-width: 0;
-    }
-
-    .hub-badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 13px;
-      border: 1px solid var(--gold);
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.25);
-    }
-
-    .hub-badge img {
-      width: 100%;
-      height: 100%;
-      display: block;
-      object-fit: cover;
-    }
-
-    .brand-title {
-      font-size: 1.18rem;
-      font-weight: 800;
-      letter-spacing: 0.8px;
-      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .brand-sub {
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      flex-shrink: 0;
-    }
-
-    .refresh-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: var(--gold-dim);
-      border: 1px solid var(--border);
-      color: var(--gold-light);
-      font-size: 1.05rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    .refresh-btn:active {
-      transform: rotate(180deg) scale(0.92);
-    }
-
-    .section-box {
-      background: rgba(18, 18, 22, 0.72);
-      border: 1px solid rgba(212, 175, 55, 0.18);
-      border-radius: 22px;
-      padding: 16px 12px 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
-    }
-
-    .section-title {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--gold-light);
-      letter-spacing: 0.4px;
-      margin-bottom: 14px;
-      padding: 0 6px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .section-count {
-      font-size: 0.7rem;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .icons-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px 8px;
-      justify-items: center;
-    }
-
-    .app-icon-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      background: none;
-      border: none;
-      color: var(--text);
-      text-decoration: none;
-      width: 100%;
-    }
-
-    .app-icon-wrap:active .app-icon {
-      transform: scale(0.9);
-      opacity: 0.85;
-    }
-
-    .app-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.65rem;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
-      transition: transform 0.15s ease, opacity 0.15s ease;
-      overflow: hidden;
-    }
-
-    .g-grid .app-icon,
-    .shop-grid .app-icon {
-      background: #141419;
-      border-color: rgba(255, 255, 255, 0.12);
-    }
-
-    .g-grid .app-icon svg,
-    .shop-grid .app-icon svg {
-      width: 38px;
-      height: 38px;
-      display: block;
-    }
-
-    .icon-notas {
-      background: linear-gradient(145deg, #f3d678, #b88a18);
-      color: #141108;
-    }
-
-    .icon-calc {
-      background: linear-gradient(145deg, #2a2a32, #121216);
-      border-color: var(--border);
-    }
-
-    .icon-cal {
-      background: linear-gradient(145deg, #1d1b14, #0f0f12);
-      border-color: var(--border);
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .icon-archivos {
-      background: linear-gradient(145deg, #1b88ff, #0b57c9);
-      color: #fff;
-    }
-
-    .cal-icon-month {
-      font-size: 0.56rem;
-      font-weight: 800;
-      color: var(--gold-light);
-      letter-spacing: 0.5px;
-      line-height: 1;
-      margin-bottom: 2px;
-    }
-
-    .cal-icon-day {
-      font-size: 1.55rem;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1;
-    }
-
-    .app-label {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--text);
-      text-align: center;
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    .toast {
-      max-width: 480px;
-      margin: 0 auto 14px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      font-size: 0.8rem;
-      color: var(--gold-light);
-      display: none;
-      text-align: center;
-    }
-
-    /* Full-Screen App Modal */
-    .fullscreen-app {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at top, #171307 0%, var(--bg-main) 55%);
-      z-index: 100;
-      display: none;
-      flex-direction: column;
-      padding: env(safe-area-inset-top, 14px) 14px env(safe-area-inset-bottom, 20px);
-      overflow-y: auto;
-    }
-
-    .fullscreen-app.open {
-      display: flex;
-      animation: appOpen 0.2s ease;
-    }
-
-    @keyframes appOpen {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .app-header {
-      max-width: 520px;
-      width: 100%;
-      margin: 0 auto 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 4px;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.2);
-    }
-
-    .back-btn {
-      background: var(--gold-dim);
-      color: var(--gold-light);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px 13px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .app-header-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--gold-light);
-    }
-
-    .app-body {
-      max-width: 520px;
-      width: 100%;
-      margin: 0 auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    input, textarea {
-      width: 100%;
-      background: #0c0c10;
-      color: var(--text);
-      border: 1px solid rgba(212, 175, 55, 0.28);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-      outline: none;
-      font-family: inherit;
-    }
-
-    input:focus, textarea:focus {
-      border-color: var(--gold);
-    }
-
-    .btn {
-      background: linear-gradient(90deg, var(--gold), var(--gold-light));
-      color: #111;
-      font-weight: 800;
-      border: none;
-      border-radius: 14px;
-      padding: 12px 16px;
-      font-size: 0.92rem;
-      cursor: pointer;
-      width: 100%;
-    }
-
-    .btn-ghost {
-      background: var(--gold-dim);
-      color: var(--gold-light);
-      border: 1px solid var(--border);
-      font-weight: 700;
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 0.78rem;
-      cursor: pointer;
-      white-space: nowrap;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-danger {
-      background: rgba(255, 92, 92, 0.14);
-      color: var(--danger);
-      border-color: rgba(255, 92, 92, 0.35);
-    }
-
-    .list-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 14px;
-      padding: 12px 14px;
-      margin-top: 10px;
-      font-size: 0.88rem;
-    }
-
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.88rem;
-      padding: 26px 12px;
-      background: var(--bg-card);
-      border: 1px dashed rgba(255, 255, 255, 0.12);
-      border-radius: 16px;
-      margin-top: 12px;
-    }
-
-    .status-msg {
-      margin-top: 8px;
-      font-size: 0.8rem;
-      color: var(--success);
-      min-height: 18px;
-      text-align: center;
-    }
-
-    .note-text {
-      white-space: pre-wrap;
-      line-height: 1.5;
-      margin-top: 4px;
-      color: var(--text);
-    }
-
-    .note-date {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .calc-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding-bottom: 10px;
-    }
-
-    .calc-display {
-      text-align: left;
-      direction: ltr;
-      padding: 16px 10px 20px;
-      margin-bottom: 8px;
-    }
-
-    .calc-expr {
-      font-size: 1rem;
-      color: var(--muted);
-      min-height: 22px;
-    }
-
-    .calc-val {
-      font-size: 3.4rem;
-      font-weight: 700;
-      color: #fff;
-      overflow-x: auto;
-      white-space: nowrap;
-      line-height: 1.15;
-    }
-
-    .calc-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      direction: ltr;
-    }
-
-    .calc-btn {
-      background: #1e1e24;
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      height: 74px;
-      font-size: 1.65rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .calc-btn:active {
-      filter: brightness(1.3);
-      transform: scale(0.96);
-    }
-
-    .calc-btn.op {
-      background: linear-gradient(145deg, var(--gold), #b98f1f);
-      color: #111;
-      font-size: 1.85rem;
-    }
-
-    .calc-btn.fn {
-      background: #3a3a44;
-      color: #fff;
-    }
-
-    .calc-btn.zero {
-      grid-column: span 2;
-      text-align: left;
-      padding-left: 30px;
-    }
-
-    .cal-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
-
-    .cal-month {
-      font-weight: 800;
-      color: var(--gold-light);
-      font-size: 1.05rem;
-    }
-
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 6px;
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .cal-dow {
-      font-size: 0.74rem;
-      color: var(--muted);
-      padding: 6px 0;
-    }
-
-    .cal-day {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      border-radius: 12px;
-      padding: 10px 0;
-      font-size: 0.9rem;
-      cursor: pointer;
-      color: var(--text);
-    }
-
-    .cal-day.empty-day {
-      background: transparent;
-      border: none;
-      cursor: default;
-    }
-
-    .cal-day.today {
-      border-color: var(--gold);
-      color: var(--gold-light);
-      font-weight: 800;
-    }
-
-    .cal-day.selected {
-      background: var(--gold-dim);
-      border-color: var(--gold-light);
-      color: #fff;
-      font-weight: 800;
-    }
-
-    .cal-dot {
-      width: 5px;
-      height: 5px;
-      background: var(--gold);
-      border-radius: 50%;
-      margin: 3px auto 0;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CHARAFI HUB">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="charafi-hub-icon.jpeg">
+<link rel="icon" href="charafi-hub-icon.jpeg">
+<title>CHARAFI HUB</title>
+
+<style>
+:root{
+--blue:#4285F4;
+--red:#EA4335;
+--yellow:#FBBC05;
+--green:#34A853;
+--bg:#f7f9fc;
+--text:#202124;
+--muted:#70757a;
+--card:#fff;
+--border:#e8eaed;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{
+background:var(--bg);color:var(--text);
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Tahoma,sans-serif;
+min-height:100vh;padding:env(safe-area-inset-top,12px) 15px env(safe-area-inset-bottom,25px);
+}
+.home-screen{max-width:480px;margin:auto;padding-top:12px}
+.top-bar{
+display:flex;align-items:center;justify-content:space-between;
+background:white;border:1px solid var(--border);
+border-radius:20px;padding:12px;margin-bottom:16px;
+box-shadow:0 3px 12px #00000008;
+}
+.brand-left{display:flex;align-items:center;gap:10px}
+.hub-badge{width:44px;height:44px;border-radius:13px;overflow:hidden}
+.hub-badge img{width:100%;height:100%;object-fit:cover}
+.brand-title{font-size:17px;font-weight:850;color:#202124}
+.brand-sub{font-size:10px;color:var(--muted);margin-top:3px}
+.refresh-btn{
+width:38px;height:38px;border:0;border-radius:50%;
+background:#f1f3f4;font-size:19px;cursor:pointer;
+}
+.google-card{
+background:linear-gradient(145deg,#fff,#f8faff);
+border:3px solid transparent;
+background-image:linear-gradient(white,white),linear-gradient(135deg,#4285F4,#EA4335,#FBBC05,#34A853,#4285F4);
+background-origin:border-box;background-clip:padding-box,border-box;
+border-radius:32px;padding:25px 14px 20px;
+margin-bottom:19px;text-align:center;
+box-shadow:0 8px 25px #0000000c;
+}
+.big-google{width:145px;height:145px;margin:0 auto 23px;filter:drop-shadow(0 5px 5px #00000012)}
+.google-shortcuts{
+display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+}
+.google-shortcut{
+display:flex;flex-direction:column;align-items:center;gap:7px;
+text-decoration:none;color:var(--text);font-size:11px;font-weight:650;
+}
+.google-icon{
+width:67px;height:67px;border-radius:19px;background:white;
+border:1px solid #edf0f3;display:flex;align-items:center;
+justify-content:center;box-shadow:0 3px 9px #0000000b;
+}
+.google-icon svg{width:39px;height:39px}
+.section-box{
+background:white;border:1px solid var(--border);
+border-radius:21px;padding:16px 12px;margin-bottom:15px;
+box-shadow:0 3px 12px #00000005;
+}
+.section-title{
+display:flex;justify-content:space-between;align-items:center;
+font-size:14px;font-weight:800;margin-bottom:17px;padding:0 4px;
+}
+.section-count{font-size:10px;color:var(--muted);font-weight:500}
+.icons-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:19px 7px}
+.app-icon-wrap{
+display:flex;flex-direction:column;align-items:center;gap:7px;
+width:100%;border:0;background:none;text-decoration:none;
+color:var(--text);cursor:pointer;
+}
+.app-icon{
+width:59px;height:59px;border-radius:17px;
+display:flex;align-items:center;justify-content:center;
+font-size:28px;box-shadow:0 3px 9px #00000012;
+border:1px solid #eeeeee;transition:transform .15s;
+}
+.app-icon-wrap:active .app-icon{transform:scale(.9)}
+.app-label{font-size:10px;font-weight:650;text-align:center;white-space:nowrap}
+.icon-notes{background:#fff5cb}
+.icon-calc{background:#e8f0fe}
+.icon-cal{background:#fff}
+.icon-files{background:#e5f1ff}
+.icon-shop{background:#fff1e6}
+.icon-social{background:#e5f5ec}
+.cal-icon-month{font-size:10px;color:var(--red);font-weight:800}
+.cal-icon-day{font-size:25px;font-weight:850;color:#202124}
+.toast{
+display:none;background:#e8f0fe;color:#174ea6;
+border-radius:12px;padding:12px;text-align:center;
+font-size:12px;margin-bottom:12px;
+}
+.fullscreen-app{
+position:fixed;inset:0;background:#f7f9fc;z-index:100;
+display:none;flex-direction:column;overflow-y:auto;
+padding:env(safe-area-inset-top,12px) 15px env(safe-area-inset-bottom,20px);
+}
+.fullscreen-app.open{display:flex;animation:open .18s ease}
+@keyframes open{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+.app-header{
+width:100%;max-width:520px;margin:0 auto 15px;
+display:flex;justify-content:space-between;align-items:center;
+padding:10px 0;border-bottom:1px solid var(--border);
+}
+.back-btn{
+background:white;border:1px solid var(--border);
+border-radius:12px;padding:9px 13px;font-weight:700;color:var(--blue);
+}
+.app-header-title{font-size:16px;font-weight:800}
+.app-body{width:100%;max-width:520px;margin:auto;flex:1;display:flex;flex-direction:column}
+input,textarea{
+width:100%;padding:14px;border:1px solid #dadce0;
+border-radius:13px;background:white;color:#202124;
+font-size:15px;margin-bottom:11px;outline:none;font-family:inherit;
+}
+input:focus,textarea:focus{border-color:var(--blue)}
+.btn{
+background:var(--blue);color:white;border:0;border-radius:13px;
+padding:13px;font-weight:750;font-size:14px;width:100%;cursor:pointer;
+}
+.btn-ghost{
+background:#e8f0fe;color:#1967d2;border:0;border-radius:10px;
+padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer;
+}
+.btn-danger{background:#fce8e6;color:#c5221f}
+.list-item{
+display:flex;justify-content:space-between;align-items:flex-start;
+gap:10px;background:white;border:1px solid var(--border);
+border-radius:13px;padding:13px;margin-top:10px;font-size:13px;
+}
+.empty{
+background:white;border:1px dashed #dadce0;border-radius:14px;
+padding:25px;text-align:center;color:var(--muted);margin-top:12px;font-size:13px;
+}
+.note-text{white-space:pre-wrap;line-height:1.6;margin-top:5px}
+.note-date{font-size:10px;color:var(--muted);margin-top:6px}
+.status-msg{text-align:center;color:var(--green);font-size:12px;margin:9px 0}
+.calc-wrap{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:10px}
+.calc-display{text-align:left;direction:ltr;padding:15px;margin-bottom:15px}
+.calc-expr{color:var(--muted);min-height:22px}
+.calc-val{font-size:48px;font-weight:650;overflow-x:auto;white-space:nowrap}
+.calc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:ltr}
+.calc-btn{
+height:68px;border:0;border-radius:50%;background:#e8eaed;
+font-size:24px;color:#202124;cursor:pointer;
+}
+.calc-btn.op{background:#d2e3fc;color:#1967d2}
+.calc-btn.fn{background:#dadce0}
+.calc-btn.zero{grid-column:span 2;border-radius:40px;text-align:left;padding-left:28px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.cal-month{font-weight:800;font-size:15px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin-bottom:16px}
+.cal-dow{font-size:11px;color:var(--muted);padding:7px 0}
+.cal-day{
+background:white;border:1px solid #edf0f2;border-radius:10px;
+padding:10px 0;font-size:13px;cursor:pointer;min-height:38px;
+}
+.cal-day.empty-day{background:transparent;border:0}
+.cal-day.today{border:2px solid var(--blue);color:var(--blue);font-weight:800}
+.cal-day.selected{background:#d2e3fc;color:#174ea6;font-weight:800}
+.cal-dot{width:5px;height:5px;border-radius:50%;background:var(--red);margin:3px auto 0}
+</style>
 </head>
+
 <body>
-  <div class="home-screen">
-    <header class="top-bar">
-      <div class="brand-left">
-        <div class="hub-badge">
-          <img src="charafi-hub-icon.jpeg" alt="CHARAFI HUB" />
-        </div>
-        <div>
-          <div class="brand-title">CHARAFI HUB</div>
-          <div class="brand-sub">فتح مباشر لتطبيقات iPhone و Google</div>
-        </div>
-      </div>
-      <div class="top-actions">
-        <button class="refresh-btn" onclick="location.reload()" title="تحديث الصفحة" aria-label="تحديث الصفحة">🔄</button>
-      </div>
-    </header>
+<div class="home-screen">
 
-    <div class="toast" id="toast"></div>
-
-    <!-- القسم الأول: تطبيقاتك الأساسية + Archivos -->
-    <section class="section-box">
-      <div class="section-title">
-        <span>📱 تطبيقاتك الأساسية</span>
-        <span class="section-count">4 تطبيقات</span>
-      </div>
-      <div class="icons-grid">
-        <button class="app-icon-wrap" onclick="openApp('notes')">
-          <div class="app-icon icon-notas">📝</div>
-          <span class="app-label">Notas</span>
-        </button>
-
-        <button class="app-icon-wrap" onclick="openApp('calc')">
-          <div class="app-icon icon-calc">🧮</div>
-          <span class="app-label">Calculadora</span>
-        </button>
-
-        <button class="app-icon-wrap" onclick="openApp('calendar')">
-          <div class="app-icon icon-cal">
-            <span class="cal-icon-month" id="iconMonth">DEC</span>
-            <span class="cal-icon-day" id="iconDay">22</span>
-          </div>
-          <span class="app-label">Calendario</span>
-        </button>
-
-        <button class="app-icon-wrap" onclick="openArchivosApp()">
-          <div class="app-icon icon-archivos">📁</div>
-          <span class="app-label">Archivos</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- القسم الثاني: Google Apps -->
-    <section class="section-box">
-      <div class="section-title">
-        <span>🌐 Google Apps</span>
-        <span class="section-count">فتح مباشر</span>
-      </div>
-      <div class="icons-grid g-grid">
-        <a class="app-icon-wrap" href="googlechrome://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <circle cx="24" cy="24" r="20" fill="#EA4335"/>
-              <path d="M24 4a20 20 0 0 1 17.3 10H24V4z" fill="#FBBC05"/>
-              <path d="M6.7 14A20 20 0 0 0 24 44l8.7-15L24 24 6.7 14z" fill="#34A853"/>
-              <circle cx="24" cy="24" r="8.5" fill="#4285F4"/>
-              <circle cx="24" cy="24" r="6.5" fill="#fff"/>
-            </svg>
-          </div>
-          <span class="app-label">Chrome</span>
-        </a>
-
-        <a class="app-icon-wrap" href="googlephotos://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <path d="M24 6c5.5 0 10 4.5 10 10v8H14v-8c0-5.5 4.5-10 10-10z" fill="#EA4335"/>
-              <path d="M42 24c0 5.5-4.5 10-10 10h-8V14h8c5.5 0 10 4.5 10 10z" fill="#FBBC05"/>
-              <path d="M24 42c-5.5 0-10-4.5-10-10v-8h20v8c0 5.5-4.5 10-10 10z" fill="#34A853"/>
-              <path d="M6 24c0-5.5 4.5-10 10-10h8v20h-8c-5.5 0-10-4.5-10-10z" fill="#4285F4"/>
-            </svg>
-          </div>
-          <span class="app-label">Photos</span>
-        </a>
-
-        <a class="app-icon-wrap" href="googletranslate://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <rect x="6" y="8" width="24" height="24" rx="5" fill="#4285F4"/>
-              <rect x="18" y="16" width="24" height="24" rx="5" fill="#fff"/>
-              <text x="30" y="34" text-anchor="middle" font-size="16" font-weight="800" fill="#1a73e8">A</text>
-              <text x="18" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">文</text>
-            </svg>
-          </div>
-          <span class="app-label">Translate</span>
-        </a>
-
-        <a class="app-icon-wrap" href="googlegmail://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <rect x="6" y="11" width="36" height="26" rx="4" fill="#fff"/>
-              <path d="M6 15l18 13 18-13" fill="none" stroke="#EA4335" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M6 15v22h6V21l12 9 12-9v16h6V15" fill="#EA4335"/>
-            </svg>
-          </div>
-          <span class="app-label">Gmail</span>
-        </a>
-
-        <a class="app-icon-wrap" href="comgooglemaps://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <path d="M24 6c-7.7 0-14 6.3-14 14 0 10.5 14 22 14 22s14-11.5 14-22c0-7.7-6.3-14-14-14z" fill="#34A853"/>
-              <circle cx="24" cy="20" r="5.5" fill="#fff"/>
-              <path d="M12 14l12 6 12-6" fill="none" stroke="#FBBC05" stroke-width="3"/>
-            </svg>
-          </div>
-          <span class="app-label">Maps</span>
-        </a>
-
-        <a class="app-icon-wrap" href="youtube://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <rect x="5" y="12" width="38" height="24" rx="7" fill="#FF0000"/>
-              <polygon points="21,18 31,24 21,30" fill="#fff"/>
-            </svg>
-          </div>
-          <span class="app-label">YouTube</span>
-        </a>
-
-        <a class="app-icon-wrap" href="googleapp://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <path d="M43 24.5c0-1.5-.1-2.6-.4-3.8H24v7.2h10.9c-.2 1.8-1.4 4.5-4 6.3l6.2 4.8C40.7 35.7 43 30.6 43 24.5z" fill="#4285F4"/>
-              <path d="M24 44c5.4 0 9.9-1.8 13.2-4.9l-6.2-4.8c-1.7 1.2-4 2-7 2-5.3 0-9.8-3.5-11.4-8.4l-6.4 5C9.5 39.8 16.2 44 24 44z" fill="#34A853"/>
-              <path d="M12.6 31.5c-.4-1.2-.6-2.5-.6-3.8s.2-2.6.6-3.8l-6.4-5C4.8 21.1 4 24.2 4 27.7s.8 6.6 2.2 8.8l6.4-5z" fill="#FBBC05"/>
-              <path d="M24 15.8c3.7 0 6.2 1.6 7.7 3l5.7-5.6C33.9 10 29.4 8 24 8 16.2 8 9.5 12.4 6.2 18.9l6.4 5c1.6-4.9 6.1-8.1 11.4-8.1z" fill="#EA4335"/>
-            </svg>
-          </div>
-          <span class="app-label">Google</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- القسم الثالث: تطبيقات التسوق (Compras) -->
-    <section class="section-box">
-      <div class="section-title">
-        <span>🛒 Compras</span>
-        <span class="section-count">4 تطبيقات</span>
-      </div>
-      <div class="icons-grid shop-grid">
-        <a class="app-icon-wrap" href="wallapop://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <rect x="4" y="4" width="40" height="40" rx="12" fill="#13C1AC"/>
-              <circle cx="24" cy="24" r="13" fill="#fff"/>
-              <circle cx="20" cy="22" r="2.2" fill="#13C1AC"/>
-              <circle cx="28" cy="22" r="2.2" fill="#13C1AC"/>
-              <path d="M19 28.5c1.4 1.6 8.6 1.6 10 0" fill="none" stroke="#13C1AC" stroke-width="2.4" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <span class="app-label">Wallapop</span>
-        </a>
-
-        <a class="app-icon-wrap" href="shein://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <rect x="4" y="4" width="40" height="40" rx="12" fill="#0d0d10"/>
-              <text x="24" y="29" text-anchor="middle" font-size="11" font-weight="900" letter-spacing="0.8" fill="#fff">SHEIN</text>
-            </svg>
-          </div>
-          <span class="app-label">SHEIN</span>
-        </a>
-
-        <a class="app-icon-wrap" href="aliexpress://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <rect x="4" y="4" width="40" height="40" rx="12" fill="#FF4747"/>
-              <path d="M15 26c0 5.5 4 9 9 9s9-3.5 9-9" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>
-              <circle cx="19" cy="18" r="2.4" fill="#FFD60A"/>
-              <circle cx="29" cy="18" r="2.4" fill="#FFD60A"/>
-            </svg>
-          </div>
-          <span class="app-label">AliExpress</span>
-        </a>
-
-        <a class="app-icon-wrap" href="temu://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <rect x="4" y="4" width="40" height="40" rx="12" fill="#FB7701"/>
-              <text x="24" y="29" text-anchor="middle" font-size="11.5" font-weight="900" letter-spacing="0.6" fill="#fff">TEMU</text>
-            </svg>
-          </div>
-          <span class="app-label">Temu</span>
-        </a>
-      </div>
-    </section>
+<header class="top-bar">
+ <div class="brand-left">
+  <div class="hub-badge"><img src="charafi-hub-icon.jpeg" alt="CHARAFI"></div>
+  <div>
+   <div class="brand-title">CHARAFI HUB</div>
+   <div class="brand-sub">Your iPhone Smart Home</div>
   </div>
+ </div>
+ <button class="refresh-btn" onclick="location.reload()">🔄</button>
+</header>
 
-  <!-- شاشة التطبيقات الكاملة -->
-  <section class="fullscreen-app" id="fullApp" aria-hidden="true">
-    <div class="app-header">
-      <button class="back-btn" onclick="closeApp()">‹ الرئيسية</button>
-      <div class="app-header-title" id="appTitle"></div>
-      <button class="refresh-btn" onclick="location.reload()" title="تحديث الصفحة" aria-label="تحديث الصفحة" style="width:36px;height:36px;font-size:1rem;">🔄</button>
-    </div>
-    <div class="app-body" id="appBody"></div>
-  </section>
+<div class="toast" id="toast"></div>
 
-  <script>
-    const STORAGE_KEY = "CHARAFI_HUB_IPHONE_V1";
-    const SHORTCUT_KEY = "CHARAFI_ARCHIVOS_SHORTCUT";
-    const todayObj = new Date();
-    const shortMonths = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+<!-- GOOGLE MAIN -->
+<section class="google-card">
+ <svg class="big-google" viewBox="0 0 48 48" aria-label="Google">
+  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.73 7.18l7.27 5.64c4.25-3.92 7.5-9.7 7.5-17.29z"/>
+  <path fill="#FBBC05" d="M10.53 28.59a14.4 14.4 0 0 1 0-9.18l-7.98-6.19a23.9 23.9 0 0 0 0 21.56z"/>
+  <path fill="#34A853" d="M24 48c6.47 0 11.92-2.13 15.89-5.8l-7.27-5.64c-2.02 1.35-4.6 2.14-8.62 2.14-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+ </svg>
 
-    document.getElementById("iconMonth").textContent = shortMonths[todayObj.getMonth()];
-    document.getElementById("iconDay").textContent = todayObj.getDate();
+ <div class="google-shortcuts">
 
-    const formatDateKey = (y, m, d) =>
-      `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  <a class="google-shortcut" href="https://mail.google.com/">
+   <div class="google-icon">
+    <svg viewBox="0 0 48 48">
+     <rect x="5" y="10" width="38" height="28" rx="5" fill="#fff"/>
+     <path d="M6 14l18 14 18-14" fill="none" stroke="#EA4335" stroke-width="4"/>
+     <path d="M6 15v22h6V21l12 9 12-9v16h6V15" fill="#EA4335"/>
+    </svg>
+   </div><span>Gmail</span>
+  </a>
 
-    function showToast(text) {
-      const el = document.getElementById("toast");
-      el.textContent = text;
-      el.style.display = "block";
-    }
+  <a class="google-shortcut" href="https://www.google.com/">
+   <div class="google-icon">
+    <svg viewBox="0 0 48 48">
+     <path fill="#4285F4" d="M44 24.5c0-1.5-.1-2.6-.4-3.8H24v7.2h11.3c-.5 2.5-2 4.7-4.3 6.1l6.3 4.9C41 35 44 30.2 44 24.5z"/>
+     <path fill="#34A853" d="M24 44c5.4 0 9.9-1.8 13.2-5.1l-6.3-4.9c-1.7 1.2-4 2-6.9 2-5.3 0-9.8-3.5-11.4-8.4l-6.5 5C9.5 39.8 16.2 44 24 44z"/>
+     <path fill="#FBBC05" d="M12.6 27.6c-.4-1.2-.6-2.4-.6-3.6s.2-2.4.6-3.6l-6.5-5C4.8 17.7 4 20.7 4 24s.8 6.3 2.1 8.6z"/>
+     <path fill="#EA4335" d="M24 13.4c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 7.3 29.5 5 24 5 16.2 5 9.5 9.2 6.1 15.4l6.5 5C14.2 15.9 18.7 13.4 24 13.4z"/>
+    </svg>
+   </div><span>Google</span>
+  </a>
 
-    function openArchivosApp() {
-      const shortcutName = (localStorage.getItem(SHORTCUT_KEY) || "").trim();
-      if (shortcutName) {
-        window.location.href = `shortcuts://run-shortcut?name=${encodeURIComponent(shortcutName)}`;
-        return;
-      }
-      showToast('iOS ما كيعطيش رابط مباشر لتطبيق Archivos. صاوب Atajo سميتو "Abrir Archivos" وديرو في الإعدادات هنا.');
-      openApp("archivosSetup");
-    }
+  <a class="google-shortcut" href="https://photos.google.com/">
+   <div class="google-icon">
+    <svg viewBox="0 0 48 48">
+     <path d="M24 5c6 0 10 5 10 11v8H14v-8c0-6 4-11 10-11z" fill="#EA4335"/>
+     <path d="M43 24c0 6-5 10-11 10h-8V14h8c6 0 11 4 11 10z" fill="#FBBC05"/>
+     <path d="M24 43c-6 0-10-5-10-11v-8h20v8c0 6-4 11-10 11z" fill="#34A853"/>
+     <path d="M5 24c0-6 5-10 11-10h8v20h-8C10 34 5 30 5 24z" fill="#4285F4"/>
+    </svg>
+   </div><span>Photos</span>
+  </a>
 
-    function saveShortcutName() {
-      const val = document.getElementById("shortcutInput").value.trim();
-      localStorage.setItem(SHORTCUT_KEY, val);
-      const msg = document.getElementById("msg");
-      if (msg) msg.textContent = val ? "تم حفظ اسم الاختصار." : "تم مسح اسم الاختصار.";
-    }
+  <a class="google-shortcut" href="https://calendar.google.com/">
+   <div class="google-icon">
+    <svg viewBox="0 0 48 48">
+     <rect x="7" y="9" width="34" height="33" rx="6" fill="#4285F4"/>
+     <rect x="7" y="9" width="34" height="9" rx="4" fill="#1967D2"/>
+     <path d="M15 5v9M33 5v9" stroke="#1967D2" stroke-width="3" stroke-linecap="round"/>
+     <text x="24" y="34" font-size="19" font-weight="800" text-anchor="middle" fill="#fff">31</text>
+    </svg>
+   </div><span>Calendar</span>
+  </a>
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return { notes: [], events: {} };
-        const parsed = JSON.parse(raw);
-        return {
-          notes: Array.isArray(parsed.notes) ? parsed.notes : [],
-          events: parsed.events && typeof parsed.events === "object" ? parsed.events : {}
-        };
-      } catch {
-        return { notes: [], events: {} };
-      }
-    }
+ </div>
+</section>
 
-    let state = loadState();
-    let currentApp = null;
+<!-- IPHONE APPS -->
+<section class="section-box">
+ <div class="section-title"><span>📱 تطبيقاتك الأساسية</span><span class="section-count">4 تطبيقات</span></div>
+ <div class="icons-grid">
+  <button class="app-icon-wrap" onclick="openApp('notes')">
+   <div class="app-icon icon-notes">📝</div><span class="app-label">Notas</span>
+  </button>
+  <button class="app-icon-wrap" onclick="openApp('calc')">
+   <div class="app-icon icon-calc">🧮</div><span class="app-label">Calculadora</span>
+  </button>
+  <button class="app-icon-wrap" onclick="openApp('calendar')">
+   <div class="app-icon icon-cal">
+    <span class="cal-icon-month" id="iconMonth">DEC</span>
+    <span class="cal-icon-day" id="iconDay">22</span>
+   </div><span class="app-label">Calendario</span>
+  </button>
+  <button class="app-icon-wrap" onclick="openArchivosApp()">
+   <div class="app-icon icon-files">📁</div><span class="app-label">Archivos</span>
+  </button>
+ </div>
+</section>
 
-    let calYear = todayObj.getFullYear();
-    let calMonth = todayObj.getMonth();
-    let selectedDateKey = formatDateKey(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+<!-- GOOGLE MORE -->
+<section class="section-box">
+ <div class="section-title"><span>🌐 Google Apps</span><span class="section-count">Google Services</span></div>
+ <div class="icons-grid">
+  <a class="app-icon-wrap" href="https://www.google.com/chrome/">
+   <div class="app-icon" style="background:#fff">🌐</div><span class="app-label">Chrome</span>
+  </a>
+  <a class="app-icon-wrap" href="https://translate.google.com/">
+   <div class="app-icon" style="background:#e8f0fe">🌍</div><span class="app-label">Translate</span>
+  </a>
+  <a class="app-icon-wrap" href="https://maps.google.com/">
+   <div class="app-icon" style="background:#e6f4ea">📍</div><span class="app-label">Maps</span>
+  </a>
+  <a class="app-icon-wrap" href="https://www.youtube.com/">
+   <div class="app-icon" style="background:#fce8e6">▶️</div><span class="app-label">YouTube</span>
+  </a>
+ </div>
+</section>
 
-    let calcDisplay = "0";
-    let calcPrev = null;
-    let calcOp = null;
-    let calcResetNext = false;
+<!-- SHOPPING -->
+<section class="section-box">
+ <div class="section-title"><span>🛒 Compras</span><span class="section-count">4 aplicaciones</span></div>
+ <div class="icons-grid">
+  <a class="app-icon-wrap" href="https://es.wallapop.com/">
+   <div class="app-icon" style="background:#d9f6f1">🛍️</div><span class="app-label">Wallapop</span>
+  </a>
+  <a class="app-icon-wrap" href="https://www.shein.com/">
+   <div class="app-icon" style="background:#eee">S</div><span class="app-label">SHEIN</span>
+  </a>
+  <a class="app-icon-wrap" href="https://www.aliexpress.com/">
+   <div class="app-icon" style="background:#fce8e6">🛒</div><span class="app-label">AliExpress</span>
+  </a>
+  <a class="app-icon-wrap" href="https://www.temu.com/">
+   <div class="app-icon" style="background:#fff0df">🛍️</div><span class="app-label">Temu</span>
+  </a>
+ </div>
+</section>
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch {}
-    }
+</div>
 
-    function openApp(appName) {
-      currentApp = appName;
-      const titles = {
-        notes: "📝 Notas",
-        calc: "🧮 Calculadora",
-        calendar: "📅 Calendario",
-        archivosSetup: "📁 ربط Archivos (Atajos)"
-      };
-      document.getElementById("appTitle").textContent = titles[appName] || "";
-      const fullApp = document.getElementById("fullApp");
-      fullApp.classList.add("open");
-      fullApp.setAttribute("aria-hidden", "false");
-      renderCurrentApp();
-    }
+<!-- FULLSCREEN APPS -->
+<section class="fullscreen-app" id="fullApp" aria-hidden="true">
+ <div class="app-header">
+  <button class="back-btn" onclick="closeApp()">‹ الرئيسية</button>
+  <div class="app-header-title" id="appTitle"></div>
+  <button class="refresh-btn" onclick="renderCurrentApp()">🔄</button>
+ </div>
+ <div class="app-body" id="appBody"></div>
+</section>
 
-    function closeApp() {
-      currentApp = null;
-      const fullApp = document.getElementById("fullApp");
-      fullApp.classList.remove("open");
-      fullApp.setAttribute("aria-hidden", "true");
-    }
+<script>
+const STORAGE_KEY="CHARAFI_HUB_GOOGLE_V2";
+const SHORTCUT_KEY="CHARAFI_ARCHIVOS_SHORTCUT";
+const todayObj=new Date();
+const months=["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
 
-    function renderCurrentApp() {
-      const body = document.getElementById("appBody");
+document.getElementById("iconMonth").textContent=months[todayObj.getMonth()];
+document.getElementById("iconDay").textContent=todayObj.getDate();
 
-      if (currentApp === "archivosSetup") {
-        const currentName = localStorage.getItem(SHORTCUT_KEY) || "";
-        body.innerHTML = `
-          <div class="list-item" style="flex-direction:column;">
-            <div style="font-weight:800;color:var(--gold-light);">كيفاش تفتح Archivos من CHARAFI HUB:</div>
-            <div class="note-text">1. حل تطبيق <b>Atajos</b> في iPhone ودير اختصار جديد فيه <b>Abrir app → Archivos</b>.
-2. سمّيه مثلاً: <b>Abrir Archivos</b>.
-3. اكتب نفس الاسم لتحت باش الأيقونة تفتحو مباشرة.</div>
-          </div>
-          <input id="shortcutInput" placeholder="اسم الاختصار (مثال: Abrir Archivos)" value="${esc(currentName)}" />
-          <div style="display:flex;gap:8px;">
-            <button class="btn" onclick="saveShortcutName()">حفظ</button>
-            <button class="btn-ghost" onclick="openArchivosApp()">تجربة الفتح</button>
-          </div>
-          <div class="status-msg" id="msg"></div>
-        `;
-      } else if (currentApp === "notes") {
-        const list = state.notes.length
-          ? state.notes.map((n) => `
-              <div class="list-item">
-                <div style="flex:1;">
-                  <div style="font-weight:800; color:var(--gold-light);">${esc(n.title || "ملاحظة")}</div>
-                  <div class="note-text">${esc(n.body)}</div>
-                  <div class="note-date">${esc(n.date)}</div>
-                </div>
-                <button class="btn-ghost btn-danger" onclick="deleteNote(${n.id})">حذف</button>
-              </div>
-            `).join("")
-          : `<div class="empty">لا توجد ملاحظات بعد</div>`;
+const formatDateKey=(y,m,d)=>`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
 
-        body.innerHTML = `
-          <input id="noteTitle" placeholder="عنوان الملاحظة..." />
-          <textarea id="noteBody" rows="4" placeholder="اكتب ملاحظتك هنا..."></textarea>
-          <button class="btn" onclick="addNote()">حفظ الملاحظة</button>
-          <div class="status-msg" id="msg"></div>
-          ${list}
-        `;
-      } else if (currentApp === "calc") {
-        const exprText = calcPrev !== null && calcOp ? `${calcPrev} ${calcOp}` : "";
-        body.innerHTML = `
-          <div class="calc-wrap">
-            <div class="calc-display">
-              <div class="calc-expr">${esc(exprText)}</div>
-              <div class="calc-val">${esc(calcDisplay)}</div>
-            </div>
-            <div class="calc-grid">
-              <button class="calc-btn fn" onclick="calcClear()">C</button>
-              <button class="calc-btn fn" onclick="calcBack()">⌫</button>
-              <button class="calc-btn fn" onclick="calcPercent()">%</button>
-              <button class="calc-btn op" onclick="calcSetOp('÷')">÷</button>
+function showToast(t){
+const el=document.getElementById("toast");
+el.textContent=t;el.style.display="block";
+setTimeout(()=>el.style.display="none",4000);
+}
 
-              <button class="calc-btn" onclick="calcNum('7')">7</button>
-              <button class="calc-btn" onclick="calcNum('8')">8</button>
-              <button class="calc-btn" onclick="calcNum('9')">9</button>
-              <button class="calc-btn op" onclick="calcSetOp('×')">×</button>
+function esc(s){
+return String(s??"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+}
 
-              <button class="calc-btn" onclick="calcNum('4')">4</button>
-              <button class="calc-btn" onclick="calcNum('5')">5</button>
-              <button class="calc-btn" onclick="calcNum('6')">6</button>
-              <button class="calc-btn op" onclick="calcSetOp('-')">-</button>
+function loadState(){
+try{
+const p=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");
+return {notes:Array.isArray(p.notes)?p.notes:[],events:p.events&&typeof p.events==="object"?p.events:{}};
+}catch{return {notes:[],events:{}}}
+}
+let state=loadState();
+let currentApp=null;
+let calYear=todayObj.getFullYear(),calMonth=todayObj.getMonth();
+let selectedDateKey=formatDateKey(calYear,calMonth,todayObj.getDate());
+let calcDisplay="0",calcPrev=null,calcOp=null,calcResetNext=false;
 
-              <button class="calc-btn" onclick="calcNum('1')">1</button>
-              <button class="calc-btn" onclick="calcNum('2')">2</button>
-              <button class="calc-btn" onclick="calcNum('3')">3</button>
-              <button class="calc-btn op" onclick="calcSetOp('+')">+</button>
+function saveState(){
+try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}
+catch{showToast("مساحة التخزين ممتلئة.");}
+}
 
-              <button class="calc-btn zero" onclick="calcNum('0')">0</button>
-              <button class="calc-btn" onclick="calcDot()">.</button>
-              <button class="calc-btn op" onclick="calcEquals()">=</button>
-            </div>
-          </div>
-        `;
-      } else if (currentApp === "calendar") {
-        const monthNames = [
-          "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
-          "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
-        ];
-        const firstDay = new Date(calYear, calMonth, 1).getDay();
-        const startOffset = (firstDay + 6) % 7;
-        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-        const todayKey = formatDateKey(todayObj.getFullYear(), todayObj.getMonth(), todayObj.getDate());
+function openArchivosApp(){
+const name=(localStorage.getItem(SHORTCUT_KEY)||"").trim();
+if(name){
+window.location.href="shortcuts://run-shortcut?name="+encodeURIComponent(name);
+return;
+}
+openApp("archivosSetup");
+}
 
-        let cells = "";
-        for (let i = 0; i < startOffset; i++) {
-          cells += `<div class="cal-day empty-day"></div>`;
-        }
-        for (let d = 1; d <= daysInMonth; d++) {
-          const key = formatDateKey(calYear, calMonth, d);
-          const hasEvents = Array.isArray(state.events[key]) && state.events[key].length > 0;
-          const cls = [
-            "cal-day",
-            key === todayKey ? "today" : "",
-            key === selectedDateKey ? "selected" : ""
-          ].join(" ");
-          cells += `
-            <div class="${cls}" onclick="selectDate('${key}')">
-              ${d}
-              ${hasEvents ? '<div class="cal-dot"></div>' : ""}
-            </div>
-          `;
-        }
+function openApp(name){
+currentApp=name;
+const titles={notes:"📝 Notas",calc:"🧮 Calculadora",calendar:"📅 Calendario",archivosSetup:"📁 Archivos"};
+document.getElementById("appTitle").textContent=titles[name]||"";
+document.getElementById("fullApp").classList.add("open");
+document.getElementById("fullApp").setAttribute("aria-hidden","false");
+renderCurrentApp();
+}
 
-        const dayEvents = state.events[selectedDateKey] || [];
-        const eventsHtml = dayEvents.length
-          ? dayEvents.map((ev) => `
-              <div class="list-item">
-                <div>${esc(ev.text)}</div>
-                <button class="btn-ghost btn-danger" onclick="deleteEvent('${selectedDateKey}', ${ev.id})">حذف</button>
-              </div>
-            `).join("")
-          : `<div class="empty">لا توجد مواعيد ليوم ${esc(selectedDateKey)}</div>`;
+function closeApp(){
+currentApp=null;
+document.getElementById("fullApp").classList.remove("open");
+document.getElementById("fullApp").setAttribute("aria-hidden","true");
+}
 
-        body.innerHTML = `
-          <div class="cal-head">
-            <button class="btn-ghost" onclick="changeMonth(-1)">◀ السابق</button>
-            <div class="cal-month">${monthNames[calMonth]} ${calYear}</div>
-            <button class="btn-ghost" onclick="changeMonth(1)">التالي ▶</button>
-          </div>
-          <div class="cal-grid">
-            <div class="cal-dow">إثن</div>
-            <div class="cal-dow">ثلا</div>
-            <div class="cal-dow">أرب</div>
-            <div class="cal-dow">خمي</div>
-            <div class="cal-dow">جمع</div>
-            <div class="cal-dow">سبت</div>
-            <div class="cal-dow">أحد</div>
-            ${cells}
-          </div>
-          <input id="evText" placeholder="إضافة موعد ليوم ${esc(selectedDateKey)}..." />
-          <button class="btn" onclick="addEvent()">إضافة موعد</button>
-          <div class="status-msg" id="msg"></div>
-          ${eventsHtml}
-        `;
-      }
-    }
+function renderCurrentApp(){
+const body=document.getElementById("appBody");
 
-    function addNote() {
-      const title = document.getElementById("noteTitle").value.trim();
-      const body = document.getElementById("noteBody").value.trim();
-      if (!title && !body) return;
-      state.notes.unshift({
-        id: Date.now(),
-        title,
-        body,
-        date: new Date().toLocaleString("ar-MA")
-      });
-      saveState();
-      renderCurrentApp();
-      document.getElementById("msg").textContent = "تم حفظ الملاحظة.";
-    }
+if(currentApp==="archivosSetup"){
+const name=localStorage.getItem(SHORTCUT_KEY)||"";
+body.innerHTML=`
+<div class="list-item" style="flex-direction:column">
+<b>فتح Archivos من iPhone</b>
+<p style="line-height:1.7;margin-top:8px">
+1. افتح تطبيق Atajos.<br>
+2. أنشئ اختصاراً جديداً.<br>
+3. اختر Abrir app ثم Archivos.<br>
+4. سمّيه Abrir Archivos.<br>
+5. اكتب الاسم هنا.
+</p>
+</div>
+<input id="shortcutInput" placeholder="اسم الاختصار" value="${esc(name)}">
+<button class="btn" onclick="saveShortcutName()">حفظ الاسم</button>
+<div class="status-msg" id="msg"></div>
+`;
+}
 
-    function deleteNote(id) {
-      state.notes = state.notes.filter((n) => n.id !== id);
-      saveState();
-      renderCurrentApp();
-    }
+else if(currentApp==="notes"){
+const list=state.notes.length?state.notes.map(n=>`
+<div class="list-item">
+<div style="flex:1">
+<b>${esc(n.title||"ملاحظة")}</b>
+<div class="note-text">${esc(n.body)}</div>
+<div class="note-date">${esc(n.date)}</div>
+</div>
+<button class="btn-ghost btn-danger" onclick="deleteNote(${Number(n.id)})">حذف</button>
+</div>`).join(""):`<div class="empty">لا توجد ملاحظات بعد</div>`;
 
-    function calcNum(d) {
-      if (calcDisplay === "خطأ" || calcResetNext) {
-        calcDisplay = d;
-        calcResetNext = false;
-      } else {
-        calcDisplay = calcDisplay === "0" ? d : calcDisplay + d;
-      }
-      renderCurrentApp();
-    }
+body.innerHTML=`
+<input id="noteTitle" placeholder="عنوان الملاحظة">
+<textarea id="noteBody" rows="4" placeholder="اكتب ملاحظتك هنا..."></textarea>
+<button class="btn" onclick="addNote()">حفظ الملاحظة</button>
+<div class="status-msg" id="msg"></div>
+${list}`;
+}
 
-    function calcDot() {
-      if (calcDisplay === "خطأ" || calcResetNext) {
-        calcDisplay = "0.";
-        calcResetNext = false;
-      } else if (!calcDisplay.includes(".")) {
-        calcDisplay += ".";
-      }
-      renderCurrentApp();
-    }
+else if(currentApp==="calc"){
+const expr=calcPrev!==null&&calcOp?`${calcPrev} ${calcOp}`:"";
+body.innerHTML=`
+<div class="calc-wrap">
+<div class="calc-display">
+<div class="calc-expr">${esc(expr)}</div>
+<div class="calc-val">${esc(calcDisplay)}</div>
+</div>
+<div class="calc-grid">
+<button class="calc-btn fn" onclick="calcClear()">C</button>
+<button class="calc-btn fn" onclick="calcBack()">⌫</button>
+<button class="calc-btn fn" onclick="calcPercent()">%</button>
+<button class="calc-btn op" onclick="calcSetOp('÷')">÷</button>
+<button class="calc-btn" onclick="calcNum('7')">7</button>
+<button class="calc-btn" onclick="calcNum('8')">8</button>
+<button class="calc-btn" onclick="calcNum('9')">9</button>
+<button class="calc-btn op" onclick="calcSetOp('×')">×</button>
+<button class="calc-btn" onclick="calcNum('4')">4</button>
+<button class="calc-btn" onclick="calcNum('5')">5</button>
+<button class="calc-btn" onclick="calcNum('6')">6</button>
+<button class="calc-btn op" onclick="calcSetOp('-')">-</button>
+<button class="calc-btn" onclick="calcNum('1')">1</button>
+<button class="calc-btn" onclick="calcNum('2')">2</button>
+<button class="calc-btn" onclick="calcNum('3')">3</button>
+<button class="calc-btn op" onclick="calcSetOp('+')">+</button>
+<button class="calc-btn zero" onclick="calcNum('0')">0</button>
+<button class="calc-btn" onclick="calcDot()">.</button>
+<button class="calc-btn op" onclick="calcEquals()">=</button>
+</div></div>`;
+}
 
-    function calcClear() {
-      calcDisplay = "0";
-      calcPrev = null;
-      calcOp = null;
-      calcResetNext = false;
-      renderCurrentApp();
-    }
+else if(currentApp==="calendar"){
+const monthNames=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const offset=(new Date(calYear,calMonth,1).getDay()+6)%7;
+const total=new Date(calYear,calMonth+1,0).getDate();
+const todayKey=formatDateKey(todayObj.getFullYear(),todayObj.getMonth(),todayObj.getDate());
+let cells="";
+for(let i=0;i<offset;i++)cells+=`<div class="cal-day empty-day"></div>`;
+for(let d=1;d<=total;d++){
+const key=formatDateKey(calYear,calMonth,d);
+const has=Array.isArray(state.events[key])&&state.events[key].length;
+const cls=["cal-day",key===todayKey?"today":"",key===selectedDateKey?"selected":""].join(" ");
+cells+=`<div class="${cls}" onclick="selectDate('${key}')">${d}${has?'<div class="cal-dot"></div>':""}</div>`;
+}
+const events=state.events[selectedDateKey]||[];
+const eventHtml=events.length?events.map(e=>`
+<div class="list-item"><span>${esc(e.text)}</span>
+<button class="btn-ghost btn-danger" onclick="deleteEvent('${selectedDateKey}',${Number(e.id)})">حذف</button></div>`).join(""):`<div class="empty">لا توجد مواعيد لهذا اليوم</div>`;
 
-    function calcBack() {
-      if (calcDisplay === "خطأ" || calcResetNext) {
-        calcDisplay = "0";
-        calcResetNext = false;
-      } else {
-        calcDisplay = calcDisplay.length > 1 ? calcDisplay.slice(0, -1) : "0";
-      }
-      renderCurrentApp();
-    }
+body.innerHTML=`
+<div class="cal-head">
+<button class="btn-ghost" onclick="changeMonth(-1)">◀ السابق</button>
+<div class="cal-month">${monthNames[calMonth]} ${calYear}</div>
+<button class="btn-ghost" onclick="changeMonth(1)">التالي ▶</button>
+</div>
+<div class="cal-grid">
+${["إثن","ثلا","أرب","خمي","جمع","سبت","أحد"].map(x=>`<div class="cal-dow">${x}</div>`).join("")}
+${cells}
+</div>
+<input id="evText" placeholder="موعد جديد: ${esc(selectedDateKey)}">
+<button class="btn" onclick="addEvent()">إضافة موعد</button>
+<div class="status-msg" id="msg"></div>
+${eventHtml}`;
+}
+}
 
-    function calcPercent() {
-      const num = parseFloat(calcDisplay);
-      if (!Number.isFinite(num)) return;
-      calcDisplay = String(Number((num / 100).toPrecision(12)));
-      renderCurrentApp();
-    }
+function saveShortcutName(){
+const val=document.getElementById("shortcutInput").value.trim();
+localStorage.setItem(SHORTCUT_KEY,val);
+document.getElementById("msg").textContent="تم حفظ اسم الاختصار.";
+}
 
-    function compute(a, b, op) {
-      if (op === "+") return a + b;
-      if (op === "-") return a - b;
-      if (op === "×") return a * b;
-      if (op === "÷") return b === 0 ? null : a / b;
-      return b;
-    }
+function addNote(){
+const title=document.getElementById("noteTitle").value.trim();
+const body=document.getElementById("noteBody").value.trim();
+if(!title&&!body)return;
+state.notes.unshift({id:Date.now(),title,body,date:new Date().toLocaleString("ar-MA")});
+saveState();renderCurrentApp();
+document.getElementById("msg").textContent="تم حفظ الملاحظة.";
+}
 
-    function calcSetOp(op) {
-      const current = parseFloat(calcDisplay);
-      if (!Number.isFinite(current)) return;
-      if (calcPrev !== null && calcOp && !calcResetNext) {
-        const res = compute(calcPrev, current, calcOp);
-        if (res === null) {
-          calcDisplay = "خطأ";
-          calcPrev = null;
-          calcOp = null;
-          calcResetNext = true;
-          renderCurrentApp();
-          return;
-        }
-        const clean = Number(res.toPrecision(12));
-        calcPrev = clean;
-        calcDisplay = String(clean);
-      } else {
-        calcPrev = current;
-      }
-      calcOp = op;
-      calcResetNext = true;
-      renderCurrentApp();
-    }
+function deleteNote(id){
+state.notes=state.notes.filter(n=>n.id!==id);
+saveState();renderCurrentApp();
+}
 
-    function calcEquals() {
-      if (calcPrev === null || !calcOp) return;
-      const current = parseFloat(calcDisplay);
-      if (!Number.isFinite(current)) return;
-      const res = compute(calcPrev, current, calcOp);
-      calcDisplay = res === null ? "خطأ" : String(Number(res.toPrecision(12)));
-      calcPrev = null;
-      calcOp = null;
-      calcResetNext = true;
-      renderCurrentApp();
-    }
+function calcNum(d){
+if(calcDisplay==="خطأ"||calcResetNext){calcDisplay=d;calcResetNext=false;}
+else calcDisplay=calcDisplay==="0"?d:calcDisplay+d;
+renderCurrentApp();
+}
+function calcDot(){
+if(calcDisplay==="خطأ"||calcResetNext){calcDisplay="0.";calcResetNext=false;}
+else if(!calcDisplay.includes("."))calcDisplay+=".";
+renderCurrentApp();
+}
+function calcClear(){calcDisplay="0";calcPrev=null;calcOp=null;calcResetNext=false;renderCurrentApp();}
+function calcBack(){
+if(calcDisplay==="خطأ"||calcResetNext){calcDisplay="0";calcResetNext=false;}
+else calcDisplay=calcDisplay.length>1?calcDisplay.slice(0,-1):"0";
+renderCurrentApp();
+}
+function calcPercent(){
+const n=parseFloat(calcDisplay);
+if(Number.isFinite(n))calcDisplay=String(Number((n/100).toPrecision(12)));
+renderCurrentApp();
+}
+function compute(a,b,op){
+if(op==="+")return a+b;
+if(op==="-")return a-b;
+if(op==="×")return a*b;
+if(op==="÷")return b===0?null:a/b;
+return b;
+}
+function calcSetOp(op){
+const n=parseFloat(calcDisplay);
+if(!Number.isFinite(n))return;
+if(calcPrev!==null&&calcOp&&!calcResetNext){
+const r=compute(calcPrev,n,calcOp);
+if(r===null){calcDisplay="خطأ";calcPrev=null;calcOp=null;calcResetNext=true;renderCurrentApp();return;}
+calcPrev=Number(r.toPrecision(12));
+calcDisplay=String(calcPrev);
+}else calcPrev=n;
+calcOp=op;calcResetNext=true;renderCurrentApp();
+}
+function calcEquals(){
+if(calcPrev===null||!calcOp)return;
+const n=parseFloat(calcDisplay);
+if(!Number.isFinite(n))return;
+const r=compute(calcPrev,n,calcOp);
+calcDisplay=r===null?"خطأ":String(Number(r.toPrecision(12)));
+calcPrev=null;calcOp=null;calcResetNext=true;renderCurrentApp();
+}
 
-    function changeMonth(delta) {
-      calMonth += delta;
-      if (calMonth < 0) {
-        calMonth = 11;
-        calYear--;
-      } else if (calMonth > 11) {
-        calMonth = 0;
-        calYear++;
-      }
-      renderCurrentApp();
-    }
-
-    function selectDate(key) {
-      selectedDateKey = key;
-      renderCurrentApp();
-    }
-
-    function addEvent() {
-      const text = document.getElementById("evText").value.trim();
-      if (!text) return;
-      if (!Array.isArray(state.events[selectedDateKey])) {
-        state.events[selectedDateKey] = [];
-      }
-      state.events[selectedDateKey].unshift({ id: Date.now(), text });
-      saveState();
-      renderCurrentApp();
-      document.getElementById("msg").textContent = "تمت إضافة الموعد.";
-    }
-
-    function deleteEvent(dateKey, id) {
-      if (!Array.isArray(state.events[dateKey])) return;
-      state.events[dateKey] = state.events[dateKey].filter((e) => e.id !== id);
-      if (state.events[dateKey].length === 0) delete state.events[dateKey];
-      saveState();
-      renderCurrentApp();
-    }
-
-    function esc(str) {
-      return String(str ?? "")
-        .replaceAll("&", "&amp;")
-        .replaceAll("<", "&lt;")
-        .replaceAll(">", "&gt;")
-        .replaceAll('"', "&quot;");
-    }
-  </script>
+function changeMonth(delta){
+calMonth+=delta;
+if(calMonth<0){calMonth=11;calYear--;}
+if(calMonth>11){calMonth=0;calYear++;}
+renderCurrentApp();
+}
+function selectDate(key){selectedDateKey=key;renderCurrentApp();}
+function addEvent(){
+const input=document.getElementById("evText");
+const value=input.value.trim();
+if(!value)return;
+if(!Array.isArray(state.events[selectedDateKey]))state.events[selectedDateKey]=[];
+state.events[selectedDateKey].unshift({id:Date.now(),text:value});
+saveState();renderCurrentApp();
+document.getElementById("msg").textContent="تمت إضافة الموعد.";
+}
+function deleteEvent(date,id){
+if(!Array.isArray(state.events[date]))return;
+state.events[date]=state.events[date].filter(e=>e.id!==id);
+if(!state.events[date].length)delete state.events[date];
+saveState();renderCurrentApp();
+}
+</script>
 </body>
 </html>
