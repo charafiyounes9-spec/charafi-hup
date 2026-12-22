@@ -17,6 +17,7 @@
       --text: #f5f5f7;
       --muted: #9e9ea8;
       --success: #2ecc71;
+      --danger: #ff5c5c;
     }
 
     * {
@@ -115,14 +116,9 @@
 
     .icons-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px 10px;
-      justify-items: center;
-    }
-
-    .icons-grid.g-grid {
       grid-template-columns: repeat(4, 1fr);
       gap: 18px 8px;
+      justify-items: center;
     }
 
     .app-icon-wrap {
@@ -144,13 +140,13 @@
     }
 
     .app-icon {
-      width: 68px;
-      height: 68px;
-      border-radius: 17px;
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.9rem;
+      font-size: 1.65rem;
       border: 1px solid rgba(255, 255, 255, 0.14);
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       transition: transform 0.15s ease, opacity 0.15s ease;
@@ -158,9 +154,6 @@
     }
 
     .g-grid .app-icon {
-      width: 58px;
-      height: 58px;
-      border-radius: 15px;
       background: #141419;
       border-color: rgba(255, 255, 255, 0.12);
     }
@@ -188,8 +181,14 @@
       gap: 0;
     }
 
+    .icon-archive {
+      background: linear-gradient(145deg, #2d2612, #13110b);
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
     .cal-icon-month {
-      font-size: 0.6rem;
+      font-size: 0.56rem;
       font-weight: 800;
       color: var(--gold-light);
       letter-spacing: 0.5px;
@@ -198,14 +197,14 @@
     }
 
     .cal-icon-day {
-      font-size: 1.75rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: #fff;
       line-height: 1;
     }
 
     .app-label {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       color: var(--text);
       text-align: center;
@@ -306,17 +305,27 @@
       color: var(--gold-light);
       border: 1px solid var(--border);
       font-weight: 700;
-      border-radius: 12px;
-      padding: 7px 12px;
-      font-size: 0.8rem;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
       cursor: pointer;
       white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-danger {
+      background: rgba(255, 92, 92, 0.14);
+      color: var(--danger);
+      border-color: rgba(255, 92, 92, 0.35);
     }
 
     .list-item {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: 10px;
       background: var(--bg-card);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -324,6 +333,30 @@
       padding: 12px 14px;
       margin-top: 10px;
       font-size: 0.88rem;
+    }
+
+    .file-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: #0c0c10;
+    }
+
+    .file-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
     }
 
     .empty {
@@ -355,9 +388,50 @@
     .note-date {
       font-size: 0.72rem;
       color: var(--muted);
-      margin-top: 6px;
+      margin-top: 4px;
     }
 
+    .upload-box {
+      background: var(--bg-card);
+      border: 1px dashed var(--gold);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .preview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 14px;
+    }
+
+    .preview-modal.open {
+      display: flex;
+    }
+
+    .preview-modal img,
+    .preview-modal iframe {
+      max-width: 100%;
+      max-height: 75vh;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .preview-modal iframe {
+      width: 100%;
+      height: 72vh;
+    }
+
+    /* Calculator */
     .calc-wrap {
       flex: 1;
       display: flex;
@@ -428,6 +502,7 @@
       padding-left: 30px;
     }
 
+    /* Calendar */
     .cal-head {
       display: flex;
       justify-content: space-between;
@@ -503,11 +578,11 @@
       <button class="refresh-btn" onclick="location.reload()" title="تحديث الصفحة" aria-label="تحديث الصفحة">🔄</button>
     </header>
 
-    <!-- القسم الأول: تطبيقاتك الأساسية -->
+    <!-- القسم الأول: تطبيقاتك الأساسية + أرشيف iPhone -->
     <section class="section-box">
       <div class="section-title">
         <span>📱 تطبيقاتك الأساسية</span>
-        <span class="section-count">3 تطبيقات</span>
+        <span class="section-count">4 تطبيقات</span>
       </div>
       <div class="icons-grid">
         <button class="app-icon-wrap" onclick="openApp('notes')">
@@ -527,17 +602,21 @@
           </div>
           <span class="app-label">Calendario</span>
         </button>
+
+        <button class="app-icon-wrap" onclick="openApp('archive')">
+          <div class="app-icon icon-archive">📁</div>
+          <span class="app-label">Archivo</span>
+        </button>
       </div>
     </section>
 
-    <!-- القسم الثاني: Google Apps (فتح مباشر للتطبيق بدون fallback للمتصفح) -->
+    <!-- القسم الثاني: Google Apps (بدون Meet, Keep, Sheets, Docs, Drive) -->
     <section class="section-box">
       <div class="section-title">
         <span>🌐 Google Apps</span>
         <span class="section-count">فتح مباشر</span>
       </div>
       <div class="icons-grid g-grid">
-        <!-- Chrome -->
         <a class="app-icon-wrap" href="googlechrome://">
           <div class="app-icon">
             <svg viewBox="0 0 48 48">
@@ -551,7 +630,6 @@
           <span class="app-label">Chrome</span>
         </a>
 
-        <!-- Google Photos -->
         <a class="app-icon-wrap" href="googlephotos://">
           <div class="app-icon">
             <svg viewBox="0 0 48 48">
@@ -564,7 +642,6 @@
           <span class="app-label">Photos</span>
         </a>
 
-        <!-- Google Translate -->
         <a class="app-icon-wrap" href="googletranslate://">
           <div class="app-icon">
             <svg viewBox="0 0 48 48">
@@ -577,7 +654,6 @@
           <span class="app-label">Translate</span>
         </a>
 
-        <!-- Gmail -->
         <a class="app-icon-wrap" href="googlegmail://">
           <div class="app-icon">
             <svg viewBox="0 0 48 48">
@@ -589,7 +665,6 @@
           <span class="app-label">Gmail</span>
         </a>
 
-        <!-- Maps -->
         <a class="app-icon-wrap" href="comgooglemaps://">
           <div class="app-icon">
             <svg viewBox="0 0 48 48">
@@ -601,7 +676,6 @@
           <span class="app-label">Maps</span>
         </a>
 
-        <!-- YouTube -->
         <a class="app-icon-wrap" href="youtube://">
           <div class="app-icon">
             <svg viewBox="0 0 48 48">
@@ -612,68 +686,6 @@
           <span class="app-label">YouTube</span>
         </a>
 
-        <!-- Drive -->
-        <a class="app-icon-wrap" href="googledrive://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <polygon points="18,9 30,9 42,30 30,30" fill="#FBBC05"/>
-              <polygon points="6,30 18,9 24,19 12,40" fill="#34A853"/>
-              <polygon points="12,40 36,40 42,30 18,30" fill="#4285F4"/>
-            </svg>
-          </div>
-          <span class="app-label">Drive</span>
-        </a>
-
-        <!-- Docs -->
-        <a class="app-icon-wrap" href="googledocs://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <path d="M12 6h18l8 8v28a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#4285F4"/>
-              <rect x="15" y="21" width="18" height="2.5" rx="1" fill="#fff"/>
-              <rect x="15" y="27" width="18" height="2.5" rx="1" fill="#fff"/>
-              <rect x="15" y="33" width="12" height="2.5" rx="1" fill="#fff"/>
-            </svg>
-          </div>
-          <span class="app-label">Docs</span>
-        </a>
-
-        <!-- Sheets -->
-        <a class="app-icon-wrap" href="googlesheets://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <path d="M12 6h18l8 8v28a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#0F9D58"/>
-              <rect x="15" y="21" width="18" height="14" rx="1.5" fill="none" stroke="#fff" stroke-width="2.2"/>
-              <line x1="24" y1="21" x2="24" y2="35" stroke="#fff" stroke-width="2"/>
-              <line x1="15" y1="28" x2="33" y2="28" stroke="#fff" stroke-width="2"/>
-            </svg>
-          </div>
-          <span class="app-label">Sheets</span>
-        </a>
-
-        <!-- Keep -->
-        <a class="app-icon-wrap" href="comgooglekeep://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <path d="M12 6h18l8 8v28a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#FBBC05"/>
-              <circle cx="24" cy="25" r="6" fill="none" stroke="#fff" stroke-width="2.6"/>
-              <rect x="21.5" y="31.5" width="5" height="3.5" rx="1" fill="#fff"/>
-            </svg>
-          </div>
-          <span class="app-label">Keep</span>
-        </a>
-
-        <!-- Meet -->
-        <a class="app-icon-wrap" href="gmeet://">
-          <div class="app-icon">
-            <svg viewBox="0 0 48 48">
-              <rect x="8" y="13" width="22" height="22" rx="4" fill="#00897B"/>
-              <polygon points="30,20 40,14 40,34 30,28" fill="#00ACC1"/>
-            </svg>
-          </div>
-          <span class="app-label">Meet</span>
-        </a>
-
-        <!-- Google App -->
         <a class="app-icon-wrap" href="googleapp://">
           <div class="app-icon">
             <svg viewBox="0 0 48 48">
@@ -699,8 +711,17 @@
     <div class="app-body" id="appBody"></div>
   </section>
 
+  <!-- معاينة الملفات -->
+  <div class="preview-modal" id="previewModal">
+    <div id="previewContent" style="width:100%;display:flex;justify-content:center;"></div>
+    <button class="back-btn" onclick="closePreview()">إغلاق المعاينة</button>
+  </div>
+
   <script>
     const STORAGE_KEY = "CHARAFI_HUB_IPHONE_V1";
+    const DB_NAME = "CHARAFI_ARCHIVE_DB";
+    const DB_STORE = "files";
+
     const todayObj = new Date();
     const shortMonths = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
@@ -726,6 +747,9 @@
 
     let state = loadState();
     let currentApp = null;
+    let archiveFiles = [];
+    let archiveFilter = "all";
+    let dbInstance = null;
 
     let calYear = todayObj.getFullYear();
     let calMonth = todayObj.getMonth();
@@ -742,17 +766,79 @@
       } catch {}
     }
 
-    function openApp(appName) {
+    /* IndexedDB for iPhone Archive */
+    function openArchiveDB() {
+      return new Promise((resolve, reject) => {
+        if (dbInstance) return resolve(dbInstance);
+        if (!("indexedDB" in window)) return reject(new Error("IndexedDB غير مدعوم"));
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(DB_STORE)) {
+            db.createObjectStore(DB_STORE, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => {
+          dbInstance = req.result;
+          resolve(dbInstance);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function loadArchiveFiles() {
+      try {
+        const db = await openArchiveDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(DB_STORE, "readonly");
+          const store = tx.objectStore(DB_STORE);
+          const req = store.getAll();
+          req.onsuccess = () => {
+            const items = (req.result || []).sort((a, b) => b.id - a.id);
+            resolve(items);
+          };
+          req.onerror = () => reject(req.error);
+        });
+      } catch {
+        return [];
+      }
+    }
+
+    async function saveArchiveFile(record) {
+      const db = await openArchiveDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).put(record);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function deleteArchiveFile(id) {
+      const db = await openArchiveDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function openApp(appName) {
       currentApp = appName;
       const titles = {
         notes: "📝 Notas",
         calc: "🧮 Calculadora",
-        calendar: "📅 Calendario"
+        calendar: "📅 Calendario",
+        archive: "📁 Archivo iPhone"
       };
       document.getElementById("appTitle").textContent = titles[appName] || "";
       const fullApp = document.getElementById("fullApp");
       fullApp.classList.add("open");
       fullApp.setAttribute("aria-hidden", "false");
+      if (appName === "archive") {
+        archiveFiles = await loadArchiveFiles();
+      }
       renderCurrentApp();
     }
 
@@ -763,10 +849,64 @@
       fullApp.setAttribute("aria-hidden", "true");
     }
 
+    function formatSize(bytes) {
+      if (!bytes) return "0 KB";
+      if (bytes < 1024) return `${bytes} B`;
+      if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+      return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+    }
+
     function renderCurrentApp() {
       const body = document.getElementById("appBody");
 
-      if (currentApp === "notes") {
+      if (currentApp === "archive") {
+        const filtered = archiveFiles.filter((f) => {
+          if (archiveFilter === "images") return (f.type || "").startsWith("image/");
+          if (archiveFilter === "docs") return !(f.type || "").startsWith("image/");
+          return true;
+        });
+
+        const totalBytes = archiveFiles.reduce((acc, f) => acc + (f.size || 0), 0);
+
+        const listHtml = filtered.length
+          ? filtered.map((f) => {
+              const isImg = (f.type || "").startsWith("image/");
+              const thumb = isImg
+                ? `<img class="file-thumb" src="${f.dataUrl}" alt="${esc(f.name)}" />`
+                : `<div class="file-badge">${(f.type || "").includes("pdf") ? "📕" : "📄"}</div>`;
+              return `
+                <div class="list-item">
+                  ${thumb}
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-weight:800;color:var(--gold-light);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(f.name)}</div>
+                    <div class="note-date">${formatSize(f.size)} · ${esc(f.date)}</div>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-shrink:0;">
+                    <button class="btn-ghost" onclick="previewArchiveFile(${f.id})">عرض</button>
+                    <a class="btn-ghost" href="${f.dataUrl}" download="${esc(f.name)}">حفظ</a>
+                    <button class="btn-ghost btn-danger" onclick="removeArchiveItem(${f.id})">حذف</button>
+                  </div>
+                </div>
+              `;
+            }).join("")
+          : `<div class="empty">الأرشيف فارغ حالياً</div>`;
+
+        body.innerHTML = `
+          <div class="upload-box">
+            <div style="font-weight:800;color:var(--gold-light);margin-bottom:6px;">إضافة ملف أو صورة من iPhone</div>
+            <div class="note-date" style="margin-bottom:12px;">${archiveFiles.length} ملف · ${formatSize(totalBytes)} محفوظ محلياً</div>
+            <input type="file" id="archiveInput" multiple style="display:none;" onchange="handleArchiveUpload(event)" />
+            <button class="btn" onclick="document.getElementById('archiveInput').click()">+ اختر ملفات أو صور</button>
+          </div>
+          <div style="display:flex;gap:8px;margin-bottom:6px;">
+            <button class="btn-ghost" style="flex:1;${archiveFilter === "all" ? "border-color:var(--gold-light);" : ""}" onclick="setArchiveFilter('all')">الكل (${archiveFiles.length})</button>
+            <button class="btn-ghost" style="flex:1;${archiveFilter === "images" ? "border-color:var(--gold-light);" : ""}" onclick="setArchiveFilter('images')">صور</button>
+            <button class="btn-ghost" style="flex:1;${archiveFilter === "docs" ? "border-color:var(--gold-light);" : ""}" onclick="setArchiveFilter('docs')">وثائق</button>
+          </div>
+          <div class="status-msg" id="msg"></div>
+          ${listHtml}
+        `;
+      } else if (currentApp === "notes") {
         const list = state.notes.length
           ? state.notes.map((n) => `
               <div class="list-item">
@@ -775,7 +915,7 @@
                   <div class="note-text">${esc(n.body)}</div>
                   <div class="note-date">${esc(n.date)}</div>
                 </div>
-                <button class="btn-ghost" onclick="deleteNote(${n.id})">حذف</button>
+                <button class="btn-ghost btn-danger" onclick="deleteNote(${n.id})">حذف</button>
               </div>
             `).join("")
           : `<div class="empty">لا توجد ملاحظات بعد</div>`;
@@ -857,7 +997,7 @@
           ? dayEvents.map((ev) => `
               <div class="list-item">
                 <div>${esc(ev.text)}</div>
-                <button class="btn-ghost" onclick="deleteEvent('${selectedDateKey}', ${ev.id})">حذف</button>
+                <button class="btn-ghost btn-danger" onclick="deleteEvent('${selectedDateKey}', ${ev.id})">حذف</button>
               </div>
             `).join("")
           : `<div class="empty">لا توجد مواعيد ليوم ${esc(selectedDateKey)}</div>`;
@@ -886,6 +1026,70 @@
       }
     }
 
+    /* Archive Actions */
+    function setArchiveFilter(filter) {
+      archiveFilter = filter;
+      renderCurrentApp();
+    }
+
+    async function handleArchiveUpload(event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      const msg = document.getElementById("msg");
+
+      for (const file of files) {
+        if (file.size > 15 * 1024 * 1024) {
+          if (msg) msg.textContent = `الملف ${file.name} كبير جداً (الحد 15MB).`;
+          continue;
+        }
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+        await saveArchiveFile({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          name: file.name,
+          type: file.type || "application/octet-stream",
+          size: file.size,
+          date: new Date().toLocaleDateString("ar-MA"),
+          dataUrl
+        });
+      }
+
+      archiveFiles = await loadArchiveFiles();
+      renderCurrentApp();
+      const updatedMsg = document.getElementById("msg");
+      if (updatedMsg) updatedMsg.textContent = "تم حفظ الملفات في الأرشيف.";
+    }
+
+    function previewArchiveFile(id) {
+      const file = archiveFiles.find((f) => f.id === id);
+      if (!file) return;
+      const container = document.getElementById("previewContent");
+      if ((file.type || "").startsWith("image/")) {
+        container.innerHTML = `<img src="${file.dataUrl}" alt="${esc(file.name)}" />`;
+      } else if ((file.type || "").includes("pdf")) {
+        container.innerHTML = `<iframe src="${file.dataUrl}" title="${esc(file.name)}"></iframe>`;
+      } else {
+        container.innerHTML = `<div class="empty" style="width:100%;">المعاينة المباشرة غير متاحة لهذا النوع، استعمل زر "حفظ".</div>`;
+      }
+      document.getElementById("previewModal").classList.add("open");
+    }
+
+    function closePreview() {
+      document.getElementById("previewModal").classList.remove("open");
+      document.getElementById("previewContent").innerHTML = "";
+    }
+
+    async function removeArchiveItem(id) {
+      await deleteArchiveFile(id);
+      archiveFiles = await loadArchiveFiles();
+      renderCurrentApp();
+    }
+
+    /* Notes */
     function addNote() {
       const title = document.getElementById("noteTitle").value.trim();
       const body = document.getElementById("noteBody").value.trim();
@@ -907,6 +1111,7 @@
       renderCurrentApp();
     }
 
+    /* Calculator */
     function calcNum(d) {
       if (calcDisplay === "خطأ" || calcResetNext) {
         calcDisplay = d;
@@ -996,6 +1201,7 @@
       renderCurrentApp();
     }
 
+    /* Calendar */
     function changeMonth(delta) {
       calMonth += delta;
       if (calMonth < 0) {
